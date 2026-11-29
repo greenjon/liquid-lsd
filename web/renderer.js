@@ -1,6 +1,7 @@
 import { cvState, tick, suspendAudio, resumeAudio } from './dsp.js';
 import { powerState, viewerState } from './ui.js';
-import { autopilotState, autopilotSettings, tickAutopilot, startAutopilot, handleRelayMessage, advanceForeground, setPrewarm, setHeavyAllowed, setSteppedLookup, fetchTimed, sharedJson } from './autopilot.js';
+import { autopilotState, autopilotSettings, tickAutopilot, startAutopilot, handleRelayMessage, advanceForeground, setPrewarm, setHeavyAllowed, setSteppedLookup, fetchTimed, sharedJson,
+  sceneSettled, backgroundSettled } from './autopilot.js';
 import { evaluateParameter, makeEvalContext, paramSpec } from './evaluator.js';
 import { lookupParam } from './isf.js';
 import { AudioTextures, audioFrame } from './audiotex.js';
@@ -11,7 +12,7 @@ import { heardBeats, DelayLine } from './sync.js';
 import { DropEnvelope } from './energy.js';
 import { installEmbedApi } from './embed.js';
 import { embed } from './embedmode.js';
-import { startLite, visualsChoice, rememberSlow, initLite, liteState, forcedFull as addressSaysFull } from './lite.js';
+import { startLite, visualsChoice, rememberSlow, initLite, liteState, forcedFull as addressSaysFull, motionState, SLIDE_FADE_BEATS } from './lite.js';
 import { createFrameLoop } from './frameloop.js';
 
 async function loadText(url) {
@@ -464,6 +465,7 @@ async function init() {
     resume() {
       if (!liteHold) return;
       liteHold = false;
+      slide.on = false;   // SLIDES: a fresh still
       lastTime = performance.now();
       speed.onAt = 0; speed.since = 0; speed.slowWindows = 0;   // measure afresh
       forceResize = true;
@@ -472,7 +474,7 @@ async function init() {
   };
   const forcedFull = addressSaysFull();   // ?video=full or ?lite=0: full, however slow
   function tooSlow(now) {
-    if (forcedFull) return false;
+    if (forcedFull || slide.on) return false;   // SLIDES draws a few frames now and then: nothing to measure
     if (!powerState.on || document.hidden) { speed.since = 0; speed.onAt = 0; speed.slowWindows = 0; return false; }
     if (!speed.onAt) speed.onAt = now;
     if (now - speed.last > GAP_MS) { speed.since = 0; speed.slowWindows = 0; }   // hidden or stalled: start over
@@ -499,10 +501,45 @@ async function init() {
   const OFF_TICK_MS = 100;
   let offTimer = 0;
   let darkDrawn = false;
-  function nextFrame(off) {
-    if (off) offTimer = setTimeout(() => { offTimer = 0; render(performance.now()); }, OFF_TICK_MS);
+  function nextFrame(off, ms = OFF_TICK_MS) {
+    if (off) offTimer = setTimeout(() => { offTimer = 0; render(performance.now()); }, ms);
     else loop.start();
   }
+
+  // MOTION › SLIDES (lite.js motionState): the visuals hold still. The autopilot runs as ever; while a still is up
+  // nothing is drawn (the canvas keeps showing it) and the loop ticks the analysis and the autopilot every
+  // REST_TICK_MS. A scene change (its crossfade) wakes the decks: they render offscreen with the live audio, which
+  // also warms up feedback scenes, and when the change is over (on the bar) the mixer's picture is copied into a
+  // still and cut in, the old still fading out over it in SLIDE_FADE_BEATS. Over a live broadcast, which changes
+  // on the desktop's clock, a still comes every TIME on the bar instead, the decks waking LIVE_WARM_BEATS ahead.
+  // The first still comes FIRST_WARM_MS after the slides start; a resize (which clears the stills) brings a new one.
+  // Snow (no signal) and the power-on warm-up animate as usual. Embedded, the host's picture always moves.
+  const REST_TICK_MS = 50, FIRST_WARM_MS = 1500, LIVE_WARM_BEATS = 4, BG_WAIT_BEATS = 2;
+  const slide = { on: false, phase: 'warm', warmUntil: 0, settledAt: 0, cur: null, prev: null, mix: null, has: false, fadeStart: 0, fadeMs: 0, dueBeat: null, cuts: 0 };
+  let presents = 0;   // pictures drawn to the screen (the checks: SLIDES at rest draws none)
+  window.LSD.slides = () => ({ on: slide.on, phase: slide.phase, cuts: slide.cuts, presents, dueBeat: slide.dueBeat });
+  /** The still targets at the render size (made on first use: animated viewers never pay for them). */
+  function slideTargets() {
+    for (const k of ['cur', 'prev', 'mix']) {
+      if (!slide[k]) slide[k] = new Target(gl, renderW, renderH, fmt);
+      else if (slide[k].w !== renderW || slide[k].h !== renderH) slide[k].resize(renderW, renderH);
+    }
+  }
+  /** Draws `tex` into `target`, over what is there with `alpha` (1: replaces it). */
+  function blitInto(target, tex, alpha = 1) {
+    target.bind();
+    if (alpha < 1) { gl.enable(gl.BLEND); gl.blendColor(0, 0, 0, alpha); gl.blendFunc(gl.CONSTANT_ALPHA, gl.ONE_MINUS_CONSTANT_ALPHA); }
+    else gl.disable(gl.BLEND);
+    gl.useProgram(ctx.blit.program);
+    gl.bindVertexArray(quadVAO);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.uniform1i(ctx.blit.uTexture, 0);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    gl.disable(gl.BLEND);
+  }
+  /** The next bar line at least TIME bars from `beats`. */
+  const slideDue = (beats) => Math.ceil((beats + (autopilotSettings.fgHoldBars || 16) * 4 - 0.25) / 4) * 4;
 
   function render(now) {
     if (offTimer) { clearTimeout(offTimer); offTimer = 0; }
@@ -518,7 +555,7 @@ async function init() {
 
     // Tick DSP analysis and autopilot scheduler
     tick(dt);
-    ctx.audio.update(audioFrame);
+    if (!(slide.on && slide.phase === 'rest')) ctx.audio.update(audioFrame);   // SLIDES at rest: no shader reads it
     updateEvalContext();
     tickAutopilot(dt, evalCtx.beats, { section: cvState.section, drops: cvState.drops, bpm: cvState.bpm, locked: cvState.beatLocked });
 
@@ -543,11 +580,29 @@ async function init() {
     if (dark && darkDrawn) { nextFrame(true); return; }
     darkDrawn = dark;
 
+    // SLIDES: in or out, and resting between stills (see slideTargets above).
+    const snowing = (cvState.noSignal && !autopilotState.isLiveBroadcast) || now < cvState.glitchUntil || noSignal > 0.02;
+    const slidesNow = motionState.slides && !embed && powerState.on && powerState.warmupProgress >= 1 && !snowing;
+    if (slidesNow && !slide.on) Object.assign(slide, { on: true, phase: 'warm', warmUntil: now + FIRST_WARM_MS, has: false, dueBeat: null });
+    else if (!slidesNow && slide.on) slide.on = false;
+    if (slide.on && slide.phase === 'rest') {
+      const resized = canvas.width !== Math.max(1, Math.floor((canvas.clientWidth || window.innerWidth) * (window.devicePixelRatio || 1)))
+        || canvas.height !== Math.max(1, Math.floor((canvas.clientHeight || window.innerHeight) * (window.devicePixelRatio || 1))) || forceResize;
+      const live = autopilotState.isLiveBroadcast;
+      // A live show starting (or ending) switches clocks: count TIME again from here.
+      if (slide.dueBeat === null || Math.abs(slide.dueBeat - evalCtx.beats) > 2 * 4 * (autopilotSettings.fgHoldBars || 16)) slide.dueBeat = slideDue(evalCtx.beats);
+      const wake = resized || (live ? evalCtx.beats >= slide.dueBeat - LIVE_WARM_BEATS : !sceneSettled());
+      if (!wake) { nextFrame(true, REST_TICK_MS); return; }
+      slide.phase = 'warm';
+      slide.warmUntil = 0;
+      if (resized) { slide.has = false; slide.warmUntil = now + 300; slide.dueBeat = null; }   // the stills go with the old size
+    }
+
     const displayW = canvas.clientWidth  || window.innerWidth;
     const displayH = canvas.clientHeight || window.innerHeight;
     const targetW  = Math.max(1, Math.floor(displayW * (window.devicePixelRatio || 1)));
     const targetH  = Math.max(1, Math.floor(displayH * (window.devicePixelRatio || 1)));
-    const rescaled = powerState.on && adaptScale(Math.min(frameMs / 1000, 0.5), now);
+    const rescaled = powerState.on && !slide.on && adaptScale(Math.min(frameMs / 1000, 0.5), now);
     if (canvas.width !== targetW || canvas.height !== targetH || rescaled || forceResize) {
       forceResize = false;
       canvas.width  = targetW;
@@ -566,7 +621,14 @@ async function init() {
     gl.disable(gl.DEPTH_TEST);
 
     let finalTex = null;
-    if (powerState.on || powerState.warmupProgress > 0 || (powerState.shutdownProgress > 0.0 && powerState.shutdownProgress < 0.42)) {
+    if (slide.on && slide.phase === 'fade') {
+      // The old still fades out over the new one (no deck renders: both are pictures already).
+      const t = Math.min(1, (now - slide.fadeStart) / slide.fadeMs);
+      blitInto(slide.mix, slide.cur.tex);
+      blitInto(slide.mix, slide.prev.tex, 1 - t);
+      finalTex = t >= 1 ? slide.cur.tex : slide.mix.tex;
+      if (t >= 1) slide.phase = 'rest';
+    } else if (powerState.on || powerState.warmupProgress > 0 || (powerState.shutdownProgress > 0.0 && powerState.shutdownProgress < 0.42)) {
       const texA = renderDeck(autopilotState.deckA, pipeA) ?? pipeA.clean.tex;
       const texB = renderDeck(autopilotState.deckB, pipeB) ?? pipeB.clean.tex;
       const texBG = renderDeck(autopilotState.deckBG, pipeBG);
@@ -585,6 +647,32 @@ async function init() {
         logoTarget.tex, logoLevel,
         (mix.alpha ?? 1.0) * autopilotState.masterAlpha,
         frameInfo());
+      if (slide.on && slide.phase === 'warm') {
+        // Warming up: the canvas keeps the still until the change is over (on the bar), then this picture cuts in.
+        const live = autopilotState.isLiveBroadcast;
+        // A background change under way gets up to BG_WAIT_BEATS to finish, so the still rarely catches it half dark.
+        if (!sceneSettled()) slide.settledAt = 0; else slide.settledAt ||= now;
+        const bgDone = backgroundSettled() || now - slide.settledAt > BG_WAIT_BEATS * 60000 / Math.max(60, evalCtx.bpm || 120);
+        const ready = now >= slide.warmUntil && (live ? slide.dueBeat === null || evalCtx.beats >= slide.dueBeat
+          : sceneSettled() && bgDone);
+        if (!ready) { nextFrame(false); return; }
+        slideTargets();
+        [slide.prev, slide.cur] = [slide.cur, slide.prev];
+        blitInto(slide.cur, finalTex);
+        slide.cuts++;
+        slide.dueBeat = slideDue(evalCtx.beats);
+        if (slide.has) {
+          slide.phase = 'fade';
+          slide.fadeStart = now;
+          slide.fadeMs = SLIDE_FADE_BEATS * 60000 / Math.min(180, Math.max(60, evalCtx.bpm || 120));
+          blitInto(slide.mix, slide.prev.tex);   // this frame: still all old
+          finalTex = slide.mix.tex;
+        } else {
+          slide.phase = 'rest';
+          finalTex = slide.cur.tex;
+        }
+        slide.has = true;
+      }
     }
 
     // 5. CRT Post-Processing -> Canvas Screen
@@ -609,8 +697,10 @@ async function init() {
     gl.uniform1f(crtUniforms.uNoSignal,            noSignal);
 
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    presents++;
 
-    nextFrame(false);
+    if (slide.on && slide.phase === 'rest') nextFrame(true, REST_TICK_MS);   // the still is up: rest
+    else nextFrame(false);
   }
 
   loop.start();

@@ -215,6 +215,20 @@ try {
   check('COLLAGE: O back to ANIMATED brings the moving collage back', mLabel() === 'ANIMATED' && !!d.querySelector('#lite-layer .lite-lane') && stills() === 0);
   key('v'); await sleep(1500);
   check('...and V to FULL VIDEO', d.querySelector('#videoLabel .on')?.textContent === 'FULL VIDEO' && !d.getElementById('lite-layer'));
+  // FULL VIDEO + SLIDES: a still of the visuals; at rest nothing is drawn; a scene change (CH) cuts in a new one.
+  key('o'); await sleep(4500);
+  const sl = () => w.LSD.slides();
+  const rest0 = sl();
+  await sleep(1500);
+  const rest1 = sl();
+  check('FULL + SLIDES: a still is up and nothing is drawn at rest', rest0.on && rest0.phase === 'rest' && rest0.cuts >= 1 && rest1.presents === rest0.presents,
+    JSON.stringify([rest0, rest1]));
+  d.getElementById('chUp').click(); await sleep(7000);
+  const rest2 = sl();
+  check('FULL + SLIDES: CH brings a new still when the change is over, then rests again', rest2.cuts > rest1.cuts && rest2.phase === 'rest', JSON.stringify(rest2));
+  key('o'); await sleep(800);
+  const anim0 = sl().presents; await sleep(500);
+  check('O back to ANIMATED: the visuals move again', !sl().on && sl().presents > anim0 + 5, `${anim0} -> ${sl().presents}`);
   // Channel numbers are hidden (SHOW_CHANNELS) and channel skip is gone: no digits, no X, no SKIPPED page.
   check('A stored channel skip is forgotten', w.localStorage.getItem('lsd.skipped') === null, w.localStorage.getItem('lsd.skipped'));
   const sceneBeforeDigits = onAir();

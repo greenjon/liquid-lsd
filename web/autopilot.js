@@ -819,6 +819,11 @@ export async function nextFxChain() {
   announce();
 }
 
+/** MOTION › SLIDES (renderer.js): no scene crossfade is under way. */
+export const sceneSettled = () => fgTransitionState === 'hold';
+/** ...and the background is not dipping out or in. */
+export const backgroundSettled = () => bgTransitionState === 'hold' || bgTransitionState === 'off';
+
 /** HOLD: keep the current scene until released; on release the scene changes at the next bar line due. */
 export function setHold(on) {
   autopilotState.hold = !!on;
