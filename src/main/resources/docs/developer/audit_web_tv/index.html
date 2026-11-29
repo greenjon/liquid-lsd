@@ -1834,8 +1834,8 @@ ones too, so we can tell "checked and clean" apart from "not looked at". Finding
 <li><strong>Per frame:</strong> no allocation in the render loop (<code>renderer.js</code>, <code>graph.js</code>, <code>gallery.js</code>, <code>lite.js</code>, <code>mandala.js</code>):
   no <code>new Float32Array</code>, array literals, <code>map</code>/<code>filter</code>, template strings or object spreads per frame.</li>
 <li><strong>Timers and listeners:</strong> every <code>setInterval</code>, <code>setTimeout</code> chain, <code>requestAnimationFrame</code> loop, event listener,
-  <code>MediaSource</code>/<code>&lt;audio&gt;</code> element and WebSocket is released when the TV powers off, switches VISUALS in place, goes to
-  the lite picture, or is paused by the host app. Look for a second copy running after an off/on cycle.</li>
+  <code>MediaSource</code>/<code>&lt;audio&gt;</code> element and WebSocket is released when the TV powers off, switches VIDEO or MOTION in place, goes to
+  the collage or AUDIO ONLY, or is paused by the host app. Look for a second copy running after an off/on cycle.</li>
 <li><strong>Power off:</strong> the loop idles once the screen is black (TV v67), and the wake lock is released (L6-8).</li>
 <li><strong>WebGL:</strong> context loss and restore are handled (L6-7). A shader that fails to compile or a preset that fails to
   load is skipped, not aired under its own name (L6-9).</li>
@@ -1896,8 +1896,8 @@ ones too, so we can tell "checked and clean" apart from "not looked at". Finding
 <li>List every new language feature and web API since the baseline and check it against Safari 15.0 and the Android
   System WebView versions the app supports. Features that arrived in Safari 15.4 or later (<code>Array.prototype.at</code>,
   <code>structuredClone</code>, <code>:has()</code>, <code>dialog</code>) need a fallback or must not be used.</li>
-<li>The lite picture takes over on devices too slow for the visuals (v50), and MENU › TV › VISUALS switches both ways
-  without a reload (v51).</li>
+<li>The collage (the old lite picture) takes over on devices too slow for the visuals (v50), and the VIDEO switch
+  (AUDIO ONLY · COLLAGE · FULL VIDEO, v72) and the MOTION switch (ANIMATED · SLIDES) switch every way without a reload.</li>
 <li>Layout holds at 400px wide, in portrait and landscape phone sizes, at 1280×720 and at 4K, in fullscreen and in the
   embed.</li>
 <li>Touch: every control works without hover, and no hover-only hint hides needed information.</li>

@@ -1318,6 +1318,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#web-tv-video-and-motion-switches-fewer-settings-webuijs-weblitejs-webrendererjs-webautopilotjs-webindexhtml-webtvcss-webchecksui_checkhtml-webcheckslite_checkmjs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Web TV: VIDEO and MOTION Switches, Fewer Settings (web/ui.js, web/lite.js, web/renderer.js, web/autopilot.js, web/index.html, web/tv.css, web/checks/ui_check.html, web/checks/lite_check.mjs)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#web-tv-audit-fixes-audio-webdspjs-websidefeedjs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8160,6 +8171,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#web-tv-video-and-motion-switches-fewer-settings-webuijs-weblitejs-webrendererjs-webautopilotjs-webindexhtml-webtvcss-webchecksui_checkhtml-webcheckslite_checkmjs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Web TV: VIDEO and MOTION Switches, Fewer Settings (web/ui.js, web/lite.js, web/renderer.js, web/autopilot.js, web/index.html, web/tv.css, web/checks/ui_check.html, web/checks/lite_check.mjs)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#web-tv-audit-fixes-audio-webdspjs-websidefeedjs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -14953,6 +14975,18 @@
   <h1>Release Notes</h1>
 
 <h2 id="unreleased">[Unreleased]</h2>
+<h3 id="web-tv-video-and-motion-switches-fewer-settings-webuijs-weblitejs-webrendererjs-webautopilotjs-webindexhtml-webtvcss-webchecksui_checkhtml-webcheckslite_checkmjs">Web TV: VIDEO and MOTION Switches, Fewer Settings (<code>web/ui.js</code>, <code>web/lite.js</code>, <code>web/renderer.js</code>, <code>web/autopilot.js</code>, <code>web/index.html</code>, <code>web/tv.css</code>, <code>web/checks/ui_check.html</code>, <code>web/checks/lite_check.mjs</code>)</h3>
+<ul>
+<li><strong>New: the VIDEO switch,</strong> a three-way slide switch on the cabinet (also <code>V</code>, and MENU › PICTURE › <strong>Video</strong>): <em>Audio only</em>, <em>Collage</em> or <em>Full video</em>. Your choice is remembered on the device. <strong>Audio only</strong> shows no picture, just what is playing (the station, the show or tape, the next show), for listening and the chat with the least battery. Chat, tapes, the schedule, the EQ and the volume all still work (TV v72).</li>
+<li><strong>New: the MOTION switch,</strong> a two-way slide switch (also <code>O</code>, and MENU › PICTURE › <strong>Motion</strong>): <em>Animated</em> or <em>Slides</em>. With <em>Slides</em> the picture holds still and a new one comes in on the bar every TIME (8 to 64 bars), the old one fading out over it in 2 beats. <strong>Full video</strong> slides are stills of the visuals, taken when the scene changes; between them nothing is drawn, so they use about as little of the graphics card as the collage. <strong>Collage</strong> slides are still collages: a sky, one to three photos and sometimes a logo. HOLD keeps a slide, CH ▲▼ brings the next one, and TIME sets how long each lasts, in the collage too.</li>
+<li><strong>New: <code>?video=off|collage|full</code> and <code>?motion=slides|animated</code></strong> in the address pick the same (<code>?lite=1</code> / <code>?lite=0</code> still work).</li>
+<li><strong>Removed: the FX and ROLL buttons</strong> and their keys (<code>E</code>, <code>R</code>).</li>
+<li><strong>Removed: the SCENES page of the menu:</strong> <em>Time</em> (the TIME knob does it), <em>Auto roll</em>, <em>Follow music</em>, <em>Effects</em>, <em>Background</em> and <em>BG changes</em>. The TV now always uses random effects, follows the music, changes the background every two scenes at random and never auto-rolls. Settings you had stored for these are forgotten. <strong>SPAZ LOGOS</strong> moves to the TV page.</li>
+<li><strong>Removed: REACT from MENU › SOUND</strong> (the REACT knob does it).</li>
+<li><strong>Changed: MENU › TV › VISUALS is now MENU › PICTURE › VIDEO,</strong> on a new PICTURE page with <strong>Motion</strong>, <strong>Reduced motion</strong> and <strong>Big GPU scenes</strong>. The lite picture is now called the <strong>Collage</strong>.</li>
+<li><strong>Changed: controls that do nothing in the current mode are greyed out</strong> (CH, HOLD, TIME and REACT with <em>Audio only</em>; HOLD, TIME and REACT in the animated collage; the scene controls during a live show).</li>
+<li>Internal: the Android VJ app still drives roll, auto roll, effects, follow music and the background through <code>window.LSD</code>, so the engine keeps them. <code>renderer.js</code> reports <code>window.LSD.slides()</code> for the checks.</li>
+</ul>
 <h3 id="web-tv-audit-fixes-audio-webdspjs-websidefeedjs">Web TV: Audit Fixes, Audio (<code>web/dsp.js</code>, <code>web/sidefeed.js</code>)</h3>
 <ul>
 <li><strong>Fixed: the microphone could stay open</strong> if you turned the TV off, put a tape in, or pressed <code>A</code> again while the browser's permission prompt was up (TV v71).</li>

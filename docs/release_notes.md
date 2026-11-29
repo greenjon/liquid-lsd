@@ -1,5 +1,16 @@
 ## [Unreleased]
 
+### Web TV: VIDEO and MOTION Switches, Fewer Settings (`web/ui.js`, `web/lite.js`, `web/renderer.js`, `web/autopilot.js`, `web/index.html`, `web/tv.css`, `web/checks/ui_check.html`, `web/checks/lite_check.mjs`)
+- **New: the VIDEO switch,** a three-way slide switch on the cabinet (also `V`, and MENU › PICTURE › **Video**): *Audio only*, *Collage* or *Full video*. Your choice is remembered on the device. **Audio only** shows no picture, just what is playing (the station, the show or tape, the next show), for listening and the chat with the least battery. Chat, tapes, the schedule, the EQ and the volume all still work (TV v72).
+- **New: the MOTION switch,** a two-way slide switch (also `O`, and MENU › PICTURE › **Motion**): *Animated* or *Slides*. With *Slides* the picture holds still and a new one comes in on the bar every TIME (8 to 64 bars), the old one fading out over it in 2 beats. **Full video** slides are stills of the visuals, taken when the scene changes; between them nothing is drawn, so they use about as little of the graphics card as the collage. **Collage** slides are still collages: a sky, one to three photos and sometimes a logo. HOLD keeps a slide, CH ▲▼ brings the next one, and TIME sets how long each lasts, in the collage too.
+- **New: `?video=off|collage|full` and `?motion=slides|animated`** in the address pick the same (`?lite=1` / `?lite=0` still work).
+- **Removed: the FX and ROLL buttons** and their keys (`E`, `R`).
+- **Removed: the SCENES page of the menu:** *Time* (the TIME knob does it), *Auto roll*, *Follow music*, *Effects*, *Background* and *BG changes*. The TV now always uses random effects, follows the music, changes the background every two scenes at random and never auto-rolls. Settings you had stored for these are forgotten. **SPAZ LOGOS** moves to the TV page.
+- **Removed: REACT from MENU › SOUND** (the REACT knob does it).
+- **Changed: MENU › TV › VISUALS is now MENU › PICTURE › VIDEO,** on a new PICTURE page with **Motion**, **Reduced motion** and **Big GPU scenes**. The lite picture is now called the **Collage**.
+- **Changed: controls that do nothing in the current mode are greyed out** (CH, HOLD, TIME and REACT with *Audio only*; HOLD, TIME and REACT in the animated collage; the scene controls during a live show).
+- Internal: the Android VJ app still drives roll, auto roll, effects, follow music and the background through `window.LSD`, so the engine keeps them. `renderer.js` reports `window.LSD.slides()` for the checks.
+
 ### Web TV: Audit Fixes, Audio (`web/dsp.js`, `web/sidefeed.js`)
 - **Fixed: the microphone could stay open** if you turned the TV off, put a tape in, or pressed `A` again while the browser's permission prompt was up (TV v71).
 - **Fixed: on Mac Safari the radio no longer plays at full volume for the first seconds.** The volume dial applies from the start.

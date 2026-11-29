@@ -1,6 +1,10 @@
 # Web TV picture modes + control cleanup (plan)
 
-Status: planned 2026-11-28, not started. TV-only (spaz.org/tv, and the Spaz Radio app's copy of the TV).
+Status: built 2026-11-28, all five phases (TV v72); unseen by the user (see app-checklist 16e). TV-only (spaz.org/tv;
+the Spaz Radio app's copy of the TV gets it at its next sync). Differences from the plan as written below: the saved
+VIDEO choice stays in `lsd.visuals` (new value `off`) instead of a new `lsd.picture`; MOTION's key is `O` (`A` is
+AUDIO INPUT); VIDEO, MOTION, REDUCED MOTION and BIG GPU SCENES went to a new PICTURE menu page so TV fits without
+scrolling. Left open: FULL+SLIDES as the slow-device fallback (user to try first).
 
 ## Goal
 

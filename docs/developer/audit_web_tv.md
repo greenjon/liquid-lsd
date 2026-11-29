@@ -49,8 +49,8 @@ Read every changed file under `web/` and `server/`, in full where the change tou
 - **Per frame:** no allocation in the render loop (`renderer.js`, `graph.js`, `gallery.js`, `lite.js`, `mandala.js`):
   no `new Float32Array`, array literals, `map`/`filter`, template strings or object spreads per frame.
 - **Timers and listeners:** every `setInterval`, `setTimeout` chain, `requestAnimationFrame` loop, event listener,
-  `MediaSource`/`<audio>` element and WebSocket is released when the TV powers off, switches VISUALS in place, goes to
-  the lite picture, or is paused by the host app. Look for a second copy running after an off/on cycle.
+  `MediaSource`/`<audio>` element and WebSocket is released when the TV powers off, switches VIDEO or MOTION in place, goes to
+  the collage or AUDIO ONLY, or is paused by the host app. Look for a second copy running after an off/on cycle.
 - **Power off:** the loop idles once the screen is black (TV v67), and the wake lock is released (L6-8).
 - **WebGL:** context loss and restore are handled (L6-7). A shader that fails to compile or a preset that fails to
   load is skipped, not aired under its own name (L6-9).
@@ -75,8 +75,8 @@ Read every changed file under `web/` and `server/`, in full where the change tou
 - List every new language feature and web API since the baseline and check it against Safari 15.0 and the Android
   System WebView versions the app supports. Features that arrived in Safari 15.4 or later (`Array.prototype.at`,
   `structuredClone`, `:has()`, `dialog`) need a fallback or must not be used.
-- The lite picture takes over on devices too slow for the visuals (v50), and MENU › TV › VISUALS switches both ways
-  without a reload (v51).
+- The collage (the old lite picture) takes over on devices too slow for the visuals (v50), and the VIDEO switch
+  (AUDIO ONLY · COLLAGE · FULL VIDEO, v72) and the MOTION switch (ANIMATED · SLIDES) switch every way without a reload.
 - Layout holds at 400px wide, in portrait and landscape phone sizes, at 1280×720 and at 4K, in fullscreen and in the
   embed.
 - Touch: every control works without hover, and no hover-only hint hides needed information.

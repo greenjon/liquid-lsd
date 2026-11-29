@@ -247,6 +247,7 @@ body.video-off #tv-body.powered-on #radio-card { display: flex; }
 #radio-card .rc-hint { margin-top: 1.2em; font-size: 0.7em; opacity: 0.5; }
 .menu-open #radio-card, .card-up #radio-card { visibility: hidden; }
 body.video-off #osd-msg { top: auto; bottom: 6%; transform: none; }   /* a control message goes under the card, not over it */
+body.video-off #osd-radio { display: none; }   /* the card already says what is playing and what is next */
 #tv-screen-area:has(#schedule:not([hidden])) #radio-card, #tv-screen-area:has(#keys:not([hidden])) #radio-card,
 #tv-screen-area:has(#tapes:not([hidden])) #radio-card { visibility: hidden; }
 
