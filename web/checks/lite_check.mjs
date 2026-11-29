@@ -198,7 +198,7 @@ for (const [engine, name] of [[chromium, 'chromium'], [firefox, 'firefox']]) {
     const { liteState } = await import('./lite.js');
     const card = document.getElementById('radio-card');
     return { video: liteState.video, imgs: document.querySelectorAll('#lite-layer img').length, card: getComputedStyle(card).display,
-      title: card.querySelector('.rc-title').textContent, label: document.getElementById('videoLabel').textContent, ch: document.getElementById('chUp').getAttribute('aria-disabled') };
+      title: card.querySelector('.rc-title').textContent, label: document.querySelector('#videoLabel .on')?.textContent, ch: document.getElementById('chUp').getAttribute('aria-disabled') };
   });
   ok(s.video === 'off' && s.imgs === 0 && r.state.layer, 'AUDIO ONLY: a black screen, no pictures', JSON.stringify(s));
   ok(s.card === 'flex' && s.title.length > 0 && s.label === 'AUDIO ONLY', 'AUDIO ONLY: the radio card names what is on', JSON.stringify(s));
@@ -209,15 +209,46 @@ for (const [engine, name] of [[chromium, 'chromium'], [firefox, 'firefox']]) {
   await p.keyboard.press('v');
   await p.waitForTimeout(3000);
   const c = await p.evaluate(() => ({ imgs: document.querySelectorAll('#lite-layer img').length, card: getComputedStyle(document.getElementById('radio-card')).display,
-    saved: localStorage.getItem('lsd.visuals'), label: document.getElementById('videoLabel').textContent }));
+    saved: localStorage.getItem('lsd.visuals'), label: document.querySelector('#videoLabel .on')?.textContent }));
   ok(c.imgs >= 1 && c.card === 'none' && c.saved === '"lite"' && c.label === 'COLLAGE', 'AUDIO ONLY -> V -> COLLAGE in place', JSON.stringify(c));
   await p.keyboard.press('v');
   await p.waitForTimeout(8000);
   const f1 = await p.evaluate(() => window.LSD?.frames());
   await p.waitForTimeout(1000);
-  const f = await p.evaluate(() => ({ frames: window.LSD?.frames(), layer: !!document.getElementById('lite-layer'), label: document.getElementById('videoLabel').textContent }));
+  const f = await p.evaluate(() => ({ frames: window.LSD?.frames(), layer: !!document.getElementById('lite-layer'), label: document.querySelector('#videoLabel .on')?.textContent }));
   ok(!f.layer && f.frames > f1 && f.label === 'FULL VIDEO', 'COLLAGE -> V -> FULL VIDEO: the visuals start in place', JSON.stringify({ ...f, f1 }));
   ok(r.errors.length === 0, 'AUDIO ONLY: no page errors', r.errors.join(' | '));
+  await r.browser.close();
+}
+
+// 7c. COLLAGE + SLIDES: still pictures, a new one every TIME on the bar; HOLD keeps it. The clock is pinned at
+// 240 BPM and TIME at 8 bars, so a still lasts 8 s.
+{
+  const r = await run(chromium, 'chromium', '?video=collage&motion=slides&nolive');
+  const p = r.page;
+  await p.evaluate(async () => {
+    const { cvState } = await import('./dsp.js');
+    const { setHoldBars } = await import('./autopilot.js');
+    const t0 = performance.now();
+    const pin = (k, v) => Object.defineProperty(cvState, k, { get: () => v, set() {}, configurable: true });
+    pin('bpm', 240); pin('totalBeats', 0); pin('beatsAtMs', t0); pin('beatLocked', true); pin('noSignal', false);
+    setHoldBars(8);
+    window.cuts = [];
+    new MutationObserver((ms) => { for (const m of ms) for (const n of m.addedNodes) if (n.classList?.contains('lite-still')) window.cuts.push(performance.now()); })
+      .observe(document.getElementById('lite-layer'), { childList: true });
+  });
+  const still = () => p.evaluate(() => ({ n: document.querySelectorAll('#lite-layer .lite-still').length, imgs: document.querySelectorAll('#lite-layer .lite-still img').length,
+    moving: document.getAnimations().filter((a) => a.effect?.target?.closest?.('.lite-still') && a.playState === 'running').length }));
+  const s0 = await still();
+  ok(s0.n === 1 && s0.imgs >= 1 && s0.moving === 0, 'collage slides: one still, nothing moving', JSON.stringify(s0));
+  await p.waitForTimeout(17500);
+  const cuts = await p.evaluate(() => window.cuts.slice());
+  const gaps = cuts.slice(1).map((t, i) => t - cuts[i]);
+  ok(cuts.length >= 2 && gaps.every((g) => g > 7000 && g < 9200), 'collage slides: a new still every 8 bars (8 s at 240 BPM)', JSON.stringify(gaps.map(Math.round)));
+  await p.evaluate(async () => { (await import('./autopilot.js')).setHold(true); window.cuts.length = 0; });
+  await p.waitForTimeout(9500);
+  ok((await p.evaluate(() => window.cuts.length)) === 0, 'collage slides: HOLD keeps the still');
+  ok(r.errors.length === 0, 'collage slides: no page errors', r.errors.join(' | '));
   await r.browser.close();
 }
 

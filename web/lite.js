@@ -26,13 +26,19 @@
 // other folders. A layer fetches one picture only when its next one is due, and none while the TV is
 // off or the tab is hidden. A gallery.json without skies or logos just leaves that layer empty.
 //
+// MOTION › SLIDES (the cabinet's second switch, O, MENU › TV › MOTION): the collage holds still. Every TIME
+// period (the TIME dial's bars, from the first bar line due) a new still comes in on the bar, a sky with one to
+// three photos and maybe a logo, at rest; the old one fades out over SLIDE_FADE_BEATS on top of it. HOLD keeps the
+// still, CH brings the next one now. The pictures for the next still are fetched and decoded while one shows.
+// The full visuals' SLIDES are renderer.js's; `motionState` is shared by both.
+//
 // No renderer runs in lite mode, so this also ticks the audio analysis (dsp.js `tick`: stream watchdog, beat
 // tracking for the beat LED, tempo and the pulses; not the shaders' spectrum) and stands in for the renderer's
 // power-on/off bookkeeping.
 
 import { tick, cvState } from './dsp.js';
 import { heardBeats } from './sync.js';
-import { autopilotState } from './autopilot.js';
+import { autopilotState, autopilotSettings } from './autopilot.js';
 
 const KEY = 'lsd.visuals';     // 'full' | 'lite' (COLLAGE, picked) | 'lite-auto' (too slow on an earlier visit) | 'off' (AUDIO ONLY); JSON
 const TICK_MS = 50;            // audio analysis rate without a render loop
@@ -50,6 +56,25 @@ const rand = (a, b) => a + Math.random() * (b - a);
 export const liteState = { on: false, reason: null, video: 'full' };
 /** The VIDEO switch's three positions, in order. */
 export const VIDEO_MODES = ['off', 'collage', 'full'];
+
+const MOTION_KEY = 'lsd.motion';    // 'animated' (the default) | 'slides'; JSON
+/** Beats the old still takes to fade out over the new one (which is there at once, on the bar). */
+export const SLIDE_FADE_BEATS = 2;
+/** MOTION: `slides` while the picture holds still between changes (the collage here, the visuals in renderer.js). */
+export const motionState = { slides: (() => {
+  const q = new URLSearchParams(globalThis.location?.search ?? '').get('motion');
+  if (q === 'slides' || q === 'animated') return q === 'slides';
+  try { return JSON.parse(globalThis.localStorage?.getItem(MOTION_KEY)) === 'slides'; } catch { return false; }
+})() };
+/** The viewer's pick (the MOTION switch, O, MENU › TV › MOTION), saved and switched to at once. */
+export function setMotion(slides) {
+  slides = !!slides;
+  try { localStorage.setItem(MOTION_KEY, JSON.stringify(slides ? 'slides' : 'animated')); } catch { /* this visit only */ }
+  if (slides === motionState.slides) return;
+  motionState.slides = slides;
+  if (liteState.on && liteState.video === 'collage') { show.stop(); show = makeShow('collage'); show.start(); }
+  window.dispatchEvent(new CustomEvent('lsd-motion', { detail: { slides } }));
+}
 
 // Set by renderer.js (initLite): ui.js's power and viewer state (ui.js imports this module, so they are passed
 // in), and the visuals' pause() / run() (run starts them the first time, resumes them after).
@@ -101,6 +126,17 @@ export function setVisuals(choice) {
 
 let show = null;
 
+/** A fresh layer over the canvas, and what draws on it: nothing (AUDIO ONLY), the collage or its stills. */
+function makeShow(video) {
+  const screen = document.getElementById('tv-screen-area');
+  const layer = document.createElement('div');
+  layer.id = 'lite-layer';
+  layer.setAttribute('aria-hidden', 'true');
+  screen.querySelector('#glCanvas').after(layer);
+  if (video === 'off') return new Ticker(layer, deps.powerState);
+  return motionState.slides ? new Stills(layer, deps.powerState, deps.viewerState) : new Slideshow(layer, deps.powerState, deps.viewerState);
+}
+
 /** Takes the screen from the visuals (pausing them, if they ever ran) for the collage or AUDIO ONLY; from one of
  *  those, switches to the other (keeping the reason: a device too slow for the visuals stays so). */
 export function startLite(reason, video = 'collage') {
@@ -114,12 +150,7 @@ export function startLite(reason, video = 'collage') {
   liteState.video = video;
   document.body.classList.add('lite');
   document.body.classList.toggle('video-off', video === 'off');
-  const screen = document.getElementById('tv-screen-area');
-  const layer = document.createElement('div');
-  layer.id = 'lite-layer';
-  layer.setAttribute('aria-hidden', 'true');
-  screen.querySelector('#glCanvas').after(layer);
-  show = video === 'off' ? new Ticker(layer, deps.powerState) : new Slideshow(layer, deps.powerState, deps.viewerState);
+  show = makeShow(video);
   show.start();
   window.dispatchEvent(new CustomEvent('lsd-lite', { detail: { on: true, reason, video } }));
 }
@@ -137,7 +168,7 @@ export function stopLite() {
   deps.run();
 }
 
-/** CH ▲▼ in the collage: the next photo now. */
+/** CH ▲▼ in the collage: the next photo now (SLIDES: the next still). */
 export function liteNext() { show?.spawnNow(); }
 
 /**
@@ -333,6 +364,156 @@ class Slideshow extends Ticker {
   }
 
   spawnNow() { this.photos.spawnNow(); }
+}
+
+/** Fetches and decodes one picture: the <img>, or null if it failed. */
+function loadImage(url) {
+  const img = new Image();
+  img.decoding = 'async';
+  img.alt = '';
+  img.src = url;
+  return (img.decode ? img.decode() : new Promise((res, rej) => { img.onload = res; img.onerror = rej; }))
+    .then(() => (img.naturalWidth > 0 ? img : null), () => null);
+}
+
+/** A shuffled picture list, dealt round and round. */
+class Deck {
+  constructor(urls = [], opaque = new Set()) {
+    this.urls = [...urls];
+    this.opaque = opaque;
+    for (let i = this.urls.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [this.urls[i], this.urls[j]] = [this.urls[j], this.urls[i]];
+    }
+    this.next = 0;
+  }
+  deal() {
+    if (!this.urls.length) return null;
+    const url = this.urls[this.next];
+    this.next = (this.next + 1) % this.urls.length;
+    return url;
+  }
+}
+
+/**
+ * MOTION › SLIDES on the collage: still pictures, a new one every TIME period on the bar (see the top of the file).
+ * Each still is a `.lite-still` box: a sky that covers the screen, one to three photos and maybe a logo, placed as
+ * the animated collage places them, at a moment of their turn, and never moved.
+ */
+class Stills extends Ticker {
+  constructor(layer, powerState, viewerState) {
+    super(layer, powerState);
+    this.viewer = viewerState;
+    this.decks = null;
+    this.listed = false;
+    this.retryAt = 0;
+    this.pending = null;     // the next still's pictures, loading: Promise<{sky, photos, logo}>
+    this.ready = null;       // ...and loaded
+    this.onAir = null;       // the still on screen: its box
+    this.dueBeat = null;     // the beat the next still comes in on (a bar line), null until the first one is up
+    this.now = false;        // CH: the next still as soon as it is ready
+  }
+
+  async start() {
+    super.start();
+    await this.loadManifest();
+  }
+
+  async loadManifest() {
+    try {
+      const r = await fetch('gallery.json', { cache: 'no-cache', signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(10000) : undefined });
+      const m = await r.json();
+      const list = (part, base) => (part?.images ?? []).map((n) => base + encodeURIComponent(n));
+      this.decks = {
+        photo: new Deck(list(m, m.lite || m.base)),
+        sky: new Deck(list(m.sky, m.sky?.base || m.sky?.lite)),
+        logo: new Deck(list(m.logo, m.logo?.base), new Set(list({ images: m.logo?.opaque }, m.logo?.base))),
+      };
+      this.listed = true;
+    } catch (err) {
+      console.warn('[lite] no gallery list; trying again in 20 s', err);
+      this.retryAt = performance.now() + FAIL_WAIT_MS;
+    }
+  }
+
+  /** Starts loading the next still's pictures (one to three photos; a logo now and then, if the logos are on). */
+  prepare() {
+    const d = this.decks;
+    const photos = 1 + Math.floor(Math.random() * 3);
+    const logo = this.viewer.logos !== false && Math.random() < 0.5 ? d.logo.deal() : null;
+    const urls = { sky: d.sky.deal(), photos: Array.from({ length: photos }, () => d.photo.deal()).filter(Boolean), logo };
+    this.pending = Promise.all([urls.sky && loadImage(urls.sky), Promise.all(urls.photos.map(loadImage)), logo && loadImage(logo)])
+      .then(([sky, photos, logoImg]) => {
+        if (logoImg && d.logo.opaque.has(logo)) logoImg.dataset.opaque = '1';
+        this.pending = null;
+        const got = { sky, photos: photos.filter(Boolean), logo: logoImg };
+        if (!got.sky && !got.photos.length) { this.retryAt = performance.now() + FAIL_WAIT_MS; return; }   // offline: wait
+        this.ready = got;
+      });
+  }
+
+  update(now) {
+    if (!super.update(now)) return;
+    if (!this.listed) {
+      if (now >= this.retryAt && this.retryAt) { this.retryAt = 0; this.loadManifest(); }
+      return;
+    }
+    if (!this.ready && !this.pending && now >= this.retryAt) this.prepare();
+    const beats = heardBeats(now, this.viewer.syncMs ?? 0);
+    const bars = autopilotSettings.fgHoldBars || 16;
+    // The next one comes in on the first bar line at least TIME bars from the last (or from now, when the clock
+    // jumped back: a new tempo lock, a live show starting).
+    const nextBar = () => Math.ceil((beats + bars * BAR - 0.25) / BAR) * BAR;
+    if (this.dueBeat !== null && beats < this.dueBeat - bars * BAR - BAR) this.dueBeat = nextBar();
+    // HOLD: the still stays; let go, the next one comes in on the next bar line.
+    if (autopilotState.hold && this.dueBeat !== null) this.dueBeat = Math.max(this.dueBeat, Math.ceil(beats / BAR) * BAR);
+    const due = !this.onAir || this.now || (beats >= this.dueBeat && !autopilotState.hold);
+    if (!due || !this.ready) return;
+    this.now = false;
+    this.cut(this.ready, beats);
+    this.ready = null;
+    this.dueBeat = nextBar();
+  }
+
+  /** Puts the still up under the one on screen, which fades out over it. */
+  cut(pics, beats) {
+    const box = document.createElement('div');
+    box.className = 'lite-still';
+    const W = this.layer.clientWidth || 1, H = this.layer.clientHeight || 1;
+    const place = (img, lane) => {
+      const nw = img.naturalWidth, nh = img.naturalHeight;
+      const k = LANES[lane].look(W, H, nw / nh, false, img.dataset.opaque === '1');
+      const px = W / 2 + k.px * W / 2, py = H / 2 + k.py * H / 2;
+      let scale = (k.s0 * H) / nh;
+      if (LANES[lane].cover) {
+        const R = Math.hypot(W / 2 + Math.abs(px - W / 2), H / 2 + Math.abs(py - H / 2));
+        scale = Math.max(scale, 1.02 * R / Math.min(Math.min(k.u, 1 - k.u) * nw, Math.min(k.v, 1 - k.v) * nh));
+      }
+      const st = img.style;
+      st.width = `${nw}px`;
+      st.height = `${nh}px`;
+      st.left = `${px - k.u * nw}px`;
+      st.top = `${py - k.v * nh}px`;
+      st.transformOrigin = `${k.u * 100}% ${k.v * 100}%`;
+      st.transform = `rotate(${rand(-180, 180)}deg) scale(${scale})`;
+      img.classList.add(`still-${lane}`);
+      box.appendChild(img);
+    };
+    if (pics.sky) place(pics.sky, 'sky');
+    for (const img of pics.photos) place(img, 'photo');
+    if (pics.logo && this.viewer.logos !== false) place(pics.logo, 'logo');
+    const old = this.onAir;
+    if (old) this.layer.insertBefore(box, old); else this.layer.appendChild(box);
+    this.onAir = box;
+    if (old) {
+      const bpm = Math.min(180, Math.max(60, cvState.bpm || 120));
+      const fade = old.animate?.([{ opacity: 1 }, { opacity: 0 }], { duration: SLIDE_FADE_BEATS * 60000 / bpm, easing: 'ease-in', fill: 'forwards' });
+      if (fade) fade.onfinish = () => old.remove(); else old.remove();
+    }
+    this.lastCutBeat = beats;
+  }
+
+  spawnNow() { this.now = true; }
 }
 
 /** One layer of the collage: its own picture list, one picture fetched ahead, its pictures on screen. */

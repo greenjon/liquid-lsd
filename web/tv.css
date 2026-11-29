@@ -195,7 +195,10 @@ body {
 }
 /* Photos fade out towards their edges, so no hard border shows over the sky (prefixed for Safari 15 and
    Chrome before 120; the standard pair wins where both are known). */
-#lite-layer .lite-photo img {
+/* MOTION › SLIDES: each still is a box of pictures at rest; the old one fades out on top of the new one */
+#lite-layer .lite-still { position: absolute; inset: 0; }
+#lite-layer .lite-still img { will-change: auto; }
+#lite-layer .lite-photo img, #lite-layer img.still-photo {
   -webkit-mask-image:
     linear-gradient(to right, transparent, #000 12%, #000 88%, transparent),
     linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
@@ -360,15 +363,19 @@ body.video-off #osd-msg { top: auto; bottom: 6%; transform: none; }   /* a contr
   width: calc((100% - 2px) / var(--stops));
   box-sizing: border-box;
   border-radius: 2px;
-  background: var(--switch-off);
-  border: 1px solid var(--switch-edge);
+  background: linear-gradient(180deg, var(--cap-hi), var(--cap-lo));
+  border: 1px solid var(--cap-edge);
   box-shadow: 0 1px 2px rgba(0,0,0,0.5);
   transform: translateX(calc(var(--pos, 0) * 100%));
   transition: transform 0.12s ease-out;
 }
 .slide-switch:focus-visible { outline: 1px solid var(--focus); outline-offset: 2px; }
-.slide-label { width: 7.4em; text-align: center; white-space: nowrap; }   /* fits every position's name: the cabinet keeps its size */
-:root[data-theme="light"] .slide-label { width: 8.2em; }
+/* The label names the position: every name sits in the same grid cell, only the one on shows, so the label is as
+   wide as the longest and the cabinet never changes size */
+.slide-label { display: grid; justify-items: center; white-space: nowrap; }
+.control-label.slide-label, :root[data-theme="light"] .control-label.slide-label { font-size: 0.58rem; letter-spacing: 0.06em; }
+.slide-label > span { grid-area: 1 / 1; visibility: hidden; }
+.slide-label > span.on { visibility: visible; }
 /* A control that does nothing right now (live broadcast, AUDIO ONLY, the collage): dimmed */
 #tv-controls [aria-disabled="true"] { opacity: 0.35; cursor: not-allowed; }
 
@@ -403,7 +410,7 @@ body.video-off #osd-msg { top: auto; bottom: 6%; transform: none; }   /* a contr
 .control-cluster, #radio-face { display: flex; align-items: center; gap: 16px; }
 .main-controls { gap: 18px; }
 .scene-panel {
-  gap: 14px;
+  gap: 8px;
   padding: 6px 12px 4px;
   border-radius: 8px;
   background: rgba(0,0,0,0.12);
@@ -814,6 +821,7 @@ body.video-off #osd-msg { top: auto; bottom: 6%; transform: none; }   /* a contr
 
 /* The power switch: a chrome lever in a black slot; red when it's on */
 :root[data-theme="light"] .power-switch { box-shadow: inset 0 2px 3px rgba(0,0,0,0.8), 0 1px 0 rgba(255,255,255,0.75); }
+:root[data-theme="light"] .slide-knob { background: var(--switch-off); border-color: var(--switch-edge); box-shadow: 0 1px 2px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.9); }
 :root[data-theme="light"] .switch-knob { box-shadow: 0 1px 2px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.9); }
 
 /* The display window: black glass and a blue glow, like a tuning dial */

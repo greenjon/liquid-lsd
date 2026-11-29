@@ -1,9 +1,9 @@
 // ui.js
-// The TV's controls: power, volume, the viewer controls (channel rocker, VIDEO, HOLD, TIME, REACT), the
+// The TV's controls: power, volume, the viewer controls (channel rocker, VIDEO, MOTION, HOLD, TIME, REACT), the
 // on-screen display, keyboard and touch. Viewer controls are locked while the desktop broadcasts live.
 import { startAudio, stopAudio, setVolume, setMic, isMicOn, micAvailable, cvState, tapeStatus, setEq, eqGains, EQ_MIN_DB, EQ_MAX_DB, radioBypassesGraph, elementVolumeFixed } from './dsp.js';
 import { embed } from './embedmode.js';
-import { liteState, liteNext, setVisuals, canSwitch, VIDEO_MODES } from './lite.js';
+import { liteState, liteNext, setVisuals, canSwitch, VIDEO_MODES, motionState, setMotion } from './lite.js';
 import { autopilotState, advanceForeground, previousForeground, randomForeground, setHold, setHoldBars, nowShowing, setHeavyAllowed, setReducedMotion,
   tuneTo } from './autopilot.js';
 import { createMenu } from './menu.js';
@@ -560,11 +560,15 @@ export function initUI() {
     if (digits.length >= 3) tuneDigits();
     else digitTimer = setTimeout(tuneDigits, 1500);
   });
-  const hold = control(() => {
+  /** The collage's SLIDES: HOLD and TIME work on its stills. */
+  const collageSlides = () => liteState.video === 'collage' && motionState.slides;
+  const NEEDS_SLIDES = 'COLLAGE \u00B7 FOR HOLD AND TIME: SLIDES';
+  const toggleHold = () => {
     setHold(!autopilotState.hold);
     holdBtn.setAttribute('aria-pressed', String(autopilotState.hold));
     message(autopilotState.hold ? 'HOLD' : 'HOLD OFF');
-  });
+  };
+  const hold = control(toggleHold, () => (collageSlides() ? toggleHold() : message(NEEDS_SLIDES, 2500)));
   document.getElementById('chUp').addEventListener('click', next);
   document.getElementById('chDown').addEventListener('click', prev);
   holdBtn.addEventListener('click', hold);
@@ -580,10 +584,26 @@ export function initUI() {
   const videoSwitch = makeSlide(document.getElementById('videoSwitch'), { onPick: (i) => setVideo(VIDEO_MODES[i]) });
   const showVideo = () => {
     videoSwitch.set(VIDEO_MODES.indexOf(liteState.video));
-    videoLabel.textContent = VIDEO_LABELS[liteState.video];
+    for (const el of videoLabel.children) el.classList.toggle('on', el.dataset.v === liteState.video);
     document.getElementById('videoSwitch').setAttribute('aria-valuetext', VIDEO_LABELS[liteState.video]);
   };
   showVideo();
+  // --- MOTION: ANIMATED · SLIDES (lite.js setMotion): the picture moves, or holds still between changes. ---
+  const motionLabel = document.getElementById('motionLabel');
+  const motionLocked = () => {
+    if (liteState.video !== 'off') return false;
+    if (powerState.on) message('AUDIO ONLY \u00B7 NO PICTURE TO MOVE', 2000);
+    return true;
+  };
+  const motionSwitch = makeSlide(document.getElementById('motionSwitch'), { onPick: (i) => setMotion(i === 1), locked: motionLocked });
+  const showMotion = () => {
+    const name = motionState.slides ? 'SLIDES' : 'ANIMATED';
+    motionSwitch.set(motionState.slides ? 1 : 0);
+    for (const el of motionLabel.children) el.classList.toggle('on', el.dataset.v === (motionState.slides ? 'slides' : 'animated'));
+    document.getElementById('motionSwitch').setAttribute('aria-valuetext', name);
+  };
+  showMotion();
+  const stepMotion = () => { if (!embed && !motionLocked()) setMotion(!motionState.slides); };
   /** V: the next position, round from FULL to AUDIO ONLY (skipping FULL where the browser can't draw it). */
   const stepVideo = () => {
     let i = (VIDEO_MODES.indexOf(liteState.video) + 1) % VIDEO_MODES.length;
@@ -598,24 +618,25 @@ export function initUI() {
   const timeDial = makeDial(document.getElementById('timeDial'), {
     initial: TIME_STEPS.indexOf(savedBars) / (TIME_STEPS.length - 1),
     steps: TIME_STEPS.length,
-    locked: noScenes,
+    locked: () => noScenes() && !collageSlides(),
     onChange: (v) => {
       const bars = TIME_STEPS[Math.round(v * (TIME_STEPS.length - 1))];
       setHoldBars(bars);
       showTime(bars);
       save('lsd.timeBars', bars);
-      if (powerState.on) message(`${bars} BARS PER SCENE`);
+      if (powerState.on) message(`${bars} BARS PER ${motionState.slides ? 'SLIDE' : 'SCENE'}`);
     },
   });
   setHoldBars(savedBars);
   showTime(savedBars);
-  const stepTime = control((dir) => {
+  const turnTime = (dir) => {
     const i = Math.round(timeDial.get() * (TIME_STEPS.length - 1));
     timeDial.set(Math.max(0, Math.min(TIME_STEPS.length - 1, i + dir)) / (TIME_STEPS.length - 1));
-  });
+  };
+  const stepTime = control(turnTime, (dir) => (collageSlides() ? turnTime(dir) : message(NEEDS_SLIDES, 2500)));
   document.getElementById('timeDial').addEventListener('click', () => {
     if (timeDial.dragged()) return;
-    if (noScenes()) return control(() => {})();
+    if (noScenes() && !collageSlides()) return stepTime(0);
     const i = Math.round(timeDial.get() * (TIME_STEPS.length - 1));
     timeDial.set(((i + 1) % TIME_STEPS.length) / (TIME_STEPS.length - 1));
   });
@@ -640,7 +661,7 @@ export function initUI() {
   const menuBtn = document.getElementById('menuBtn');
   const scheduleBtn = document.getElementById('scheduleBtn');
 
-  // --- Service MENU (menu.js): three pages, SOUND, EQ and TV (no EQ in embed: the host app plays the sound) ---
+  // --- Service MENU (menu.js): four pages, SOUND, EQ, PICTURE and TV (no EQ in embed: the host app plays the sound) ---
   viewerState.syncMs = Math.max(SYNC_MIN, Math.min(SYNC_MAX, Number(load('lsd.sync', 0)) || 0));
   viewerState.reducedMode = MODES.includes(load('lsd.reduced', 'auto')) ? load('lsd.reduced', 'auto') : 'auto';
   viewerState.heavyMode = MODES.includes(load('lsd.heavy', 'auto')) ? load('lsd.heavy', 'auto') : 'auto';
@@ -719,6 +740,33 @@ export function initUI() {
         run: () => applyEq({ bass: 0, mid: 0, treble: 0 }),
         help: 'Put all three bands back to 0. Boosting a band turns the overall volume down a little so loud songs don’t distort.' },
     ] }]),
+    { name: 'PICTURE', rows: [
+      ...(embed ? [] : [{ label: 'VIDEO',
+        value: () => (liteState.video === 'full' ? 'FULL'
+          : liteState.video === 'off' ? 'AUDIO ONLY'
+          : { chosen: 'COLLAGE', slow: 'COLLAGE (TOO SLOW FOR FULL)' }[liteState.reason] ?? 'COLLAGE (NO FULL HERE)'),
+        step: (dir) => {
+          let i = VIDEO_MODES.indexOf(liteState.video) + dir;
+          i = (i + VIDEO_MODES.length) % VIDEO_MODES.length;
+          if (VIDEO_MODES[i] === 'full' && !canSwitch()) i = (i + dir + VIDEO_MODES.length) % VIDEO_MODES.length;
+          setVideo(VIDEO_MODES[i]);
+        },
+        help: 'Full: the Liquid LSD visuals. Collage: Spaz Radio skies, listener photos and logos, for older or slower phones and computers (less battery and data). Audio only: no picture at all, for listening and the chat (the least battery). The VIDEO switch and V do the same. The TV picks the collage by itself where the visuals run too slowly, and remembers your choice on this device.' },
+      { label: 'MOTION', locked: () => liteState.video === 'off', value: () => (motionState.slides ? 'SLIDES' : 'ANIMATED'),
+        step: () => stepMotion(), run: () => stepMotion(),
+        help: 'Animated: the picture moves with the music. Slides: it holds still, and a new picture comes in on the bar every TIME (8 to 64 bars), for a calmer screen and less battery. The MOTION switch and O do the same.' }]),
+      { label: 'REDUCED MOTION', help: 'Gentler: no flashes, no hard scenes, slower changes. Auto follows your system setting.',
+        value: () => (viewerState.reducedMode === 'auto' ? `AUTO (${onOff(viewerState.reduced)})` : viewerState.reducedMode.toUpperCase()),
+        step: (dir) => { viewerState.reducedMode = cycle(viewerState.reducedMode, dir); save('lsd.reduced', viewerState.reducedMode); applyReduced(); } },
+      { label: 'BIG GPU SCENES', locked: noScenes,
+        help: 'The most demanding 3D fractals and simulations. Auto: on if your graphics card passed a quick test at power-on. On: always (may stutter on laptops and phones). Off: never, for a smoother picture.',
+        value: () => {
+          if (viewerState.heavyMode !== 'auto') return viewerState.heavyMode.toUpperCase();
+          const gpu = window.LSD?.gpu;
+          return gpu?.state === 'done' ? `AUTO (${onOff(gpu.heavy)}, ${gpu.ms.toFixed(0)} MS)` : `AUTO (${onOff(gpu?.heavy)})`;
+        },
+        step: (dir) => { viewerState.heavyMode = cycle(viewerState.heavyMode, dir); save('lsd.heavy', viewerState.heavyMode); applyHeavy(); } },
+    ] },
     { name: 'TV', rows: [
       { label: 'FULLSCREEN', value: () => ((document.fullscreenElement ?? document.webkitFullscreenElement) ? 'ON' : 'OFF'), step: () => toggleFullscreen(), run: () => toggleFullscreen(),
         help: 'The picture and its on-screen display fill the screen. Double-click the picture or press F to toggle; Esc leaves.' },
@@ -731,28 +779,6 @@ export function initUI() {
       { label: 'SPAZ LOGOS', locked: () => live() && !liteState.on, value: () => onOff(viewerState.logos),
         step: () => applyLogos(!viewerState.logos), run: () => applyLogos(!viewerState.logos),
         help: 'The Spaz Radio logos, turning slowly between the background and the scene, so they show wherever the scene is dark or see-through. Not over a live show.' },
-      ...(embed ? [] : [{ label: 'VIDEO',
-        value: () => (liteState.video === 'full' ? 'FULL'
-          : liteState.video === 'off' ? 'AUDIO ONLY'
-          : { chosen: 'COLLAGE', slow: 'COLLAGE (TOO SLOW FOR FULL)' }[liteState.reason] ?? 'COLLAGE (NO FULL HERE)'),
-        step: (dir) => {
-          let i = VIDEO_MODES.indexOf(liteState.video) + dir;
-          i = (i + VIDEO_MODES.length) % VIDEO_MODES.length;
-          if (VIDEO_MODES[i] === 'full' && !canSwitch()) i = (i + dir + VIDEO_MODES.length) % VIDEO_MODES.length;
-          setVideo(VIDEO_MODES[i]);
-        },
-        help: 'Full: the Liquid LSD visuals. Collage: Spaz Radio skies, listener photos and logos, for older or slower phones and computers (less battery and data). Audio only: no picture at all, for listening and the chat (the least battery). The VIDEO switch and V do the same. The TV picks the collage by itself where the visuals run too slowly, and remembers your choice on this device.' }]),
-      { label: 'REDUCED MOTION', help: 'Gentler: no flashes, no hard scenes, slower changes. Auto follows your system setting.',
-        value: () => (viewerState.reducedMode === 'auto' ? `AUTO (${onOff(viewerState.reduced)})` : viewerState.reducedMode.toUpperCase()),
-        step: (dir) => { viewerState.reducedMode = cycle(viewerState.reducedMode, dir); save('lsd.reduced', viewerState.reducedMode); applyReduced(); } },
-      { label: 'BIG GPU SCENES', locked: noScenes,
-        help: 'The most demanding 3D fractals and simulations. Auto: on if your graphics card passed a quick test at power-on. On: always (may stutter on laptops and phones). Off: never, for a smoother picture.',
-        value: () => {
-          if (viewerState.heavyMode !== 'auto') return viewerState.heavyMode.toUpperCase();
-          const gpu = window.LSD?.gpu;
-          return gpu?.state === 'done' ? `AUTO (${onOff(gpu.heavy)}, ${gpu.ms.toFixed(0)} MS)` : `AUTO (${onOff(gpu?.heavy)})`;
-        },
-        step: (dir) => { viewerState.heavyMode = cycle(viewerState.heavyMode, dir); save('lsd.heavy', viewerState.heavyMode); applyHeavy(); } },
       { label: 'RESET', help: 'Puts the settings back to their defaults: sync, equalizer, theme, autoplay, SPAZ LOGOS, reduced motion, big GPU scenes and, when the TV picks the scenes, the TIME and REACT knobs. It leaves the VIDEO choice, the INFO display, the chat and any tape alone.', run: () => {
         viewerState.syncMs = 0; save('lsd.sync', 0);
         viewerState.reducedMode = 'auto'; save('lsd.reduced', 'auto'); applyReduced();
@@ -1034,7 +1060,7 @@ export function initUI() {
       '[': () => stepTime(-1), ']': () => stepTime(1),
       '-': () => stepReact(-1), '=': () => stepReact(1), '+': () => stepReact(1),
       Escape: () => fullscreenNow() && exitFullscreen(),
-      f: toggleFullscreen, F: toggleFullscreen, a: toggleMic, A: toggleMic, v: stepVideo, V: stepVideo,
+      f: toggleFullscreen, F: toggleFullscreen, a: toggleMic, A: toggleMic, v: stepVideo, V: stepVideo, o: stepMotion, O: stepMotion,
       i: pressInfo, I: pressInfo, d: saveShow, D: saveShow,
       ...(deck && powerState.on ? {
         k: deck.togglePause, K: deck.togglePause, l: deck.backToRadio, L: deck.backToRadio,
@@ -1253,8 +1279,9 @@ export function initUI() {
     const off = liteState.video === 'off';
     const noScene = off || liteState.on || live();
     const noCh = off || (live() && !liteState.on);
-    for (const id of ['holdBtn', 'timeDial', 'reactDial']) document.getElementById(id).setAttribute('aria-disabled', String(noScene));
-    for (const id of ['chUp', 'chDown']) document.getElementById(id).setAttribute('aria-disabled', String(noCh));
+    const noHold = noScene && !collageSlides();
+    const dim = { holdBtn: noHold, timeDial: noHold, reactDial: noScene, chUp: noCh, chDown: noCh, motionSwitch: off };
+    for (const [id, v] of Object.entries(dim)) document.getElementById(id).setAttribute('aria-disabled', String(v));
   };
   lockControls();
   // AUDIO ONLY's radio card: the source, what is playing, the next show; kept up to date once a second while it shows.
@@ -1269,6 +1296,10 @@ export function initUI() {
   };
   setInterval(updateCard, 1000);
   viewerState.updateCard = updateCard; // for the headless check
+  window.addEventListener('lsd-motion', (e) => {
+    lockControls(); showMotion(); menu.refresh();
+    if (powerState.on) message(`MOTION: ${e.detail.slides ? 'SLIDES' : 'ANIMATED'}`, 2000);
+  });
   window.addEventListener('lsd-lite', (e) => {
     lockControls(); showVideo(); menu.refresh(); updateCard();
     if (!powerState.on) return;

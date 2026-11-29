@@ -188,6 +188,7 @@
                   <div class="ky-head">SCREEN</div>
                   <dl class="ky-list">
                     <dt>V</dt><dd><b>V</b>IDEO: OFF / COLLAGE / FULL</dd>
+                    <dt>O</dt><dd>M<b>O</b>TION: ANIMATED / SLIDES</dd>
                     <dt>F</dt><dd><b>F</b>ULLSCREEN</dd>
                     <dt>I</dt><dd><b>I</b>NFO</dd>
                     <dt>M</dt><dd><b>M</b>ENU</dd>
@@ -255,7 +256,16 @@
               title="Video: audio only (no picture), the Spaz Radio collage, or the full visuals. Click a position or slide it (V)">
               <div class="slide-knob"></div>
             </div>
-            <span class="control-label slide-label" id="videoLabel">FULL VIDEO</span>
+            <span class="control-label slide-label" id="videoLabel"><span data-v="off">AUDIO ONLY</span><span data-v="collage">COLLAGE</span><span data-v="full" class="on">FULL VIDEO</span></span>
+          </div>
+
+          <!-- MOTION: ANIMATED · SLIDES, a two-way slide switch: the picture moves, or holds still between changes -->
+          <div class="control-group">
+            <div id="motionSwitch" class="slide-switch" data-stops="2" role="slider" aria-label="Motion" aria-valuemin="0" aria-valuemax="1" tabindex="0"
+              title="Motion: animated, or slides (a still picture, a new one every TIME on the bar). Click a side or slide it (O)">
+              <div class="slide-knob"></div>
+            </div>
+            <span class="control-label slide-label" id="motionLabel"><span data-v="animated" class="on">ANIMATED</span><span data-v="slides">SLIDES</span></span>
           </div>
 
           <!-- Hold the current scene -->

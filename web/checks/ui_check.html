@@ -28,7 +28,7 @@ try {
   // Finds the row's page and selects it: up to the tabs, Tab through the pages, down to the row.
   const downTo = (label) => {
     while (d.querySelector('#tv-menu .menu-row.sel')) key('ArrowUp');
-    for (let i = 0; i < 3 && row(label) < 0; i++) key('Tab');
+    for (let i = 0; i < 4 && row(label) < 0; i++) key('Tab');
     const n = row(label);
     for (let i = 0; i <= n; i++) key('ArrowDown');
     return n;
@@ -170,7 +170,7 @@ try {
   key('m'); downTo('SPAZ LOGOS'); key('ArrowRight'); key('Escape');
   check('SPAZ LOGOS back on', w.LSD.viewerState.logos === true);
   // VIDEO: AUDIO ONLY · COLLAGE · FULL VIDEO (V, the slide switch, MENU › TV › VIDEO).
-  const vLabel = () => d.getElementById('videoLabel').textContent, vSwitch = d.getElementById('videoSwitch');
+  const vLabel = () => d.querySelector('#videoLabel .on')?.textContent, vSwitch = d.getElementById('videoSwitch');
   const cardEl = d.getElementById('radio-card');
   check('VIDEO starts on FULL VIDEO', vLabel() === 'FULL VIDEO' && vSwitch.getAttribute('aria-valuenow') === '2', vLabel());
   key('v'); await sleep(1200);
@@ -191,6 +191,30 @@ try {
   await sleep(1500);
   check('A press on the switch\u2019s right end: FULL VIDEO again, the visuals back', vLabel() === 'FULL VIDEO' && !d.getElementById('lite-layer') && !d.body.classList.contains('lite')
     && d.getElementById('holdBtn').getAttribute('aria-disabled') === 'false' && w.LSD.powerState.on, vLabel());
+  // MOTION: ANIMATED · SLIDES (O, the two-way switch, MENU › TV › MOTION). The collage's slides: HOLD, TIME and CH work on its stills.
+  const mLabel = () => d.querySelector('#motionLabel .on')?.textContent;
+  check('MOTION starts on ANIMATED', mLabel() === 'ANIMATED', mLabel());
+  key('o'); await sleep(100);
+  check('O: SLIDES, remembered', mLabel() === 'SLIDES' && w.localStorage.getItem('lsd.motion') === '"slides"' && /MOTION: SLIDES/.test(osd('osd-msg').text), `${mLabel()} ${osd('osd-msg').text}`);
+  key('v'); key('v'); await sleep(4000);
+  const stills = () => d.querySelectorAll('#lite-layer .lite-still').length;
+  check('COLLAGE + SLIDES: a still of pictures at rest', stills() === 1 && d.querySelectorAll('#lite-layer .lite-still img').length >= 1 && !d.querySelector('#lite-layer .lite-lane'), `${stills()}`);
+  check('COLLAGE + SLIDES: HOLD and TIME work, REACT is dimmed', d.getElementById('holdBtn').getAttribute('aria-disabled') === 'false'
+    && d.getElementById('timeDial').getAttribute('aria-disabled') === 'false' && d.getElementById('reactDial').getAttribute('aria-disabled') === 'true');
+  key(']'); await sleep(50);
+  check('COLLAGE + SLIDES: ] lengthens the slides', /32 BARS PER SLIDE/.test(osd('osd-msg').text), osd('osd-msg').text);
+  key('[');
+  const firstStill = d.querySelector('#lite-layer .lite-still');
+  d.getElementById('chUp').click(); await sleep(2500);
+  check('COLLAGE + SLIDES: CH brings the next still now', d.querySelector('#lite-layer .lite-still') !== firstStill && !firstStill.isConnected, `${stills()}`);
+  key('v'); key('v'); await sleep(300);
+  check('AUDIO ONLY: the MOTION switch is dimmed and O does nothing', d.getElementById('motionSwitch').getAttribute('aria-disabled') === 'true');
+  key('o'); await sleep(50);
+  check('...O says why', mLabel() === 'SLIDES' && /AUDIO ONLY/.test(osd('osd-msg').text), osd('osd-msg').text);
+  key('v'); await sleep(300); key('o'); await sleep(1500);
+  check('COLLAGE: O back to ANIMATED brings the moving collage back', mLabel() === 'ANIMATED' && !!d.querySelector('#lite-layer .lite-lane') && stills() === 0);
+  key('v'); await sleep(1500);
+  check('...and V to FULL VIDEO', d.querySelector('#videoLabel .on')?.textContent === 'FULL VIDEO' && !d.getElementById('lite-layer'));
   // Channel numbers are hidden (SHOW_CHANNELS) and channel skip is gone: no digits, no X, no SKIPPED page.
   check('A stored channel skip is forgotten', w.localStorage.getItem('lsd.skipped') === null, w.localStorage.getItem('lsd.skipped'));
   const sceneBeforeDigits = onAir();
@@ -226,7 +250,7 @@ try {
   const tabNames = () => [...menuEl.querySelectorAll('.menu-tab')].map((e) => e.textContent);
   const pageNow = () => menuEl.querySelector('.menu-tab.on').textContent;
   const hintText = () => menuEl.querySelector('.menu-hint').textContent;
-  check('Menu: three pages', tabNames().join() === 'SOUND,EQ,TV', tabNames().join());
+  check('Menu: four pages', tabNames().join() === 'SOUND,EQ,PICTURE,TV', tabNames().join());
   check('Menu: opens on the tabs, with no row selected', !!menuEl.querySelector('.menu-tab.sel') && !menuEl.querySelector('.menu-row.sel'));
   check('Menu: the tabs say the keys', /PAGE/.test(hintText()), hintText());
   while (pageNow() !== 'SOUND') key('ArrowRight');
@@ -250,7 +274,7 @@ try {
     allLabels.push(...[...menuEl.querySelectorAll('.menu-label')].map((e) => e.textContent));
   }
   check('Menu: CHAT, TAPES, SCHEDULE and EXIT are gone (they have their own buttons)', !['CHAT', 'TAPES', 'SCHEDULE', 'EXIT'].some((l) => allLabels.includes(l)), allLabels.join());
-  check('Menu: has AUDIO INPUT, FULLSCREEN and VIDEO rows', ['AUDIO INPUT', 'FULLSCREEN', 'VIDEO'].every((l) => allLabels.includes(l)) && !allLabels.includes('VISUALS'), allLabels.join());
+  check('Menu: has AUDIO INPUT, FULLSCREEN, VIDEO and MOTION rows', ['AUDIO INPUT', 'FULLSCREEN', 'VIDEO', 'MOTION'].every((l) => allLabels.includes(l)) && !allLabels.includes('VISUALS'), allLabels.join());
   check('Menu: TIME, REACT, AUTO ROLL, FOLLOW MUSIC, EFFECTS, BACKGROUND and BG CHANGES are gone',
     !['TIME', 'REACT', 'AUTO ROLL', 'FOLLOW MUSIC', 'EFFECTS', 'BACKGROUND', 'BG CHANGES'].some((l) => allLabels.includes(l)), allLabels.join());
   downTo('TAP SYNC');
@@ -468,7 +492,7 @@ try {
   at(tb.left + 6, tb.top + 6);
   check('A click on the cabinet leaves the TV on', w.LSD.powerState.on);
   const hb = d.getElementById('holdBtn'), hr = hb.getBoundingClientRect(), held = w.LSD.autopilotState.hold;
-  at(hr.right + 8, hr.top + hr.height / 2);
+  at(hr.right + 3, hr.top + hr.height / 2);
   check('A click just beside HOLD presses HOLD', w.LSD.powerState.on && w.LSD.autopilotState.hold !== held);
   hb.click(); // back as it was
   d.getElementById('powerSwitch').click();
