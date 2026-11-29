@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "sourceId": "cyclic_mutant",
+  "parameters": {
+    "Mutate": {
+      "note": "Mutates once a bar: the 4-beat LFO rises through the middle once per cycle. An 8-beat rate as the calmer alternative (off).",
+      "modulators": [
+        {
+          "name": "every bar",
+          "sourceId": "lfo",
+          "operator": "ADD",
+          "waveform": "SINE",
+          "genUnit": "BEAT",
+          "subdivision": 4,
+          "depth": 0.5,
+          "dcOffset": 0.5
+        },
+        {
+          "name": "every 2 bars",
+          "sourceId": "lfo",
+          "operator": "ADD",
+          "bypassed": true,
+          "waveform": "SINE",
+          "genUnit": "BEAT",
+          "subdivision": 8,
+          "depth": 0.5,
+          "dcOffset": 0.5
+        },
+        {
+          "name": "drop mutates",
+          "sourceId": "audio_drop",
+          "operator": "ADD",
+          "bypassed": true,
+          "depth": 1.0
+        }
+      ]
+    },
+    "Stamp": {
+      "note": "Hard kicks punch a pinwheel, ring or static disc in.",
+      "modulators": [
+        {
+          "name": "kick stamp",
+          "sourceId": "audio_flux_bass",
+          "operator": "ADD",
+          "depth": 1.0,
+          "followerMode": "SNAP",
+          "attackMs": 0,
+          "decayMs": 35
+        }
+      ]
+    },
+    "Wildness": {
+      "randomizeBase": true,
+      "baseMin": 0.2,
+      "baseMax": 0.8
+    },
+    "StampSize": {
+      "randomizeBase": true,
+      "baseMin": 0.3,
+      "baseMax": 0.7
+    },
+    "StampAmount": {
+      "randomizeBase": true,
+      "baseMin": 0.2,
+      "baseMax": 0.7
+    },
+    "Speed": {
+      "note": "Waves run faster when loud.",
+      "randomizeBase": true,
+      "baseMin": 0.25,
+      "baseMax": 0.5,
+      "modulators": [
+        {
+          "name": "loudness swell",
+          "sourceId": "audio_amp",
+          "operator": "ADD",
+          "depth": 0.25,
+          "followerMode": "SMOOTH",
+          "attackMs": 40,
+          "decayMs": 400
+        }
+      ]
+    },
+    "Brightness": {
+      "note": "Kick flash (off: the stamps already mark the kicks).",
+      "modulators": [
+        {
+          "name": "kick hit",
+          "sourceId": "audio_flux_bass",
+          "operator": "ADD",
+          "bypassed": true,
+          "depth": 0.15,
+          "followerMode": "SNAP",
+          "attackMs": 0,
+          "decayMs": 35
+        }
+      ]
+    },
+    "HueOffset": {
+      "randomizeBase": true,
+      "baseMin": 0,
+      "baseMax": 1
+    }
+  },
+  "macroBank": {
+    "knobs": [
+      { "label": "WILD", "bindings": [ { "parameterId": "Wildness" } ] },
+      { "label": "SPEED", "bindings": [ { "parameterId": "Speed" } ] },
+      { "label": "STAMP", "bindings": [ { "parameterId": "StampSize" } ] },
+      { "label": "BURST", "bindings": [ { "parameterId": "StampAmount" } ] }
+    ]
+  }
+}

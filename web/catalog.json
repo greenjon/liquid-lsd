@@ -26,6 +26,11 @@
       "name": "Cyclic CA generator"
     },
     {
+      "id": "cyclic_mutant",
+      "file": "shaders/cyclic_mutant.frag",
+      "name": "Mutant Automaton (self-mutating cyclic CA) generator"
+    },
+    {
       "id": "domain_warp_fluid",
       "file": "shaders/domain_warp_fluid.frag",
       "name": "Domain-warped fluid simulation with curl noise and iridescent marbling"

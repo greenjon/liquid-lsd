@@ -246,6 +246,7 @@ class GeneratorDefaultsTest {
             "video_feedback" to listOf("Zoom", "Rotation", "HueShift", "Decay"),
             "hyperbolic_tiling" to listOf("Speed", "Drift", "EdgeWidth", "Glow"),
             "cyclic_ca" to listOf("States", "Threshold", "Speed", "Density"),
+            "cyclic_mutant" to listOf("Wildness", "Speed", "StampSize", "StampAmount"),
             "metaballs" to listOf("BallSize", "OrbitSpeed", "Merge", "Softness"),
             "wave_ripples" to listOf("Wavelength", "WaveSpeed", "OrbitSpeed", "Falloff"),
             "aurora_ribbons" to listOf("CurtainHeight", "WaveAmp", "WaveSpeed", "Shimmer"),

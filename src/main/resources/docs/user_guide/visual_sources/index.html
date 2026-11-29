@@ -768,6 +768,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#mutant-automaton-cyclic_mutant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mutant Automaton (cyclic_mutant)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#metaballs-metaballs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2264,6 +2275,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#mutant-automaton-cyclic_mutant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mutant Automaton (cyclic_mutant)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#metaballs-metaballs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2818,6 +2840,15 @@
 <ul>
 <li><strong>States, Threshold, Neighbourhood</strong>: How many cyclic states, how many neighbours one state ahead make a cell advance, and which cells count as neighbours. Few states with a low threshold make clean spirals; many states or a high threshold can freeze into static noise.</li>
 <li><strong>Speed, Seed Density, Reseed</strong>: Generations per second, how much of the grid starts non-zero, and a latch that restarts from fresh noise.</li>
+</ul>
+<h3 id="mutant-automaton-cyclic_mutant">Mutant Automaton (<code>cyclic_mutant</code>)</h3>
+<p>A cyclic cellular automaton whose rule keeps changing. On every <strong>Mutate</strong> trigger (once a bar by default) it picks a new rule (radius, threshold, number of colours, neighbourhood) and a new palette, but keeps the pattern on screen: the new rule takes over the old picture, so it morphs from one look into the next and never settles. Mutations, and <strong>Stamp</strong> triggers (hard kicks by default), punch pinwheels (which seed spirals), ring waves and static discs into the grid. With Grid on <strong>Breathe</strong> the grid steps from 128 to 256 to 512 cells and back every four mutations, so the same structures turn finer and coarser.</p>
+<ul>
+<li><strong>Mutate, Stamp</strong>: Triggers. Each rise past the middle mutates the rule, or punches in one stamp. The stock default drives Mutate with a 4-beat LFO and Stamp with kick hits; bypassed alternatives mutate every two bars or on the drop.</li>
+<li><strong>Wildness</strong>: Low keeps to spiral rules; high adds labyrinth, stripe, turbulent and lava-lamp rules and jitters their threshold and colour count.</li>
+<li><strong>Stamp Size, Stamps per Mutation</strong>: How big the stamps are, and how many (0 to 3) each mutation adds.</li>
+<li><strong>Speed, Grid</strong>: Generations per second; Breathe or a fixed 128, 256 or 512 grid.</li>
+<li><strong>Palette</strong>: Random (a new palette on every mutation, sometimes with black, which shows the layer below) or one of four fixed palettes; Hue Offset, Saturation, Brightness and Quality (crisp cells or smoothed) as in Cyclic CA.</li>
 </ul>
 <h3 id="metaballs-metaballs">Metaballs (<code>metaballs</code>)</h3>
 <p>Four to twelve balls on Lissajous orbits merge into one field.</p>

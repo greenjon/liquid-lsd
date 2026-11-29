@@ -1,5 +1,11 @@
 ## [Unreleased]
 
+### New Source: Mutant Automaton (`library/sources/cyclic_mutant/`, `src/main/resources/stock_defaults/sources/cyclic_mutant.json`, `web/shaders/cyclic_mutant.frag`)
+- **New: Mutant Automaton,** a cyclic cellular automaton whose rule mutates once a bar. The pattern is never reseeded: each new rule takes over the old picture, so spirals turn into mazes, stripes and lava-lamp blobs and the screen never settles. Each mutation also brings a new palette.
+- **Kicks stamp shapes into the grid:** pinwheels that seed new spirals, ring waves and static discs. Mutations add a few more (Stamps per Mutation).
+- **The grid breathes** from 128 to 256 to 512 cells and back every four mutations, or holds one size (Grid).
+- Knobs: Wildness (spiral rules only, up to all twelve rules with jitter), Speed, Stamp Size and Stamps per Mutation. About 4 to 10 ms a frame at 1080p on an Intel UHD at full speed. Also on the web TV rotation (TV v74).
+
 ### Web TV: VIDEO and MOTION Switches, Fewer Settings (`web/ui.js`, `web/lite.js`, `web/renderer.js`, `web/autopilot.js`, `web/index.html`, `web/tv.css`, `web/checks/ui_check.html`, `web/checks/lite_check.mjs`)
 - **New: the VIDEO switch,** a three-way slide switch on the cabinet (also `V`, and MENU › PICTURE › **Video**): *Audio only*, *Collage* or *Full video*. Your choice is remembered on the device. **Audio only** shows no picture, just what is playing (the station, the show or tape, the next show), for listening and the chat with the least battery. Chat, tapes, the schedule, the EQ and the volume all still work (TV v72).
 - **New: the MOTION switch,** a two-way slide switch (also `O`, and MENU › PICTURE › **Motion**): *Animated* or *Slides*. With *Slides* the picture holds still and a new one comes in on the bar every TIME (8 to 64 bars), the old one fading out over it in 2 beats. **Full video** slides are stills of the visuals, taken when the scene changes; between them nothing is drawn, so they use about as little of the graphics card as the collage. **Collage** slides are still collages: a sky, one to three photos and sometimes a logo. HOLD keeps a slide, CH ▲▼ brings the next one, and TIME sets how long each lasts, in the collage too.

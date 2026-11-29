@@ -70,6 +70,7 @@ To preserve the right to commercially distribute or monetize Liquid LSD:
 | **Video Feedback** | `library/sources/video_feedback/video_feedback.fs` | Liquid LSD Engine (Cleanroom) | MIT | Approved | Video-feedback loop on a persistent 512 x 512 frame with zoom, rotation, drift, decay and seed shapes. |
 | **Hyperbolic Tiling** | `library/sources/hyperbolic_tiling/hyperbolic_tiling.fs` | Liquid LSD Engine (Cleanroom) | MIT | Approved | Poincare-disk {P,Q} tiling by Coxeter-triangle mirror folds and circle inversion. |
 | **Cyclic CA** | `library/sources/cyclic_ca/cyclic_ca.fs` | Liquid LSD Engine (Cleanroom) | MIT | Approved | Cyclic cellular automaton on a persistent 256 x 256 grid (Moore, von Neumann and extended neighbourhoods). |
+| **Mutant Automaton** | `library/sources/cyclic_mutant/cyclic_mutant.fs` | Liquid LSD Engine (Cleanroom) | MIT | Approved | Cyclic cellular automaton whose rule mutates on a trigger without reseeding, with pinwheel, ring and static stamps and a 128 / 256 / 512 grid. |
 | **Metaballs** | `library/sources/metaballs/metaballs.fs` | Liquid LSD Engine (Cleanroom) | MIT | Approved | 2D metaball field from 4 to 12 orbiting balls with shaded, contour, neon and two-tone styles. |
 | **Wave Ripples** | `library/sources/wave_ripples/wave_ripples.fs` | Liquid LSD Engine (Cleanroom) | MIT | Approved | Interference of 2 to 8 travelling circular waves from orbiting sources. |
 | **Aurora Ribbons** | `library/sources/aurora_ribbons/aurora_ribbons.fs` | Liquid LSD Engine (Cleanroom) | MIT | Approved | Layered aurora curtains over a starfield, with mountain and water-reflection options. |
@@ -118,7 +119,7 @@ To preserve the right to commercially distribute or monetize Liquid LSD:
 - **Quasicrystals** (`quasicrystal`): the sum of cosine plane waves with 5-fold or higher rotational symmetry as a model of quasi-periodic order is due to de Bruijn (1981) and the physics of quasicrystals (Shechtman 1984). Only the mathematics is used.
 - **Thin-film interference** (`thin_film`): the optical path difference 2 n d cos(theta) is textbook optics.
 - **Hyperbolic tilings** (`hyperbolic_tiling`): Coxeter reflection groups and the Poincare disk model are textbook mathematics; no code was copied.
-- **Cyclic cellular automata** (`cyclic_ca`): the cyclic CA is due to David Griffeath and colleagues (1990s), and the Hodgepodge machine to Gerhardt and Schuster (1989). Only the published rules are used.
+- **Cyclic cellular automata** (`cyclic_ca`, `cyclic_mutant`): the cyclic CA is due to David Griffeath and colleagues (1990s), and the Hodgepodge machine to Gerhardt and Schuster (1989). Only the published rules are used.
 - **Metaballs** (`metaballs`): the blobby-objects field model is due to Jim Blinn (1982).
 - **Cellular noise** (`voronoi_cells`): Steven Worley (1996). Only the published definition is used.
 - **Kali set** (`kali_set`): named after the Kali (Kaliset) inversion-fold iteration of the demoscene; only the mathematical definition z -> |z|/(z.z) - c was used.

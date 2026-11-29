@@ -211,7 +211,7 @@ def write_json(path, data):
 
 # Sources that fill the frame with colour: feedback and bloom chains wash them out to one flat colour,
 # so their presets are tagged `fullframe` and the autopilot skips those chains for them (web/pairing.js).
-FULL_FRAME_SOURCES = {"cyclic_ca", "kali_set", "glitch_blocks", "halftone_matrix", "quasicrystal", "thin_film",
+FULL_FRAME_SOURCES = {"cyclic_ca", "cyclic_mutant", "kali_set", "glitch_blocks", "halftone_matrix", "quasicrystal", "thin_film",
                       "voronoi_cells", "wave_ripples", "isometric_voxels", "girih_stars", "spectrogram",
                       "apollonian", "escape_time", "nebula_volume", "pseudo_kleinian",
                       # additive neon that fills the frame: feedback and bloom wash it out

@@ -322,6 +322,12 @@
       "description": "Cyclic CA generator"
     },
     {
+      "desktop": "library/sources/cyclic_mutant/cyclic_mutant.fs",
+      "web": "web/shaders/cyclic_mutant.frag",
+      "mode": "auto_shader",
+      "description": "Mutant Automaton (self-mutating cyclic CA) generator"
+    },
+    {
       "desktop": "library/sources/metaballs/metaballs.fs",
       "web": "web/shaders/metaballs.frag",
       "mode": "auto_shader",

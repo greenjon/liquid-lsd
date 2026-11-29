@@ -302,6 +302,16 @@ A cyclic cellular automaton (a Belousov-Zhabotinsky look) on a persistent 256 x 
 - **States, Threshold, Neighbourhood**: How many cyclic states, how many neighbours one state ahead make a cell advance, and which cells count as neighbours. Few states with a low threshold make clean spirals; many states or a high threshold can freeze into static noise.
 - **Speed, Seed Density, Reseed**: Generations per second, how much of the grid starts non-zero, and a latch that restarts from fresh noise.
 
+### Mutant Automaton (`cyclic_mutant`)
+
+A cyclic cellular automaton whose rule keeps changing. On every **Mutate** trigger (once a bar by default) it picks a new rule (radius, threshold, number of colours, neighbourhood) and a new palette, but keeps the pattern on screen: the new rule takes over the old picture, so it morphs from one look into the next and never settles. Mutations, and **Stamp** triggers (hard kicks by default), punch pinwheels (which seed spirals), ring waves and static discs into the grid. With Grid on **Breathe** the grid steps from 128 to 256 to 512 cells and back every four mutations, so the same structures turn finer and coarser.
+
+- **Mutate, Stamp**: Triggers. Each rise past the middle mutates the rule, or punches in one stamp. The stock default drives Mutate with a 4-beat LFO and Stamp with kick hits; bypassed alternatives mutate every two bars or on the drop.
+- **Wildness**: Low keeps to spiral rules; high adds labyrinth, stripe, turbulent and lava-lamp rules and jitters their threshold and colour count.
+- **Stamp Size, Stamps per Mutation**: How big the stamps are, and how many (0 to 3) each mutation adds.
+- **Speed, Grid**: Generations per second; Breathe or a fixed 128, 256 or 512 grid.
+- **Palette**: Random (a new palette on every mutation, sometimes with black, which shows the layer below) or one of four fixed palettes; Hue Offset, Saturation, Brightness and Quality (crisp cells or smoothed) as in Cyclic CA.
+
 ### Metaballs (`metaballs`)
 
 Four to twelve balls on Lissajous orbits merge into one field.

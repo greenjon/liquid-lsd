@@ -87,6 +87,7 @@ object VisualSourceRegistry {
         "video_feedback",
         "hyperbolic_tiling",
         "cyclic_ca",
+        "cyclic_mutant",
         "metaballs",
         "wave_ripples",
         "aurora_ribbons",
