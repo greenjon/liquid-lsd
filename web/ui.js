@@ -1,9 +1,9 @@
 // ui.js
-// The TV's controls: power, volume, the viewer controls (channel rocker, HOLD, TIME, REACT), the
+// The TV's controls: power, volume, the viewer controls (channel rocker, VIDEO, HOLD, TIME, REACT), the
 // on-screen display, keyboard and touch. Viewer controls are locked while the desktop broadcasts live.
 import { startAudio, stopAudio, setVolume, setMic, isMicOn, micAvailable, cvState, tapeStatus, setEq, eqGains, EQ_MIN_DB, EQ_MAX_DB, radioBypassesGraph, elementVolumeFixed } from './dsp.js';
 import { embed } from './embedmode.js';
-import { liteState, liteNext, setVisuals, canSwitch } from './lite.js';
+import { liteState, liteNext, setVisuals, canSwitch, VIDEO_MODES } from './lite.js';
 import { autopilotState, advanceForeground, previousForeground, randomForeground, setHold, setHoldBars, nowShowing, setHeavyAllowed, setReducedMotion,
   tuneTo } from './autopilot.js';
 import { createMenu } from './menu.js';
@@ -107,9 +107,15 @@ let streamKnown = false; // the last read of that flag worked (else the schedule
 let playingRetryAt = 0;
 function showLook(info = nowShowing(), ms = 4000, brand = false) {
   if (!powerState.on) return;
+  if (liteState.video === 'off') {
+    // AUDIO ONLY: the radio card says what is on; only a tape's transport strip comes up.
+    for (const id of INFO_IDS) unflash(id);
+    deck?.showStrip(ms);
+    return;
+  }
   if (liteState.on) {
-    // Lite mode (lite.js): the Spaz collage, no scenes.
-    flash('osd-ch', 'LITE', ms);
+    // The collage (lite.js): no scenes.
+    flash('osd-ch', 'COLLAGE', ms);
     if (SHOW_SCENE_INFO) flash('osd-name', 'SCENE: SPAZ RADIO COLLAGE', ms); else unflash('osd-name');
     unflash('osd-bg'); unflash('osd-chain');
   } else if (autopilotState.isLiveBroadcast) {
@@ -304,6 +310,41 @@ function makeDial(el, { initial, onChange, steps = 0, locked = () => false }) {
   return { set, get: () => quantise(value), dragged: () => dragged };
 }
 
+/** Wires a slide switch (`.slide-switch`, `data-stops` positions) to a position 0..stops-1: a click on a position,
+ *  a drag along the slot, the wheel or the arrow keys pick one, and `onPick(i)` runs when it changes. Returns
+ *  { set(i) } to show a position without calling back. */
+function makeSlide(el, { onPick, locked = () => false }) {
+  const stops = Number(el.dataset.stops) || 2;
+  let pos = 0;
+  const show = (i) => { pos = i; el.style.setProperty('--pos', String(i)); el.setAttribute('aria-valuenow', String(i)); };
+  const pick = (i) => {
+    i = Math.max(0, Math.min(stops - 1, i));
+    if (i === pos || locked()) return;
+    onPick(i);
+  };
+  const at = (x) => { const r = el.getBoundingClientRect(); return Math.floor(((x - r.left) / Math.max(1, r.width)) * stops); };
+  let dragging = false;
+  el.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    try { el.setPointerCapture?.(e.pointerId); } catch { /* a synthetic or finished pointer: no drag beyond the slot */ }
+    pick(at(e.clientX));
+    e.preventDefault();
+  });
+  el.addEventListener('pointermove', (e) => { if (dragging) pick(at(e.clientX)); });
+  const end = () => { dragging = false; };
+  el.addEventListener('pointerup', end);
+  el.addEventListener('pointercancel', end);
+  el.addEventListener('click', (e) => e.stopPropagation()); // the TV's own click (power on, near-miss) leaves it alone
+  el.addEventListener('wheel', (e) => { e.preventDefault(); pick(pos + (e.deltaY < 0 ? 1 : -1)); }, { passive: false });
+  el.addEventListener('keydown', (e) => {
+    const dir = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+    if (!dir) return;
+    e.preventDefault(); e.stopPropagation();
+    pick(pos + dir);
+  });
+  return { set: show, get: () => pos };
+}
+
 // -------------------------------------------------------
 // Setup
 // -------------------------------------------------------
@@ -355,16 +396,14 @@ export function initUI() {
   const live = () => autopilotState.isLiveBroadcast;
   /** The scene controls do nothing: the desktop is live, or lite mode shows the collage, not scenes. */
   const noScenes = () => live() || liteState.on;
-  /** Runs a viewer control unless the desktop is live (then says why nothing happened). In lite mode it runs
-   *  `liteFn` instead, or says the control needs the full visuals. */
+  /** Runs a viewer control unless the desktop is live (then says why nothing happened). In the collage it runs
+   *  `liteFn` instead, or says the control needs the full visuals; with AUDIO ONLY there is no picture to change. */
   const control = (fn, liteFn) => (...args) => {
     if (!powerState.on) return;
+    if (liteState.video === 'off') { message('AUDIO ONLY \u00B7 V FOR VIDEO', 2000); return; }
+    if (liteState.on && liteFn) { liteFn(...args); return; }
     if (live()) { message('LIVE · CONTROLS LOCKED', 2000); return; }
-    if (liteState.on) {
-      if (liteFn) liteFn(...args);
-      else message('LITE PICTURE · MENU › TV › VISUALS', 2500);
-      return;
-    }
+    if (liteState.on) { message('COLLAGE \u00B7 FOR SCENES: FULL VIDEO', 2500); return; }
     fn(...args);
   };
 
@@ -530,6 +569,28 @@ export function initUI() {
   document.getElementById('chDown').addEventListener('click', prev);
   holdBtn.addEventListener('click', hold);
 
+  // --- VIDEO: AUDIO ONLY · COLLAGE · FULL VIDEO (lite.js setVisuals). Works with the TV off and during a live show. ---
+  const VIDEO_LABELS = { off: 'AUDIO ONLY', collage: 'COLLAGE', full: 'FULL VIDEO' };
+  const videoLabel = document.getElementById('videoLabel');
+  const setVideo = (mode) => {
+    if (embed || mode === liteState.video) return;   // embedded, the host app has its own visuals settings
+    if (mode === 'full' && !canSwitch()) { if (powerState.on) message('THIS BROWSER CAN\u2019T DRAW THE FULL VISUALS', 3000); showVideo(); return; }
+    setVisuals({ off: 'off', collage: 'lite', full: 'full' }[mode]);
+  };
+  const videoSwitch = makeSlide(document.getElementById('videoSwitch'), { onPick: (i) => setVideo(VIDEO_MODES[i]) });
+  const showVideo = () => {
+    videoSwitch.set(VIDEO_MODES.indexOf(liteState.video));
+    videoLabel.textContent = VIDEO_LABELS[liteState.video];
+    document.getElementById('videoSwitch').setAttribute('aria-valuetext', VIDEO_LABELS[liteState.video]);
+  };
+  showVideo();
+  /** V: the next position, round from FULL to AUDIO ONLY (skipping FULL where the browser can't draw it). */
+  const stepVideo = () => {
+    let i = (VIDEO_MODES.indexOf(liteState.video) + 1) % VIDEO_MODES.length;
+    if (VIDEO_MODES[i] === 'full' && !canSwitch()) i = 0;
+    setVideo(VIDEO_MODES[i]);
+  };
+
   // --- TIME: bars per scene ---
   const timeLabel = document.getElementById('timeLabel');
   const showTime = (bars) => { timeLabel.textContent = `${bars} BARS`; };
@@ -670,13 +731,17 @@ export function initUI() {
       { label: 'SPAZ LOGOS', locked: () => live() && !liteState.on, value: () => onOff(viewerState.logos),
         step: () => applyLogos(!viewerState.logos), run: () => applyLogos(!viewerState.logos),
         help: 'The Spaz Radio logos, turning slowly between the background and the scene, so they show wherever the scene is dark or see-through. Not over a live show.' },
-      { label: 'VISUALS',
-        value: () => (!liteState.on ? 'FULL' : { chosen: 'LITE', slow: 'LITE (TOO SLOW HERE)' }[liteState.reason] ?? 'LITE (NO FULL HERE)'),
-        step: () => {
-          if (!canSwitch()) { message('THIS BROWSER CAN\u2019T DRAW THE FULL VISUALS', 3000); return; }
-          setVisuals(liteState.on ? 'full' : 'lite');
+      ...(embed ? [] : [{ label: 'VIDEO',
+        value: () => (liteState.video === 'full' ? 'FULL'
+          : liteState.video === 'off' ? 'AUDIO ONLY'
+          : { chosen: 'COLLAGE', slow: 'COLLAGE (TOO SLOW FOR FULL)' }[liteState.reason] ?? 'COLLAGE (NO FULL HERE)'),
+        step: (dir) => {
+          let i = VIDEO_MODES.indexOf(liteState.video) + dir;
+          i = (i + VIDEO_MODES.length) % VIDEO_MODES.length;
+          if (VIDEO_MODES[i] === 'full' && !canSwitch()) i = (i + dir + VIDEO_MODES.length) % VIDEO_MODES.length;
+          setVideo(VIDEO_MODES[i]);
         },
-        help: 'Full: the Liquid LSD visuals. Lite: a Spaz Radio collage of skies, listener photos and logos, for older or slower phones and computers (less battery and data). The TV picks Lite by itself where the visuals run too slowly, and remembers it on this device.' },
+        help: 'Full: the Liquid LSD visuals. Collage: Spaz Radio skies, listener photos and logos, for older or slower phones and computers (less battery and data). Audio only: no picture at all, for listening and the chat (the least battery). The VIDEO switch and V do the same. The TV picks the collage by itself where the visuals run too slowly, and remembers your choice on this device.' }]),
       { label: 'REDUCED MOTION', help: 'Gentler: no flashes, no hard scenes, slower changes. Auto follows your system setting.',
         value: () => (viewerState.reducedMode === 'auto' ? `AUTO (${onOff(viewerState.reduced)})` : viewerState.reducedMode.toUpperCase()),
         step: (dir) => { viewerState.reducedMode = cycle(viewerState.reducedMode, dir); save('lsd.reduced', viewerState.reducedMode); applyReduced(); } },
@@ -688,7 +753,7 @@ export function initUI() {
           return gpu?.state === 'done' ? `AUTO (${onOff(gpu.heavy)}, ${gpu.ms.toFixed(0)} MS)` : `AUTO (${onOff(gpu?.heavy)})`;
         },
         step: (dir) => { viewerState.heavyMode = cycle(viewerState.heavyMode, dir); save('lsd.heavy', viewerState.heavyMode); applyHeavy(); } },
-      { label: 'RESET', help: 'Puts the settings back to their defaults: sync, equalizer, theme, autoplay, SPAZ LOGOS, reduced motion, big GPU scenes and, when the TV picks the scenes, the TIME and REACT knobs. It leaves the VISUALS choice (full or lite), the INFO display, the chat and any tape alone.', run: () => {
+      { label: 'RESET', help: 'Puts the settings back to their defaults: sync, equalizer, theme, autoplay, SPAZ LOGOS, reduced motion, big GPU scenes and, when the TV picks the scenes, the TIME and REACT knobs. It leaves the VIDEO choice, the INFO display, the chat and any tape alone.', run: () => {
         viewerState.syncMs = 0; save('lsd.sync', 0);
         viewerState.reducedMode = 'auto'; save('lsd.reduced', 'auto'); applyReduced();
         viewerState.heavyMode = 'auto'; save('lsd.heavy', 'auto'); applyHeavy();
@@ -969,7 +1034,7 @@ export function initUI() {
       '[': () => stepTime(-1), ']': () => stepTime(1),
       '-': () => stepReact(-1), '=': () => stepReact(1), '+': () => stepReact(1),
       Escape: () => fullscreenNow() && exitFullscreen(),
-      f: toggleFullscreen, F: toggleFullscreen, a: toggleMic, A: toggleMic,
+      f: toggleFullscreen, F: toggleFullscreen, a: toggleMic, A: toggleMic, v: stepVideo, V: stepVideo,
       i: pressInfo, I: pressInfo, d: saveShow, D: saveShow,
       ...(deck && powerState.on ? {
         k: deck.togglePause, K: deck.togglePause, l: deck.backToRadio, L: deck.backToRadio,
@@ -1181,27 +1246,45 @@ export function initUI() {
     }
     menu.refresh();   // MENU › BACKGROUND names the new one
   });
-  // Lite mode on or off (lite.js), switched in place: in lite the scene buttons do nothing; the OSD says what is on.
-  const liteButtons = () => {
-    const off = liteState.on || live();
-    for (const id of ['holdBtn']) document.getElementById(id).setAttribute('aria-disabled', String(off));
+  // The VIDEO choice (lite.js), switched in place: the controls that do nothing now are dimmed (aria-disabled):
+  // during a live show and in the collage the scene controls (the collage keeps CH: the next photo); with AUDIO
+  // ONLY every picture control.
+  const lockControls = () => {
+    const off = liteState.video === 'off';
+    const noScene = off || liteState.on || live();
+    const noCh = off || (live() && !liteState.on);
+    for (const id of ['holdBtn', 'timeDial', 'reactDial']) document.getElementById(id).setAttribute('aria-disabled', String(noScene));
+    for (const id of ['chUp', 'chDown']) document.getElementById(id).setAttribute('aria-disabled', String(noCh));
   };
-  if (liteState.on) liteButtons();
+  lockControls();
+  // AUDIO ONLY's radio card: the source, what is playing, the next show; kept up to date once a second while it shows.
+  const card = document.getElementById('radio-card');
+  const updateCard = () => {
+    if (liteState.video !== 'off' || !powerState.on) return;
+    const title = deck?.current ? deck.current.title : nowPlaying || 'SPAZ RADIO';
+    const next = deck?.current && deck.airName ? `LIVE NOW: ${deck.airName}` : nextLine(scheduleState.shows, Date.now()) ?? '';
+    const parts = { '.rc-source': deck?.current ? `TAPE${deck.current.date ? ` \u00B7 ${deck.current.date}` : ''}` : document.getElementById('source-badge').textContent || 'SPAZ RADIO',
+      '.rc-title': title, '.rc-next': next };
+    for (const [sel, text] of Object.entries(parts)) { const el = card.querySelector(sel); if (el.textContent !== text) el.textContent = text; }
+  };
+  setInterval(updateCard, 1000);
+  viewerState.updateCard = updateCard; // for the headless check
   window.addEventListener('lsd-lite', (e) => {
-    liteButtons(); menu.refresh();
+    lockControls(); showVideo(); menu.refresh(); updateCard();
     if (!powerState.on) return;
     if (e.detail.on) {
       showLook();
-      message(e.detail.reason === 'slow' ? 'TOO SLOW HERE FOR THE VISUALS \u00B7 COLLAGE INSTEAD' : 'VISUALS: LITE', e.detail.reason === 'slow' ? 5000 : 2000);
+      if (e.detail.reason === 'slow' && e.detail.video === 'collage') message('TOO SLOW HERE FOR THE VISUALS \u00B7 COLLAGE INSTEAD', 5000);
+      else message(`VIDEO: ${VIDEO_LABELS[e.detail.video]}`, 2000);
     } else {
-      message('VISUALS: FULL', 2000);
+      message('VIDEO: FULL', 2000);
       if (nowShowing().tuning) showTuning(); else showLook();
     }
   });
   window.addEventListener('lsd-broadcast-status', (e) => {
     tvBody.classList.toggle('live', e.detail.live);
     updateBadge();
-    for (const id of ['chUp', 'chDown', 'holdBtn']) document.getElementById(id).setAttribute('aria-disabled', String(e.detail.live));
+    lockControls();
     if (e.detail.live) {
       setHold(false);
       holdBtn.setAttribute('aria-pressed', 'false');

@@ -11,7 +11,7 @@ import { heardBeats, DelayLine } from './sync.js';
 import { DropEnvelope } from './energy.js';
 import { installEmbedApi } from './embed.js';
 import { embed } from './embedmode.js';
-import { startLite, visualsChoice, rememberSlow, initLite, liteState } from './lite.js';
+import { startLite, visualsChoice, rememberSlow, initLite, liteState, forcedFull as addressSaysFull } from './lite.js';
 import { createFrameLoop } from './frameloop.js';
 
 async function loadText(url) {
@@ -57,10 +57,10 @@ function getUniformLocations(gl, program, names) {
   return locs;
 }
 
-/** The photo slideshow instead of the visuals (lite.js). Embedded, the host app shows its own visuals instead. */
-function goLite(reason) {
+/** The photo collage (or AUDIO ONLY) instead of the visuals (lite.js). Embedded, the host app shows its own visuals instead. */
+function goLite(reason, video = 'collage') {
   if (embed) return false;
-  startLite(reason);
+  startLite(reason, video);
   return true;
 }
 
@@ -74,10 +74,10 @@ initLite({
 });
 
 async function init() {
-  // Lite picked (MENU › TV › VISUALS or ?lite=1), or this device was too slow on an earlier visit: no WebGL
-  // context, and none of the shaders or scenes are fetched.
+  // COLLAGE or AUDIO ONLY picked (the VIDEO switch, ?video=, ?lite=1), or this device was too slow on an earlier
+  // visit: no WebGL context, and none of the shaders or scenes are fetched.
   const choice = embed ? 'full' : visualsChoice();
-  if (choice !== 'full') { goLite(choice === 'lite-auto' ? 'slow' : 'chosen'); return; }
+  if (choice !== 'full') { goLite(choice === 'lite-auto' ? 'slow' : 'chosen', choice === 'off' ? 'off' : 'collage'); return; }
   starting = true;
   const canvas = document.getElementById('glCanvas');
   const gl = canvas.getContext('webgl2', {
@@ -470,7 +470,7 @@ async function init() {
       loop.start();
     },
   };
-  const forcedFull = new URLSearchParams(location.search).get('lite') === '0';   // ?lite=0: full, however slow
+  const forcedFull = addressSaysFull();   // ?video=full or ?lite=0: full, however slow
   function tooSlow(now) {
     if (forcedFull) return false;
     if (!powerState.on || document.hidden) { speed.since = 0; speed.onAt = 0; speed.slowWindows = 0; return false; }

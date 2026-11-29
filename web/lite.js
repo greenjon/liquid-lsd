@@ -1,7 +1,9 @@
-// lite.js — the TV's lite picture: a Spaz Radio collage without WebGL, for devices that cannot run
-// the visuals (no WebGL 2, or the renderer failed to start) and for viewers who pick it (MENU › TV › VISUALS,
-// or ?lite=1 / ?lite=0 in the address, which wins over the saved choice; ?lite=0 also keeps the visuals on a
-// device renderer.js finds too slow, which otherwise switches to lite by itself and remembers it).
+// lite.js — the TV's pictures without WebGL: the VIDEO switch's COLLAGE (a Spaz Radio collage) and AUDIO ONLY
+// (no picture: ui.js's radio card over a black screen). COLLAGE is also the picture for devices that cannot run
+// the visuals (no WebGL 2, or the renderer failed to start). Viewers pick with the VIDEO switch (or V, or
+// MENU › TV › VIDEO), or in the address: ?video=off|collage|full, or the older ?lite=1 / ?lite=0, which win over
+// the saved choice; ?lite=0 and ?video=full also keep the visuals on a device renderer.js finds too slow, which
+// otherwise switches to the collage by itself and remembers it.
 //
 // The look is the old spaz.org/radio page's three layers, smoothed: skies at the back (slow, screen-filling,
 // long crossfades), listener photos over them (smaller than the screen, so the sky shows around them; each
@@ -32,7 +34,7 @@ import { tick, cvState } from './dsp.js';
 import { heardBeats } from './sync.js';
 import { autopilotState } from './autopilot.js';
 
-const KEY = 'lsd.visuals';     // 'full' | 'lite' (picked) | 'lite-auto' (too slow on an earlier visit); JSON
+const KEY = 'lsd.visuals';     // 'full' | 'lite' (COLLAGE, picked) | 'lite-auto' (too slow on an earlier visit) | 'off' (AUDIO ONLY); JSON
 const TICK_MS = 50;            // audio analysis rate without a render loop
 const FAIL_WAIT_MS = 20000;    // after a run of failed photos (offline), wait this long
 const BAR = 4;                 // beats to a bar (counted from the beat clock: the web TV finds no downbeat)
@@ -42,79 +44,100 @@ const PULSE = { sky: 0.006, photo: 0.025, logo: 0.04 };
 
 const rand = (a, b) => a + Math.random() * (b - a);
 
-/** Lite mode: `on` while the slideshow is the picture; `reason` 'chosen' (the viewer's pick), 'slow' (renderer.js
- *  measured it, now or on an earlier visit), 'no-webgl' or 'error'. */
-export const liteState = { on: false, reason: null };
+/** Lite mode: `on` while the visuals rest and this module has the screen; `video` says what it shows: 'collage'
+ *  or 'off' (AUDIO ONLY), and 'full' while the visuals run. `reason` (while on): 'chosen' (the viewer's pick),
+ *  'slow' (renderer.js measured it, now or on an earlier visit), 'no-webgl' or 'error'. */
+export const liteState = { on: false, reason: null, video: 'full' };
+/** The VIDEO switch's three positions, in order. */
+export const VIDEO_MODES = ['off', 'collage', 'full'];
 
 // Set by renderer.js (initLite): ui.js's power and viewer state (ui.js imports this module, so they are passed
 // in), and the visuals' pause() / run() (run starts them the first time, resumes them after).
 let deps = null;
 export function initLite(d) { deps = d; }
 
-/** Switching is possible here: the visuals can run (only the browser's own fallbacks cannot go back). */
+/** The full visuals can run here (only the browser's own fallbacks, no WebGL 2 or a failed start, cannot). */
 export const canSwitch = () => !liteState.on || liteState.reason === 'chosen' || liteState.reason === 'slow';
 
-/** 'full', 'lite' or 'lite-auto': the address (?lite=1 / ?lite=0) first, then the saved choice; 'full' by default.
- *  index.html's startup preloads read the same (inline, before the modules). */
+/** 'full', 'lite', 'lite-auto' or 'off': the address (?video=…, ?lite=1 / ?lite=0) first, then the saved choice;
+ *  'full' by default. index.html's startup preloads read the same (inline, before the modules). */
 export function visualsChoice() {
-  const q = new URLSearchParams(globalThis.location?.search ?? '').get('lite');
-  if (q === '1') return 'lite';
-  if (q === '0') return 'full';
+  const q = new URLSearchParams(globalThis.location?.search ?? '');
+  const video = q.get('video');
+  if (video === 'off') return 'off';
+  if (video === 'collage') return 'lite';
+  if (video === 'full') return 'full';
+  if (q.get('lite') === '1') return 'lite';
+  if (q.get('lite') === '0') return 'full';
   try {
     const v = JSON.parse(localStorage.getItem(KEY));
-    return v === 'lite' || v === 'lite-auto' ? v : 'full';
+    return v === 'lite' || v === 'lite-auto' || v === 'off' ? v : 'full';
   } catch { return 'full'; }
 }
+/** The address says FULL (?video=full or ?lite=0): the visuals stay, however slow. */
+export const forcedFull = () => {
+  const q = new URLSearchParams(globalThis.location?.search ?? '');
+  return q.get('video') === 'full' || q.get('lite') === '0';
+};
 
 /** This device was too slow for the visuals: start the next visit in lite mode (until VISUALS › FULL). */
 export function rememberSlow() {
   try { localStorage.setItem(KEY, JSON.stringify('lite-auto')); } catch { /* not remembered */ }
 }
 
-/** The viewer's pick (MENU › TV › VISUALS), saved and switched to at once: the sound plays on, the TV stays on. */
+/** The viewer's pick (the VIDEO switch, V, MENU › TV › VIDEO): 'full', 'lite' (COLLAGE) or 'off' (AUDIO ONLY),
+ *  saved and switched to at once: the sound plays on, the TV stays on. */
 export function setVisuals(choice) {
   try { localStorage.setItem(KEY, JSON.stringify(choice)); } catch { /* private window: this visit only */ }
   const parts = location.search.slice(1).split('&').filter(Boolean);
-  const kept = parts.filter((p) => !/^lite(=|$)/.test(p));
+  const kept = parts.filter((p) => !/^(lite|video)(=|$)/.test(p));
   if (kept.length !== parts.length) {     // the address would override the pick on a reload
     history.replaceState(history.state, '', `${location.pathname}${kept.length ? `?${kept.join('&')}` : ''}${location.hash}`);
   }
-  if (choice === 'lite') startLite('chosen');
+  if (choice === 'lite') startLite('chosen', 'collage');
+  else if (choice === 'off') startLite('chosen', 'off');
   else stopLite();
 }
 
 let show = null;
 
-/** Starts the slideshow and pauses the visuals (if they ever ran). */
-export function startLite(reason) {
-  if (liteState.on) return;
+/** Takes the screen from the visuals (pausing them, if they ever ran) for the collage or AUDIO ONLY; from one of
+ *  those, switches to the other (keeping the reason: a device too slow for the visuals stays so). */
+export function startLite(reason, video = 'collage') {
+  if (liteState.on && liteState.video === video) return;
+  if (liteState.on) {
+    show.stop();
+    if (liteState.reason !== 'chosen' && !canSwitch()) reason = liteState.reason;   // still no full visuals here
+  } else deps.pause?.();
   liteState.on = true;
   liteState.reason = reason;
-  deps.pause?.();
+  liteState.video = video;
   document.body.classList.add('lite');
+  document.body.classList.toggle('video-off', video === 'off');
   const screen = document.getElementById('tv-screen-area');
   const layer = document.createElement('div');
   layer.id = 'lite-layer';
   layer.setAttribute('aria-hidden', 'true');
   screen.querySelector('#glCanvas').after(layer);
-  show = new Slideshow(layer, deps.powerState, deps.viewerState);
+  show = video === 'off' ? new Ticker(layer, deps.powerState) : new Slideshow(layer, deps.powerState, deps.viewerState);
   show.start();
-  window.dispatchEvent(new CustomEvent('lsd-lite', { detail: { on: true, reason } }));
+  window.dispatchEvent(new CustomEvent('lsd-lite', { detail: { on: true, reason, video } }));
 }
 
-/** Back to the visuals: the slideshow goes, and the visuals start (the first time) or carry on. */
+/** Back to the visuals: the collage or AUDIO ONLY goes, and the visuals start (the first time) or carry on. */
 export function stopLite() {
   if (!liteState.on || !canSwitch()) return;
   liteState.on = false;
   liteState.reason = null;
+  liteState.video = 'full';
   show.stop();
   show = null;
-  document.body.classList.remove('lite');
-  window.dispatchEvent(new CustomEvent('lsd-lite', { detail: { on: false } }));
+  document.body.classList.remove('lite', 'video-off');
+  window.dispatchEvent(new CustomEvent('lsd-lite', { detail: { on: false, video: 'full' } }));
   deps.run();
 }
 
-/** CH ▲▼ in lite mode: the next photo now. */
+/** CH ▲▼ in the collage: the next photo now. */
 export function liteNext() { show?.spawnNow(); }
 
 /**
@@ -166,10 +189,53 @@ const LANES = {
   },
 };
 
-class Slideshow {
-  constructor(layer, powerState, viewerState) {
+/**
+ * With the visuals resting: ticks the audio analysis and does the renderer's power bookkeeping, and draws nothing
+ * (AUDIO ONLY; the radio card is ui.js's). The collage (Slideshow) builds on it.
+ */
+class Ticker {
+  constructor(layer, powerState) {
     this.layer = layer;
     this.power = powerState;
+    this.wasOn = false;
+    this.offAt = 0;
+  }
+
+  stop() {
+    clearInterval(this.timer);
+    this.layer.remove();   // its pictures and their animations go with it
+  }
+
+  start() {
+    let last = performance.now();
+    this.timer = setInterval(() => {
+      const now = performance.now();
+      tick(Math.min((now - last) / 1000, 0.25), false);
+      last = now;
+      this.update(now);
+    }, TICK_MS);
+  }
+
+  /** Power bookkeeping; true while the picture shows (the TV on, the page visible). */
+  update(now) {
+    const on = this.power.on;
+    // The renderer's power bookkeeping: warmed up at once; the cabinet's shutting-down look ends after 0.85 s.
+    if (on) this.power.warmupProgress = 1;
+    if (on !== this.wasOn) { this.wasOn = on; if (!on) this.offAt = now; }
+    if (!on && this.offAt && now - this.offAt > 850) {
+      this.offAt = 0;
+      this.power.shutdownProgress = 1;
+      document.getElementById('tv-body')?.classList.remove('shutting-down');
+    }
+    return on && !document.hidden;
+  }
+
+  spawnNow() {}
+}
+
+class Slideshow extends Ticker {
+  constructor(layer, powerState, viewerState) {
+    super(layer, powerState);
     this.viewer = viewerState;
     this.lanes = ['sky', 'photo', 'logo'].map((name) => {   // back to front
       const el = document.createElement('div');
@@ -180,8 +246,6 @@ class Slideshow {
     this.photos = this.lanes[1];
     this.listed = false;
     this.retryAt = 0;
-    this.wasOn = false;
-    this.offAt = 0;
     this.lastBeat = null;   // the heard beat (whole beats) at the last tick
     this.booked = -1;       // the latest beat a pulse is scheduled for
     this.drops = cvState.drops;
@@ -189,19 +253,8 @@ class Slideshow {
     this.glow = 1;          // the skies' brightness, eased towards the music's energy
   }
 
-  stop() {
-    clearInterval(this.timer);
-    this.layer.remove();   // its pictures and their animations go with it
-  }
-
   async start() {
-    let last = performance.now();
-    this.timer = setInterval(() => {
-      const now = performance.now();
-      tick(Math.min((now - last) / 1000, 0.25), false);
-      last = now;
-      this.update(now);
-    }, TICK_MS);
+    super.start();
     await this.loadManifest();
   }
 
@@ -221,16 +274,7 @@ class Slideshow {
   }
 
   update(now) {
-    const on = this.power.on;
-    // The renderer's power bookkeeping: warmed up at once; the cabinet's shutting-down look ends after 0.85 s.
-    if (on) this.power.warmupProgress = 1;
-    if (on !== this.wasOn) { this.wasOn = on; if (!on) this.offAt = now; }
-    if (!on && this.offAt && now - this.offAt > 850) {
-      this.offAt = 0;
-      this.power.shutdownProgress = 1;
-      document.getElementById('tv-body')?.classList.remove('shutting-down');
-    }
-    if (!on || document.hidden) return;
+    if (!super.update(now)) return;
     if (!this.listed) {
       if (now >= this.retryAt && this.retryAt) { this.retryAt = 0; this.loadManifest(); }
       return;

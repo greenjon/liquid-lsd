@@ -215,6 +215,37 @@ body {
     repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px);
 }
 #tv-body:not(.powered-on) #lite-layer { opacity: 0; }
+/* AUDIO ONLY (VIDEO switch): a black screen with what is on the radio in the middle (ui.js updateCard) */
+#radio-card {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding: 8%;
+  box-sizing: border-box;
+  pointer-events: none;
+  text-align: center;
+  color: #8cff8c;
+  font-family: "VT323", "Courier New", monospace;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow: 0 0 6px rgba(80,255,80,0.6), 1px 1px 0 rgba(0,0,0,0.8);
+  font-size: clamp(11px, 1.9vw, 26px);
+}
+body.video-off #tv-body.powered-on #radio-card { display: flex; }
+#radio-card .rc-source { font-size: 0.8em; opacity: 0.75; letter-spacing: 0.2em; }
+#radio-card .rc-title { font-size: 1.6em; line-height: 1.1; max-width: 100%; overflow-wrap: anywhere; }
+#radio-card .rc-next { font-size: 0.9em; opacity: 0.85; }
+#radio-card .rc-hint { margin-top: 1.2em; font-size: 0.7em; opacity: 0.5; }
+.menu-open #radio-card, .card-up #radio-card { visibility: hidden; }
+body.video-off #osd-msg { top: auto; bottom: 6%; transform: none; }   /* a control message goes under the card, not over it */
+#tv-screen-area:has(#schedule:not([hidden])) #radio-card, #tv-screen-area:has(#keys:not([hidden])) #radio-card,
+#tv-screen-area:has(#tapes:not([hidden])) #radio-card { visibility: hidden; }
 
 /* Screen-off overlay — solid black shown when TV is off */
 #screen-off-overlay {
@@ -292,6 +323,54 @@ body {
   transform: translateY(6px);
   box-shadow: 0 0 8px rgba(200,0,0,0.5);
 }
+
+/* --- Slide switches (VIDEO, MOTION): a knob in a slot with a tick per position; ui.js makeSlide --- */
+.slide-switch {
+  --stops: 3;
+  position: relative;
+  width: calc(var(--stops) * 17px);
+  height: 16px;
+  margin-block: 9px;           /* as tall as a scene-panel knob, so the labels line up */
+  box-sizing: border-box;
+  background: var(--well);
+  border: 2px solid var(--well-edge);
+  border-radius: 4px;
+  cursor: pointer;
+  user-select: none;
+  touch-action: none;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.6), 0 1px 0 var(--tv-highlight);
+}
+.slide-switch[data-stops="2"] { --stops: 2; }
+/* The ticks above the slot, one per position */
+.slide-switch::before {
+  content: "";
+  position: absolute;
+  left: calc(50% / var(--stops) - 1px);
+  right: calc(50% / var(--stops) - 1px);
+  top: -6px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--ink) 0 2px, transparent 2px) 0 0 / calc((100% - 2px) / (var(--stops) - 1)) 100% repeat-x;
+  opacity: 0.55;
+}
+.slide-knob {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  left: 1px;
+  width: calc((100% - 2px) / var(--stops));
+  box-sizing: border-box;
+  border-radius: 2px;
+  background: var(--switch-off);
+  border: 1px solid var(--switch-edge);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.5);
+  transform: translateX(calc(var(--pos, 0) * 100%));
+  transition: transform 0.12s ease-out;
+}
+.slide-switch:focus-visible { outline: 1px solid var(--focus); outline-offset: 2px; }
+.slide-label { width: 7.4em; text-align: center; white-space: nowrap; }   /* fits every position's name: the cabinet keeps its size */
+:root[data-theme="light"] .slide-label { width: 8.2em; }
+/* A control that does nothing right now (live broadcast, AUDIO ONLY, the collage): dimmed */
+#tv-controls [aria-disabled="true"] { opacity: 0.35; cursor: not-allowed; }
 
 /* --- Rotary Dial --- */
 .rotary-dial {

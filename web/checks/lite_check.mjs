@@ -2,7 +2,8 @@
 // Serves web/ and drives the real page with Playwright (repo node_modules): ?lite=1 in Chromium and Firefox, a
 // browser without WebGL 2 (getContext('webgl2') -> null), the full picture (which must not go lite), and a
 // device too slow for it (requestAnimationFrame slowed to ~3 fps: lite takes over and the next visit starts
-// lite; embedded, the host hears `failed`), and switching in place both ways (MENU › TV › VISUALS).
+// lite; embedded, the host hears `failed`), switching in place both ways (the VIDEO switch, MENU › TV › VIDEO),
+// and AUDIO ONLY (?video=off: no picture, the radio card, the analysis still running).
 // Lite must start the collage (sky, photos, logos), fetch no shaders or scenes, show LITE on the OSD, and step photos on CH.
 // Needs the local gallery build (web/gallery/lite/, sky/, logo/: scripts/gallery_curate.py lite, --set sky|logo build).
 import http from 'node:http';
@@ -74,7 +75,7 @@ for (const [engine, name] of [[chromium, 'chromium'], [firefox, 'firefox']]) {
   const r = await run(engine, name, '?lite=1&nolive');
   ok(r.state.layer && r.state.lite, `${name} ?lite=1: lite layer`);
   ok(r.state.imgs >= 1, `${name} ?lite=1: a photo on screen`, `${r.state.imgs}`);
-  ok(r.state.ch === 'LITE', `${name} ?lite=1: OSD says LITE`, r.state.ch);
+  ok(r.state.ch === 'COLLAGE', `${name} ?lite=1: OSD says COLLAGE`, r.state.ch);
   ok(r.heavy.length === 0, `${name} ?lite=1: no shaders or scenes fetched`, r.heavy.slice(0, 3).join(' '));
   ok(r.errors.length === 0, `${name} ?lite=1: no page errors`, r.errors.join(' | '));
   const srcs = await r.page.evaluate(() => [...document.querySelectorAll('#lite-layer .lite-photo img')].map((i) => i.src));
@@ -145,7 +146,7 @@ for (const [engine, name] of [[chromium, 'chromium'], [firefox, 'firefox']]) {
   await r.browser.close();
 }
 
-// 6. Switching in place (MENU › TV › VISUALS): no reload, the TV stays on, the visuals pause and carry on.
+// 6. Switching in place (the VIDEO switch, MENU › TV › VIDEO): no reload, the TV stays on, the visuals pause and carry on.
 {
   const r = await run(chromium, 'chromium', '?nolive&lite=0');
   const p = r.page;
@@ -185,6 +186,38 @@ for (const [engine, name] of [[chromium, 'chromium'], [firefox, 'firefox']]) {
   ok(s.same && s.on && later > s.frames && !s.layer, 'lite -> full: the visuals start in place', JSON.stringify({ ...s, later }));
   ok(!s.url.includes('lite='), 'lite -> full: ?lite=1 leaves the address', s.url);
   ok(r.errors.length === 0, 'lite -> full: no page errors', r.errors.join(' | '));
+  await r.browser.close();
+}
+
+// 7b. AUDIO ONLY: no picture and none of the visuals' files; the radio card; the beat analysis still runs; to COLLAGE
+// and FULL in place with the VIDEO switch's key.
+{
+  const r = await run(chromium, 'chromium', '?video=off&nolive');
+  const p = r.page;
+  const s = await p.evaluate(async () => {
+    const { liteState } = await import('./lite.js');
+    const card = document.getElementById('radio-card');
+    return { video: liteState.video, imgs: document.querySelectorAll('#lite-layer img').length, card: getComputedStyle(card).display,
+      title: card.querySelector('.rc-title').textContent, label: document.getElementById('videoLabel').textContent, ch: document.getElementById('chUp').getAttribute('aria-disabled') };
+  });
+  ok(s.video === 'off' && s.imgs === 0 && r.state.layer, 'AUDIO ONLY: a black screen, no pictures', JSON.stringify(s));
+  ok(s.card === 'flex' && s.title.length > 0 && s.label === 'AUDIO ONLY', 'AUDIO ONLY: the radio card names what is on', JSON.stringify(s));
+  ok(s.ch === 'true', 'AUDIO ONLY: CH is dimmed', s.ch);
+  ok(r.heavy.length === 0, 'AUDIO ONLY: no shaders or scenes fetched', r.heavy.slice(0, 3).join(' '));
+  const warm = await p.evaluate(async () => (await import('./ui.js')).powerState.warmupProgress);
+  ok(warm === 1, 'AUDIO ONLY: the power bookkeeping runs without the renderer', warm);
+  await p.keyboard.press('v');
+  await p.waitForTimeout(3000);
+  const c = await p.evaluate(() => ({ imgs: document.querySelectorAll('#lite-layer img').length, card: getComputedStyle(document.getElementById('radio-card')).display,
+    saved: localStorage.getItem('lsd.visuals'), label: document.getElementById('videoLabel').textContent }));
+  ok(c.imgs >= 1 && c.card === 'none' && c.saved === '"lite"' && c.label === 'COLLAGE', 'AUDIO ONLY -> V -> COLLAGE in place', JSON.stringify(c));
+  await p.keyboard.press('v');
+  await p.waitForTimeout(8000);
+  const f1 = await p.evaluate(() => window.LSD?.frames());
+  await p.waitForTimeout(1000);
+  const f = await p.evaluate(() => ({ frames: window.LSD?.frames(), layer: !!document.getElementById('lite-layer'), label: document.getElementById('videoLabel').textContent }));
+  ok(!f.layer && f.frames > f1 && f.label === 'FULL VIDEO', 'COLLAGE -> V -> FULL VIDEO: the visuals start in place', JSON.stringify({ ...f, f1 }));
+  ok(r.errors.length === 0, 'AUDIO ONLY: no page errors', r.errors.join(' | '));
   await r.browser.close();
 }
 

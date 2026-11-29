@@ -169,6 +169,28 @@ try {
     && w.localStorage.getItem('lsd.logos') === 'false', `${logosPage} ${logosRow}`);
   key('m'); downTo('SPAZ LOGOS'); key('ArrowRight'); key('Escape');
   check('SPAZ LOGOS back on', w.LSD.viewerState.logos === true);
+  // VIDEO: AUDIO ONLY · COLLAGE · FULL VIDEO (V, the slide switch, MENU › TV › VIDEO).
+  const vLabel = () => d.getElementById('videoLabel').textContent, vSwitch = d.getElementById('videoSwitch');
+  const cardEl = d.getElementById('radio-card');
+  check('VIDEO starts on FULL VIDEO', vLabel() === 'FULL VIDEO' && vSwitch.getAttribute('aria-valuenow') === '2', vLabel());
+  key('v'); await sleep(1200);
+  w.LSD.viewerState.updateCard();
+  check('V goes round to AUDIO ONLY: the radio card shows what is playing', vLabel() === 'AUDIO ONLY' && d.body.classList.contains('video-off')
+    && getComputedStyle(cardEl).display === 'flex' && cardEl.querySelector('.rc-title').textContent.length > 0, `${vLabel()} / ${cardEl.textContent}`);
+  check('AUDIO ONLY is remembered', w.localStorage.getItem('lsd.visuals') === '"off"', w.localStorage.getItem('lsd.visuals'));
+  check('AUDIO ONLY dims CH, HOLD, TIME and REACT', ['chUp', 'chDown', 'holdBtn', 'timeDial', 'reactDial'].every((id) => d.getElementById(id).getAttribute('aria-disabled') === 'true'));
+  const sceneInOff = onAir();
+  d.getElementById('chUp').click(); await sleep(100);
+  check('AUDIO ONLY: CH says why nothing happens', /AUDIO ONLY/.test(osd('osd-msg').text) && onAir() === sceneInOff, osd('osd-msg').text);
+  key('v'); await sleep(1200);
+  check('V again: COLLAGE', vLabel() === 'COLLAGE' && !d.body.classList.contains('video-off') && !!d.getElementById('lite-layer') && getComputedStyle(cardEl).display === 'none', vLabel());
+  check('COLLAGE: CH works (the next photo), HOLD is dimmed', d.getElementById('chUp').getAttribute('aria-disabled') === 'false' && d.getElementById('holdBtn').getAttribute('aria-disabled') === 'true');
+  const vr = vSwitch.getBoundingClientRect();
+  vSwitch.dispatchEvent(new w.PointerEvent('pointerdown', { bubbles: true, clientX: vr.right - 3, clientY: vr.top + vr.height / 2, pointerId: 1 }));
+  vSwitch.dispatchEvent(new w.PointerEvent('pointerup', { bubbles: true, pointerId: 1 }));
+  await sleep(1500);
+  check('A press on the switch\u2019s right end: FULL VIDEO again, the visuals back', vLabel() === 'FULL VIDEO' && !d.getElementById('lite-layer') && !d.body.classList.contains('lite')
+    && d.getElementById('holdBtn').getAttribute('aria-disabled') === 'false' && w.LSD.powerState.on, vLabel());
   // Channel numbers are hidden (SHOW_CHANNELS) and channel skip is gone: no digits, no X, no SKIPPED page.
   check('A stored channel skip is forgotten', w.localStorage.getItem('lsd.skipped') === null, w.localStorage.getItem('lsd.skipped'));
   const sceneBeforeDigits = onAir();
@@ -228,7 +250,7 @@ try {
     allLabels.push(...[...menuEl.querySelectorAll('.menu-label')].map((e) => e.textContent));
   }
   check('Menu: CHAT, TAPES, SCHEDULE and EXIT are gone (they have their own buttons)', !['CHAT', 'TAPES', 'SCHEDULE', 'EXIT'].some((l) => allLabels.includes(l)), allLabels.join());
-  check('Menu: has AUDIO INPUT and FULLSCREEN rows', allLabels.includes('AUDIO INPUT') && allLabels.includes('FULLSCREEN'), allLabels.join());
+  check('Menu: has AUDIO INPUT, FULLSCREEN and VIDEO rows', ['AUDIO INPUT', 'FULLSCREEN', 'VIDEO'].every((l) => allLabels.includes(l)) && !allLabels.includes('VISUALS'), allLabels.join());
   check('Menu: TIME, REACT, AUTO ROLL, FOLLOW MUSIC, EFFECTS, BACKGROUND and BG CHANGES are gone',
     !['TIME', 'REACT', 'AUTO ROLL', 'FOLLOW MUSIC', 'EFFECTS', 'BACKGROUND', 'BG CHANGES'].some((l) => allLabels.includes(l)), allLabels.join());
   downTo('TAP SYNC');

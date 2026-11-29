@@ -60,14 +60,15 @@
   <link rel="modulepreload" href="preset.js">
   <link rel="modulepreload" href="tapes.js">
   <!-- The startup files (settings, catalog, Mandala table, the foreground playlist, the renderer's core shaders),
-       asked for at once; not in lite mode, which uses none of them (lite.js visualsChoice: ?lite=1, or
-       lsd.visuals saved as lite / lite-auto). tools/preload.test.mjs checks the list. -->
+       asked for at once; not for COLLAGE or AUDIO ONLY, which use none of them (lite.js visualsChoice: ?video=off|collage,
+       ?lite=1, or lsd.visuals saved as lite / lite-auto / off). tools/preload.test.mjs checks the list. -->
   <script>
     (function () {
       var STARTUP_FILES = ['settings.json', 'catalog.json', 'mandala_recipes.json', 'playlists/default.lsdplay', 'shaders/blit.vert', 'shaders/blit.frag', 'shaders/mandala.vert', 'shaders/mandala.frag', 'shaders/mixer.frag', 'shaders/crt_post.frag'];
       var q = new URLSearchParams(location.search), v = null;
       try { v = JSON.parse(localStorage.getItem('lsd.visuals')); } catch (e) { /* no storage */ }
-      var lite = !q.has('embed') && (q.get('lite') === '1' || (q.get('lite') !== '0' && (v === 'lite' || v === 'lite-auto')));
+      var video = q.get('video'), saved = v === 'lite' || v === 'lite-auto' || v === 'off';
+      var lite = !q.has('embed') && (video ? video !== 'full' : q.get('lite') === '1' || (q.get('lite') !== '0' && saved));
       if (lite) return;
       STARTUP_FILES.forEach(function (f) {
         var l = document.createElement('link');
@@ -110,6 +111,8 @@
         <div id="tv-screen-area">
           <canvas id="glCanvas"></canvas>
           <!-- On-screen display: what's playing on the radio, control feedback -->
+          <!-- AUDIO ONLY (VIDEO switch): no picture, just what is on the radio (ui.js fills it) -->
+          <div id="radio-card" aria-live="polite"><div class="rc-source"></div><div class="rc-title"></div><div class="rc-next"></div><div class="rc-hint">AUDIO ONLY &middot; V FOR VIDEO</div></div>
           <div id="osd" aria-live="polite">
             <div id="osd-ch"></div>
             <!-- Top left: what Spaz Radio is playing, and the next show -->
@@ -184,6 +187,7 @@
                 <div class="ky-group">
                   <div class="ky-head">SCREEN</div>
                   <dl class="ky-list">
+                    <dt>V</dt><dd><b>V</b>IDEO: OFF / COLLAGE / FULL</dd>
                     <dt>F</dt><dd><b>F</b>ULLSCREEN</dd>
                     <dt>I</dt><dd><b>I</b>NFO</dd>
                     <dt>M</dt><dd><b>M</b>ENU</dd>
@@ -245,6 +249,15 @@
 
         <!-- The scene panel, recessed: what plays and how it moves -->
         <div class="control-cluster scene-panel">
+          <!-- VIDEO: AUDIO ONLY · COLLAGE · FULL VIDEO, a three-way slide switch (ui.js makeSlide; the label names the position) -->
+          <div class="control-group">
+            <div id="videoSwitch" class="slide-switch" data-stops="3" role="slider" aria-label="Video" aria-valuemin="0" aria-valuemax="2" tabindex="0"
+              title="Video: audio only (no picture), the Spaz Radio collage, or the full visuals. Click a position or slide it (V)">
+              <div class="slide-knob"></div>
+            </div>
+            <span class="control-label slide-label" id="videoLabel">FULL VIDEO</span>
+          </div>
+
           <!-- Hold the current scene -->
           <div class="control-group">
             <button id="holdBtn" class="push-btn latch" title="Hold this scene (H, or Space with no tape in)" aria-label="Hold this scene" aria-pressed="false"><span class="btn-led"></span></button>
