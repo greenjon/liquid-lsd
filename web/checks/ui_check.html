@@ -223,6 +223,7 @@ try {
   const rest1 = sl();
   check('FULL + SLIDES: a still is up and nothing is drawn at rest', rest0.on && rest0.phase === 'rest' && rest0.cuts >= 1 && rest1.presents === rest0.presents,
     JSON.stringify([rest0, rest1]));
+  check('FULL + SLIDES: the logos move on unseen at rest (the next still finds them elsewhere)', rest1.logoClock > rest0.logoClock + 1, `${rest0.logoClock} -> ${rest1.logoClock}`);
   d.getElementById('chUp').click(); await sleep(7000);
   const rest2 = sl();
   check('FULL + SLIDES: CH brings a new still when the change is over, then rests again', rest2.cuts > rest1.cuts && rest2.phase === 'rest', JSON.stringify(rest2));

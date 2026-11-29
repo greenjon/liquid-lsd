@@ -305,8 +305,8 @@ export class Gallery {
   render(target, { dt, bpm, beats, calm = false, alpha = 1 }) {
     this.start();
     const gl = this.gl;
-    this.clock += dt * Math.min(180, Math.max(60, bpm || 120)) / 60;
     if (this.decoded.length) this.upload();
+    this.advance(target.w / target.h, dt, bpm, beats, calm);
     // Every 20 s, one more photo; after a bad start (no list, or every photo failing: offline), try again.
     if (this.inflight === 0 && performance.now() - this.lastFetch > FETCH_EVERY_S * 1000) {
       if (!this.curate && this.urls.length === 0) { if (!this.noneListed) this.loadManifest(); }
@@ -314,7 +314,21 @@ export class Gallery {
       else { this.failures = 0; this.fill(); }
     }
 
-    const aspect = target.w / target.h;
+    target.bind();
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    if (!this.prog || this.layers.length === 0) return;
+    this.draw(target.w / target.h, alpha);
+  }
+
+  /**
+   * Moves the gallery on by `dt` seconds without drawing: the clock, the fetches, new photos (or logos) coming in
+   * and old ones leaving. `render` runs it every frame; MOTION › SLIDES runs it while a still is up (renderer.js),
+   * so each still catches the photos and logos where they would be by then, not where the last one left them.
+   */
+  advance(aspect, dt, bpm, beats, calm = false) {
+    if (!this.started) return;
+    this.clock += dt * Math.min(180, Math.max(60, bpm || 120)) / 60;
     // A new photo every 2-8 beats, on a beat (or a beat late, when the beat stands still: no audio yet);
     // straight away when nothing is showing.
     const onBeat = this.lastBeats !== null && Math.floor(beats) !== Math.floor(this.lastBeats);
@@ -340,11 +354,11 @@ export class Gallery {
     }
     this.layers.length = kept;
     if (this.curate) this.tickCurate();
+  }
 
-    target.bind();
-    gl.clearColor(0, 0, 0, 0);
-    gl.clear(gl.COLOR_BUFFER_BIT);
-    if (!this.prog || this.layers.length === 0) return;
+  /** Draws the layers on screen into the bound target. */
+  draw(aspect, alpha) {
+    const gl = this.gl;
     gl.useProgram(this.prog);
     gl.bindVertexArray(this.quadVAO);
     gl.enable(gl.BLEND);

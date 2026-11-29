@@ -9,6 +9,7 @@
 - **Removed: REACT from MENU › SOUND** (the REACT knob does it).
 - **Changed: MENU › TV › VISUALS is now MENU › PICTURE › VIDEO,** on a new PICTURE page with **Motion**, **Reduced motion** and **Big GPU scenes**. The lite picture is now called the **Collage**.
 - **Changed: controls that do nothing in the current mode are greyed out** (CH, HOLD, TIME and REACT with *Audio only*; HOLD, TIME and REACT in the animated collage; the scene controls during a live show).
+- **Fixed: with *Full video* and *Slides*, the Spaz logos (and the photo gallery background) hardly changed from one still to the next.** They only moved on while a picture was being drawn. They now keep moving unseen between stills, so each still finds a different logo in a different place (TV v73).
 - Internal: the Android VJ app still drives roll, auto roll, effects, follow music and the background through `window.LSD`, so the engine keeps them. `renderer.js` reports `window.LSD.slides()` for the checks.
 
 ### Web TV: Audit Fixes, Audio (`web/dsp.js`, `web/sidefeed.js`)

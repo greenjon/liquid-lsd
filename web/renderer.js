@@ -517,7 +517,7 @@ async function init() {
   const REST_TICK_MS = 50, FIRST_WARM_MS = 1500, LIVE_WARM_BEATS = 4, BG_WAIT_BEATS = 2;
   const slide = { on: false, phase: 'warm', warmUntil: 0, settledAt: 0, cur: null, prev: null, mix: null, has: false, fadeStart: 0, fadeMs: 0, dueBeat: null, cuts: 0 };
   let presents = 0;   // pictures drawn to the screen (the checks: SLIDES at rest draws none)
-  window.LSD.slides = () => ({ on: slide.on, phase: slide.phase, cuts: slide.cuts, presents, dueBeat: slide.dueBeat });
+  window.LSD.slides = () => ({ on: slide.on, phase: slide.phase, cuts: slide.cuts, presents, dueBeat: slide.dueBeat, logoClock: logos.clock });
   /** The still targets at the render size (made on first use: animated viewers never pay for them). */
   function slideTargets() {
     for (const k of ['cur', 'prev', 'mix']) {
@@ -592,7 +592,14 @@ async function init() {
       // A live show starting (or ending) switches clocks: count TIME again from here.
       if (slide.dueBeat === null || Math.abs(slide.dueBeat - evalCtx.beats) > 2 * 4 * (autopilotSettings.fgHoldBars || 16)) slide.dueBeat = slideDue(evalCtx.beats);
       const wake = resized || (live ? evalCtx.beats >= slide.dueBeat - LIVE_WARM_BEATS : !sceneSettled());
-      if (!wake) { nextFrame(true, REST_TICK_MS); return; }
+      if (!wake) {
+        // The photos and logos move on unseen, so the next still catches them where they would be by then.
+        const aspect = renderW / renderH, calm = viewerState.reducedNow;
+        logos.advance(aspect, frameDt, evalCtx.bpm, evalCtx.beats, calm);
+        gallery.advance(aspect, frameDt, evalCtx.bpm, evalCtx.beats, calm);
+        nextFrame(true, REST_TICK_MS);
+        return;
+      }
       slide.phase = 'warm';
       slide.warmUntil = 0;
       if (resized) { slide.has = false; slide.warmUntil = now + 300; slide.dueBeat = null; }   // the stills go with the old size
