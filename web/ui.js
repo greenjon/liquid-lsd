@@ -1,11 +1,10 @@
 // ui.js
-// The TV's controls: power, volume, the viewer controls (channel rocker, FX, HOLD, TIME, REACT), the
+// The TV's controls: power, volume, the viewer controls (channel rocker, HOLD, TIME, REACT), the
 // on-screen display, keyboard and touch. Viewer controls are locked while the desktop broadcasts live.
 import { startAudio, stopAudio, setVolume, setMic, isMicOn, micAvailable, cvState, tapeStatus, setEq, eqGains, EQ_MIN_DB, EQ_MAX_DB, radioBypassesGraph, elementVolumeFixed } from './dsp.js';
 import { embed } from './embedmode.js';
 import { liteState, liteNext, setVisuals, canSwitch } from './lite.js';
-import { autopilotState, advanceForeground, previousForeground, randomForeground, nextFxChain, setHold, setHoldBars, nowShowing, setHeavyAllowed, setReducedMotion,
-  rollScene, setAutoRollBars, setEffects, setFollowMusic, setBackgroundMode, stepBackground,
+import { autopilotState, advanceForeground, previousForeground, randomForeground, setHold, setHoldBars, nowShowing, setHeavyAllowed, setReducedMotion,
   tuneTo } from './autopilot.js';
 import { createMenu } from './menu.js';
 import { heardBeats, tapOffset } from './sync.js';
@@ -42,11 +41,7 @@ export const viewerState = {
   syncMs: 0,           // SYNC: how late the sound reaches the viewer (speakers, Bluetooth), in ms
   reducedMode: 'auto', // Reduced motion: 'auto' (follows the system setting), 'on', 'off'
   heavyMode: 'auto',   // Heavy scenes: 'auto' (the GPU probe decides), 'on', 'off'
-  autoRoll: 0,         // AUTO ROLL: bars between rolls of the scene on air (0 = off)
-  bgMode: 'scenes',    // BG CHANGES: 'scenes' (the default: every 2x TIME), 'hold' (stays, new FX every 2x TIME), 'off'
   logos: true,         // SPAZ LOGOS: the logos layer between the background and the scene (renderer.js, lite.js)
-  effects: 'random',   // EFFECTS: RANDOM ('random', the default), AUTO (true) or OFF (false)
-  follow: true,        // FOLLOW MUSIC: breakdowns and drops pick the scene
   theme: 'light',      // THEME: the cabinet and the room, 'dark' or 'light' (tv.css)
   reducedNow: false,   // reduced motion in effect (updated by applyReduced; the renderer reads it)
   /** Reduced motion as the setting and the system ask for it now. */
@@ -59,11 +54,6 @@ const SYNC_MIN = -100, SYNC_MAX = 400;
 const MODES = ['auto', 'on', 'off'];
 
 const TIME_STEPS = [8, 16, 32, 64];   // bars per scene on the TIME dial
-const AUTO_ROLL_STEPS = [0, 4, 8, 16]; // AUTO ROLL: bars between rolls (0 = off)
-const BG_MODES = ['scenes', 'hold', 'off'];
-const EFFECTS_MODES = ['random', true, false];   // EFFECTS: RANDOM, AUTO, OFF
-const EFFECTS_LABELS = new Map([[true, 'AUTO'], ['random', 'RANDOM'], [false, 'OFF']]);
-const BG_MODE_LABELS = { scenes: 'WITH SCENES', hold: 'HOLD', off: 'OFF' };
 // 100% = the desktop's Audio Response at 100%. Auto gain levels the stream, so no boost is needed by default.
 const REACT_MIN = 0.25, REACT_MAX = 2.0, REACT_DEFAULT = 1.0;
 // Saved under a new key: values saved before auto gain (200% was the default) would run twice as hot.
@@ -508,16 +498,10 @@ export function initUI() {
     } else volumeDial.set(unmuted);
   };
 
-  // --- Channel rocker, FX, HOLD ---
+  // --- Channel rocker, HOLD ---
   const next = control(() => { lastUserChange = performance.now(); showTuning(); advanceForeground(); }, liteNext);
   const prev = control(() => { lastUserChange = performance.now(); showTuning(); previousForeground(); }, liteNext);
   const random = control(() => { lastUserChange = performance.now(); showTuning(); randomForeground(); }, liteNext);
-  const fx = control(async () => {
-    lastUserChange = performance.now();
-    if (await nextFxChain() === 'off') message('EFFECTS OFF \u00B7 MENU', 2000);
-  });
-  // ROLL: a new variation of the scene on air (autopilot.rollScene glides it in on the next bar).
-  const roll = control(() => message(rollScene() ? 'ROLL' : 'NOTHING TO ROLL HERE'));
   // 0-9 (only with SHOW_CHANNELS): tune by number, like a remote: three digits tune at once, fewer after a pause.
   let digits = '', digitTimer = null;
   const tuneDigits = () => {
@@ -544,8 +528,6 @@ export function initUI() {
   });
   document.getElementById('chUp').addEventListener('click', next);
   document.getElementById('chDown').addEventListener('click', prev);
-  document.getElementById('fxBtn').addEventListener('click', fx);
-  document.getElementById('rollBtn').addEventListener('click', roll);
   holdBtn.addEventListener('click', hold);
 
   // --- TIME: bars per scene ---
@@ -597,15 +579,11 @@ export function initUI() {
   const menuBtn = document.getElementById('menuBtn');
   const scheduleBtn = document.getElementById('scheduleBtn');
 
-  // --- Service MENU (menu.js): four pages, SCENES, SOUND, EQ and TV (no EQ in embed: the host app plays the sound) ---
+  // --- Service MENU (menu.js): three pages, SOUND, EQ and TV (no EQ in embed: the host app plays the sound) ---
   viewerState.syncMs = Math.max(SYNC_MIN, Math.min(SYNC_MAX, Number(load('lsd.sync', 0)) || 0));
   viewerState.reducedMode = MODES.includes(load('lsd.reduced', 'auto')) ? load('lsd.reduced', 'auto') : 'auto';
   viewerState.heavyMode = MODES.includes(load('lsd.heavy', 'auto')) ? load('lsd.heavy', 'auto') : 'auto';
-  viewerState.autoRoll = AUTO_ROLL_STEPS.includes(load('lsd.autoRoll', 0)) ? load('lsd.autoRoll', 0) : 0;
-  viewerState.bgMode = BG_MODES.includes(load('lsd.bgMode', 'scenes')) ? load('lsd.bgMode', 'scenes') : 'scenes';
   viewerState.logos = load('lsd.logos', true) !== false;
-  viewerState.effects = EFFECTS_MODES.includes(load('lsd.effects', 'random')) ? load('lsd.effects', 'random') : 'random';
-  viewerState.follow = load('lsd.follow', true) !== false;
   viewerState.theme = load('lsd.theme', 'light') === 'dark' ? 'dark' : 'light';
   const paintTheme = () => {
     document.documentElement.setAttribute('data-theme', viewerState.theme);
@@ -614,19 +592,15 @@ export function initUI() {
   const applyTheme = (theme) => { viewerState.theme = theme; save('lsd.theme', theme); paintTheme(); };
   if (!kiosk) paintTheme(); // kiosk and embed have no cabinet to paint
   viewerState.showListeners = showListeners; // for the headless check
-  setAutoRollBars(viewerState.autoRoll);
-  setBackgroundMode(viewerState.bgMode);
-  setEffects(viewerState.effects);
-  setFollowMusic(viewerState.follow);
   // Channel skip (X, MENU › SKIPPED) is gone: forget any skips a viewer stored, so every scene comes up again.
-  // ANNOUNCE SCENES went with the scene lines: drop its stored setting too.
-  try { localStorage.removeItem('lsd.skipped'); localStorage.removeItem('lsd.announce'); } catch { /* no storage */ }
-  const stepIn = (list, v, dir) => list[Math.max(0, Math.min(list.length - 1, list.indexOf(v) + dir))];
-  const applyAutoRoll = (bars) => { viewerState.autoRoll = bars; save('lsd.autoRoll', bars); setAutoRollBars(bars); };
-  const applyBgMode = (mode) => { viewerState.bgMode = mode; save('lsd.bgMode', mode); setBackgroundMode(mode); };
+  // ANNOUNCE SCENES went with the scene lines: drop its stored setting too. AUTO ROLL, BG CHANGES, EFFECTS and
+  // FOLLOW MUSIC left the menu too: the TV runs the autopilot's defaults (no auto roll, a new background with
+  // every two scenes, random effects, follow the music), so their stored values go. (The VJ app still sets them
+  // through window.LSD, embed.js.)
+  try {
+    for (const k of ['lsd.skipped', 'lsd.announce', 'lsd.autoRoll', 'lsd.bgMode', 'lsd.effects', 'lsd.follow']) localStorage.removeItem(k);
+  } catch { /* no storage */ }
   const applyLogos = (on) => { viewerState.logos = on; save('lsd.logos', on); };
-  const applyEffects = (on) => { viewerState.effects = on; save('lsd.effects', on); setEffects(on); };
-  const applyFollow = (on) => { viewerState.follow = on; save('lsd.follow', on); setFollowMusic(on); };
   const applyHeavy = () => {
     if (viewerState.heavyMode === 'auto') setHeavyAllowed(!!window.LSD?.gpu?.heavy);
     else setHeavyAllowed(viewerState.heavyMode === 'on');
@@ -661,38 +635,10 @@ export function initUI() {
   const cycle = (mode, dir) => MODES[(MODES.indexOf(mode) + dir + MODES.length) % MODES.length];
   const onOff = (b) => (b ? 'ON' : 'OFF');
   const pages = [
-    { name: 'SCENES', rows: [
-      { label: 'TIME', locked: noScenes, help: 'How long each scene stays before the next one, in bars of the music.', value: () => timeLabel.textContent,
-        step: (dir) => {
-          const i = Math.round(timeDial.get() * (TIME_STEPS.length - 1));
-          timeDial.set(Math.max(0, Math.min(TIME_STEPS.length - 1, i + dir)) / (TIME_STEPS.length - 1));
-        } },
-      { label: 'AUTO ROLL', locked: noScenes, value: () => (viewerState.autoRoll ? `EVERY ${viewerState.autoRoll} BARS` : 'OFF'),
-        step: (dir) => applyAutoRoll(stepIn(AUTO_ROLL_STEPS, viewerState.autoRoll, dir)),
-        help: 'Rolls a new variation of the scene on air every few bars, like pressing ROLL (R). Best with HOLD on: the scene stays and keeps changing.' },
-      { label: 'FOLLOW MUSIC', locked: noScenes, value: () => onOff(viewerState.follow),
-        step: () => applyFollow(!viewerState.follow),
-        help: 'On: a calm scene comes in for a breakdown, a hard one cuts in on the drop, and the tempo leans the picks. Off: the scenes just take turns.' },
-      { label: 'EFFECTS', locked: noScenes, value: () => EFFECTS_LABELS.get(viewerState.effects),
-        step: (dir) => applyEffects(EFFECTS_MODES[(EFFECTS_MODES.indexOf(viewerState.effects) + dir + EFFECTS_MODES.length) % EFFECTS_MODES.length]),
-        help: 'Random (the default): any FX chain on any scene or background, for more variety (FX or E picks another). Auto: only chains that suit the scene. Off: the scenes play clean.' },
-      { label: 'BACKGROUND', needsPower: true, locked: () => noScenes() || viewerState.bgMode === 'off',
-        value: () => (viewerState.bgMode === 'off' ? 'OFF' : prettyName(nowShowing().backgroundPicked ?? '') || '---'),
-        step: (dir) => stepBackground(dir).then(() => menu.refresh()),
-        help: 'The picture behind the scene, which shows through wherever the scene is dark or see-through: the listener photos to start with, then slow ambient scenes. ◀ ▶ pick another one now.' },
-      { label: 'BG CHANGES', locked: noScenes, value: () => BG_MODE_LABELS[viewerState.bgMode],
-        step: (dir) => applyBgMode(BG_MODES[(BG_MODES.indexOf(viewerState.bgMode) + dir + BG_MODES.length) % BG_MODES.length]),
-        help: 'With scenes (the default): a new background every two scenes (TIME). Hold: the background stays until you change it, with new effects every two scenes. Off: no background, just the scene (and the logos).' },
-      { label: 'SPAZ LOGOS', locked: () => live() && !liteState.on, value: () => onOff(viewerState.logos),
-        step: () => applyLogos(!viewerState.logos), run: () => applyLogos(!viewerState.logos),
-        help: 'The Spaz Radio logos, turning slowly between the background and the scene, so they show wherever the scene is dark or see-through. Not over a live show.' },
-    ] },
     { name: 'SOUND', rows: [
       { label: 'AUDIO INPUT', needsPower: true, locked: live, value: () => (isMicOn() ? 'MICROPHONE' : deck?.current ? 'TAPE' : 'RADIO'),
         help: 'What the picture listens to. Radio: the Spaz Radio stream, or the tape if one is in. Microphone: the sound in the room, also offline (the browser asks first; it is analysed only, never played back).',
         step: () => toggleMic() },
-      { label: 'REACT', locked: noScenes, help: 'How strongly the picture moves with the music. Raise it for quiet shows, lower it if it is too busy.', value: () => `${Math.round(viewerState.react * 100)}%`,
-        step: (dir) => reactDial.set(toDial(Math.max(REACT_MIN, Math.min(REACT_MAX, viewerState.react + dir * 0.05)))) },
       { label: 'SYNC', help: 'Delay the picture so its beats line up with what you hear (Bluetooth speakers are often 150-250 ms late).', value: () => `${viewerState.syncMs > 0 ? '+' : ''}${viewerState.syncMs} MS`,
         step: (dir) => {
           viewerState.syncMs = Math.max(SYNC_MIN, Math.min(SYNC_MAX, viewerState.syncMs + dir * 10));
@@ -721,6 +667,9 @@ export function initUI() {
       ...(kiosk ? [] : [{ label: 'AUTOPLAY', value: () => autoplay.toUpperCase(),
         step: (dir) => setAutoplay(AUTOPLAY_MODES[(AUTOPLAY_MODES.indexOf(autoplay) + dir + AUTOPLAY_MODES.length) % AUTOPLAY_MODES.length]),
         help: 'On: the TV turns itself on when you open this page (if the browser won’t start the sound by itself, the screen asks for a click). Off: it waits for your click. Ask: it asks you, a little while after you turn it on. PWR turns it off either way.' }]),
+      { label: 'SPAZ LOGOS', locked: () => live() && !liteState.on, value: () => onOff(viewerState.logos),
+        step: () => applyLogos(!viewerState.logos), run: () => applyLogos(!viewerState.logos),
+        help: 'The Spaz Radio logos, turning slowly between the background and the scene, so they show wherever the scene is dark or see-through. Not over a live show.' },
       { label: 'VISUALS',
         value: () => (!liteState.on ? 'FULL' : { chosen: 'LITE', slow: 'LITE (TOO SLOW HERE)' }[liteState.reason] ?? 'LITE (NO FULL HERE)'),
         step: () => {
@@ -739,7 +688,7 @@ export function initUI() {
           return gpu?.state === 'done' ? `AUTO (${onOff(gpu.heavy)}, ${gpu.ms.toFixed(0)} MS)` : `AUTO (${onOff(gpu?.heavy)})`;
         },
         step: (dir) => { viewerState.heavyMode = cycle(viewerState.heavyMode, dir); save('lsd.heavy', viewerState.heavyMode); applyHeavy(); } },
-      { label: 'RESET', help: 'Puts the menu settings back to their defaults: sync, equalizer, theme, autoplay, SPAZ LOGOS, reduced motion, big GPU scenes and, when the TV picks the scenes, react, time, auto roll, follow music, effects and BG changes. It leaves the VISUALS choice (full or lite), the INFO display, the chat and any tape alone.', run: () => {
+      { label: 'RESET', help: 'Puts the settings back to their defaults: sync, equalizer, theme, autoplay, SPAZ LOGOS, reduced motion, big GPU scenes and, when the TV picks the scenes, the TIME and REACT knobs. It leaves the VISUALS choice (full or lite), the INFO display, the chat and any tape alone.', run: () => {
         viewerState.syncMs = 0; save('lsd.sync', 0);
         viewerState.reducedMode = 'auto'; save('lsd.reduced', 'auto'); applyReduced();
         viewerState.heavyMode = 'auto'; save('lsd.heavy', 'auto'); applyHeavy();
@@ -748,7 +697,6 @@ export function initUI() {
         if (!kiosk) { applyTheme('light'); setAutoplay('ask'); }
         if (!live()) {
           reactDial.set(toDial(REACT_DEFAULT)); timeDial.set(TIME_STEPS.indexOf(16) / (TIME_STEPS.length - 1));
-          applyAutoRoll(0); applyBgMode('scenes'); applyEffects('random'); applyFollow(true);
         }
       } },
       { label: 'ABOUT', help: 'About Liquid LSD, the software that makes these visuals, the Spaz Radio app, and every keyboard shortcut (also ?).', value: () => 'LIQUID LSD', run: () => showKeys() },
@@ -1015,9 +963,8 @@ export function initUI() {
       ArrowLeft: prev, p: prev, P: prev,
       j: random, J: random,
       ArrowUp: () => stepVolume(1), ArrowDown: () => stepVolume(-1), u: toggleMute, U: toggleMute,
-      e: fx, E: fx, h: hold, H: hold,
+      h: hold, H: hold,
       ' ': deck?.current && powerState.on ? deck.togglePause : hold, // a tape in: Space pauses it, as on any player; H still holds
-      r: roll, R: roll,
       ...(SHOW_CHANNELS ? Object.fromEntries([...'0123456789'].map((d) => [d, () => digit(d)])) : {}),
       '[': () => stepTime(-1), ']': () => stepTime(1),
       '-': () => stepReact(-1), '=': () => stepReact(1), '+': () => stepReact(1),
@@ -1237,7 +1184,7 @@ export function initUI() {
   // Lite mode on or off (lite.js), switched in place: in lite the scene buttons do nothing; the OSD says what is on.
   const liteButtons = () => {
     const off = liteState.on || live();
-    for (const id of ['fxBtn', 'rollBtn', 'holdBtn']) document.getElementById(id).setAttribute('aria-disabled', String(off));
+    for (const id of ['holdBtn']) document.getElementById(id).setAttribute('aria-disabled', String(off));
   };
   if (liteState.on) liteButtons();
   window.addEventListener('lsd-lite', (e) => {
@@ -1254,7 +1201,7 @@ export function initUI() {
   window.addEventListener('lsd-broadcast-status', (e) => {
     tvBody.classList.toggle('live', e.detail.live);
     updateBadge();
-    for (const id of ['chUp', 'chDown', 'fxBtn', 'rollBtn', 'holdBtn']) document.getElementById(id).setAttribute('aria-disabled', String(e.detail.live));
+    for (const id of ['chUp', 'chDown', 'holdBtn']) document.getElementById(id).setAttribute('aria-disabled', String(e.detail.live));
     if (e.detail.live) {
       setHold(false);
       holdBtn.setAttribute('aria-pressed', 'false');

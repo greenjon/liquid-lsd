@@ -1,8 +1,8 @@
 <!doctype html>
 <meta charset="utf-8">
 <title>LSD UI check</title>
-<!-- A skip stored by an older TV: the page must forget it (channel skip is gone). Set before the frame loads. -->
-<script>localStorage.setItem('lsd.skipped', '["web-x"]');</script>
+<!-- Settings stored by an older TV (a channel skip, the removed scene settings): the page must forget them. Set before the frame loads. -->
+<script>localStorage.setItem('lsd.skipped', '["web-x"]'); localStorage.setItem('lsd.effects', 'false'); localStorage.setItem('lsd.follow', 'false'); localStorage.setItem('lsd.bgMode', '"off"'); localStorage.setItem('lsd.autoRoll', '8');</script>
 <iframe id="app" src="../index.html?nolive&nostatic&lite=0" width="1100" height="760" style="border:0"></iframe>
 <script type="module">
 import { createFakeBroker, fakeHistory } from '../tools/fakebroker.mjs';
@@ -126,11 +126,7 @@ try {
   const badge = d.querySelector('#station-badge .station-text').textContent;
   check('The badge shows the station, no channel number', badge === 'SPAZ RADIO', badge);
 
-  const before = onAir().chainName;
-  let changed = false;
-  for (let i = 0; i < 4 && !changed; i++) { d.getElementById('fxBtn').click(); await sleep(300); changed = onAir().chainName !== before; }
-  check('FX changes the chain on air', changed, `${before} -> ${onAir().chainName}`);
-
+  check('FX and ROLL are gone from the cabinet', !d.getElementById('fxBtn') && !d.getElementById('rollBtn'));
   d.getElementById('holdBtn').click();
   check('HOLD latches', st.hold && d.getElementById('holdBtn').getAttribute('aria-pressed') === 'true');
   key('h');
@@ -157,46 +153,22 @@ try {
   key('j');
   await sleep(3000);
   check('J tunes a random other channel', onAir() !== beforeRandom);
-  // ROLL, BACKGROUND, EFFECTS.
-  key('r'); await sleep(100);
-  check('R rolls the scene on air', osd('osd-msg').text === 'ROLL', osd('osd-msg').text);
-  d.getElementById('rollBtn').click();
-  check('ROLL rolls the scene on air', osd('osd-msg').text === 'ROLL', osd('osd-msg').text);
-  const bg0 = st.deckBG;
-  key('b'); await sleep(300);
-  check('B no longer changes the background', st.deckBG === bg0);
-  key('m'); downTo('BACKGROUND'); key('ArrowRight'); key('Escape'); await sleep(2500);
-  check('MENU › BACKGROUND ▶ changes the background', st.deckBG && st.deckBG !== bg0);
-  // BACKGROUND ◀ steps back from the one on screen (not from the one the rotation has queued), and its row
-  // names where it is going straight away.
-  key('m'); downTo('BACKGROUND'); key('ArrowLeft');
-  const bgRow = d.querySelector('#tv-menu .menu-row.sel')?.textContent ?? '';
-  await sleep(2500);
-  check('BACKGROUND ◀ goes back to the background ▶ left', st.deckBG?.source === bg0?.source && /spaz gallery/i.test(bgRow), `${st.deckBG?.source} / ${bgRow}`);
-  key('Escape');
-  check('BG CHANGES starts on With scenes, SPAZ LOGOS on', w.LSD.viewerState.bgMode === 'scenes' && w.LSD.viewerState.logos === true,
-    `${w.LSD.viewerState.bgMode} / ${w.LSD.viewerState.logos}`);
+  // ROLL, EFFECTS, BACKGROUND, BG CHANGES, FOLLOW MUSIC, AUTO ROLL: gone from the TV, which runs the defaults.
+  const chainBefore = onAir().chainName, msgBefore = osd('osd-msg').text;
+  key('r'); key('e'); key('b'); await sleep(300);
+  check('R, E and B do nothing', onAir().chainName === chainBefore && osd('osd-msg').text === msgBefore, osd('osd-msg').text);
+  check('The TV runs random effects', onAir().fx.some(Boolean));
+  check('A stored AUTO ROLL / BG CHANGES / EFFECTS / FOLLOW MUSIC is forgotten',
+    ['lsd.autoRoll', 'lsd.bgMode', 'lsd.effects', 'lsd.follow'].every((k) => w.localStorage.getItem(k) === null));
+  check('SPAZ LOGOS starts on', w.LSD.viewerState.logos === true);
   key('m'); downTo('SPAZ LOGOS'); key('ArrowRight');
   const logosRow = d.querySelector('#tv-menu .menu-row.sel')?.textContent ?? '';
+  const logosPage = d.querySelector('#tv-menu .menu-tab.on')?.textContent;
   key('Escape');
-  check('MENU › SPAZ LOGOS turns the logos off, and remembers it', w.LSD.viewerState.logos === false && /OFF/.test(logosRow)
-    && w.localStorage.getItem('lsd.logos') === 'false', logosRow);
+  check('MENU › TV › SPAZ LOGOS turns the logos off, and remembers it', logosPage === 'TV' && w.LSD.viewerState.logos === false && /OFF/.test(logosRow)
+    && w.localStorage.getItem('lsd.logos') === 'false', `${logosPage} ${logosRow}`);
   key('m'); downTo('SPAZ LOGOS'); key('ArrowRight'); key('Escape');
   check('SPAZ LOGOS back on', w.LSD.viewerState.logos === true);
-  check('EFFECTS starts on RANDOM', w.LSD.viewerState.effects === 'random' && onAir().fx.some(Boolean), String(w.LSD.viewerState.effects));
-  key('e'); await sleep(800);
-  check('E with RANDOM puts a chain on', onAir().fx.some(Boolean));
-  key('m'); downTo('EFFECTS'); key('ArrowRight');
-  const fxRow = d.querySelector('#tv-menu .menu-row.sel')?.textContent ?? '';
-  key('Escape'); await sleep(300);
-  check('MENU › EFFECTS ▶ goes to AUTO, and the scene keeps its chain', w.LSD.viewerState.effects === true && /AUTO/.test(fxRow)
-    && w.localStorage.getItem('lsd.effects') === 'true' && onAir().fx.some(Boolean), fxRow);
-  key('m'); downTo('EFFECTS'); key('ArrowRight'); key('Escape');
-  check('MENU › EFFECTS OFF takes the FX off the scene', w.LSD.viewerState.effects === false && !onAir().fx.some(Boolean));
-  key('e'); await sleep(100);
-  check('E with effects off says so', osd('osd-msg').text.startsWith('EFFECTS OFF'), osd('osd-msg').text);
-  key('m'); downTo('EFFECTS'); key('ArrowRight'); key('Escape'); await sleep(500);
-  check('EFFECTS round to RANDOM puts a chain back', w.LSD.viewerState.effects === 'random' && onAir().fx.some(Boolean));
   // Channel numbers are hidden (SHOW_CHANNELS) and channel skip is gone: no digits, no X, no SKIPPED page.
   check('A stored channel skip is forgotten', w.localStorage.getItem('lsd.skipped') === null, w.localStorage.getItem('lsd.skipped'));
   const sceneBeforeDigits = onAir();
@@ -232,15 +204,16 @@ try {
   const tabNames = () => [...menuEl.querySelectorAll('.menu-tab')].map((e) => e.textContent);
   const pageNow = () => menuEl.querySelector('.menu-tab.on').textContent;
   const hintText = () => menuEl.querySelector('.menu-hint').textContent;
-  check('Menu: four pages', tabNames().join() === 'SCENES,SOUND,EQ,TV', tabNames().join());
+  check('Menu: three pages', tabNames().join() === 'SOUND,EQ,TV', tabNames().join());
   check('Menu: opens on the tabs, with no row selected', !!menuEl.querySelector('.menu-tab.sel') && !menuEl.querySelector('.menu-row.sel'));
   check('Menu: the tabs say the keys', /PAGE/.test(hintText()), hintText());
+  while (pageNow() !== 'SOUND') key('ArrowRight');
   key('ArrowRight');
-  check('Menu: right arrow on the tabs goes to the next page', pageNow() === 'SOUND', pageNow());
+  check('Menu: right arrow on the tabs goes to the next page', pageNow() === 'EQ', pageNow());
   key('ArrowLeft'); key('ArrowLeft');
   check('Menu: left arrow wraps round the pages', pageNow() === 'TV', pageNow());
   key('Tab');
-  check('Menu: Tab changes page', pageNow() === 'SCENES', pageNow());
+  check('Menu: Tab changes page', pageNow() === 'SOUND', pageNow());
   key('ArrowUp');
   const lastRow = [...menuEl.querySelectorAll('.menu-row')].at(-1);
   check('Menu: up from the tabs goes to the last row', lastRow.classList.contains('sel'));
@@ -256,12 +229,14 @@ try {
   }
   check('Menu: CHAT, TAPES, SCHEDULE and EXIT are gone (they have their own buttons)', !['CHAT', 'TAPES', 'SCHEDULE', 'EXIT'].some((l) => allLabels.includes(l)), allLabels.join());
   check('Menu: has AUDIO INPUT and FULLSCREEN rows', allLabels.includes('AUDIO INPUT') && allLabels.includes('FULLSCREEN'), allLabels.join());
-  downTo('REACT');
+  check('Menu: TIME, REACT, AUTO ROLL, FOLLOW MUSIC, EFFECTS, BACKGROUND and BG CHANGES are gone',
+    !['TIME', 'REACT', 'AUTO ROLL', 'FOLLOW MUSIC', 'EFFECTS', 'BACKGROUND', 'BG CHANGES'].some((l) => allLabels.includes(l)), allLabels.join());
+  downTo('TAP SYNC');
   const hoverRow = [...menuEl.querySelectorAll('.menu-row')].find((r) => r.textContent.startsWith('SYNC'));
   hoverRow.dispatchEvent(new w.MouseEvent('mouseover', { bubbles: true }));
   check('Menu: the help line explains the row under the cursor', /Bluetooth/.test(hintText()), hintText());
   menuEl.querySelector('.menu-rows').dispatchEvent(new w.MouseEvent('mouseleave'));
-  check('Menu: ...and goes back to the selected row', /quiet shows/.test(hintText()), hintText());
+  check('Menu: ...and goes back to the selected row', /8 beats/.test(hintText()), hintText());
   menuEl.querySelector('.menu-close').click();
   check('Menu: the X closes it', menuEl.hidden);
   key('m');
@@ -488,7 +463,7 @@ try {
   check('Off: M opens the menu', shown(menuEl) && stillOff());
   const offRow = (label) => [...menuEl.querySelectorAll('.menu-row')].find((r) => r.textContent.startsWith(label));
   check('Off: rows that need the picture or the sound are locked and say why',
-    ['TAP SYNC', 'BACKGROUND', 'AUDIO INPUT'].every((l) => { downTo(l); return menuEl.querySelector('.menu-row.sel').classList.contains('locked') && /TURN THE TV ON/.test(menuEl.querySelector('.menu-hint').textContent); }));
+    ['TAP SYNC', 'AUDIO INPUT'].every((l) => { downTo(l); return menuEl.querySelector('.menu-row.sel').classList.contains('locked') && /TURN THE TV ON/.test(menuEl.querySelector('.menu-hint').textContent); }));
   check('Off: the source badge is dark', getComputedStyle(d.getElementById('source-badge')).visibility === 'hidden');
   const offSync = w.LSD.viewerState.syncMs;
   downTo('SYNC');
@@ -518,13 +493,13 @@ try {
   at(mb.left + mb.width / 2, mb.bottom + 8);
   check('Off: a click on the MENU label opens the menu', shown(menuEl) && stillOff());
   key('Escape');
-  const fxb = d.getElementById('fxBtn').getBoundingClientRect();
+  const fxb = d.getElementById('holdBtn').getBoundingClientRect();
   key('m');
   d.getElementById('powerSwitch').click();
   check('Power on from the menu closes it', menuEl.hidden && w.LSD.powerState.on);
   d.getElementById('powerSwitch').click();
   at(fxb.left + fxb.width / 2, fxb.bottom + 8);
-  check('Off: a click on the FX label still turns the TV on', w.LSD.powerState.on);
+  check('Off: a click on the HOLD label still turns the TV on', w.LSD.powerState.on);
   await sleep(100);
 
   // Menu wheel: only the value under the cursor changes; anywhere else the wheel is left to scroll the list.
