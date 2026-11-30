@@ -132,4 +132,28 @@ class VisualSourceManifestTest {
             .filter { it !in shipped }.toList()
         assertTrue(missing.isEmpty(), "Run ./scripts/shipped_source_hashes.py: these bundled files aren't in shipped_source_hashes.txt: $missing")
     }
+
+    /**
+     * The build overlays library/sources onto default_sources, so the jar always ships the library copy; the
+     * checked-in default_sources mirror is what tests read straight from disk. Keep them identical so the tests
+     * see what ships (a 2026-11-06 fix once landed in library/sources only).
+     */
+    @Test
+    fun bundledSourceTreesAreIdentical() {
+        val library = File("library/sources")
+        val mirror = File("src/main/resources/default_sources")
+        fun files(root: File) = root.walkTopDown().filter { it.isFile }
+            .associate { it.relativeTo(root).path.replace('\\', '/') to it.readBytes() }
+        val a = files(library)
+        val b = files(mirror)
+        val problems = (a.keys + b.keys).sorted().mapNotNull { path ->
+            when {
+                path !in b -> "only in library/sources: $path"
+                path !in a -> "only in default_sources: $path"
+                !a.getValue(path).contentEquals(b.getValue(path)) -> "differs: $path"
+                else -> null
+            }
+        }
+        assertTrue(problems.isEmpty(), "Copy library/sources over src/main/resources/default_sources:\n" + problems.joinToString("\n"))
+    }
 }
