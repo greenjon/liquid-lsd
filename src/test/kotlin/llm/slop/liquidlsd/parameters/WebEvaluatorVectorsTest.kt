@@ -42,12 +42,22 @@ class WebEvaluatorVectorsTest {
     fun setUp() {
         llm.slop.liquidlsd.ui.UITheme.sequencerEnabled = true
         AudioFollowerTracker.reset()
+        // Pin the registry's start clock. Left at the JVM's System.nanoTime(), every elapsed time carried
+        // nanosecond noise that changed from run to run, and a point sitting exactly on a waveform edge
+        // ('lfo slope extreme' at time 0) came out on either side of it: about 1 run in 30 failed.
+        TimeSource.setSimulatedTime(START_SEC)
+        CVRegistry.resetClocksFromTimeSource()
     }
 
     @AfterEach
     fun tearDown() {
         llm.slop.liquidlsd.ui.UITheme.sequencerEnabled = false
         AudioFollowerTracker.reset()
+        TimeSource.clearSimulatedTime()
+    }
+
+    private companion object {
+        const val START_SEC = 1000.0
     }
 
     private class Spec(val min: Float, val max: Float, val steps: Int? = null)
@@ -269,16 +279,27 @@ class WebEvaluatorVectorsTest {
                 // Math.sin/cos may differ in the last bit between interpreted and JIT-compiled code, so compare numbers with a tolerance
                 val committed = Json.parseToJsonElement(file.readText())
                 val current = Json.parseToJsonElement(text)
-                assertTrue(closeEnough(committed, current), stale)
+                val diff = firstDifference(committed, current, "")
+                assertTrue(diff == null, "$stale\n$diff")
             }
         }
     }
 
-    private fun closeEnough(a: JsonElement, b: JsonElement): Boolean = when {
-        a is JsonObject && b is JsonObject -> a.keys == b.keys && a.keys.all { closeEnough(a.getValue(it), b.getValue(it)) }
-        a is JsonArray && b is JsonArray -> a.size == b.size && a.indices.all { closeEnough(a[it], b[it]) }
+    /** Null when [a] and [b] match (numbers within tolerance), else the JSON path of the first mismatch with both values. */
+    private fun firstDifference(a: JsonElement, b: JsonElement, path: String): String? = when {
+        a is JsonObject && b is JsonObject ->
+            if (a.keys != b.keys) "$path: keys ${a.keys} vs ${b.keys}"
+            else a.keys.firstNotNullOfOrNull { k -> firstDifference(a.getValue(k), b.getValue(k), "$path.$k") }
+        a is JsonArray && b is JsonArray ->
+            if (a.size != b.size) "$path: ${a.size} items vs ${b.size}"
+            else a.indices.firstNotNullOfOrNull { i ->
+                // name the case or sequence, not just its index
+                val label = ((a[i] as? JsonObject)?.get("name") as? JsonPrimitive)?.content?.let { "[$i '$it']" } ?: "[$i]"
+                firstDifference(a[i], b[i], path + label)
+            }
         a is JsonPrimitive && b is JsonPrimitive && !a.isString && a.doubleOrNull != null && b.doubleOrNull != null ->
-            kotlin.math.abs(a.double - b.double) <= 1e-6 * maxOf(1.0, kotlin.math.abs(a.double))
-        else -> a == b
+            if (kotlin.math.abs(a.double - b.double) <= 1e-6 * maxOf(1.0, kotlin.math.abs(a.double))) null
+            else "$path: committed ${a.content}, now ${b.content}"
+        else -> if (a == b) null else "$path: committed $a, now $b"
     }
 }
