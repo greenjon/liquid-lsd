@@ -41,7 +41,6 @@ object AudioModulatorSection {
         param: ModulatableParameter,
         existing: CvModulator,
         paramKey: String,
-        modulatorIndex: Int,
         themeColor: Int,
         onReplace: (CvModulator) -> Unit
     ) {
@@ -87,7 +86,7 @@ object AudioModulatorSection {
             drawSectionSignal(session, existing, fontScale, onReplace)
             if (bypassed) ImGui.pushStyleVar(imgui.flag.ImGuiStyleVar.Alpha, 0.5f)
             ImGui.spacing()
-            drawRange(session, param, existing, paramKey, modulatorIndex, themeColor, onReplace)
+            drawRange(session, param, existing, paramKey, themeColor, onReplace)
             return
         }
 
@@ -169,7 +168,7 @@ object AudioModulatorSection {
                 idPrefix = "${existing.id}_att",
                 label = "Attack",
                 themeColor = themeColor,
-                paramKey = paramKey, modulatorIndex = modulatorIndex, propertyName = "attackMs",
+                paramKey = paramKey, propertyName = "attackMs",
                 currentValue = existing.attackMs,
                 currentMin = existing.attackMsMin,
                 currentMax = existing.attackMsMax,
@@ -201,7 +200,7 @@ object AudioModulatorSection {
                 idPrefix = "${existing.id}_dec",
                 label = "Decay",
                 themeColor = themeColor,
-                paramKey = paramKey, modulatorIndex = modulatorIndex, propertyName = "decayMs",
+                paramKey = paramKey, propertyName = "decayMs",
                 currentValue = existing.decayMs,
                 currentMin = existing.decayMsMin,
                 currentMax = existing.decayMsMax,
@@ -218,7 +217,7 @@ object AudioModulatorSection {
             ImGui.spacing()
         }
 
-        drawRange(session, param, existing, paramKey, modulatorIndex, themeColor, onReplace)
+        drawRange(session, param, existing, paramKey, themeColor, onReplace)
     }
 
     private fun drawSectionSignal(
@@ -249,7 +248,6 @@ object AudioModulatorSection {
         param: ModulatableParameter,
         existing: CvModulator,
         paramKey: String,
-        modulatorIndex: Int,
         themeColor: Int,
         onReplace: (CvModulator) -> Unit
     ) {
@@ -272,7 +270,6 @@ object AudioModulatorSection {
             isRandomizeDisabled = param.isRandomizeDisabled,
             themeColor = themeColor,
             onReplace = onReplace,
-            modulatorIndex = modulatorIndex,
             paramKey = paramKey
         )
         ImGui.spacing()

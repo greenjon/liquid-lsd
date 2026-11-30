@@ -276,7 +276,6 @@ object CustomRangeSlider {
         isRandomizeDisabled: Boolean = false,
         themeColor: Int,
         onReplace: (llm.slop.liquidlsd.parameters.CvModulator) -> Unit,
-        modulatorIndex: Int? = null,
         paramKey: String? = null,
         tooltip: String = "The lowest and highest the modulator takes this parameter, measured from its set value.\n" +
             "Drag between the handles (or Shift-drag) to slide the whole range; right-click Base or Amount above the track to learn those instead."
@@ -351,7 +350,7 @@ object CustomRangeSlider {
             )
         }
         fun caption(text: String, x: Float, y: Float, cw: Float, prop: String, lo: Float, hi: Float, about: String) =
-            drawMinMaxBoundLabel(session, text, isMacroLearning, x, y, cw, paramKey, modulatorIndex, modulatorId, prop, lo, hi, about = about) { bind(prop, lo, hi) }
+            drawMinMaxBoundLabel(session, text, isMacroLearning, x, y, cw, paramKey, modulatorId, prop, lo, hi, about = about) { bind(prop, lo, hi) }
 
         if (!effectiveIsRandomizable) {
             val labelY = startY - 14f
@@ -465,7 +464,6 @@ object CustomRangeSlider {
         y: Float,
         w: Float,
         paramKey: String? = null,
-        modulatorIndex: Int? = null,
         modulatorId: String? = null,
         propertyName: String? = null,
         minLimit: Float = 0f,
@@ -715,7 +713,6 @@ object CustomRangeSlider {
         customBoxWidth: Float? = null,
         onValueChanged: (Float) -> Unit,
         readOnly: Boolean = false,
-        modulatorIndex: Int? = null,
         modulatorId: String? = null,
         propertyName: String? = null,
         paramKey: String? = null,
@@ -741,7 +738,6 @@ object CustomRangeSlider {
             showCurrentLabel = showCurrentLabel,
             customBoxWidth = customBoxWidth,
             readOnly = readOnly,
-            modulatorIndex = modulatorIndex,
             modulatorId = modulatorId,
             propertyName = propertyName,
             paramKey = paramKey,
@@ -766,7 +762,6 @@ object CustomRangeSlider {
         showCurrentLabel: Boolean = true,
         customBoxWidth: Float? = null,
         readOnly: Boolean = false,
-        modulatorIndex: Int? = null,
         modulatorId: String? = null,
         propertyName: String? = null,
         paramKey: String? = null,
@@ -792,7 +787,6 @@ object CustomRangeSlider {
             showCurrentLabel = showCurrentLabel,
             customBoxWidth = customBoxWidth,
             readOnly = readOnly,
-            modulatorIndex = modulatorIndex,
             modulatorId = modulatorId,
             propertyName = propertyName,
             paramKey = paramKey,
@@ -826,7 +820,6 @@ object CustomRangeSlider {
         isRandomizeDisabled: Boolean = false,
         randomizeDisabledTooltip: String? = null,
         readOnly: Boolean = false,
-        modulatorIndex: Int? = null,
         modulatorId: String? = null,
         propertyName: String? = null,
         paramKey: String? = null,

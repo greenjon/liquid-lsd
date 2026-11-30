@@ -19,7 +19,6 @@ object MidiModulatorSection {
         cell: ParameterCellId,
         param: ModulatableParameter,
         existing: CvModulator,
-        modulatorIndex: Int? = null,
         themeColor: Int,
         onReplace: (CvModulator) -> Unit,
         onUnbind: () -> Unit
@@ -80,7 +79,6 @@ object MidiModulatorSection {
             isRandomizeDisabled = param.isRandomizeDisabled,
             themeColor = themeColor,
             onReplace = onReplace,
-            modulatorIndex = modulatorIndex,
             // No paramKey: a MIDI modulator's own range is not bindable (a controller driving a controller; DECISIONS.md).
             paramKey = null,
             tooltip = "Where the controller takes this parameter, measured from its set value: knob at 0 gives Min, at 127 gives Max.\n" +

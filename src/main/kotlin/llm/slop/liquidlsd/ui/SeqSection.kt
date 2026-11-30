@@ -84,7 +84,6 @@ object SeqSection {
         param: ModulatableParameter,
         existing: CvModulator,
         paramKey: String,
-        modulatorIndex: Int,
         themeColor: Int,
         onReplace: (CvModulator) -> Unit
     ) {
@@ -92,8 +91,8 @@ object SeqSection {
         val stepMin = if (isBipolar) -1.0f else 0.0f
         val stepCount = existing.seqStepCount.coerceIn(1, SeqPatterns.MAX_STEPS)
 
-        drawTiming(session, param, existing, paramKey, modulatorIndex, themeColor, onReplace)
-        drawLengthAndPhase(session, param, existing, paramKey, modulatorIndex, themeColor, stepCount, onReplace)
+        drawTiming(session, param, existing, paramKey, themeColor, onReplace)
+        drawLengthAndPhase(session, param, existing, paramKey, themeColor, stepCount, onReplace)
         ImGui.spacing()
         drawToolbar(session, param, existing, stepCount, isBipolar, themeColor, onReplace)
         ImGui.spacing()
@@ -104,15 +103,15 @@ object SeqSection {
         drawStepBars(existing, stepCount, stepMin, activeStep, stepFrac, themeColor, onReplace)
         ImGui.spacing()
 
-        drawGlide(session, param, existing, paramKey, modulatorIndex, themeColor, onReplace)
-        drawRange(session, param, existing, paramKey, modulatorIndex, themeColor, onReplace)
+        drawGlide(session, param, existing, paramKey, themeColor, onReplace)
+        drawRange(session, param, existing, paramKey, themeColor, onReplace)
     }
 
     // ── Timing ──────────────────────────────────────────────────────────────────────────────
 
     private fun drawTiming(
         session: SessionContext, param: ModulatableParameter, existing: CvModulator,
-        paramKey: String, modulatorIndex: Int, themeColor: Int, onReplace: (CvModulator) -> Unit
+        paramKey: String, themeColor: Int, onReplace: (CvModulator) -> Unit
     ) {
         val id = existing.id
         session.uiTheme.body("Clock Unit:")
@@ -187,7 +186,6 @@ object SeqSection {
             onRangeChanged = { min, max -> onReplace(existing.copy(subdivisionMin = min, subdivisionMax = max)) },
             onValueChanged = { v -> onReplace(existing.copy(subdivision = v, subdivisionMin = v, subdivisionMax = v)) },
             paramKey = paramKey,
-            modulatorIndex = modulatorIndex,
             modulatorId = id,
             propertyName = "subdivision"
         )
@@ -195,7 +193,7 @@ object SeqSection {
 
     private fun drawLengthAndPhase(
         session: SessionContext, param: ModulatableParameter, existing: CvModulator,
-        paramKey: String, modulatorIndex: Int, themeColor: Int, stepCount: Int, onReplace: (CvModulator) -> Unit
+        paramKey: String, themeColor: Int, stepCount: Int, onReplace: (CvModulator) -> Unit
     ) {
         val id = existing.id
         ImGui.spacing()
@@ -235,7 +233,7 @@ object SeqSection {
             label = "Phase",
             description = "Start the pattern part-way through. Useful to offset several sequencers against each other.",
             themeColor = themeColor,
-            paramKey = paramKey, modulatorIndex = modulatorIndex, propertyName = "phaseOffset",
+            paramKey = paramKey, propertyName = "phaseOffset",
             currentValue = existing.phaseOffset,
             currentMin = existing.phaseOffsetMin,
             currentMax = existing.phaseOffsetMax,
@@ -550,7 +548,7 @@ object SeqSection {
 
     private fun drawGlide(
         session: SessionContext, param: ModulatableParameter, existing: CvModulator,
-        paramKey: String, modulatorIndex: Int, themeColor: Int, onReplace: (CvModulator) -> Unit
+        paramKey: String, themeColor: Int, onReplace: (CvModulator) -> Unit
     ) {
         val id = existing.id
         val holdCbs = cvModulatorSlider(
@@ -569,7 +567,7 @@ object SeqSection {
             label = "Step Hold",
             description = "How much of each step is held flat before gliding to the next.\n100% = instant jumps (no glide).\n0% = continuous glide over the whole step.\n50% = hold half the step, glide the rest.",
             themeColor = themeColor,
-            paramKey = paramKey, modulatorIndex = modulatorIndex, propertyName = "seqHold",
+            paramKey = paramKey, propertyName = "seqHold",
             currentValue = existing.seqHold,
             currentMin = existing.seqHoldMin,
             currentMax = existing.seqHoldMax,
@@ -611,7 +609,7 @@ object SeqSection {
 
     private fun drawRange(
         session: SessionContext, param: ModulatableParameter, existing: CvModulator,
-        paramKey: String, modulatorIndex: Int, themeColor: Int, onReplace: (CvModulator) -> Unit
+        paramKey: String, themeColor: Int, onReplace: (CvModulator) -> Unit
     ) {
         CustomRangeSlider.drawModulatorRange(
             session = session,
@@ -621,7 +619,6 @@ object SeqSection {
             isRandomizeDisabled = param.isRandomizeDisabled,
             themeColor = themeColor,
             onReplace = onReplace,
-            modulatorIndex = modulatorIndex,
             paramKey = paramKey,
             tooltip = "Where the bottom and top of the step grid land on this parameter, measured from its set value.\n" +
                 "Drag between the handles (or Shift-drag) to slide the whole range; right-click Base or Amount above the track to learn those instead."

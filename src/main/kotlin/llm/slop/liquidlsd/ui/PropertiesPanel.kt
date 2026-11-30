@@ -312,10 +312,6 @@ object PropertiesPanel {
                 
                 val bypassed = existing.bypassed
                 val currentThemeColor = CvTheme.getThemeColor(existing.sourceId)
-                // Display-only position in the full param.modulators list (used for "LFO n"
-                // labels). Bindings and mappings are keyed by CvModulator.id, not this index.
-                // Falls back to `idx` for virtual (not-yet-added) placeholders.
-                val globalModIndex = param.modulators.indexOfFirst { it.id == existing.id }.let { if (it >= 0) it else idx }
                 
                 val panelStartX = ImGui.getCursorScreenPosX()
                 val panelStartY = ImGui.getCursorScreenPosY()
@@ -403,7 +399,6 @@ object PropertiesPanel {
                             param = param,
                             existing = existing,
                             paramKey = cell.paramKey,
-                            modulatorIndex = globalModIndex,
                             themeColor = currentThemeColor,
                             onReplace = undoableReplace
                         )
@@ -416,7 +411,6 @@ object PropertiesPanel {
                             cell = cell,
                             param = param,
                             existing = existing,
-                            modulatorIndex = globalModIndex,
                             themeColor = currentThemeColor,
                             onReplace = undoableReplace,
                             onUnbind = {
@@ -432,7 +426,6 @@ object PropertiesPanel {
                             param = param,
                             existing = existing,
                             paramKey = cell.paramKey,
-                            modulatorIndex = globalModIndex,
                             themeColor = currentThemeColor,
                             onReplace = undoableReplace
                         )
@@ -444,7 +437,6 @@ object PropertiesPanel {
                             param = param,
                             existing = existing,
                             paramKey = cell.paramKey,
-                            modulatorIndex = globalModIndex,
                             isBeat = isBeat,
                             isSnh = isSnh,
                             isGen = isGen,
@@ -460,7 +452,7 @@ object PropertiesPanel {
                                 param = param,
                                 existing = existing,
                                 paramKey = cell.paramKey,
-                                idx = globalModIndex,
+                                idx = idx,
                                 themeColor = currentThemeColor,
                                 onReplace = undoableReplace
                             )
