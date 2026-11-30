@@ -50,10 +50,11 @@ class ModulatorPropertyAccessorTest {
 
     @Test
     fun testFormatPropertyLabel() {
-        assertEquals("LFO 1 Speed", ModulatorPropertyAccessor.formatPropertyLabel(0, "subdivision"))
-        assertEquals("LFO 1 Amount", ModulatorPropertyAccessor.formatPropertyLabel(0, "depth"))
-        assertEquals("LFO 2 Morph", ModulatorPropertyAccessor.formatPropertyLabel(1, "morph"))
-        assertEquals("LFO 2 Speed", ModulatorPropertyAccessor.formatPropertyLabel(1, "modSubdivision"))
-        assertEquals("Mod 3 Phase", ModulatorPropertyAccessor.formatPropertyLabel(2, "phaseOffset"))
+        assertEquals("Speed", ModulatorPropertyAccessor.formatPropertyLabel("subdivision"))
+        assertEquals("Amount", ModulatorPropertyAccessor.formatPropertyLabel("depth"))
+        // "LFO 2" names only the LFO 2 section inside the LFO, never a second modulator.
+        assertEquals("Morph", ModulatorPropertyAccessor.formatPropertyLabel("morph"))
+        assertEquals("LFO 2 Morph", ModulatorPropertyAccessor.formatPropertyLabel("modMorph"))
+        assertEquals("LFO 2 Speed", ModulatorPropertyAccessor.formatPropertyLabel("modSubdivision"))
     }
 }

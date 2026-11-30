@@ -15,6 +15,14 @@ import llm.slop.liquidlsd.parameters.ModulationOperator
 import llm.slop.liquidlsd.parameters.ScopeTimebase
 import kotlin.math.abs
 
+/**
+ * The modulators a preview (scope trace, cell readout) should draw: the live ones, matching what
+ * [llm.slop.liquidlsd.parameters.ModulatableParameter.evaluate] applies. Only when every one is
+ * muted does it fall back to all of them, so a muted cell still shows what it would do.
+ */
+fun previewModulators(mods: List<llm.slop.liquidlsd.parameters.CvModulator>): List<llm.slop.liquidlsd.parameters.CvModulator> =
+    if (mods.any { !it.bypassed }) mods.filter { !it.bypassed } else mods
+
 object OscilloscopeDrawer {
 
     // Golden-ratio conjugate for Halton quasi-random jitter in waveform anti-aliasing
@@ -196,8 +204,10 @@ object OscilloscopeDrawer {
         val isMuted = activeMods.isNotEmpty() && activeMods.all { it.bypassed }
         val strokeColor = if (isMuted) ImGui.colorConvertFloat4ToU32(1.0f, 0.82f, 0.20f, 0.95f) else themeColor
 
-        val hasLfo = activeMods.any { isCvSourceBipolar(it.sourceId) || it.sourceId == "seq" }
-        val lfoMods = if (hasLfo) activeMods.filter { isCvSourceBipolar(it.sourceId) || it.sourceId == "seq" } else emptyList()
+        // Trace only what the engine applies: a muted modulator beside a live one must not show.
+        val shownMods = previewModulators(activeMods)
+        val hasLfo = shownMods.any { isCvSourceBipolar(it.sourceId) || it.sourceId == "seq" }
+        val lfoMods = if (hasLfo) shownMods.filter { isCvSourceBipolar(it.sourceId) || it.sourceId == "seq" } else emptyList()
 
         val (totalDuration, divSec) = param.resolveEffectiveTimebase(scopeKey = scopeKey, defaultWhenNoLfo = ScopeTimebase.TEN_SEC)
 
@@ -382,7 +392,7 @@ object OscilloscopeDrawer {
         val range = maxVal - minVal
         val divisor = if (range == 0f) 1f else range
         val currentModVal = if (hasLfo) {
-            getCombinedEffectiveValueAtOffset(activeMods, isBipolar, 0.0, includeBypassed = true)
+            getCombinedEffectiveValueAtOffset(shownMods, isBipolar, 0.0, includeBypassed = true)
         } else {
             if (history.size > 0) history.getAt(history.size - 1) else 0f
         }

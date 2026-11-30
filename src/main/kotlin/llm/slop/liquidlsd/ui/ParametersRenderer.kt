@@ -631,7 +631,7 @@ object ParametersRenderer {
 
         if (hasMidiMod || isMidiBypassed) {
             val isBipolar = param.minClamp < 0f
-            val liveVal = llm.slop.liquidlsd.cv.getCombinedEffectiveValue(midiMods, isBipolar, includeBypassed = true)
+            val liveVal = llm.slop.liquidlsd.cv.getCombinedEffectiveValue(previewModulators(midiMods), isBipolar, includeBypassed = true)
             val displayValue = if (isBipolar) {
                 val halfRange = (param.maxClamp - param.minClamp) / 2f
                 param.minClamp + halfRange + liveVal * halfRange
@@ -798,7 +798,7 @@ object ParametersRenderer {
 
         if (hasModulator || isBypassed) {
             val isBipolar = param.minClamp < 0f
-            val liveVal = llm.slop.liquidlsd.cv.getCombinedEffectiveValue(activeMods, isBipolar, includeBypassed = true)
+            val liveVal = llm.slop.liquidlsd.cv.getCombinedEffectiveValue(previewModulators(activeMods), isBipolar, includeBypassed = true)
             val displayValue = if (isBipolar) {
                 val halfRange = (param.maxClamp - param.minClamp) / 2f
                 param.minClamp + halfRange + liveVal * halfRange

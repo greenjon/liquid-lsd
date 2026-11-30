@@ -241,15 +241,14 @@ object OscMappingManager {
 
     /**
      * Formats a user-friendly label for a parameter path, handling both base paths
-     * and nested modulator variables (e.g. "Deck A/geometry/zoom [LFO 1 Speed]").
+     * and nested modulator variables (e.g. "Deck A/geometry/zoom [Speed]").
      */
     fun formatDisplayPath(parameterPath: String): String {
         if (parameterPath.contains(":mod/")) {
             val base = parameterPath.substringBefore(":mod/")
             val remainder = parameterPath.substringAfter(":mod/")
-            val modRef = remainder.substringBefore("/")
             val prop = remainder.substringAfter("/")
-            val label = llm.slop.liquidlsd.parameters.ModulatorPropertyAccessor.formatPathRefLabel(modRef, prop)
+            val label = llm.slop.liquidlsd.parameters.ModulatorPropertyAccessor.formatPropertyLabel(prop)
             return "$base [$label]"
         }
         return parameterPath

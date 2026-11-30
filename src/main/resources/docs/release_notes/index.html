@@ -1318,6 +1318,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#modulation-one-lfo-per-parameter-modelspresetmodelskt-uilfo2sectionkt-uioscilloscopedrawerkt-uiparametersrendererkt-uipropertiespanelkt-parametersmodulatorpropertyaccessorkt-stock_defaultssourcesmandalajson-stock_defaultssourcescyclic_mutantjson" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modulation: One LFO per Parameter (models/PresetModels.kt, ui/Lfo2Section.kt, ui/OscilloscopeDrawer.kt, ui/ParametersRenderer.kt, ui/PropertiesPanel.kt, parameters/ModulatorPropertyAccessor.kt, stock_defaults/sources/mandala.json, stock_defaults/sources/cyclic_mutant.json)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#new-source-mutant-automaton-librarysourcescyclic_mutant-srcmainresourcesstock_defaultssourcescyclic_mutantjson-webshaderscyclic_mutantfrag" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8182,6 +8193,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#modulation-one-lfo-per-parameter-modelspresetmodelskt-uilfo2sectionkt-uioscilloscopedrawerkt-uiparametersrendererkt-uipropertiespanelkt-parametersmodulatorpropertyaccessorkt-stock_defaultssourcesmandalajson-stock_defaultssourcescyclic_mutantjson" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modulation: One LFO per Parameter (models/PresetModels.kt, ui/Lfo2Section.kt, ui/OscilloscopeDrawer.kt, ui/ParametersRenderer.kt, ui/PropertiesPanel.kt, parameters/ModulatorPropertyAccessor.kt, stock_defaults/sources/mandala.json, stock_defaults/sources/cyclic_mutant.json)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#new-source-mutant-automaton-librarysourcescyclic_mutant-srcmainresourcesstock_defaultssourcescyclic_mutantjson-webshaderscyclic_mutantfrag" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -14997,6 +15019,13 @@
   <h1>Release Notes</h1>
 
 <h2 id="unreleased">[Unreleased]</h2>
+<h3 id="modulation-one-lfo-per-parameter-modelspresetmodelskt-uilfo2sectionkt-uioscilloscopedrawerkt-uiparametersrendererkt-uipropertiespanelkt-parametersmodulatorpropertyaccessorkt-stock_defaultssourcesmandalajson-stock_defaultssourcescyclic_mutantjson">Modulation: One LFO per Parameter (<code>models/PresetModels.kt</code>, <code>ui/Lfo2Section.kt</code>, <code>ui/OscilloscopeDrawer.kt</code>, <code>ui/ParametersRenderer.kt</code>, <code>ui/PropertiesPanel.kt</code>, <code>parameters/ModulatorPropertyAccessor.kt</code>, <code>stock_defaults/sources/mandala.json</code>, <code>stock_defaults/sources/cyclic_mutant.json</code>)</h3>
+<ul>
+<li><strong>Fixed: a muted second LFO could look, or become, live.</strong> Presets from the days of two LFO columns could still carry a second, muted LFO modulator on a parameter. The scope and the cell readout drew it mixed in with the real LFO, so it looked as if LFO 2 was on, and unmuting the cell (or VAL's mute all / unmute all) switched it on for real. A parameter now keeps one LFO when a preset or session loads (the live one, else the first), and Mandala (L3, Hue Offset, Recipe Select) and Mutant Automaton (Mutate) no longer ship the extra one.</li>
+<li><strong>Fixed: the scope and the cell readouts show only modulators that are on.</strong> When every modulator in a cell is muted they still preview what it would do, as before.</li>
+<li><strong>Changed: LFO 2's Modulation Mode list has Off,</strong> and shows it when LFO 2 is off (it used to read "AM (Depth)").</li>
+<li><strong>Changed: MIDI, OSC and macro labels no longer number modulators.</strong> A modulator's properties read <code>Speed</code>, <code>Amount</code>, <code>Phase</code> and so on, and only the LFO 2 section's read <code>LFO 2 Speed</code> etc., so "LFO 2" always means the LFO 2 section. The Learn menu on a slider uses the slider's own name (e.g. <code>LFO 1 Beat Div</code>). The LFO tab no longer has "Modulator 1 / Modulator 2" headers.</li>
+</ul>
 <h3 id="new-source-mutant-automaton-librarysourcescyclic_mutant-srcmainresourcesstock_defaultssourcescyclic_mutantjson-webshaderscyclic_mutantfrag">New Source: Mutant Automaton (<code>library/sources/cyclic_mutant/</code>, <code>src/main/resources/stock_defaults/sources/cyclic_mutant.json</code>, <code>web/shaders/cyclic_mutant.frag</code>)</h3>
 <ul>
 <li><strong>New: Mutant Automaton,</strong> a cyclic cellular automaton whose rule mutates once a bar. The pattern is never reseeded: each new rule takes over the old picture, so spirals turn into mazes, stripes and lava-lamp blobs and the screen never settles. Each mutation also brings a new palette.</li>

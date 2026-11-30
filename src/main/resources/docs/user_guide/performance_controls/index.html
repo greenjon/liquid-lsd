@@ -2341,7 +2341,7 @@ for how they work and where to edit them.</p>
 <li>
 <p><strong>Modulator Variable Paths</strong>:</p>
 </li>
-<li>Modulator variables use unified path syntax: <code>&lt;parameterPath&gt;:mod/&lt;modulatorId&gt;/&lt;propertyName&gt;</code>. Learn writes the modulator's stable id, so the mapping keeps following that modulator when others are added, removed or reordered. Older numeric paths such as <code>Deck A/geometry/zoom:mod/0/subdivision</code> (LFO 1 Speed), <code>:mod/0/depth</code> or <code>:mod/1/morph</code> still work and resolve by list position. Modulator mappings resolve dynamically each frame and display user-friendly labels (e.g. <code>Deck A/geometry/zoom [LFO 1 Speed]</code>) in the MIDI Preferences mapping table.</li>
+<li>Modulator variables use unified path syntax: <code>&lt;parameterPath&gt;:mod/&lt;modulatorId&gt;/&lt;propertyName&gt;</code>. Learn writes the modulator's stable id, so the mapping keeps following that modulator when others are added, removed or reordered. Older numeric paths such as <code>Deck A/geometry/zoom:mod/0/subdivision</code>, <code>:mod/0/depth</code> or <code>:mod/1/morph</code> still work and resolve by list position. Modulator mappings resolve dynamically each frame and display user-friendly labels (e.g. <code>Deck A/geometry/zoom [Speed]</code>; LFO 2 properties read <code>[LFO 2 Speed]</code> and so on) in the MIDI Preferences mapping table.</li>
 </ol>
 <h3 id="intelligent-signal-classification">Intelligent Signal Classification</h3>
 <p>When you turn a knob or tap a pad during Learn mode, Liquid LSD inspects the incoming stream and classifies it automatically:

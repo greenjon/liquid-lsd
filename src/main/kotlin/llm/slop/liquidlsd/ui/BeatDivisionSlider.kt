@@ -217,7 +217,7 @@ object BeatDivisionSlider {
         if (ImGui.beginPopupContextItem("bd_ctx_${idPrefix}_$label")) {
             pushOpenDropdownFont()
             if (targetPath != null) {
-                val propLabel = llm.slop.liquidlsd.parameters.ModulatorPropertyAccessor.formatPropertyLabel(modulatorIndex ?: 0, propertyName!!)
+                val propLabel = label.substringBefore("##").ifBlank { llm.slop.liquidlsd.parameters.ModulatorPropertyAccessor.formatPropertyLabel(propertyName!!) }
                 if (isOscLearningThis) {
                     if (ImGui.menuItem("${Icons.ALERT} Cancel OSC Learn")) {
                         llm.slop.liquidlsd.osc.OscLearnState.cancelLearn()

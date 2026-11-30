@@ -270,8 +270,8 @@ class OscMappingManagerTest {
     @Test
     fun testFormatDisplayPath() {
         assertEquals("Mixer/crossfade", OscMappingManager.formatDisplayPath("Mixer/crossfade"))
-        assertEquals("Deck A/zoom [LFO 1 Speed]", OscMappingManager.formatDisplayPath("Deck A/zoom:mod/0/subdivision"))
-        assertEquals("Deck B/zoom [LFO 1 Amount]", OscMappingManager.formatDisplayPath("Deck B/zoom:mod/0/depth"))
-        assertEquals("Deck A/color [LFO 2 Morph]", OscMappingManager.formatDisplayPath("Deck A/color:mod/1/morph"))
+        assertEquals("Deck A/zoom [Speed]", OscMappingManager.formatDisplayPath("Deck A/zoom:mod/0/subdivision"))
+        assertEquals("Deck B/zoom [Amount]", OscMappingManager.formatDisplayPath("Deck B/zoom:mod/0/depth"))
+        assertEquals("Deck A/color [Morph]", OscMappingManager.formatDisplayPath("Deck A/color:mod/1/morph"))
     }
 }

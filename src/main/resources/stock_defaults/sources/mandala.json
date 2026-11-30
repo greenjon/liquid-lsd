@@ -72,17 +72,6 @@
           "depth": 0.2,
           "hold": 0.5,
           "dcOffset": 0.2
-        },
-        {
-          "name": "16-beat triangle",
-          "sourceId": "lfo",
-          "operator": "ADD",
-          "bypassed": true,
-          "waveform": "TRIANGLE",
-          "genUnit": "BEAT",
-          "subdivision": 16,
-          "depth": 0.15,
-          "dcOffset": 0.15
         }
       ]
     },
@@ -128,17 +117,6 @@
           "depth": 0.5,
           "slope": 0.995,
           "dcOffset": 0.5
-        },
-        {
-          "name": "1-beat hue shimmer",
-          "sourceId": "lfo",
-          "operator": "ADD",
-          "bypassed": true,
-          "waveform": "SINE",
-          "genUnit": "BEAT",
-          "subdivision": 1,
-          "depth": 0.1,
-          "dcOffset": 0.1
         }
       ]
     },
@@ -156,18 +134,6 @@
           "waveform": "RANDOM",
           "genUnit": "BEAT",
           "subdivision": 32,
-          "depth": 0.25,
-          "hold": 1.0,
-          "dcOffset": 0
-        },
-        {
-          "name": "new recipe every 64 beats",
-          "sourceId": "lfo",
-          "operator": "ADD",
-          "bypassed": true,
-          "waveform": "RANDOM",
-          "genUnit": "BEAT",
-          "subdivision": 64,
           "depth": 0.25,
           "hold": 1.0,
           "dcOffset": 0

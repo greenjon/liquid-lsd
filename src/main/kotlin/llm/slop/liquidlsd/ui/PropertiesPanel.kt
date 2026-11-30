@@ -262,10 +262,8 @@ object PropertiesPanel {
             modsToDraw = modsToDraw.take(2)
         }
         val isBipolar = param.minClamp < 0f
-        val hasAnyUnbypassed = activeMods.any { !it.bypassed }
-        // If there are unbypassed modulators, only evaluate active ones.
-        // If all are bypassed, evaluate with includeBypassed = true so the preview oscilloscope works in muted state.
-        val targetMods = if (hasAnyUnbypassed) activeMods.filter { !it.bypassed } else activeMods
+        // Live modulators only; all of them when the whole cell is muted, so the preview still works.
+        val targetMods = previewModulators(activeMods)
         val combinedVal = llm.slop.liquidlsd.cv.getCombinedEffectiveValue(targetMods, isBipolar, includeBypassed = true)
         activeHistory?.add(combinedVal)
 
@@ -323,174 +321,164 @@ object PropertiesPanel {
                 val panelStartY = ImGui.getCursorScreenPosY()
                 val dl = ImGui.getWindowDrawList()
                 
-                // Audio always shows both slots open, each with its own power button, like the LFO tab.
-                val isMultiBand = cvId != "audio" && modsToDraw.size > 1
+                // One modulator per source tab; audio shows both slots open, each with its own power button.
                 val slotVirtual = if (cvId == "audio") activeMods.none { it.id == existing.id } else isVirtual
-                val isBandActive = !existing.bypassed && existing.depth != 0.0f
-                val bandLabel = AudioModulatorSection.sourceLabel(existing.sourceId) ?: "Modulator ${idx + 1}"
-                val dirtyMarker = if (isBandActive) " [ACTIVE] •" else if (!existing.bypassed) " •" else ""
-                val headerTitle = "$bandLabel$dirtyMarker###band_header"
-                val defaultOpen = 0
+                ImGui.indent(10f)
+                ModulatorUndo.frame()
+                val undoableReplace = { newMod: CvModulator ->
+                    ModulatorUndo.beforeChange { ParametersUndo.pushUndoState(state, mixer) }
+                    if (cvId == "audio" && slotVirtual) addAudioSlot(param, modsToDraw, idx, newMod)
+                    else replaceModulator(state, param, newMod, mixer)
+                }
 
-                val isHeaderOpen = if (isMultiBand) ImGui.collapsingHeader(headerTitle, defaultOpen) else true
-                if (isHeaderOpen) {
-                    ImGui.indent(10f)
-                    ModulatorUndo.frame()
-                    val undoableReplace = { newMod: CvModulator ->
-                        ModulatorUndo.beforeChange { ParametersUndo.pushUndoState(state, mixer) }
-                        if (cvId == "audio" && slotVirtual) addAudioSlot(param, modsToDraw, idx, newMod)
-                        else replaceModulator(state, param, newMod, mixer)
-                    }
-
-                    ModulatorHeaderRow.draw(
-                        session = session,
-                        existing = existing,
-                        idx = idx,
-                        modsToDraw = modsToDraw,
-                        isVirtual = slotVirtual,
-                        isLfo = isLfo,
-                        hasAdvanced = hasAdvanced,
-                        isRandomizeDisabled = param.isRandomizeDisabled,
-                        randomizeDisabledTooltip = llm.slop.liquidlsd.rendering.Mixer.FORBIDDEN_RANDOMIZE_TOOLTIP,
-                        paramBipolar = param.minClamp < 0f,
-                        onReplace = undoableReplace,
-                        onReset = {
-                            if (cvId == "audio") {
-                                // Clearing slot 1 under a live slot 2 leaves an empty slot 1 instead of moving slot 2 up.
-                                val pos = param.modulators.indexOf(existing)
-                                val later = activeMods.indexOf(existing) < activeMods.size - 1
-                                if (pos >= 0 && later) param.modulators[pos] = freshAudioSlot(existing.sourceId)
-                                else param.modulators.remove(existing)
-                            } else {
-                                val toRemove = activeMods.toList()
-                                for (mod in toRemove) {
-                                    param.modulators.remove(mod)
-                                }
+                ModulatorHeaderRow.draw(
+                    session = session,
+                    existing = existing,
+                    idx = idx,
+                    modsToDraw = modsToDraw,
+                    isVirtual = slotVirtual,
+                    isLfo = isLfo,
+                    hasAdvanced = hasAdvanced,
+                    isRandomizeDisabled = param.isRandomizeDisabled,
+                    randomizeDisabledTooltip = llm.slop.liquidlsd.rendering.Mixer.FORBIDDEN_RANDOMIZE_TOOLTIP,
+                    paramBipolar = param.minClamp < 0f,
+                    onReplace = undoableReplace,
+                    onReset = {
+                        if (cvId == "audio") {
+                            // Clearing slot 1 under a live slot 2 leaves an empty slot 1 instead of moving slot 2 up.
+                            val pos = param.modulators.indexOf(existing)
+                            val later = activeMods.indexOf(existing) < activeMods.size - 1
+                            if (pos >= 0 && later) param.modulators[pos] = freshAudioSlot(existing.sourceId)
+                            else param.modulators.remove(existing)
+                        } else {
+                            val toRemove = activeMods.toList()
+                            for (mod in toRemove) {
+                                param.modulators.remove(mod)
                             }
                         }
-                    )
-
-                    if (bypassed) {
-                        ImGui.pushStyleVar(imgui.flag.ImGuiStyleVar.Alpha, 0.5f) // Re-push style var for sub-controls
                     }
+                )
 
+                if (bypassed) {
+                    ImGui.pushStyleVar(imgui.flag.ImGuiStyleVar.Alpha, 0.5f) // Re-push style var for sub-controls
+                }
+
+                ImGui.spacing()
+
+                val isMacroLearning = llm.slop.liquidlsd.macro.MacroLearnState.isLearning()
+                if (isMacroLearning) {
+                    ImGui.textColored(TangoPalette.LINKED_TEXT.u32(), "${Icons.REFRESH} Click a slider's name to add it as a target.")
                     ImGui.spacing()
+                }
 
-                    val isMacroLearning = llm.slop.liquidlsd.macro.MacroLearnState.isLearning()
-                    if (isMacroLearning) {
-                        ImGui.textColored(TangoPalette.LINKED_TEXT.u32(), "${Icons.REFRESH} Click a slider's name to add it as a target.")
-                        ImGui.spacing()
-                    }
-
-                    // Read the controls' own bindings (not the enabled-only cache) so a target the user
-                    // just unchecked stays listed and can be re-enabled.
-                    val boundInfos = llm.slop.liquidlsd.macro.MacroEngine.findBindingInfos(null, cell.paramKey, modulatorId = existing.id, includeDisabled = true)
-                    if (boundInfos.isNotEmpty()) {
-                        for (info in boundInfos) {
-                            val b = info.binding
-                            if (b.targetType != llm.slop.liquidlsd.macro.MacroTargetType.MODULATOR_PROPERTY) continue
-                            ImGui.pushID("macro_bind_${info.control.id}_${b.propertyName}")
-                            session.uiTheme.caption("${if (b.enabled) Icons.LOCK else Icons.UNLOCK} [${PerformanceMacroStrip.propertyShortLabel(b.propertyName)}] ${if (b.enabled) "controlled by" else "released from"} ${info.controlName} [${info.badgeLabel}]")
-                            itemTooltip("This modulator property is continuously updated by a macro knob. Uncheck the target to release it.")
-                            if (llm.slop.liquidlsd.macro.TransitionMacroSync.isSyncOwned(info.bankKey)) {
-                                session.uiTheme.caption(llm.slop.liquidlsd.macro.TransitionMacroSync.ownerNote(info.bankKey))
-                                ImGui.popID()
-                                continue
-                            }
-                            if (MacroBindingEditor.drawFull(session, info.control, b, null, ImGui.getContentRegionAvailX() - 10f)) {
-                                info.control.bindings.remove(b)
-                                llm.slop.liquidlsd.macro.MacroEngine.invalidate()
-                            }
+                // Read the controls' own bindings (not the enabled-only cache) so a target the user
+                // just unchecked stays listed and can be re-enabled.
+                val boundInfos = llm.slop.liquidlsd.macro.MacroEngine.findBindingInfos(null, cell.paramKey, modulatorId = existing.id, includeDisabled = true)
+                if (boundInfos.isNotEmpty()) {
+                    for (info in boundInfos) {
+                        val b = info.binding
+                        if (b.targetType != llm.slop.liquidlsd.macro.MacroTargetType.MODULATOR_PROPERTY) continue
+                        ImGui.pushID("macro_bind_${info.control.id}_${b.propertyName}")
+                        session.uiTheme.caption("${if (b.enabled) Icons.LOCK else Icons.UNLOCK} [${PerformanceMacroStrip.propertyShortLabel(b.propertyName)}] ${if (b.enabled) "controlled by" else "released from"} ${info.controlName} [${info.badgeLabel}]")
+                        itemTooltip("This modulator property is continuously updated by a macro knob. Uncheck the target to release it.")
+                        if (llm.slop.liquidlsd.macro.TransitionMacroSync.isSyncOwned(info.bankKey)) {
+                            session.uiTheme.caption(llm.slop.liquidlsd.macro.TransitionMacroSync.ownerNote(info.bankKey))
                             ImGui.popID()
+                            continue
                         }
-                        ImGui.spacing()
+                        if (MacroBindingEditor.drawFull(session, info.control, b, null, ImGui.getContentRegionAvailX() - 10f)) {
+                            info.control.bindings.remove(b)
+                            llm.slop.liquidlsd.macro.MacroEngine.invalidate()
+                        }
+                        ImGui.popID()
                     }
+                    ImGui.spacing()
+                }
 
-                    when {
-                        llm.slop.liquidlsd.cv.isAudioSource(existing.sourceId) -> {
-                            // Draw dedicated Audio Envelope Follower + dynamics controls
-                            AudioModulatorSection.draw(
-                                session = session,
-                                param = param,
-                                existing = existing,
-                                paramKey = cell.paramKey,
-                                modulatorIndex = globalModIndex,
-                                themeColor = currentThemeColor,
-                                onReplace = undoableReplace
-                            )
-                        }
-                        existing.sourceId.startsWith("midi_cc_") -> {
-                            // Draw dedicated MIDI CC controller controls
-                            MidiModulatorSection.draw(
-                                session = session,
-                                state = state,
-                                cell = cell,
-                                param = param,
-                                existing = existing,
-                                modulatorIndex = globalModIndex,
-                                themeColor = currentThemeColor,
-                                onReplace = undoableReplace,
-                                onUnbind = {
-                                    ParametersUndo.pushUndoState(state, mixer)
-                                    param.modulators.removeAll { it.sourceId.startsWith("midi_cc_") }
-                                }
-                            )
-                        }
-                        existing.sourceId == "seq" -> {
-                            // Draw Step Sequencer controls
-                            SeqSection.draw(
-                                session = session,
-                                param = param,
-                                existing = existing,
-                                paramKey = cell.paramKey,
-                                modulatorIndex = globalModIndex,
-                                themeColor = currentThemeColor,
-                                onReplace = undoableReplace
-                            )
-                        }
-                        else -> {
-                            // Draw LFO 1 / generator carrier timing and waveshaping controls
-                            Lfo1Section.draw(
-                                session = session,
-                                param = param,
-                                existing = existing,
-                                paramKey = cell.paramKey,
-                                modulatorIndex = globalModIndex,
-                                isBeat = isBeat,
-                                isSnh = isSnh,
-                                isGen = isGen,
-                                hasAdvanced = hasAdvanced,
-                                themeColor = currentThemeColor,
-                                onReplace = undoableReplace
-                            )
-
-                            // Draw LFO 2 / secondary generator modulator controls
-                            if (isGen) {
-                                Lfo2Section.draw(
-                                    session = session,
-                                    param = param,
-                                    existing = existing,
-                                    paramKey = cell.paramKey,
-                                    idx = globalModIndex,
-                                    themeColor = currentThemeColor,
-                                    onReplace = undoableReplace
-                                )
+                when {
+                    llm.slop.liquidlsd.cv.isAudioSource(existing.sourceId) -> {
+                        // Draw dedicated Audio Envelope Follower + dynamics controls
+                        AudioModulatorSection.draw(
+                            session = session,
+                            param = param,
+                            existing = existing,
+                            paramKey = cell.paramKey,
+                            modulatorIndex = globalModIndex,
+                            themeColor = currentThemeColor,
+                            onReplace = undoableReplace
+                        )
+                    }
+                    existing.sourceId.startsWith("midi_cc_") -> {
+                        // Draw dedicated MIDI CC controller controls
+                        MidiModulatorSection.draw(
+                            session = session,
+                            state = state,
+                            cell = cell,
+                            param = param,
+                            existing = existing,
+                            modulatorIndex = globalModIndex,
+                            themeColor = currentThemeColor,
+                            onReplace = undoableReplace,
+                            onUnbind = {
+                                ParametersUndo.pushUndoState(state, mixer)
+                                param.modulators.removeAll { it.sourceId.startsWith("midi_cc_") }
                             }
+                        )
+                    }
+                    existing.sourceId == "seq" -> {
+                        // Draw Step Sequencer controls
+                        SeqSection.draw(
+                            session = session,
+                            param = param,
+                            existing = existing,
+                            paramKey = cell.paramKey,
+                            modulatorIndex = globalModIndex,
+                            themeColor = currentThemeColor,
+                            onReplace = undoableReplace
+                        )
+                    }
+                    else -> {
+                        // Draw LFO 1 / generator carrier timing and waveshaping controls
+                        Lfo1Section.draw(
+                            session = session,
+                            param = param,
+                            existing = existing,
+                            paramKey = cell.paramKey,
+                            modulatorIndex = globalModIndex,
+                            isBeat = isBeat,
+                            isSnh = isSnh,
+                            isGen = isGen,
+                            hasAdvanced = hasAdvanced,
+                            themeColor = currentThemeColor,
+                            onReplace = undoableReplace
+                        )
+
+                        // Draw LFO 2 / secondary generator modulator controls
+                        if (isGen) {
+                            Lfo2Section.draw(
+                                session = session,
+                                param = param,
+                                existing = existing,
+                                paramKey = cell.paramKey,
+                                idx = globalModIndex,
+                                themeColor = currentThemeColor,
+                                onReplace = undoableReplace
+                            )
                         }
                     }
+                }
 
-                    ImGui.unindent(10f) // Unindent at the end of block
-                    
-                    if (bypassed) {
-                        ImGui.popStyleVar()
-                    }
-                    
-                    val panelEndY = ImGui.getCursorScreenPosY()
-                    
-                    // Draw margin line for active modulators
-                    if (!bypassed) {
-                        dl.addLine(panelStartX + 2f, panelStartY, panelStartX + 2f, panelEndY - 10f, currentThemeColor, 4f)
-                    }
+                ImGui.unindent(10f) // Unindent at the end of block
+                
+                if (bypassed) {
+                    ImGui.popStyleVar()
+                }
+                
+                val panelEndY = ImGui.getCursorScreenPosY()
+                
+                // Draw margin line for active modulators
+                if (!bypassed) {
+                    dl.addLine(panelStartX + 2f, panelStartY, panelStartX + 2f, panelEndY - 10f, currentThemeColor, 4f)
                 }
 
                 ImGui.popID()

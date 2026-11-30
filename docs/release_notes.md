@@ -1,5 +1,11 @@
 ## [Unreleased]
 
+### Modulation: One LFO per Parameter (`models/PresetModels.kt`, `ui/Lfo2Section.kt`, `ui/OscilloscopeDrawer.kt`, `ui/ParametersRenderer.kt`, `ui/PropertiesPanel.kt`, `parameters/ModulatorPropertyAccessor.kt`, `stock_defaults/sources/mandala.json`, `stock_defaults/sources/cyclic_mutant.json`)
+- **Fixed: a muted second LFO could look, or become, live.** Presets from the days of two LFO columns could still carry a second, muted LFO modulator on a parameter. The scope and the cell readout drew it mixed in with the real LFO, so it looked as if LFO 2 was on, and unmuting the cell (or VAL's mute all / unmute all) switched it on for real. A parameter now keeps one LFO when a preset or session loads (the live one, else the first), and Mandala (L3, Hue Offset, Recipe Select) and Mutant Automaton (Mutate) no longer ship the extra one.
+- **Fixed: the scope and the cell readouts show only modulators that are on.** When every modulator in a cell is muted they still preview what it would do, as before.
+- **Changed: LFO 2's Modulation Mode list has Off,** and shows it when LFO 2 is off (it used to read "AM (Depth)").
+- **Changed: MIDI, OSC and macro labels no longer number modulators.** A modulator's properties read `Speed`, `Amount`, `Phase` and so on, and only the LFO 2 section's read `LFO 2 Speed` etc., so "LFO 2" always means the LFO 2 section. The Learn menu on a slider uses the slider's own name (e.g. `LFO 1 Beat Div`). The LFO tab no longer has "Modulator 1 / Modulator 2" headers.
+
 ### New Source: Mutant Automaton (`library/sources/cyclic_mutant/`, `src/main/resources/stock_defaults/sources/cyclic_mutant.json`, `web/shaders/cyclic_mutant.frag`)
 - **New: Mutant Automaton,** a cyclic cellular automaton whose rule mutates once a bar. The pattern is never reseeded: each new rule takes over the old picture, so spirals turn into mazes, stripes and lava-lamp blobs and the screen never settles. Each mutation also brings a new palette.
 - **Kicks stamp shapes into the grid:** pinwheels that seed new spirals, ring waves and static discs. Mutations add a few more (Stamps per Mutation).

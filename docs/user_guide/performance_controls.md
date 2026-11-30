@@ -196,7 +196,7 @@ You can map any parameter, internal modulator variable, matrix CV modulator, or 
    - In **Preferences → MIDI Controls**, click **Learn** next to *A/B Queue Next*, *A/B Queue Prev*, *BG Queue Next*, *BG Queue Prev*, *Transition Queue Next / Prev*, or *Tap Tempo Trigger*.
 
 4. **Modulator Variable Paths**:
-   - Modulator variables use unified path syntax: `<parameterPath>:mod/<modulatorId>/<propertyName>`. Learn writes the modulator's stable id, so the mapping keeps following that modulator when others are added, removed or reordered. Older numeric paths such as `Deck A/geometry/zoom:mod/0/subdivision` (LFO 1 Speed), `:mod/0/depth` or `:mod/1/morph` still work and resolve by list position. Modulator mappings resolve dynamically each frame and display user-friendly labels (e.g. `Deck A/geometry/zoom [LFO 1 Speed]`) in the MIDI Preferences mapping table.
+   - Modulator variables use unified path syntax: `<parameterPath>:mod/<modulatorId>/<propertyName>`. Learn writes the modulator's stable id, so the mapping keeps following that modulator when others are added, removed or reordered. Older numeric paths such as `Deck A/geometry/zoom:mod/0/subdivision`, `:mod/0/depth` or `:mod/1/morph` still work and resolve by list position. Modulator mappings resolve dynamically each frame and display user-friendly labels (e.g. `Deck A/geometry/zoom [Speed]`; LFO 2 properties read `[LFO 2 Speed]` and so on) in the MIDI Preferences mapping table.
 
 ### Intelligent Signal Classification
 

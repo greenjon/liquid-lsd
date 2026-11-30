@@ -10,7 +10,8 @@ import llm.slop.liquidlsd.utils.TimeUtils
 import kotlin.math.roundToInt
 
 object Lfo2Section {
-    private val modeLabels = arrayOf("AM (Depth)", "PM (Phase)", "ADD (Additive)")
+    // Indexed by GeneratorModMode.ordinal, so an off LFO 2 reads "Off" instead of "AM".
+    private val modeLabels = arrayOf("Off", "AM (Depth)", "PM (Phase)", "ADD (Additive)")
     private val modUnitLabels = arrayOf("Time", "Beat", "Frame")
     private val modeIdx = ImInt()
     private val modUnitIdx = ImInt()
@@ -34,7 +35,7 @@ object Lfo2Section {
         ImGui.spacing()
 
         val currentMode = existing.generatorModMode
-        modeIdx.set(if (currentMode == llm.slop.liquidlsd.parameters.GeneratorModMode.NONE) 0 else currentMode.ordinal - 1)
+        modeIdx.set(currentMode.ordinal)
 
         val fontScale = 0.95f
         val isLfo2Active = (currentMode != llm.slop.liquidlsd.parameters.GeneratorModMode.NONE)
@@ -113,7 +114,7 @@ object Lfo2Section {
         if (bypassed) ImGui.popStyleVar()
         ImGui.pushItemWidth(160f * fontScale)
         if (ImGui.combo("##gen_mod_mode", modeIdx, modeLabels)) {
-            val nextMode = llm.slop.liquidlsd.parameters.GeneratorModMode.entries[modeIdx.get() + 1]
+            val nextMode = llm.slop.liquidlsd.parameters.GeneratorModMode.entries[modeIdx.get()]
             val nextDepth = if (nextMode != llm.slop.liquidlsd.parameters.GeneratorModMode.NONE && existing.generatorModDepth == 0.0f) 1.0f else existing.generatorModDepth
             onReplace(existing.copy(
                 generatorModMode = nextMode,
@@ -122,7 +123,7 @@ object Lfo2Section {
                 generatorModDepthMax = if (existing.generatorModDepth == 0.0f) nextDepth else existing.generatorModDepthMax
             ))
         }
-        itemTooltip("Select modulation target/mode for LFO 2:\nAM: Modulates LFO 1's Depth.\nPM: Modulates LFO 1's Phase/Frequency.\nADD: Adds LFO 2 directly to LFO 1's output.")
+        itemTooltip("Select modulation target/mode for LFO 2:\nOff: LFO 2 does nothing.\nAM: Modulates LFO 1's Depth.\nPM: Modulates LFO 1's Phase/Frequency.\nADD: Adds LFO 2 directly to LFO 1's output.")
         ImGui.popItemWidth()
         if (bypassed) ImGui.pushStyleVar(imgui.flag.ImGuiStyleVar.Alpha, 0.5f)
 

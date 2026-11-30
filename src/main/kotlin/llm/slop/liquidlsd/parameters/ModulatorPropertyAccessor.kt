@@ -111,23 +111,13 @@ object ModulatorPropertyAccessor {
     fun findByPathRef(param: ModulatableParameter, ref: String): CvModulator? =
         ref.toIntOrNull()?.let { param.modulators.getOrNull(it) } ?: findById(param, ref)
 
-    /** Label for a path `<ref>` segment: legacy positions keep "LFO 1/2"; ids can't be positioned here. */
-    fun formatPathRefLabel(ref: String, propertyName: String): String =
-        ref.toIntOrNull()?.let { formatPropertyLabel(it, propertyName) }
-            ?: formatPropertyLabel(-1, propertyName)
-
     /**
-     * Formats a user-friendly label for UI badges and mapping tables.
-     * E.g. (0, "subdivision") -> "LFO 1 Speed", (1, "morph") -> "LFO 2 Morph".
+     * A user-friendly label for a modulator property in UI badges and mapping tables, e.g. "subdivision" ->
+     * "Speed", "modMorph" -> "LFO 2 Morph". A parameter has one modulator per source, so there is no
+     * modulator number: "LFO 2" only ever means the LFO 2 section inside the LFO.
      */
-    fun formatPropertyLabel(modulatorIndex: Int, propertyName: String): String {
-        val modName = when (modulatorIndex) {
-            0 -> "LFO 1"
-            1 -> "LFO 2"
-            -1 -> "Mod"
-            else -> "Mod ${modulatorIndex + 1}"
-        }
-        val propLabel = when (propertyName) {
+    fun formatPropertyLabel(propertyName: String): String {
+        return when (propertyName) {
             "subdivision" -> "Speed"
             "depth" -> "Amount"
             "phaseOffset" -> "Phase"
@@ -152,6 +142,5 @@ object ModulatorPropertyAccessor {
             "seqHold" -> "Step Hold"
             else -> propertyName
         }
-        return if (propertyName.startsWith("mod")) propLabel else "$modName $propLabel"
     }
 }

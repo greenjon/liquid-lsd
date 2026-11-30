@@ -553,8 +553,20 @@ fun ModulatableParameter.applyDto(dto: ParameterDto) {
     
     // Safety check for CopyOnWriteArrayList: clear and addAll
     this.modulators.clear()
-    this.modulators.addAll(dto.modulators.map { it.toDomain() })
+    this.modulators.addAll(oneLfoPerParameter(dto.modulators.map { it.toDomain() }))
     this.value = dto.baseValue
+}
+
+/**
+ * A parameter has one LFO modulator; its own LFO 2 section modulates it. Presets from the two-LFO-column
+ * days can still carry a second "lfo" modulator, which no view shows on its own but which cell and VAL
+ * unmute would switch back on. Keep the first live one (else the first) and drop the rest.
+ */
+internal fun oneLfoPerParameter(mods: List<CvModulator>): List<CvModulator> {
+    val lfos = mods.filter { it.sourceId == "lfo" }
+    if (lfos.size < 2) return mods
+    val keep = lfos.firstOrNull { !it.bypassed } ?: lfos.first()
+    return mods.filter { it.sourceId != "lfo" || it === keep }
 }
 
 fun Deck.toDto(name: String, tags: List<String> = emptyList()): DeckPresetDto {

@@ -2187,12 +2187,14 @@
 </ul>
 <p><strong>Range (Min / Max):</strong> Sets the output range directly: say "I want this to move between 2.0 and 6.0" and set those values. Min and Max are the lowest and highest the LFO reaches, whatever the parameter's own range, and moving one leaves the other where it is. (The LFO swings evenly either side of the midpoint, so on a 0-to-1 parameter a Min below the set value pulls the parameter down as well as up; the result is clamped at the parameter's limits.) See <a href="#the-modulation-range">The Modulation Range</a> for sliding the range and for Base and Amount.</p>
 <h3 id="secondary-modulator-lfo-2">Secondary Modulator (LFO 2)</h3>
-<p>LFO 2 modulates LFO 1 to add movement and complexity:</p>
+<p>LFO 2 modulates LFO 1 to add movement and complexity. It is off until you turn it on with its power button or pick a mode:</p>
 <ul>
+<li><strong>Off</strong> — LFO 2 does nothing; LFO 1 runs on its own.</li>
 <li><strong>AM (Amplitude Modulation)</strong> — LFO 2 scales LFO 1's depth up and down, making the oscillation breathe.</li>
 <li><strong>PM (Phase Modulation)</strong> — LFO 2 shifts LFO 1's phase, making it wobble in time.</li>
 <li><strong>Add</strong> — LFO 2's output is added directly to LFO 1's output.</li>
 </ul>
+<p>Each parameter has one LFO. LFO 2 is the second oscillator inside it, not a second modulator.</p>
 <hr />
 <h2 id="step-sequencer">Step Sequencer</h2>
 <p>The sequencer outputs a stepped voltage pattern that advances with each beat or at a set interval — good for geometric shifts, colour steps, and rhythmic stutter effects.</p>

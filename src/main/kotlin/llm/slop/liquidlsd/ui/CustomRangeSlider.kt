@@ -992,7 +992,7 @@ object CustomRangeSlider {
                 pushOpenDropdownFont()
                 if (targetPath != null) {
                     val propLabel = if (propertyName != null) {
-                        llm.slop.liquidlsd.parameters.ModulatorPropertyAccessor.formatPropertyLabel(modulatorIndex ?: 0, propertyName)
+                        label.substringBefore("##").ifBlank { llm.slop.liquidlsd.parameters.ModulatorPropertyAccessor.formatPropertyLabel(propertyName) }
                     } else "Base Value"
                     if (isOscLearningThis) {
                         if (ImGui.menuItem("${Icons.ALERT} Cancel OSC Learn")) {

@@ -143,11 +143,14 @@ Clicking an **LFO** cell opens the LFO config. Each cell has a primary oscillato
 
 ### Secondary Modulator (LFO 2)
 
-LFO 2 modulates LFO 1 to add movement and complexity:
+LFO 2 modulates LFO 1 to add movement and complexity. It is off until you turn it on with its power button or pick a mode:
 
+- **Off** — LFO 2 does nothing; LFO 1 runs on its own.
 - **AM (Amplitude Modulation)** — LFO 2 scales LFO 1's depth up and down, making the oscillation breathe.
 - **PM (Phase Modulation)** — LFO 2 shifts LFO 1's phase, making it wobble in time.
 - **Add** — LFO 2's output is added directly to LFO 1's output.
+
+Each parameter has one LFO. LFO 2 is the second oscillator inside it, not a second modulator.
 
 ---
 

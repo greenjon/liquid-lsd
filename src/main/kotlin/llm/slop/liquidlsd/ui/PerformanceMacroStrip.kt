@@ -289,7 +289,7 @@ internal object PerformanceMacroStrip {
     private val propertyShortLabels = HashMap<String, String>()
     /** A modulator property's short label ("Depth", "Subdivision") for target captions, cached per property name. */
     internal fun propertyShortLabel(propertyName: String): String = propertyShortLabels.getOrPut(propertyName) {
-        llm.slop.liquidlsd.parameters.ModulatorPropertyAccessor.formatPropertyLabel(-1, propertyName).removePrefix("Mod ")
+        llm.slop.liquidlsd.parameters.ModulatorPropertyAccessor.formatPropertyLabel(propertyName)
     }
     private fun openRename(control: MacroControl) {
         renameBuf.set(control.label)

@@ -199,6 +199,7 @@ The web TV's 124 `web-*` presets and 35 `web-*` chains now ship as the desktop's
 
 ## 9. Modulators and step sequencer
 
+- [ ] One LFO per parameter (2026-11-29): load Mandala and Mutant Automaton. On L3, Hue Offset, Recipe Select and Mutate the LFO tab shows one LFO (no "Modulator 1 / 2" headers) and the scope follows only it. Mute and unmute the LFO cell and the VAL cell: the motion is the same afterwards. With LFO 2 off its Modulation Mode reads Off; pick AM, PM or Add and it comes on, pick Off and the scope trace goes back to plain LFO 1. Learn MIDI on an LFO 2 slider: the mapping reads `LFO 2 ...`; on an LFO 1 slider it reads the slider's name.
 - [ ] Sequencer is on by default (an old settings file turns it on once).
   auto: Enable Step Sequencer is on with default preferences. Old settings file not tried.
 - [ ] Bar editor: paint (5% snap, Shift free), scroll to nudge, double-click to type, right/middle-click resets; playing step outlined; 16 per row.
