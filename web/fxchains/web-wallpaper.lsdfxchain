@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "name": "web-wallpaper",
+  "tags": [
+    "web",
+    "wallpaper",
+    "symmetry",
+    "kick",
+    "bar"
+  ],
+  "dryWet": {
+    "baseValue": 1.0,
+    "baseMin": 0.0,
+    "baseMax": 1.0,
+    "randomizeBase": false,
+    "modulators": []
+  },
+  "slots": [
+    {
+      "filterId": "wallpaper",
+      "enabled": true,
+      "dryWet": {
+        "baseValue": 1.0,
+        "baseMin": 0.0,
+        "baseMax": 1.0,
+        "randomizeBase": false,
+        "modulators": []
+      },
+      "parameters": {
+        "group": {
+          "baseValue": 16,
+          "baseMin": 0.0,
+          "baseMax": 16.0,
+          "randomizeBase": true,
+          "modulators": []
+        },
+        "scale": {
+          "baseValue": 0.4,
+          "baseMin": 0.25,
+          "baseMax": 0.55,
+          "randomizeBase": true,
+          "modulators": [
+            {
+              "sourceId": "audio_flux_bass",
+              "operator": "ADD",
+              "depth": 0.05,
+              "dcOffset": 0.0,
+              "followerMode": "CUSTOM",
+              "attackMs": 4.0,
+              "decayMs": 220.0
+            }
+          ]
+        },
+        "rotation": {
+          "baseValue": 0.0,
+          "baseMin": -0.9425,
+          "baseMax": 0.9425,
+          "randomizeBase": true,
+          "modulators": [
+            {
+              "sourceId": "lfo",
+              "operator": "ADD",
+              "depth": 0.1,
+              "dcOffset": 0.0,
+              "waveform": "SINE",
+              "genUnit": "BEAT",
+              "subdivision": 64.0,
+              "slope": 0.5,
+              "phaseOffset": 0.0
+            }
+          ]
+        },
+        "offsetX": {
+          "baseValue": 0.0,
+          "baseMin": -0.3,
+          "baseMax": 0.3,
+          "randomizeBase": true,
+          "modulators": [
+            {
+              "sourceId": "lfo",
+              "operator": "ADD",
+              "depth": 0.25,
+              "dcOffset": 0.0,
+              "waveform": "SINE",
+              "genUnit": "BEAT",
+              "subdivision": 32.0,
+              "slope": 0.5,
+              "phaseOffset": 0.0
+            }
+          ]
+        },
+        "offsetY": {
+          "baseValue": 0.0,
+          "baseMin": -0.3,
+          "baseMax": 0.3,
+          "randomizeBase": true,
+          "modulators": [
+            {
+              "sourceId": "lfo",
+              "operator": "ADD",
+              "depth": 0.15,
+              "dcOffset": 0.0,
+              "waveform": "SINE",
+              "genUnit": "BEAT",
+              "subdivision": 48.0,
+              "slope": 0.5,
+              "phaseOffset": 0.0
+            }
+          ]
+        },
+        "sourceX": {
+          "baseValue": 0.5,
+          "baseMin": 0.35,
+          "baseMax": 0.65,
+          "randomizeBase": true,
+          "modulators": []
+        },
+        "sourceY": {
+          "baseValue": 0.5,
+          "baseMin": 0.35,
+          "baseMax": 0.65,
+          "randomizeBase": true,
+          "modulators": []
+        },
+        "sourceSize": {
+          "baseValue": 0.5,
+          "baseMin": 0.35,
+          "baseMax": 0.65,
+          "randomizeBase": true,
+          "modulators": []
+        },
+        "cellShape": {
+          "baseValue": 0.5,
+          "baseMin": 0.0,
+          "baseMax": 1.0,
+          "randomizeBase": false,
+          "modulators": []
+        }
+      }
+    },
+    null,
+    null
+  ]
+}

@@ -14,7 +14,7 @@ object ISFFilterRegistry {
         "kaleidoscope", "radial_blur", "rgb_split", "polar_tunnel", "color_levels", "gradient_map",
         "directional_blur", "wave_displace", "pixelate", "retro_crt", "pinch_bulge", "neon_edge",
         "luma_displace", "video_strobe", "fluid_smear", "thermal_scanner", "mirror_sphere",
-        "halftone", "anamorphic_streak", "vhs_glitch", "vortex_swirl", "faceted_glass"
+        "halftone", "anamorphic_streak", "vhs_glitch", "vortex_swirl", "faceted_glass", "wallpaper"
     )
 
     @Volatile

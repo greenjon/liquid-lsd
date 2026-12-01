@@ -1307,4 +1307,10 @@ chain("web-lumakey", ["key", "kick"],
       slot("luma_key", {"threshold": (0.5, kick(-0.4)), "softness": 0.1}),
       slot("color_levels", {"contrast": 0.4}))
 
+WALLPAPER = slot("wallpaper", {"group": 16, "scale": (0.4, kick(0.05)), "rotation": (0.0, lfo(64, 0.1)),
+                               "offsetX": (0.0, lfo(32, 0.25)), "offsetY": (0.0, lfo(48, 0.15)), "sourceX": 0.5,
+                               "sourceY": 0.5, "sourceSize": 0.5, "cellShape": 0.5})
+WALLPAPER["parameters"]["group"].update(baseMin=0.0, baseMax=16.0, randomizeBase=True)   # any of the 17 groups
+chain("web-wallpaper", ["wallpaper", "symmetry", "kick", "bar"], WALLPAPER)
+
 print("wrote presets and chains under", WEB)

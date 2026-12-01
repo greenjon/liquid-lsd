@@ -246,7 +246,8 @@ class ISFFilterTest {
             "anamorphic_streak" to listOf("streakIntensity", "streakLength", "threshold", "knee", "colorMode", "crossFlare"),
             "vhs_glitch" to listOf("trackingJitter", "headSwitching", "ycDelay", "rfDropouts", "tapeNoise", "mixRatio"),
             "vortex_swirl" to listOf("twist", "radius", "dispersion", "spiralArms", "centerX", "centerY"),
-            "faceted_glass" to listOf("facetScale", "refraction", "dispersion", "bevelStrength", "facetTilt")
+            "faceted_glass" to listOf("facetScale", "refraction", "dispersion", "bevelStrength", "facetTilt"),
+            "wallpaper" to listOf("group", "scale", "rotation", "offsetX", "offsetY", "sourceX", "sourceY", "sourceSize", "cellShape")
         )
 
         val shader = mockk<Shader>(relaxed = true)

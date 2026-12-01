@@ -149,7 +149,7 @@ Pick a section in the folder tree to show only stock filters, singles or chains.
 
 #### Factory FX Chains
 
-Liquid LSD ships 35 FX chains in `library/fx_chains/`. Most of them move with the music: a slot parameter is driven by the kick, the bass, the hi-hats, the beat or the bar, and a few open up only on a big bass hit (*bass-gated*). The tags say what each chain reacts to, so searching `kick` or `bar` in the FX list finds them. Unused slots are left empty for you to fill.
+Liquid LSD ships 36 FX chains in `library/fx_chains/`. Most of them move with the music: a slot parameter is driven by the kick, the bass, the hi-hats, the beat or the bar, and a few open up only on a big bass hit (*bass-gated*). The tags say what each chain reacts to, so searching `kick` or `bar` in the FX list finds them. Unused slots are left empty for you to fill.
 
 | Chain | Slots | Tags |
 |---|---|---|
@@ -187,6 +187,7 @@ Liquid LSD ships 35 FX chains in `library/fx_chains/`. Most of them move with th
 | **vhs** | `vhs_glitch` → `retro_crt` → `color_levels` | vhs, crt, kick, mid, high |
 | **vortex** | `vortex_swirl` → `feedback` | swirl, kick, beat |
 | **warmth** | `color_levels` → `retro_crt` → `bloom` | grade, crt, bass, mid, kick |
+| **wallpaper** | `wallpaper` | wallpaper, symmetry, kick, bar |
 | **wormhole** | `polar_tunnel` → `pinch_bulge` → `bloom` | tunnel, bloom, bass, bar, kick, beat |
 
 On a fresh install, Master FX starts with *warmth*, Deck A with *mercury*, Deck B with *chrome*, Deck BG with *hyperspace*, and Deck PV with *prism*. The decks start playing too: *groove-mandala* on A (on air), *tunnel-synthwave* on B, *ambient-tides* on BG and *julia-groove* on PV. Eject a deck to start from a blank one.

@@ -485,6 +485,21 @@ Feedback is one of the most expressive parts of the system. It rewards experimen
 
 ---
 
+## Wallpaper
+
+**Wallpaper** tiles a window of the picture across the whole screen, using any of the 17 wallpaper groups: the 17 ways a pattern can repeat on a flat surface. Where Kaleidoscope folds the picture around one centre, Wallpaper repeats it endlessly in every direction.
+
+- **Group** — Which of the 17 groups, named in the standard crystallographic notation with a hint. They run from the plain to the busiest: slanted cells (*p1*, *p2*), rectangular cells with mirrors and glides (*pm* to *cmm*; a glide is a flip plus a half-cell slide), square cells with quarter turns (*p4*, *p4m*, *p4g*) and hexagonal cells with third and sixth turns (*p3* to *p6m*, the last a full hexagonal kaleidoscope). Each roll picks a new one.
+- **Scale** — How many cells fit on the screen, from about 2 to 32 high. The Metaknob drives it, and the kick punches it in.
+- **Rotation** — Turns the whole wallpaper.
+- **Offset X / Y** — Slides the wallpaper. The stock setting drifts it sideways over 32 beats.
+- **Source X / Y** and **Source Size** — Which part of the picture fills a cell, and how much of it. These change the look the most: move them across the picture to find different patterns in the same source.
+- **Cell Shape** — Leans the slanted cells (*p1*, *p2*) or stretches the rectangular ones (*pm* to *cmm*). Square and hexagonal groups ignore it.
+
+The **wallpaper** factory chain runs it on its own, rolling a new group each time it loads.
+
+---
+
 ## Loading Your Own ISF Shaders
 
 Liquid LSD uses the standard **Interactive Shader Format (ISF v2.0)** for custom generators, effects, and transitions. Any ISF shader from [editor.isf.video](https://editor.isf.video) or similar sources will load directly into the app.

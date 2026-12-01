@@ -148,6 +148,12 @@
       "description": "Multi-axis polyhedral kaleidoscope with aspect-corrected polar folding and seamless reflection"
     },
     {
+      "desktop": "src/main/resources/default_filters/wallpaper.fs",
+      "web": "web/shaders/fx/wallpaper.fs",
+      "mode": "auto_shader",
+      "description": "Wallpaper tiling in any of the 17 wallpaper symmetry groups"
+    },
+    {
       "desktop": "src/main/resources/default_filters/luma_displace.fs",
       "web": "web/shaders/fx/luma_displace.fs",
       "mode": "auto_shader",

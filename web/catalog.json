@@ -313,6 +313,11 @@
       "name": "Logarithmic gravitational accretion vortex swirl with aspect-ratio preservation, cubic Hermite boundary falloff, and chromatic angular dispersion"
     },
     {
+      "id": "wallpaper",
+      "file": "shaders/fx/wallpaper.fs",
+      "name": "Wallpaper tiling in any of the 17 wallpaper symmetry groups"
+    },
+    {
       "id": "wave_displace",
       "file": "shaders/fx/wave_displace.fs",
       "name": "Dual-mode fluid wave displacement: Cartesian cross-waves and aspect-corrected concentric liquid droplet ripples with seamless mirror wrapping"
@@ -567,6 +572,11 @@
       "id": "web-vortex",
       "file": "fxchains/web-vortex.lsdfxchain",
       "name": "web-vortex"
+    },
+    {
+      "id": "web-wallpaper",
+      "file": "fxchains/web-wallpaper.lsdfxchain",
+      "name": "web-wallpaper"
     },
     {
       "id": "web-warmth",

@@ -1,0 +1,90 @@
+{
+  "version": 3,
+  "metaBindings": [
+    {
+      "targetParamName": "scale",
+      "minVal": 0.0,
+      "maxVal": 1.0
+    }
+  ],
+  "params": {
+    "group": {
+      "note": "Rolls: any of the 17 wallpaper groups.",
+      "randomizeBase": true,
+      "baseMin": 0.0,
+      "baseMax": 16.0
+    },
+    "scale": {
+      "note": "Kick punches the tiles in. Punches in on the drop; off by default.",
+      "modulators": [
+        {
+          "name": "kick zoom",
+          "sourceId": "audio_bass",
+          "operator": "ADD",
+          "depth": 0.04,
+          "followerMode": "PUNCHY",
+          "attackMs": 5,
+          "decayMs": 150
+        },
+        {
+          "name": "drop punch-in",
+          "sourceId": "audio_drop",
+          "operator": "ADD",
+          "depth": 0.1,
+          "bypassed": true
+        }
+      ]
+    },
+    "rotation": {
+      "note": "Slow beat-locked rock; off by default.",
+      "modulators": [
+        {
+          "name": "sine 32-beat",
+          "sourceId": "lfo",
+          "operator": "ADD",
+          "waveform": "SINE",
+          "genUnit": "BEAT",
+          "subdivision": 32,
+          "depth": 0.1,
+          "bypassed": true
+        }
+      ]
+    },
+    "offsetX": {
+      "note": "The wallpaper drifts sideways over 32 beats.",
+      "modulators": [
+        {
+          "name": "sine 32-beat drift",
+          "sourceId": "lfo",
+          "operator": "ADD",
+          "waveform": "SINE",
+          "genUnit": "BEAT",
+          "subdivision": 32,
+          "depth": 0.25
+        }
+      ]
+    },
+    "sourceX": {
+      "note": "Rolls: which part of the picture fills a tile.",
+      "randomizeBase": true,
+      "baseMin": 0.3,
+      "baseMax": 0.7
+    },
+    "sourceY": {
+      "randomizeBase": true,
+      "baseMin": 0.3,
+      "baseMax": 0.7
+    },
+    "sourceSize": {
+      "randomizeBase": true,
+      "baseMin": 0.3,
+      "baseMax": 0.8
+    },
+    "cellShape": {
+      "note": "Rolls: slant or stretch of the cells (square and hex groups ignore it).",
+      "randomizeBase": true,
+      "baseMin": 0.0,
+      "baseMax": 1.0
+    }
+  }
+}

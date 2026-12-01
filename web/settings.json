@@ -53,7 +53,8 @@
     "web-mirror",
     "web-halftone-beat",
     "web-motion",
-    "web-lumakey"
+    "web-lumakey",
+    "web-wallpaper"
   ],
   "fxPlaybackOrder": "random",
   "dropTransition": "laser_drop_flash",
