@@ -453,8 +453,8 @@ async function init() {
   // Too slow for the visuals: frames are counted over 8 s windows of wall time, with the TV on and the page
   // visible, from 5 s after power-on (the warm-up, the first shaders and the GPU probe stutter). Two windows
   // in a row under 12 fps at the coarsest render step (one could be a shader compiling) and the device cannot
-  // run the visuals: the photo slideshow takes over, and the next visit starts with it (MENU › TV › VISUALS
-  // tries again). At 1 fps that is about 30 s after power-on: ~12 s for the scaler to step down, then 16 s.
+  // run the visuals: the photo slideshow takes over, and the next visit starts with it (the VIDEO switch,
+  // FULL, tries again). At 1 fps that is about 30 s after power-on: ~12 s for the scaler to step down, then 16 s.
   const SLOW_WINDOW_MS = 8000, SLOW_GRACE_MS = 5000, SLOW_FPS = 12, SLOW_WINDOWS = 2, GAP_MS = 3000;
   const speed = { since: 0, frames: 0, last: 0, onAt: 0, slowWindows: 0 };
   const loop = createFrameLoop(render);   // the only place a frame is requested: start() cancels a pending one first
@@ -492,7 +492,7 @@ async function init() {
     console.warn('[lsd] too slow for the visuals here; switching to the lite picture');
     if (embed) { stopped = true; window.LSDHost?.failed?.('too slow'); return; }   // the app shows its own visuals
     rememberSlow();
-    goLite('slow');   // pauses the loop (visuals.pause); VISUALS › FULL resumes it
+    goLite('slow');   // pauses the loop (visuals.pause); VIDEO › FULL resumes it
   }
 
   // Off: once the shutdown animation has drawn its last (black) frame the screen stays as it is, so nothing
@@ -622,6 +622,8 @@ async function init() {
       pipeBG.resize(renderW, renderH);
       mixerPipe.resize(renderW, renderH);
       logoTarget.resize(renderW, renderH);
+      // SLIDES mid-fade (e.g. fullscreen toggled): the stills are the old size, so take a fresh one, without a fade.
+      if (slide.on && slide.phase === 'fade') { slide.phase = 'warm'; slide.has = false; slide.warmUntil = now + 300; slide.dueBeat = null; }
     }
 
     gl.disable(gl.BLEND);

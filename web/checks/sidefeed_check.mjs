@@ -1,6 +1,7 @@
 // Headless side feed check: node web/checks/sidefeed_check.mjs
 // Serves web/ and a fake Icecast mount (/stream: checks/stream_fixture.ogg, its header pages at once and the
 // rest at about real time), and drives checks/sidefeed_check.html in headless Firefox. Needs `firefox` on PATH.
+// stream_fixture.ogg is synthetic (a quiet tone with a click every 0.5 s, 6 s, ffmpeg/libvorbis): no licence to record.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';

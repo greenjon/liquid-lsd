@@ -1,7 +1,7 @@
 // lite.js — the TV's pictures without WebGL: the VIDEO switch's COLLAGE (a Spaz Radio collage) and AUDIO ONLY
 // (no picture: ui.js's radio card over a black screen). COLLAGE is also the picture for devices that cannot run
 // the visuals (no WebGL 2, or the renderer failed to start). Viewers pick with the VIDEO switch (or V, or
-// MENU › TV › VIDEO), or in the address: ?video=off|collage|full, or the older ?lite=1 / ?lite=0, which win over
+// MENU › PICTURE › VIDEO), or in the address: ?video=off|collage|full, or the older ?lite=1 / ?lite=0, which win over
 // the saved choice; ?lite=0 and ?video=full also keep the visuals on a device renderer.js finds too slow, which
 // otherwise switches to the collage by itself and remembers it.
 //
@@ -26,7 +26,7 @@
 // other folders. A layer fetches one picture only when its next one is due, and none while the TV is
 // off or the tab is hidden. A gallery.json without skies or logos just leaves that layer empty.
 //
-// MOTION › SLIDES (the cabinet's second switch, O, MENU › TV › MOTION): the collage holds still. Every TIME
+// MOTION › SLIDES (the cabinet's second switch, O, MENU › PICTURE › MOTION): the collage holds still. Every TIME
 // period (the TIME dial's bars, from the first bar line due) a new still comes in on the bar, a sky with one to
 // three photos and maybe a logo, at rest; the old one fades out over SLIDE_FADE_BEATS on top of it. HOLD keeps the
 // still, CH brings the next one now. The pictures for the next still are fetched and decoded while one shows.
@@ -66,10 +66,19 @@ export const motionState = { slides: (() => {
   if (q === 'slides' || q === 'animated') return q === 'slides';
   try { return JSON.parse(globalThis.localStorage?.getItem(MOTION_KEY)) === 'slides'; } catch { return false; }
 })() };
-/** The viewer's pick (the MOTION switch, O, MENU › TV › MOTION), saved and switched to at once. */
+/** Takes the address's query parts that match `re` out of the address bar (no reload). */
+function dropFromAddress(re) {
+  const parts = location.search.slice(1).split('&').filter(Boolean);
+  const kept = parts.filter((p) => !re.test(p));
+  if (kept.length !== parts.length) {
+    history.replaceState(history.state, '', `${location.pathname}${kept.length ? `?${kept.join('&')}` : ''}${location.hash}`);
+  }
+}
+/** The viewer's pick (the MOTION switch, O, MENU › PICTURE › MOTION), saved and switched to at once. */
 export function setMotion(slides) {
   slides = !!slides;
   try { localStorage.setItem(MOTION_KEY, JSON.stringify(slides ? 'slides' : 'animated')); } catch { /* this visit only */ }
+  dropFromAddress(/^motion(=|$)/);       // the address would override the pick on a reload
   if (slides === motionState.slides) return;
   motionState.slides = slides;
   if (liteState.on && liteState.video === 'collage') { show.stop(); show = makeShow('collage'); show.start(); }
@@ -105,20 +114,16 @@ export const forcedFull = () => {
   return q.get('video') === 'full' || q.get('lite') === '0';
 };
 
-/** This device was too slow for the visuals: start the next visit in lite mode (until VISUALS › FULL). */
+/** This device was too slow for the visuals: start the next visit in lite mode (until the VIDEO switch goes back to FULL). */
 export function rememberSlow() {
   try { localStorage.setItem(KEY, JSON.stringify('lite-auto')); } catch { /* not remembered */ }
 }
 
-/** The viewer's pick (the VIDEO switch, V, MENU › TV › VIDEO): 'full', 'lite' (COLLAGE) or 'off' (AUDIO ONLY),
+/** The viewer's pick (the VIDEO switch, V, MENU › PICTURE › VIDEO): 'full', 'lite' (COLLAGE) or 'off' (AUDIO ONLY),
  *  saved and switched to at once: the sound plays on, the TV stays on. */
 export function setVisuals(choice) {
   try { localStorage.setItem(KEY, JSON.stringify(choice)); } catch { /* private window: this visit only */ }
-  const parts = location.search.slice(1).split('&').filter(Boolean);
-  const kept = parts.filter((p) => !/^(lite|video)(=|$)/.test(p));
-  if (kept.length !== parts.length) {     // the address would override the pick on a reload
-    history.replaceState(history.state, '', `${location.pathname}${kept.length ? `?${kept.join('&')}` : ''}${location.hash}`);
-  }
+  dropFromAddress(/^(lite|video)(=|$)/);  // the address would override the pick on a reload
   if (choice === 'lite') startLite('chosen', 'collage');
   else if (choice === 'off') startLite('chosen', 'off');
   else stopLite();

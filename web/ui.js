@@ -17,7 +17,7 @@ import { timeoutSignal, scheduleState, refreshSchedule, setShows, groupByDay, up
 // Power state — imported by renderer.js each frame
 // Shown in the MENU title so a viewer can tell whether the browser has the latest code. Bump it with
 // every publish that changes code (scripts/publish_web_tv.sh warns when spaz.org already has this one).
-export const TV_VERSION = 'v79';
+export const TV_VERSION = 'v80';
 // Channel numbers (badge, OSD, INFO, tuning by digits) are hidden: a number names only the scene, not the
 // background and FX on with it, so it can't bring a look back. Kept behind this switch in case they return.
 const SHOW_CHANNELS = false;
@@ -779,7 +779,7 @@ export function initUI() {
       { label: 'SPAZ LOGOS', locked: () => live() && !liteState.on, value: () => onOff(viewerState.logos),
         step: () => applyLogos(!viewerState.logos), run: () => applyLogos(!viewerState.logos),
         help: 'The Spaz Radio logos, turning slowly between the background and the scene, so they show wherever the scene is dark or see-through. Not over a live show.' },
-      { label: 'RESET', help: 'Puts the settings back to their defaults: sync, equalizer, theme, autoplay, SPAZ LOGOS, reduced motion, big GPU scenes and, when the TV picks the scenes, the TIME and REACT knobs. It leaves the VIDEO choice, the INFO display, the chat and any tape alone.', run: () => {
+      { label: 'RESET', help: 'Puts the settings back to their defaults: sync, equalizer, theme, autoplay, SPAZ LOGOS, reduced motion, big GPU scenes and, when the TV picks the scenes, the TIME and REACT knobs. It leaves the VIDEO and MOTION choices, the INFO display, the chat and any tape alone.', run: () => {
         viewerState.syncMs = 0; save('lsd.sync', 0);
         viewerState.reducedMode = 'auto'; save('lsd.reduced', 'auto'); applyReduced();
         viewerState.heavyMode = 'auto'; save('lsd.heavy', 'auto'); applyHeavy();
@@ -1270,7 +1270,7 @@ export function initUI() {
     if (SHOW_SCENE_INFO && viewerState.info && powerState.on && !autopilotState.isLiveBroadcast && e.detail.background) {
       flash('osd-bg', `BACKGROUND: ${prettyName(e.detail.background)}`, 4000);
     }
-    menu.refresh();   // MENU › BACKGROUND names the new one
+    menu.refresh();   // keep any open menu page current
   });
   // The VIDEO choice (lite.js), switched in place: the controls that do nothing now are dimmed (aria-disabled):
   // during a live show and in the collage the scene controls (the collage keeps CH: the next photo); with AUDIO
@@ -1317,8 +1317,10 @@ export function initUI() {
     updateBadge();
     lockControls();
     if (e.detail.live) {
-      setHold(false);
-      holdBtn.setAttribute('aria-pressed', 'false');
+      if (!liteState.on) {   // the collage's SLIDES HOLD keeps working over a live show
+        setHold(false);
+        holdBtn.setAttribute('aria-pressed', 'false');
+      }
       menu.hide();
       // The station ident: LIVE and the broadcaster's name roll in over the picture (if the TV is on).
       const card = document.getElementById('title-card');

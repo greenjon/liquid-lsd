@@ -68,7 +68,8 @@
       var q = new URLSearchParams(location.search), v = null;
       try { v = JSON.parse(localStorage.getItem('lsd.visuals')); } catch (e) { /* no storage */ }
       var video = q.get('video'), saved = v === 'lite' || v === 'lite-auto' || v === 'off';
-      var lite = !q.has('embed') && (video ? video !== 'full' : q.get('lite') === '1' || (q.get('lite') !== '0' && saved));
+      var known = video === 'off' || video === 'collage' || video === 'full'; // lite.js visualsChoice() ignores any other ?video=
+      var lite = !q.has('embed') && (known ? video !== 'full' : q.get('lite') === '1' || (q.get('lite') !== '0' && saved));
       if (lite) return;
       STARTUP_FILES.forEach(function (f) {
         var l = document.createElement('link');
@@ -241,8 +242,8 @@
           <!-- Channel rocker: next / previous channel -->
           <div class="control-group">
             <div class="rocker big">
-              <button id="chUp" class="rocker-btn" title="Next channel (&rarr; or N). Random channel: J" aria-label="Next channel">&#9650;</button>
-              <button id="chDown" class="rocker-btn" title="Previous channel (&larr; or P). Random channel: J" aria-label="Previous channel">&#9660;</button>
+              <button id="chUp" class="rocker-btn" title="Next scene (&rarr; or N). Random scene: J" aria-label="Next scene">&#9650;</button>
+              <button id="chDown" class="rocker-btn" title="Previous scene (&larr; or P). Random scene: J" aria-label="Previous scene">&#9660;</button>
             </div>
             <span class="control-label">CH</span>
           </div>
@@ -310,7 +311,7 @@
           <div id="key-bank" role="group" aria-label="What shows over the picture">
             <button id="offBtn" class="bank-key" title="Off: nothing over the picture; closes the menu, schedule, tapes or keys and turns INFO off" aria-pressed="true">OFF</button>
             <button id="infoBtn" class="bank-key" title="Info: display the current and next scheduled show (I). Off: only display the show information when hovering over (or tapping) the screen" aria-pressed="false">INFO</button>
-            <button id="menuBtn" class="bank-key" title="Menu: scene, sound and TV settings (M)" aria-pressed="false">MENU</button>
+            <button id="menuBtn" class="bank-key" title="Menu: sound, picture and TV settings (M)" aria-pressed="false">MENU</button>
             <button id="scheduleBtn" class="bank-key" title="Spaz Radio's upcoming shows, in your local time (S)" aria-label="Schedule" aria-pressed="false">SCHED</button>
             <button id="tapesBtn" class="bank-key kiosk-off" title="Tapes: play shows from the Spaz Radio archive; the picture follows them (T). Its light is on while a tape is in" aria-label="Tapes" aria-pressed="false"><span class="key-led"></span>TAPES</button>
             <button id="keysBtn" class="bank-key" title="About Liquid LSD and every keyboard shortcut (?)" aria-label="About and keyboard shortcuts" aria-pressed="false">?</button>

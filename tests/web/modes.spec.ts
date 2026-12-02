@@ -21,6 +21,17 @@ test('checklist: OS reduced motion: MENU shows AUTO (ON), REACT capped, no hard 
   expect(await tv.lsd('LSD.viewerState.reducedNow')).toBe(true);
   expect(tv.errors).toEqual([]);
 });
+test('?motion=slides: switching MOTION drops it from the address, so a reload keeps the pick (audit 2026-12-02 L6-1)', async ({ page, context }) => {
+  only('chromium');
+  await sealOff(context);
+  const tv = await openTV(page, 'motion=slides');
+  await page.keyboard.press('o'); await page.waitForTimeout(300);
+  const after = await page.evaluate(() => ({ search: location.search, saved: localStorage.getItem('lsd.motion') }));
+  expect(after.search).not.toContain('motion=');
+  expect(after.search).toContain('lite=0');   // the other parts stay
+  expect(after.saved).toBe('"animated"');
+  expect(tv.errors).toEqual([]);
+});
 test('checklist: ?kiosk: picture only, turns itself on, pointer hides', async ({ page, context }) => {
   only('chromium');
   await sealOff(context);

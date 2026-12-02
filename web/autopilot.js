@@ -26,7 +26,7 @@ export const autopilotSettings = {
   fgHoldBars: 16,
   fgFadeBeats: 4,
   fgPlaybackOrder: 'sequential',
-  // AUTO ROLL (MENU): reroll the scene on air every this many bars of its hold; 0 = off.
+  // AUTO ROLL (the VJ app via window.LSD; no TV control since v72): reroll the scene on air every this many bars of its hold; 0 = off.
   autoRollBars: 0,
   // FX chain / transition preset ids (web/catalog.json) the autopilot rotates through; a
   // playlist line `preset | chain` pins a chain to one preset. Empty = no FX / plain crossfade.
@@ -927,7 +927,7 @@ export function setAutoRollBars(bars) {
 }
 
 // -------------------------------------------------------
-// EFFECTS (MENU): AUTO puts FX chains that suit them on the scenes and backgrounds, RANDOM any chain on
+// EFFECTS (the VJ app via window.LSD; no TV control since v72): AUTO puts FX chains that suit them on the scenes and backgrounds, RANDOM any chain on
 // anything (pickChain), OFF plays the sources clean.
 // -------------------------------------------------------
 let effectsOn = true;
@@ -962,7 +962,7 @@ export async function setEffects(on) {
   announce();
 }
 
-// FOLLOW MUSIC (MENU): off = no calm scene in a breakdown, no cut on the drop, no tempo-weighted picks.
+// FOLLOW MUSIC (the VJ app via window.LSD; no TV control since v72): off = no calm scene in a breakdown, no cut on the drop, no tempo-weighted picks.
 let followMusic = true;
 export function setFollowMusic(on) {
   followMusic = !!on;
@@ -970,7 +970,7 @@ export function setFollowMusic(on) {
 }
 
 // -------------------------------------------------------
-// Background: B or MENU › BACKGROUND changes it now; BG CHANGES picks 'scenes' (every 2x TIME), 'hold'
+// Background: the VJ app (window.LSD) can change it now; BG CHANGES picks 'scenes' (every 2x TIME), 'hold'
 // (stays until changed by hand, with new effects every 2x TIME: refreshHeldBackground) or 'off' (faded out and not rendered).
 // -------------------------------------------------------
 let bgMode = 'scenes';    // the default: a new background every 2x TIME
