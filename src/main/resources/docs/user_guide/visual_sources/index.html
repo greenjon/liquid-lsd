@@ -801,6 +801,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#superformula-3d-superformula_3d" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Superformula 3D (superformula_3d)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#wave-ripples-wave_ripples" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2330,6 +2341,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#superformula-3d-superformula_3d" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Superformula 3D (superformula_3d)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#wave-ripples-wave_ripples" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2642,8 +2664,8 @@
 <p>Streams are not files, so they cannot be saved as presets, added to playlists or queued.</p>
 <hr />
 <h2 id="built-in-generators">Built-In Generators</h2>
-<p>Liquid LSD includes a curated suite of 38 built-in procedural generators spanning harmonic geometry, 3D raymarching, 3D fractals, volumetric gas, 4D polytopes, organic fluid dynamics, living simulations, acoustic wavefields, two audio visualizers that draw the sound itself, and a set of light generators that run comfortably on integrated graphics.</p>
-<p>The raymarchers (Icosa-H3, Gyroid Hyperspace, 4D Hyper-Slice, Nebula Volume and the fractals below) show a gauge mark in the browser: they are GPU-intensive and can run slowly on integrated graphics. The fractals are tuned for a mid-range discrete GPU (an RTX A2000 or better); every one has a <strong>Quality</strong> knob, and lowering it is the first thing to try if a deck stutters.</p>
+<p>Liquid LSD includes a curated suite of 39 built-in procedural generators spanning harmonic geometry, 3D raymarching, 3D fractals, volumetric gas, 4D polytopes, organic fluid dynamics, living simulations, acoustic wavefields, two audio visualizers that draw the sound itself, and a set of light generators that run comfortably on integrated graphics.</p>
+<p>The raymarchers (Icosa-H3, Gyroid Hyperspace, 4D Hyper-Slice, Nebula Volume, Superformula 3D and the fractals below) show a gauge mark in the browser: they are GPU-intensive and can run slowly on integrated graphics. The fractals are tuned for a mid-range discrete GPU (an RTX A2000 or better); every one has a <strong>Quality</strong> knob, and lowering it is the first thing to try if a deck stutters.</p>
 <p><strong>Decks off air cost less.</strong> Deck PV only feeds its monitor, so it renders at half the output size (full size when you send it out over Spout / Syphon / PipeWire). With <strong>Off-air decks at half frame rate</strong> on (<em>Preferences &gt; General</em>, on by default), a deck the output can't show at the moment (A or B faded fully across, a deck or the master at level 0, and PV) renders every other frame, leaving the GPU to the decks on air. Its monitor runs at half rate, and simulations and feedback trails on it advance at half speed until it comes on air. A deck you stream always renders every frame.</p>
 <p><strong>Black is transparent.</strong> Generators let the BG deck (or any layer beneath them) show through wherever they are black: a source's alpha follows its brightest colour channel, so bright areas cover what is behind and dark areas reveal it. Over a black BG nothing changes.</p>
 <p><strong>Updates.</strong> When you install a new version, bundled generator files you haven't changed are updated to the new version; a file you edited is kept as it is (the log says so).</p>
@@ -2910,6 +2932,17 @@
 <li><strong>Rotate Speed, Morph, Morph Speed</strong>: Spin, and how far and fast Spike, Pinch and Bulge wobble on their own.</li>
 <li><strong>Size, Thickness, Style</strong>: Size of the outer copy; width of the outline and glow; fill, outline or glow.</li>
 <li><strong>Palette, Hue Offset, Saturation, Brightness, Quality</strong>: As in Metaballs; Quality from 50% adds antialiasing.</li>
+</ul>
+<h3 id="superformula-3d-superformula_3d">Superformula 3D (<code>superformula_3d</code>)</h3>
+<p>The Gielis supershape: the superformula in three dimensions, one lit solid made from two superformulas, one around the equator and one from pole to pole. Spheres, cushions, crowns, urchins, gems, star fruit and twisted columns. GPU-heavy (gauge mark); the shape knobs have the same names as in Superformula, so a mapping carries over.</p>
+<ul>
+<li><strong>Symmetry, Tiers, Broken</strong>: Lobes around the equator (1 to 16) and from pole to pole (1 to 8). Both sit on whole numbers and crossfade quickly between them; with <strong>Broken</strong> on they run free and the surface shows its seams.</li>
+<li><strong>Spike, Pinch, Bulge, Link, Stretch</strong>: The shape, as in Superformula; Pinch and Bulge both at 50% make a sphere. Very spiky settings keep a small core so the shape never vanishes into needles.</li>
+<li><strong>Round Poles, Twist</strong>: Round Poles rounds the pole-to-pole profile (at 100% Tiers has no effect and only the equator is shaped); Twist turns the lobes with height.</li>
+<li><strong>Morph, Morph Speed, Rotate Speed</strong>: The exponents wobble on their own, the two directions out of step; the shape spins about its axis.</li>
+<li><strong>Orbit Speed, Tilt, Size</strong>: The camera circles the shape and looks from above (Tilt positive) or below; Size scales the shape.</li>
+<li><strong>Style, Thickness, Facets</strong>: Solid (lit, with a rim light whose strength is Thickness) or Wire (glowing lines on the lobe tips, valleys and tier edges, Thickness wide). Facets goes from a smooth colour flow (0) to one colour per lobe (1).</li>
+<li><strong>Palette, Hue Offset, Saturation, Brightness, Quality</strong>: As in Metaballs; Quality is the ray-march step budget (higher catches thinner fins).</li>
 </ul>
 <h3 id="wave-ripples-wave_ripples">Wave Ripples (<code>wave_ripples</code>)</h3>
 <p>Interference of two to eight travelling circular waves from orbiting sources.</p>

@@ -1,0 +1,76 @@
+package llm.slop.liquidlsd.rendering.isf
+
+import llm.slop.liquidlsd.rendering.Shader
+import org.junit.jupiter.api.Assumptions.assumeTrue
+import org.lwjgl.glfw.GLFW.*
+import org.lwjgl.opengl.GL
+import org.lwjgl.opengl.GL33.*
+import java.awt.image.BufferedImage
+import java.io.File
+import javax.imageio.ImageIO
+import kotlin.test.Test
+
+/**
+ * SCRATCH (do not commit): renders superformula_3d stills. SF3_OUT = output dir, SF3_CASES =
+ * "name:Key=v,Key=v;name2:..." (keys are inputs or phases RotPhase / MorphPhase / OrbitPhase / TIME).
+ * SF3_W / SF3_H size, SF3_REPS timing repeats.
+ */
+class Super3dScratchRenderTest {
+    @Test fun render() {
+        val env = System.getenv()
+        val outPath = env["SF3_OUT"]; assumeTrue(outPath != null)
+        val hasGlfw = try { glfwInit() } catch (e: Throwable) { false }
+        assumeTrue(hasGlfw)
+        glfwDefaultWindowHints(); glfwWindowHint(GLFW_VISIBLE, GLFW_FALSE)
+        glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3); glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3)
+        glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE); glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GLFW_TRUE)
+        val window = glfwCreateWindow(64, 64, "t", 0L, 0L); assumeTrue(window != 0L)
+        glfwMakeContextCurrent(window); GL.createCapabilities()
+        println("GL_RENDERER " + glGetString(GL_RENDERER))
+        val src = File(env["SF3_SRC"] ?: "library/sources/superformula_3d/superformula_3d.fs").readText()
+        val header = ISFParser.parseHeader(src)!!
+        val vert = "#version 330 core\nlayout(location=0) in vec2 aPosition; layout(location=1) in vec2 aTexCoord; out vec2 vTexCoord;\n" +
+            "void main(){ vec2 p = vec2((gl_VertexID<<1)&2, gl_VertexID&2); vTexCoord=p; gl_Position=vec4(p*2.0-1.0,0.0,1.0);}\n"
+        val sh = Shader(vert, ISFParser.buildGLSLFragmentShader(src, header))
+        val W = (env["SF3_W"] ?: "480").toInt(); val H = (env["SF3_H"] ?: "270").toInt()
+        val reps = (env["SF3_REPS"] ?: "3").toInt()
+        val tex = glGenTextures(); val fbo = glGenFramebuffers()
+        glBindTexture(GL_TEXTURE_2D, tex)
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, W, H, 0, GL_RGBA, GL_UNSIGNED_BYTE, 0L)
+        glBindFramebuffer(GL_FRAMEBUFFER, fbo)
+        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, tex, 0)
+        glBindVertexArray(glGenVertexArrays())
+        val outDir = File(outPath!!).also { it.mkdirs() }
+        val buf = java.nio.ByteBuffer.allocateDirect(W * H * 4)
+        val cases = (env["SF3_CASES"] ?: "default:").split(";").filter { it.isNotBlank() }
+        for (c in cases) {
+            val name = c.substringBefore(":")
+            val over = c.substringAfter(":", "").split(",").filter { it.contains("=") }
+                .associate { it.split("=").let { p -> p[0].trim() to p[1].trim().toFloat() } }
+            glUseProgram(sh.programId)
+            for (i in header.INPUTS) sh.setUniform(i.NAME, over[i.NAME] ?: i.DEFAULT?.toString()?.toFloatOrNull() ?: 0f)
+            for (ph in listOf("RotPhase", "MorphPhase", "OrbitPhase")) sh.setUniform(ph, over[ph] ?: 1.0f)
+            sh.setUniform("TIME", over["TIME"] ?: 5f); sh.setUniform("TIMEDELTA", 1f / 60f); sh.setUniform("FRAMEINDEX", 1)
+            sh.setUniform("PASSINDEX", 0); sh.setUniform("RENDERSIZE", W.toFloat(), H.toFloat())
+            glViewport(0, 0, W, H)
+            val ms = ArrayList<Double>()
+            for (r in 0 until reps) {
+                val t0 = System.nanoTime(); glDrawArrays(GL_TRIANGLES, 0, 3); glFinish()
+                ms.add((System.nanoTime() - t0) / 1e6)
+            }
+            buf.clear(); glReadPixels(0, 0, W, H, GL_RGBA, GL_UNSIGNED_BYTE, buf)
+            val img = BufferedImage(W, H, BufferedImage.TYPE_INT_RGB)
+            var lit = 0
+            for (y in 0 until H) for (x in 0 until W) {
+                val i = ((H - 1 - y) * W + x) * 4
+                val a = (buf.get(i + 3).toInt() and 255) / 255f
+                val r = ((buf.get(i).toInt() and 255) * a).toInt(); val g = ((buf.get(i + 1).toInt() and 255) * a).toInt(); val b = ((buf.get(i + 2).toInt() and 255) * a).toInt()
+                if (a > 0.05f) lit++
+                img.setRGB(x, y, (r shl 16) or (g shl 8) or b)
+            }
+            ImageIO.write(img, "png", File(outDir, "$name.png"))
+            println("CASE $name ms=${ms.drop(1).ifEmpty { ms }.sorted().let { it[it.size / 2] }} coverage=${"%.3f".format(lit.toFloat() / (W * H))}")
+        }
+        glfwDestroyWindow(window)
+    }
+}

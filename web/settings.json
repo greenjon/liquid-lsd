@@ -68,7 +68,8 @@
     "mandelbox",
     "kifs_storm",
     "lenia",
-    "reaction_diffusion"
+    "reaction_diffusion",
+    "superformula_3d"
   ],
   "gpuProbe": {
     "source": "pseudo_kleinian",

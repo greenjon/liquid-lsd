@@ -906,6 +906,23 @@ preset("web-superformula-ambient", "superformula", {
 }, ["ambient", "bar", "amp"],
     "Slow glowing outlines of a flower that slides between lobe counts, each echo a moment behind.")
 
+# superformula_3d (heavy: settings.json heavySources)
+preset("web-supershape-groove", "superformula_3d", {
+    "Symmetry": (6, lfo(32, 0.2, wave=SQ)), "Tiers": (2, lfo(64, 0.3, wave=SQ)), "Spike": (0.5, kick(0.25, 160)),
+    "Pinch": 0.65, "Bulge": 0.45, "RoundPoles": 0.3, "Twist": (0.0, lfo(64, 0.3)), "Morph": 0.35, "MorphSpeed": 0.3,
+    "RotateSpeed": 0.15, "OrbitSpeed": (0.1, amp(0.2)), "Tilt": 0.35, "Size": (0.6, bass(0.1)), "Thickness": 0.35,
+    "ColorMethod": 0.0, "Facets": 0.7, "PaletteMode": 0.0, "HueOffset": (0.0, lfo(48, 1.0)), "Saturation": 0.85,
+    "Brightness": 0.55,
+}, ["groove", "bar", "kick", "bass", "amp"],
+    "A turning 3D superformula solid that bristles on the kick; the lobe and tier counts change every 8 and 16 bars.")
+preset("web-supershape-wire", "superformula_3d", {
+    "Symmetry": (8, lfo(64, 0.13)), "Tiers": 3, "Spike": (0.4, amp(0.15, **AMB)), "Pinch": 0.6, "Bulge": 0.35,
+    "RoundPoles": 0.2, "Twist": (0.2, lfo(96, 0.3)), "Morph": 0.5, "MorphSpeed": 0.15, "RotateSpeed": 0.08,
+    "OrbitSpeed": 0.05, "Tilt": 0.45, "Size": 0.65, "Thickness": 0.3, "ColorMethod": 1.0, "Facets": 0.5,
+    "PaletteMode": 2.0, "HueOffset": (0.0, lfo(96, 1.0)), "Saturation": 0.75, "Brightness": 0.55,
+}, ["ambient", "bar", "amp"],
+    "A slowly twisting wire globe that drifts between lobe counts.")
+
 # quasicrystal
 preset("web-quasi-groove", "quasicrystal", {
     "Symmetries": (7, lfo(32, 0.34, wave=SQ)), "ColorMethod": 1.0, "PaletteMode": 0.0, "Frequency": (0.35, bass(0.2)),

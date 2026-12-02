@@ -28,9 +28,9 @@ Streams are not files, so they cannot be saved as presets, added to playlists or
 
 ## Built-In Generators
 
-Liquid LSD includes a curated suite of 38 built-in procedural generators spanning harmonic geometry, 3D raymarching, 3D fractals, volumetric gas, 4D polytopes, organic fluid dynamics, living simulations, acoustic wavefields, two audio visualizers that draw the sound itself, and a set of light generators that run comfortably on integrated graphics.
+Liquid LSD includes a curated suite of 39 built-in procedural generators spanning harmonic geometry, 3D raymarching, 3D fractals, volumetric gas, 4D polytopes, organic fluid dynamics, living simulations, acoustic wavefields, two audio visualizers that draw the sound itself, and a set of light generators that run comfortably on integrated graphics.
 
-The raymarchers (Icosa-H3, Gyroid Hyperspace, 4D Hyper-Slice, Nebula Volume and the fractals below) show a gauge mark in the browser: they are GPU-intensive and can run slowly on integrated graphics. The fractals are tuned for a mid-range discrete GPU (an RTX A2000 or better); every one has a **Quality** knob, and lowering it is the first thing to try if a deck stutters.
+The raymarchers (Icosa-H3, Gyroid Hyperspace, 4D Hyper-Slice, Nebula Volume, Superformula 3D and the fractals below) show a gauge mark in the browser: they are GPU-intensive and can run slowly on integrated graphics. The fractals are tuned for a mid-range discrete GPU (an RTX A2000 or better); every one has a **Quality** knob, and lowering it is the first thing to try if a deck stutters.
 
 **Decks off air cost less.** Deck PV only feeds its monitor, so it renders at half the output size (full size when you send it out over Spout / Syphon / PipeWire). With **Off-air decks at half frame rate** on (*Preferences > General*, on by default), a deck the output can't show at the moment (A or B faded fully across, a deck or the master at level 0, and PV) renders every other frame, leaving the GPU to the decks on air. Its monitor runs at half rate, and simulations and feedback trails on it advance at half speed until it comes on air. A deck you stream always renders every frame.
 
@@ -330,6 +330,18 @@ One organic shape from the Gielis superformula (circle, polygon, star, flower, s
 - **Rotate Speed, Morph, Morph Speed**: Spin, and how far and fast Spike, Pinch and Bulge wobble on their own.
 - **Size, Thickness, Style**: Size of the outer copy; width of the outline and glow; fill, outline or glow.
 - **Palette, Hue Offset, Saturation, Brightness, Quality**: As in Metaballs; Quality from 50% adds antialiasing.
+
+### Superformula 3D (`superformula_3d`)
+
+The Gielis supershape: the superformula in three dimensions, one lit solid made from two superformulas, one around the equator and one from pole to pole. Spheres, cushions, crowns, urchins, gems, star fruit and twisted columns. GPU-heavy (gauge mark); the shape knobs have the same names as in Superformula, so a mapping carries over.
+
+- **Symmetry, Tiers, Broken**: Lobes around the equator (1 to 16) and from pole to pole (1 to 8). Both sit on whole numbers and crossfade quickly between them; with **Broken** on they run free and the surface shows its seams.
+- **Spike, Pinch, Bulge, Link, Stretch**: The shape, as in Superformula; Pinch and Bulge both at 50% make a sphere. Very spiky settings keep a small core so the shape never vanishes into needles.
+- **Round Poles, Twist**: Round Poles rounds the pole-to-pole profile (at 100% Tiers has no effect and only the equator is shaped); Twist turns the lobes with height.
+- **Morph, Morph Speed, Rotate Speed**: The exponents wobble on their own, the two directions out of step; the shape spins about its axis.
+- **Orbit Speed, Tilt, Size**: The camera circles the shape and looks from above (Tilt positive) or below; Size scales the shape.
+- **Style, Thickness, Facets**: Solid (lit, with a rim light whose strength is Thickness) or Wire (glowing lines on the lobe tips, valleys and tier edges, Thickness wide). Facets goes from a smooth colour flow (0) to one colour per lobe (1).
+- **Palette, Hue Offset, Saturation, Brightness, Quality**: As in Metaballs; Quality is the ray-march step budget (higher catches thinner fins).
 
 ### Wave Ripples (`wave_ripples`)
 

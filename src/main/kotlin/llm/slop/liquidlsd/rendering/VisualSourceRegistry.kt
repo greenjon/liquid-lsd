@@ -90,6 +90,7 @@ object VisualSourceRegistry {
         "cyclic_mutant",
         "metaballs",
         "superformula",
+        "superformula_3d",
         "wave_ripples",
         "aurora_ribbons",
         "isometric_voxels",

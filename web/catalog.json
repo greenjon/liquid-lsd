@@ -161,6 +161,11 @@
       "name": "Superformula (Gielis shapes) generator"
     },
     {
+      "id": "superformula_3d",
+      "file": "shaders/superformula_3d.frag",
+      "name": "Superformula 3D (Gielis supershape) generator"
+    },
+    {
       "id": "thin_film",
       "file": "shaders/thin_film.frag",
       "name": "Thin-film oil-slick iridescence"

@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+### New Source: Superformula 3D (`library/sources/superformula_3d/`, `src/main/resources/stock_defaults/sources/superformula_3d.json`, `web/shaders/superformula_3d.frag`)
+- **New: Superformula 3D,** the Gielis supershape: one lit solid made from two superformulas, one around the equator and one from pole to pole. Spheres, cushions, crowns, urchins, gems, star fruit and twisted columns, coloured per lobe (**Facets**) or drawn as a glowing **Wire** globe. GPU-heavy (gauge mark): about 38 ms a frame at 1080p on an Intel UHD at the defaults, so it is meant for a discrete GPU.
+- **Symmetry** (lobes around) and **Tiers** (lobes pole to pole) sit on whole numbers and crossfade quickly between them; **Broken** lets both run free with their seams showing. **Spike, Pinch, Bulge, Link, Stretch** work as in the 2D Superformula, so mappings carry over. **Round Poles** keeps the equator spiky while rounding the poles, and **Twist** turns the lobes with height.
+- Out of the box the shape bristles on the kick, swells with the bass, takes a new lobe count every 4 bars and a new tier count every 8, flashes on the drop, and the camera circles faster as the track builds. The die keeps Broken off and Spike out of the needle range. On the web TV rotation (TV v77) only where the GPU probe allows heavy sources.
+
 ### New Source: Superformula (`library/sources/superformula/`, `src/main/resources/stock_defaults/sources/superformula.json`, `web/shaders/superformula.frag`)
 - **New: Superformula,** one organic shape from the Gielis superformula: circles, polygons, stars, flowers, starfish and pinched blobs. It is drawn as 1 to 12 nested copies that stream out of the centre (Flow Speed), each a little behind in time (Ring Lag), so a change grows outward. Fill, outline or glow.
 - **Symmetry** sets the lobe count. It sits on whole numbers and crossfades quickly from one count to the next; switch on **Broken** and it runs free, with the seam of a half-finished lobe showing.

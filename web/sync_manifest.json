@@ -340,6 +340,12 @@
       "description": "Superformula (Gielis shapes) generator"
     },
     {
+      "desktop": "library/sources/superformula_3d/superformula_3d.fs",
+      "web": "web/shaders/superformula_3d.frag",
+      "mode": "auto_shader",
+      "description": "Superformula 3D (Gielis supershape) generator"
+    },
+    {
       "desktop": "library/sources/metaballs/metaballs.fs",
       "web": "web/shaders/metaballs.frag",
       "mode": "auto_shader",

@@ -1,0 +1,238 @@
+{
+ "version": 1,
+ "name": "stock-superformula_3d",
+ "visualSourceType": "superformula_3d",
+ "parameters": {
+  "Symmetry": {
+   "baseValue": 6.0,
+   "baseMin": 3.0,
+   "baseMax": 8.0,
+   "randomizeBase": true,
+   "modulators": [
+    {
+     "sourceId": "lfo",
+     "operator": "ADD",
+     "waveform": "RANDOM",
+     "genUnit": "BEAT",
+     "subdivision": 16,
+     "depth": 0.15,
+     "hold": 1.0,
+     "dcOffset": 0.15
+    }
+   ]
+  },
+  "Tiers": {
+   "baseValue": 2.0,
+   "baseMin": 1.0,
+   "baseMax": 3.0,
+   "randomizeBase": true,
+   "modulators": [
+    {
+     "sourceId": "lfo",
+     "operator": "ADD",
+     "waveform": "RANDOM",
+     "genUnit": "BEAT",
+     "subdivision": 32,
+     "depth": 0.2,
+     "hold": 1.0,
+     "dcOffset": 0.2
+    }
+   ]
+  },
+  "Spike": {
+   "baseValue": 0.5,
+   "baseMin": 0.3,
+   "baseMax": 0.65,
+   "randomizeBase": true,
+   "modulators": [
+    {
+     "sourceId": "audio_flux_bass",
+     "operator": "ADD",
+     "depth": 0.25,
+     "followerMode": "SNAP",
+     "attackMs": 0,
+     "decayMs": 120,
+     "dcOffset": 0.0
+    }
+   ]
+  },
+  "Pinch": {
+   "baseValue": 0.65,
+   "baseMin": 0.3,
+   "baseMax": 0.85,
+   "randomizeBase": true,
+   "modulators": []
+  },
+  "Bulge": {
+   "baseValue": 0.45,
+   "baseMin": 0.15,
+   "baseMax": 0.7,
+   "randomizeBase": true,
+   "modulators": []
+  },
+  "RoundPoles": {
+   "baseValue": 0.3,
+   "baseMin": 0.0,
+   "baseMax": 0.6,
+   "randomizeBase": true,
+   "modulators": []
+  },
+  "Twist": {
+   "baseValue": 0.0,
+   "baseMin": -0.4,
+   "baseMax": 0.4,
+   "randomizeBase": true,
+   "modulators": []
+  },
+  "Morph": {
+   "baseValue": 0.35,
+   "baseMin": 0.15,
+   "baseMax": 0.55,
+   "randomizeBase": true,
+   "modulators": []
+  },
+  "MorphSpeed": {
+   "baseValue": 0.3,
+   "baseMin": 0.1,
+   "baseMax": 0.5,
+   "randomizeBase": true,
+   "modulators": []
+  },
+  "RotateSpeed": {
+   "baseValue": 0.15,
+   "baseMin": -0.3,
+   "baseMax": 0.3,
+   "randomizeBase": true,
+   "modulators": [
+    {
+     "sourceId": "audio_mid",
+     "operator": "ADD",
+     "bypassed": true,
+     "depth": 0.2,
+     "followerMode": "SMOOTH",
+     "attackMs": 40,
+     "decayMs": 400,
+     "dcOffset": 0.0
+    }
+   ]
+  },
+  "OrbitSpeed": {
+   "baseValue": 0.1,
+   "baseMin": -0.2,
+   "baseMax": 0.2,
+   "randomizeBase": true,
+   "modulators": [
+    {
+     "sourceId": "audio_energy",
+     "operator": "ADD",
+     "depth": 0.2,
+     "dcOffset": 0.0
+    }
+   ]
+  },
+  "Tilt": {
+   "baseValue": 0.35,
+   "baseMin": 0.1,
+   "baseMax": 0.6,
+   "randomizeBase": true,
+   "modulators": []
+  },
+  "Size": {
+   "baseValue": 0.6,
+   "baseMin": 0.0,
+   "baseMax": 1.0,
+   "randomizeBase": false,
+   "modulators": [
+    {
+     "sourceId": "audio_bass",
+     "operator": "ADD",
+     "depth": 0.1,
+     "followerMode": "PUNCHY",
+     "attackMs": 5,
+     "decayMs": 150,
+     "dcOffset": 0.0
+    }
+   ]
+  },
+  "Thickness": {
+   "baseValue": 0.35,
+   "baseMin": 0.2,
+   "baseMax": 0.6,
+   "randomizeBase": true,
+   "modulators": []
+  },
+  "ColorMethod": {
+   "baseValue": 0.0,
+   "baseMin": 0.0,
+   "baseMax": 1.0,
+   "randomizeBase": true,
+   "modulators": []
+  },
+  "Facets": {
+   "baseValue": 0.6,
+   "baseMin": 0.3,
+   "baseMax": 1.0,
+   "randomizeBase": true,
+   "modulators": []
+  },
+  "PaletteMode": {
+   "baseValue": 0.0,
+   "baseMin": 0.0,
+   "baseMax": 3.0,
+   "randomizeBase": true,
+   "modulators": []
+  },
+  "HueOffset": {
+   "baseValue": 0.0,
+   "baseMin": 0.0,
+   "baseMax": 0.6,
+   "randomizeBase": true,
+   "modulators": [
+    {
+     "sourceId": "lfo",
+     "operator": "ADD",
+     "waveform": "TRIANGLE",
+     "genUnit": "BEAT",
+     "subdivision": 64,
+     "depth": 0.2,
+     "dcOffset": 0.2
+    }
+   ]
+  },
+  "Saturation": {
+   "baseValue": 0.85,
+   "baseMin": 0.65,
+   "baseMax": 0.95,
+   "randomizeBase": true,
+   "modulators": []
+  },
+  "Brightness": {
+   "baseValue": 0.5,
+   "baseMin": 0.0,
+   "baseMax": 1.0,
+   "randomizeBase": false,
+   "modulators": [
+    {
+     "sourceId": "audio_drop",
+     "operator": "ADD",
+     "depth": 0.3,
+     "dcOffset": 0.0
+    }
+   ]
+  }
+ },
+ "tags": [
+  "stock",
+  "bar",
+  "bass",
+  "kick"
+ ],
+ "presetNotes": "The desktop's shipped default for superformula_3d: random ranges and audio responses.",
+ "globalAlpha": {
+  "baseValue": 1.0,
+  "baseMin": 0.0,
+  "baseMax": 1.0,
+  "randomizeBase": false,
+  "modulators": []
+ }
+}
