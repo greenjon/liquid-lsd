@@ -2,7 +2,7 @@
 precision highp float;
 /*
 {
-    "DESCRIPTION": "Gielis supershape: the superformula in 3D, one solid made of two superformulas (around the equator and from pole to pole). Spheres, cushions, crowns, urchins, gems, star fruit and twisted columns, lit and coloured per lobe, or drawn as a glowing wire globe. Symmetry and Tiers crossfade between whole lobe counts, or run free with their seams showing (Broken).",
+    "DESCRIPTION": "Gielis supershape: the superformula in 3D, one solid made of two superformulas (around the equator and from pole to pole). Spheres, cushions, crowns, urchins, gems, star fruit and twisted columns, lit and coloured per lobe, drawn as a glowing wire globe, or as up to 4 nested glass shells that grow out of the centre, each a little behind in time. Symmetry and Tiers crossfade between whole lobe counts, or run free with their seams showing (Broken).",
     "CREDIT": "Liquid LSD",
     "ISFVSN": "2.0",
     "CATEGORIES": [
@@ -10,7 +10,7 @@ precision highp float;
         "Geometric"
     ],
     "LSD_COST": 3,
-    "LSD_PHASES": {"RotPhase": ["RotateSpeed"], "MorphPhase": ["MorphSpeed"], "OrbitPhase": ["OrbitSpeed"]},
+    "LSD_PHASES": {"RotPhase": ["RotateSpeed"], "MorphPhase": ["MorphSpeed"], "OrbitPhase": ["OrbitSpeed"], "FlowPhase": ["FlowSpeed"]},
     "INPUTS": [
         { "NAME": "Symmetry", "LABEL": "Symmetry", "TYPE": "float", "DEFAULT": 6.0, "MIN": 1.0, "MAX": 16.0 },
         { "NAME": "Tiers", "LABEL": "Tiers", "TYPE": "float", "DEFAULT": 2.0, "MIN": 1.0, "MAX": 8.0 },
@@ -29,7 +29,11 @@ precision highp float;
         { "NAME": "Tilt", "LABEL": "Tilt", "TYPE": "float", "DEFAULT": 0.35, "MIN": -1.0, "MAX": 1.0 },
         { "NAME": "Size", "LABEL": "Size", "TYPE": "float", "DEFAULT": 0.6, "MIN": 0.0, "MAX": 1.0 },
         { "NAME": "Thickness", "LABEL": "Thickness", "TYPE": "float", "DEFAULT": 0.35, "MIN": 0.0, "MAX": 1.0 },
-        { "NAME": "ColorMethod", "LABEL": "Style", "TYPE": "float", "DEFAULT": 0.0, "MIN": 0.0, "MAX": 1.0, "STEP": 1 },
+        { "NAME": "ColorMethod", "LABEL": "Style", "TYPE": "float", "DEFAULT": 0.0, "MIN": 0.0, "MAX": 2.0, "STEP": 1 },
+        { "NAME": "Rings", "LABEL": "Rings", "TYPE": "float", "DEFAULT": 2.0, "MIN": 1.0, "MAX": 4.0, "STEP": 1 },
+        { "NAME": "RingSpacing", "LABEL": "Ring Spacing", "TYPE": "float", "DEFAULT": 0.45, "MIN": 0.0, "MAX": 1.0 },
+        { "NAME": "RingLag", "LABEL": "Ring Lag", "TYPE": "float", "DEFAULT": 0.35, "MIN": 0.0, "MAX": 1.0 },
+        { "NAME": "FlowSpeed", "LABEL": "Flow Speed", "TYPE": "float", "DEFAULT": 0.2, "MIN": -1.0, "MAX": 1.0 },
         { "NAME": "Facets", "LABEL": "Facets", "TYPE": "float", "DEFAULT": 0.6, "MIN": 0.0, "MAX": 1.0 },
         { "NAME": "PaletteMode", "LABEL": "Palette", "TYPE": "float", "DEFAULT": 0.0, "MIN": 0.0, "MAX": 3.0, "STEP": 1 },
         { "NAME": "HueOffset", "LABEL": "Hue Offset", "TYPE": "float", "DEFAULT": 0.0, "MIN": 0.0, "MAX": 1.0 },
@@ -57,6 +61,7 @@ const int MAX_STEPS = 800;   // loop bounds must be constant; Quality picks the 
 const float BOUND = 1.15;    // bounding sphere of the normalised shape (radii are at most 1, a little more when Stretch != 0)
 const float CORE = 0.2;      // radius of the core sphere joined to every shape
 const float RMAX = 1.1;      // the normalised shape stays inside this radius (radii are at most 1)
+const int MAXR = 4;          // most glass shells
 
 #define Brightness_ (Brightness * 2.0)
 
@@ -195,116 +200,165 @@ vec4 blackToAlpha(vec3 c) {
     return vec4(c / max(a, 1e-4), a);
 }
 
+// March one shell; so, sd in that shell's shape space. Returns the shape-space t of the first hit, or -1.
+// Steps follow the distance bound; never longer than 1/40 of the chord (a safety net) and never shorter than
+// half a pixel (thinner than that is not visible anyway). steps is the budget: most rays finish in a few dozen
+// steps, but rays that graze a spiky shape crawl, and a small budget left holes.
+float march(vec3 so, vec3 sd, int steps, bool broken, Shape se, Shape sp) {
+    float b = dot(so, sd);
+    float disc = b * b - (dot(so, so) - BOUND * BOUND);
+    if (disc <= 0.0) return -1.0;
+    float sq = sqrt(disc);
+    float t0 = max(-b - sq, 0.0);
+    float t1 = -b + sq;
+    float dtMax = (t1 - t0) / 40.0;
+    float pxw = 0.5 / (RENDERSIZE.y * 1.9);      // half a pixel per unit of ray length
+    vec2 ang;
+    float hit = -1.0;
+    float t = t0;
+    float dt = dtMax;
+    for (int i = 0; i < MAX_STEPS; i++) {
+        if (i >= steps || t > t1) break;
+        float f = field(so + sd * t, broken, se, sp, ang);
+        if (f < 0.0) { hit = t; break; }
+        dt = clamp(f * 0.9, max(pxw * t, 1e-4), dtMax);
+        t += dt;
+    }
+    if (hit < 0.0) return -1.0;
+    // bisect between the last outside sample and the first inside one
+    float lo = max(hit - dt, t0);
+    float hi = hit;
+    for (int k = 0; k < 7; k++) {
+        float mid = 0.5 * (lo + hi);
+        if (field(so + sd * mid, broken, se, sp, ang) < 0.0) hi = mid; else lo = mid;
+    }
+    return hi;
+}
+
+// Colour and coverage of the surface at p (shape space). style 0 solid, 1 wire, 2 glass; hueShift tells
+// glass shells apart.
+vec4 shade(vec3 p, vec3 sd, vec3 ldir, int style, int pmode, float hueShift, bool broken, Shape se, Shape sp) {
+    vec2 ang;
+    field(p, broken, se, sp, ang);
+    // normal from the field gradient (tetrahedral differences); only its direction matters
+    float e = 0.0025;
+    vec2 tmp;
+    vec2 k1 = vec2(1.0, -1.0);
+    vec3 g = k1.xyy * field(p + k1.xyy * e, broken, se, sp, tmp)
+           + k1.yyx * field(p + k1.yyx * e, broken, se, sp, tmp)
+           + k1.yxy * field(p + k1.yxy * e, broken, se, sp, tmp)
+           + k1.xxx * field(p + k1.xxx * e, broken, se, sp, tmp);
+    vec3 nor = normalize(g + 1e-9);
+
+    // colour: lobe index (faceted) or a smooth ramp over radius and latitude
+    float m = max(floor(Symmetry + 0.5), 1.0);
+    float lobeT = fract(ang.x / TAU + 1.0) * m;
+    float lobeP = (ang.y + HALF_PI) / PI * Tiers;
+    float rad = length(p);
+    float smoothT = rad * 0.9 + ang.y * 0.2;
+    float facetT = mod(floor(lobeT + 0.5), m) / m + floor(lobeP + 0.5) * 0.37 + rad * 0.1;
+    float tc = mix(smoothT, facetT, Facets) + hueShift;
+    vec3 base = palette(tc, HueOffset, pmode);
+    vec3 rimCol = palette(tc + 0.35, HueOffset, pmode);
+
+    vec3 v = -sd;
+    float diff = max(dot(nor, ldir), 0.0);
+    float fres = pow(1.0 - max(dot(nor, v), 0.0), 3.0);
+    float spec = pow(max(dot(reflect(-ldir, nor), v), 0.0), 28.0);
+    // valleys sit closer to the centre: a free occlusion term
+    float ao = mix(0.3, 1.0, smoothstep(0.1, 0.95, rad));
+
+    if (style == 0) {
+        return vec4(base * (0.12 + 0.88 * diff) * ao
+                  + rimCol * fres * (0.2 + Thickness * 0.9) * ao
+                  + vec3(spec * 0.35 * ao), 1.0);
+    }
+    if (style == 1) {
+        // wire globe: meridians on lobe tips and valleys, parallels on tier ends and middles
+        float w = 0.025 + Thickness * 0.11;
+        float aa = 0.04;
+        float du = abs(fract(lobeT * 2.0 + 0.5) - 0.5);
+        float dv = abs(fract(lobeP * 2.0 + 0.5) - 0.5);
+        // meridians crowd at the poles: thin them by the distance from the axis
+        du *= mix(1.0, 3.0, 1.0 - smoothstep(0.0, 0.5, length(p.xy)));
+        float line = 1.0 - smoothstep(w, w + aa, min(du, dv));
+        float lit = 0.35 + 0.65 * diff;
+        return vec4(base * (line * lit * 1.3 + 0.05 * ao) + rimCol * fres * 0.25 + vec3(line * spec * 0.4), 1.0);
+    }
+    // glass: a thin tinted film, clear where it faces the viewer and opaque at grazing angles (fresnel), with
+    // a bright rim and a highlight; what is behind shows through
+    float a = mix(0.2 + 0.25 * Thickness, 1.0, fres);
+    vec3 c = base * (0.55 + 0.75 * diff) * ao + rimCol * fres * (1.0 + Thickness * 1.5) + vec3(spec);
+    return vec4(c, a);
+}
+
 void main() {
     float aspect = RENDERSIZE.x / RENDERSIZE.y;
     vec2 uv = (isf_FragNormCoord - 0.5) * vec2(aspect, 1.0);
     bool broken = Broken >= 0.5;
-    int style = clamp(int(floor(ColorMethod + 0.5)), 0, 1);
+    int style = clamp(int(floor(ColorMethod + 0.5)), 0, 2);
     int pmode = clamp(int(floor(PaletteMode + 0.5)), 0, 3);
     int steps = int(160.0 + 640.0 * clamp(Quality, 0.0, 1.0) + 0.5);
-
-    float mp = mod(MorphPhase * 0.9, TAU * 6.0);
-    float wob = Morph * 0.35;
-    Shape se = makeShape(Spike + wob * sin(mp), Pinch + wob * sin(mp * 0.73 + 1.7), Bulge + wob * sin(mp * 1.31 + 4.1), 0.0);
-    // the pole-to-pole curve wobbles on its own phase, so the two axes don't breathe in step
-    Shape sp = makeShape(Spike + wob * sin(mp * 0.87 + 2.3), Pinch + wob * sin(mp * 0.61 + 0.4), Bulge + wob * sin(mp * 1.13 + 5.2), RoundPoles);
-    se.lip = slopeBound(se, Symmetry, 16.0, 1.0);
-    sp.lip = slopeBound(sp, Tiers, 8.0, 2.0);
+    // Rings only apply to Glass: an opaque style would hide the inner shells and still pay to march them
+    int n = style == 2 ? clamp(int(floor(Rings + 0.5)), 1, MAXR) : 1;
 
     // Camera orbits the shape axis (z up); the shape spins about its own axis.
     float orbit = mod(OrbitPhase * 0.5, TAU);
-    float spin = mod(RotPhase * 0.6, TAU);
+    float spin0 = mod(RotPhase * 0.6, TAU);
+    float mp0 = mod(MorphPhase * 0.9, TAU * 6.0);
     float elev = Tilt * 1.2;
     float scale = 0.4 + Size * 0.75;
     mat3 cam = rotZ(orbit) * rotX(HALF_PI - elev);              // camera to world
     vec3 ro = cam * vec3(0.0, 0.0, 4.0);
     vec3 rd = cam * normalize(vec3(uv, -1.9));
-    // into shape space: undo the spin and the scale (t is then in shape units)
-    mat3 toShape = rotZ(-spin);
-    vec3 so = toShape * ro / scale;
-    vec3 sd = toShape * rd;
+    vec3 lcam = cam * normalize(vec3(-0.5, 0.7, 0.6));           // light from the camera's upper left
+    float wob = Morph * 0.35;
+
+    // Shells as in the 2D source: u = 0 at the centre, 1 at full size; Flow moves them outward, the outer
+    // one fades as a new one grows from the centre, and Ring Lag runs outer shells behind in time.
+    float gap = mix(0.1, 0.5, RingSpacing);
+    float flow = n > 1 ? FlowPhase * 0.3 : 0.0;
+    float fbase = fract(flow);
+    float shift = floor(flow);
+    float lagSpan = RingLag * 2.5;
 
     vec3 col = vec3(0.0);
-    float b = dot(so, sd);
-    float disc = b * b - (dot(so, so) - BOUND * BOUND);
-    if (disc > 0.0) {
-        float sq = sqrt(disc);
-        float t0 = max(-b - sq, 0.0);
-        float t1 = -b + sq;
-        // steps follow the distance bound; never longer than 1/40 of the chord (a safety net) and never shorter
-        // than half a pixel (thinner than that is not visible anyway). Quality is the step budget: most rays
-        // finish in a few dozen steps, but rays that graze a spiky shape crawl, and a small budget left holes.
-        float dtMax = (t1 - t0) / 40.0;
-        float pxw = 0.5 / (RENDERSIZE.y * 1.9);      // half a pixel per unit of ray length
-        vec2 ang;
-        float hit = -1.0;
-        float t = t0;
-        float dt = dtMax;
-        for (int i = 0; i < MAX_STEPS; i++) {
-            if (i >= steps || t > t1) break;
-            float f = field(so + sd * t, broken, se, sp, ang);
-            if (f < 0.0) { hit = t; break; }
-            dt = clamp(f * 0.9, max(pxw * t, 1e-4), dtMax);
-            t += dt;
-        }
-        if (hit > 0.0) {
-            // bisect between the last outside sample and the first inside one
-            float lo = max(hit - dt, t0);
-            float hi = hit;
-            for (int k = 0; k < 7; k++) {
-                float mid = 0.5 * (lo + hi);
-                if (field(so + sd * mid, broken, se, sp, ang) < 0.0) hi = mid; else lo = mid;
-            }
-            vec3 p = so + sd * hi;
-            field(p, broken, se, sp, ang);
-            // normal from the field gradient (tetrahedral differences); only its direction matters
-            float e = 0.0025;
-            vec2 tmp;
-            vec2 k1 = vec2(1.0, -1.0);
-            vec3 g = k1.xyy * field(p + k1.xyy * e, broken, se, sp, tmp)
-                   + k1.yyx * field(p + k1.yyx * e, broken, se, sp, tmp)
-                   + k1.yxy * field(p + k1.yxy * e, broken, se, sp, tmp)
-                   + k1.xxx * field(p + k1.xxx * e, broken, se, sp, tmp);
-            vec3 nor = normalize(g + 1e-9);
-
-            // colour: lobe index (faceted) or a smooth ramp over radius and latitude
-            float m = max(floor(Symmetry + 0.5), 1.0);
-            float lobeT = fract(ang.x / TAU + 1.0) * m;
-            float lobeP = (ang.y + HALF_PI) / PI * Tiers;
-            float rad = length(p);
-            float smoothT = rad * 0.9 + ang.y * 0.2;
-            float facetT = mod(floor(lobeT + 0.5), m) / m + floor(lobeP + 0.5) * 0.37 + rad * 0.1;
-            vec3 base = palette(mix(smoothT, facetT, Facets), HueOffset, pmode);
-
-            // light from the camera's upper left, so the lit side faces the viewer
-            vec3 ldir = toShape * cam * normalize(vec3(-0.5, 0.7, 0.6));
-            vec3 v = -sd;
-            float diff = max(dot(nor, ldir), 0.0);
-            float fres = pow(1.0 - max(dot(nor, v), 0.0), 3.0);
-            float spec = pow(max(dot(reflect(-ldir, nor), v), 0.0), 28.0);
-            // valleys sit closer to the centre: a free occlusion term
-            float ao = mix(0.3, 1.0, smoothstep(0.1, 0.95, rad));
-            vec3 rimCol = palette(mix(smoothT, facetT, Facets) + 0.35, HueOffset, pmode);
-
-            if (style == 0) {
-                col = base * (0.12 + 0.88 * diff) * ao
-                    + rimCol * fres * (0.2 + Thickness * 0.9) * ao
-                    + vec3(spec * 0.35 * ao);
-            } else {
-                // wire globe: meridians on lobe tips and valleys, parallels on tier ends and middles
-                float w = 0.025 + Thickness * 0.11;
-                float aa = 0.04;
-                float du = abs(fract(lobeT * 2.0 + 0.5) - 0.5);
-                float dv = abs(fract(lobeP * 2.0 + 0.5) - 0.5);
-                // meridians crowd at the poles: thin them by the distance from the axis
-                du *= mix(1.0, 3.0, 1.0 - smoothstep(0.0, 0.5, length(p.xy)));
-                float line = 1.0 - smoothstep(w, w + aa, min(du, dv));
-                float lit = 0.35 + 0.65 * diff;
-                col = base * (line * lit * 1.3 + 0.05 * ao) + rimCol * fres * 0.25 + vec3(line * spec * 0.4);
-            }
-            col *= Brightness_;
-        }
+    float trans = 1.0;
+    // outermost shell first (j = n - 1), compositing front to back as it goes. Shells that interpenetrate
+    // (spiky, Ring Spacing low) are composited in nesting order, not ray order: not worth a hit list, which
+    // made the loop much heavier to compile (Solid lost a third of its speed on Intel). The loop is bounded
+    // by n, not a constant, so the compiler cannot unroll it into four copies of the march.
+    for (int k = 0; k < n; k++) {
+        int jj = n - 1 - k;
+        float u = n > 1 ? (float(jj) + fbase) / float(n) : 1.0;
+        float fade = n > 1 ? smoothstep(0.0, 0.15, u) * (1.0 - smoothstep(0.85, 1.0, u)) : 1.0;
+        if (fade <= 0.0) continue;
+        // one step larger than the 2D layout, so the biggest fully visible shell matches the solid's size
+        float ss = scale * (n > 1 ? exp(gap - (1.0 - u) * float(n) * gap) : 1.0);
+        float lag = n > 1 ? u * lagSpan : 0.0;
+        float mp = mp0 - lag * 0.9;
+        float spin = spin0 - lag * 0.6 * RotateSpeed;
+        mat3 toShape = rotZ(-spin);
+        vec3 so = toShape * ro / ss;
+        vec3 sd = toShape * rd;
+        // a ray that misses the bounding sphere skips the shape setup (50 superformula samples per shell),
+        // which most of the frame does
+        float bb = dot(so, sd);
+        if (bb * bb - dot(so, so) + BOUND * BOUND <= 0.0) continue;
+        Shape se = makeShape(Spike + wob * sin(mp), Pinch + wob * sin(mp * 0.73 + 1.7), Bulge + wob * sin(mp * 1.31 + 4.1), 0.0);
+        Shape sp = makeShape(Spike + wob * sin(mp * 0.87 + 2.3), Pinch + wob * sin(mp * 0.61 + 0.4), Bulge + wob * sin(mp * 1.13 + 5.2), RoundPoles);
+        se.lip = slopeBound(se, Symmetry, 16.0, 1.0);
+        sp.lip = slopeBound(sp, Tiers, 8.0, 2.0);
+        float t = march(so, sd, steps, broken, se, sp);
+        if (t < 0.0) continue;
+        float id = n > 1 ? mod(float(jj) - shift, float(n)) : 0.0;
+        vec4 c = shade(so + sd * t, sd, toShape * lcam, style, pmode, id / float(n) * 0.65, broken, se, sp);
+        float a = c.a * fade;
+        col += trans * a * c.rgb;
+        trans *= 1.0 - a;
+        if (trans < 0.02) break;
     }
+    col *= Brightness_;
     float luma = dot(col, vec3(0.299, 0.587, 0.114));
     col = mix(vec3(luma), col, Saturation);
     if (!(col.x == col.x) || !(col.y == col.y) || !(col.z == col.z)) col = vec3(0.0);

@@ -170,7 +170,7 @@
     "ColorMethod": {
       "baseValue": 0.0,
       "baseMin": 0.0,
-      "baseMax": 1.0,
+      "baseMax": 2.0,
       "randomizeBase": false,
       "modulators": []
     },

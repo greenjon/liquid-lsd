@@ -49,7 +49,7 @@ class Super3dScratchRenderTest {
                 .associate { it.split("=").let { p -> p[0].trim() to p[1].trim().toFloat() } }
             glUseProgram(sh.programId)
             for (i in header.INPUTS) sh.setUniform(i.NAME, over[i.NAME] ?: i.DEFAULT?.toString()?.toFloatOrNull() ?: 0f)
-            for (ph in listOf("RotPhase", "MorphPhase", "OrbitPhase")) sh.setUniform(ph, over[ph] ?: 1.0f)
+            for (ph in listOf("RotPhase", "MorphPhase", "OrbitPhase", "FlowPhase")) sh.setUniform(ph, over[ph] ?: 1.0f)
             sh.setUniform("TIME", over["TIME"] ?: 5f); sh.setUniform("TIMEDELTA", 1f / 60f); sh.setUniform("FRAMEINDEX", 1)
             sh.setUniform("PASSINDEX", 0); sh.setUniform("RENDERSIZE", W.toFloat(), H.toFloat())
             glViewport(0, 0, W, H)

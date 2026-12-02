@@ -340,7 +340,8 @@ The Gielis supershape: the superformula in three dimensions, one lit solid made 
 - **Round Poles, Twist**: Round Poles rounds the pole-to-pole profile (at 100% Tiers has no effect and only the equator is shaped); Twist turns the lobes with height.
 - **Morph, Morph Speed, Rotate Speed**: The exponents wobble on their own, the two directions out of step; the shape spins about its axis.
 - **Orbit Speed, Tilt, Size**: The camera circles the shape and looks from above (Tilt positive) or below; Size scales the shape.
-- **Style, Thickness, Facets**: Solid (lit, with a rim light whose strength is Thickness) or Wire (glowing lines on the lobe tips, valleys and tier edges, Thickness wide). Facets goes from a smooth colour flow (0) to one colour per lobe (1).
+- **Style, Thickness, Facets**: Solid (lit, with a rim light whose strength is Thickness), Wire (glowing lines on the lobe tips, valleys and tier edges, Thickness wide) or Glass (see-through shells, clear face-on and bright at the edges; Thickness tints them). Facets goes from a smooth colour flow (0) to one colour per lobe (1).
+- **Rings, Ring Spacing, Ring Lag, Flow Speed** (Glass only): 1 to 4 nested shells, how far apart, how far behind in time each outer shell runs, and how fast they grow out of the centre (negative: into it), as in Superformula. Each shell is another ray march: 2 (the default) is comfortable on an RTX A2000, 3 or 4 take a full 60 fps frame on their own.
 - **Palette, Hue Offset, Saturation, Brightness, Quality**: As in Metaballs; Quality is the ray-march step budget (very spiky shapes need more; it costs more only where it is needed).
 
 ### Wave Ripples (`wave_ripples`)

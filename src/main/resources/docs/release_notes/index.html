@@ -1340,6 +1340,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#modulation-rand-glides-keep-moving-on-renderingmorphstatekt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modulation: Rand Glides Keep Moving On (rendering/MorphState.kt)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#modulation-one-lfo-per-parameter-modelspresetmodelskt-uilfo2sectionkt-uioscilloscopedrawerkt-uiparametersrendererkt-uipropertiespanelkt-parametersmodulatorpropertyaccessorkt-stock_defaultssourcesmandalajson-stock_defaultssourcescyclic_mutantjson" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8248,6 +8259,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#modulation-rand-glides-keep-moving-on-renderingmorphstatekt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modulation: Rand Glides Keep Moving On (rendering/MorphState.kt)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#modulation-one-lfo-per-parameter-modelspresetmodelskt-uilfo2sectionkt-uioscilloscopedrawerkt-uiparametersrendererkt-uipropertiespanelkt-parametersmodulatorpropertyaccessorkt-stock_defaultssourcesmandalajson-stock_defaultssourcescyclic_mutantjson" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -15087,9 +15109,9 @@
 <h2 id="unreleased">[Unreleased]</h2>
 <h3 id="new-source-superformula-3d-librarysourcessuperformula_3d-srcmainresourcesstock_defaultssourcessuperformula_3djson-webshaderssuperformula_3dfrag">New Source: Superformula 3D (<code>library/sources/superformula_3d/</code>, <code>src/main/resources/stock_defaults/sources/superformula_3d.json</code>, <code>web/shaders/superformula_3d.frag</code>)</h3>
 <ul>
-<li><strong>New: Superformula 3D,</strong> the Gielis supershape: one lit solid made from two superformulas, one around the equator and one from pole to pole. Spheres, cushions, crowns, urchins, gems, star fruit and twisted columns, coloured per lobe (<strong>Facets</strong>) or drawn as a glowing <strong>Wire</strong> globe. GPU-heavy (gauge mark): about 38 ms a frame at 1080p on an Intel UHD at the defaults and 70 to 85 ms for very spiky shapes, so it is meant for a discrete GPU. Thin fins and spikes keep clean edges (an earlier build left jagged combs on them).</li>
+<li><strong>New: Superformula 3D,</strong> the Gielis supershape: one lit solid made from two superformulas, one around the equator and one from pole to pole. Spheres, cushions, crowns, urchins, gems, star fruit and twisted columns, coloured per lobe (<strong>Facets</strong>), drawn as a glowing <strong>Wire</strong> globe, or as <strong>Glass</strong>: up to 4 nested see-through shells (<strong>Rings</strong>) that grow out of the centre (<strong>Flow Speed</strong>), each a little behind in time (<strong>Ring Lag</strong>), as in the 2D Superformula. GPU-heavy (gauge mark), meant for a discrete GPU: at 1080p on an RTX A2000 about 10 ms a frame at the defaults, 16 ms for very spiky shapes, about 18 ms for 3 or 4 glass shells (2 is the default), and an Intel UHD needs about 60 ms at the defaults. Thin fins and spikes keep clean edges (an earlier build left jagged combs on them).</li>
 <li><strong>Symmetry</strong> (lobes around) and <strong>Tiers</strong> (lobes pole to pole) sit on whole numbers and crossfade quickly between them; <strong>Broken</strong> lets both run free with their seams showing. <strong>Spike, Pinch, Bulge, Link, Stretch</strong> work as in the 2D Superformula, so mappings carry over. <strong>Round Poles</strong> keeps the equator spiky while rounding the poles, and <strong>Twist</strong> turns the lobes with height.</li>
-<li>Out of the box the shape bristles on the kick, swells with the bass, takes a new lobe count every 4 bars and a new tier count every 8, flashes on the drop, and the camera circles faster as the track builds. The die keeps Broken off and Spike out of the needle range. On the web TV rotation (TV v77) only where the GPU probe allows heavy sources.</li>
+<li>Out of the box the shape bristles on the kick, swells with the bass, takes a new lobe count every 4 bars and a new tier count every 8, flashes on the drop, and the camera circles faster as the track builds; in Glass the drop adds a shell and the shells stream faster as the track builds. The die keeps Broken off and Spike out of the needle range. On the web TV rotation (TV v79) only where the GPU probe allows heavy sources.</li>
 </ul>
 <h3 id="new-source-superformula-librarysourcessuperformula-srcmainresourcesstock_defaultssourcessuperformulajson-webshaderssuperformulafrag">New Source: Superformula (<code>library/sources/superformula/</code>, <code>src/main/resources/stock_defaults/sources/superformula.json</code>, <code>web/shaders/superformula.frag</code>)</h3>
 <ul>
@@ -15097,6 +15119,10 @@
 <li><strong>Symmetry</strong> sets the lobe count. It sits on whole numbers and crossfades quickly from one count to the next; switch on <strong>Broken</strong> and it runs free, with the seam of a half-finished lobe showing.</li>
 <li><strong>Spike, Pinch and Bulge</strong> are the formula's three exponents, scaled so the whole knob is useful (Pinch and Bulge both at 50% draw a circle); <strong>Link</strong> ties Bulge to Pinch, <strong>Stretch</strong> skews the lobes, <strong>Morph</strong> wobbles the shape on its own.</li>
 <li>Out of the box the shape bristles on the kick, swells with the bass, takes a new lobe count every 4 bars, adds copies on the drop and streams faster as the track builds. The die keeps Broken off. About 5 ms a frame at 1080p on an Intel UHD at the defaults, 25 ms with 12 copies and antialiasing. Also on the web TV rotation (TV v76).</li>
+</ul>
+<h3 id="modulation-rand-glides-keep-moving-on-renderingmorphstatekt">Modulation: Rand Glides Keep Moving On (<code>rendering/MorphState.kt</code>)</h3>
+<ul>
+<li><strong>Fixed: a fast LFO on a Rand knob could bounce between the same two states.</strong> The glide picks the next state when the knob reaches the top or bottom, but a triangle of a beat or two jumps a few percent per frame, so the frame nearest its peak often landed just short of the end and the glide went back the way it came: A&gt;B&gt;A&gt;B instead of A&gt;B&gt;C&gt;D. A turnaround within half a frame step of the end now counts as reaching it. Slow LFOs and hand-turned knobs behave as before; an LFO whose Min/Max stays well inside 0 to 1 still never moves on, by design.</li>
 </ul>
 <h3 id="modulation-one-lfo-per-parameter-modelspresetmodelskt-uilfo2sectionkt-uioscilloscopedrawerkt-uiparametersrendererkt-uipropertiespanelkt-parametersmodulatorpropertyaccessorkt-stock_defaultssourcesmandalajson-stock_defaultssourcescyclic_mutantjson">Modulation: One LFO per Parameter (<code>models/PresetModels.kt</code>, <code>ui/Lfo2Section.kt</code>, <code>ui/OscilloscopeDrawer.kt</code>, <code>ui/ParametersRenderer.kt</code>, <code>ui/PropertiesPanel.kt</code>, <code>parameters/ModulatorPropertyAccessor.kt</code>, <code>stock_defaults/sources/mandala.json</code>, <code>stock_defaults/sources/cyclic_mutant.json</code>)</h3>
 <ul>

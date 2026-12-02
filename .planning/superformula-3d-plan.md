@@ -63,7 +63,10 @@ Colour per lobe: lobe ID = floor of the sector index in theta and in phi; hue fr
 Clean-mode whole-number crossfade runs only inside the transition window, per axis, so the common case is
 one evaluation per axis, not four.
 
-## Phase 2 (after the first cut is seen)
+## Phase 2 (built 2026-12-01, TV v79)
+
+Built as planned: Style 2 = Glass, Rings 1..4 (Glass only), shells composited outermost first (not a sorted hit
+list: it made the shader much heavier to compile). Stock: drop adds a shell, energy speeds the flow.
 
 - Style Glass: see-through shells with rim glow; the only style that shows inner shells.
 - Rings, Ring Spacing, Ring Lag, Flow Speed as 2D, capped at 4 shells in 3D; inner shells marched only in Glass.

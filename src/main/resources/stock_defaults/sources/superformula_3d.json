@@ -145,7 +145,42 @@
     "ColorMethod": {
       "randomizeBase": true,
       "baseMin": 0,
-      "baseMax": 1
+      "baseMax": 2
+    },
+    "Rings": {
+      "note": "Glass only: two shells (the shader default, not rolled), a third on the drop (fading back over 4 bars). Three or more cost about 18 ms at 1080p on an RTX A2000.",
+      "modulators": [
+        {
+          "name": "drop adds a shell",
+          "sourceId": "audio_drop",
+          "operator": "ADD",
+          "depth": 0.34
+        }
+      ]
+    },
+    "RingSpacing": {
+      "randomizeBase": true,
+      "baseMin": 0.3,
+      "baseMax": 0.7
+    },
+    "RingLag": {
+      "randomizeBase": true,
+      "baseMin": 0.1,
+      "baseMax": 0.7
+    },
+    "FlowSpeed": {
+      "note": "Glass only: shells stream out faster as the track builds.",
+      "randomizeBase": true,
+      "baseMin": 0.1,
+      "baseMax": 0.35,
+      "modulators": [
+        {
+          "name": "build streams",
+          "sourceId": "audio_energy",
+          "operator": "ADD",
+          "depth": 0.2
+        }
+      ]
     },
     "Facets": {
       "randomizeBase": true,

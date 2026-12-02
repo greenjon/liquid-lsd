@@ -922,6 +922,14 @@ preset("web-supershape-wire", "superformula_3d", {
     "PaletteMode": 2.0, "HueOffset": (0.0, lfo(96, 1.0)), "Saturation": 0.75, "Brightness": 0.55,
 }, ["ambient", "bar", "amp"],
     "A slowly twisting wire globe that drifts between lobe counts.")
+preset("web-supershape-glass", "superformula_3d", {
+    "Symmetry": (5, lfo(32, 0.2, wave=SQ)), "Tiers": 2, "Spike": (0.45, kick(0.2, 160)), "Pinch": 0.65, "Bulge": 0.4,
+    "RoundPoles": 0.3, "Twist": (0.0, lfo(64, 0.25)), "Morph": 0.4, "MorphSpeed": 0.25, "RotateSpeed": 0.15,
+    "OrbitSpeed": 0.08, "Tilt": 0.3, "Size": (0.6, bass(0.08)), "Thickness": 0.4, "ColorMethod": 2.0, "Rings": 3,
+    "RingSpacing": 0.45, "RingLag": 0.4, "FlowSpeed": (0.2, amp(0.2)), "Facets": 0.7, "PaletteMode": 3.0,
+    "HueOffset": (0.0, lfo(48, 1.0)), "Saturation": 0.85, "Brightness": 0.6,
+}, ["groove", "bar", "kick", "bass", "amp"],
+    "Nested glass supershapes streaming out of the centre, each a moment behind; the kick makes them bristle.")
 
 # quasicrystal
 preset("web-quasi-groove", "quasicrystal", {
