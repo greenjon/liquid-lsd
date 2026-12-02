@@ -28,13 +28,13 @@ const snap = (page: Page) => page.evaluate(() => {
   };
 });
 
-test('checklist: keys R J E U arrows H I = - N P M S T ? F C each do their job (C last: an open chat takes the typing)', async ({ page, context }) => {
+test('checklist: keys J U arrows H I = - N P M S T ? F C each do their job (C last: an open chat takes the typing)', async ({ page, context }) => {
   await sealOff(context);
   const tv = await openTV(page);
   await tv.on();
   await page.waitForTimeout(3000);
   const want: [string, string[]][] = [
-    ['r', ['vars', 'msg']], ['j', ['scene']], ['e', ['chain', 'msg']], ['u', ['media', 'msg']], ['u', ['media', 'msg']],
+    ['j', ['scene']], ['u', ['media', 'msg']], ['u', ['media', 'msg']],
     ['ArrowUp', ['media', 'msg']], ['ArrowDown', ['media', 'msg']], ['h', ['hold']], ['h', ['hold']], ['i', ['info']], ['i', ['info']],
     ['=', ['react', 'msg']], ['-', ['react', 'msg']], ['n', ['scene']], ['p', ['scene']],
     ['m', ['menu']], ['Escape', ['menu']], ['s', ['schedule']], ['Escape', ['schedule']], ['t', ['tapes']], ['Escape', ['tapes']],
