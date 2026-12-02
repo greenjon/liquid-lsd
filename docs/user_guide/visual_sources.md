@@ -341,7 +341,7 @@ The Gielis supershape: the superformula in three dimensions, one lit solid made 
 - **Morph, Morph Speed, Rotate Speed**: The exponents wobble on their own, the two directions out of step; the shape spins about its axis.
 - **Orbit Speed, Tilt, Size**: The camera circles the shape and looks from above (Tilt positive) or below; Size scales the shape.
 - **Style, Thickness, Facets**: Solid (lit, with a rim light whose strength is Thickness) or Wire (glowing lines on the lobe tips, valleys and tier edges, Thickness wide). Facets goes from a smooth colour flow (0) to one colour per lobe (1).
-- **Palette, Hue Offset, Saturation, Brightness, Quality**: As in Metaballs; Quality is the ray-march step budget (higher catches thinner fins).
+- **Palette, Hue Offset, Saturation, Brightness, Quality**: As in Metaballs; Quality is the ray-march step budget (very spiky shapes need more; it costs more only where it is needed).
 
 ### Wave Ripples (`wave_ripples`)
 

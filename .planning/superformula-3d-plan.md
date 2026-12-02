@@ -1,7 +1,8 @@
 # Superformula 3D source plan (2026-12-01)
 
 Separate source `superformula_3d`, raymarched, heavy (`LSD_COST` 3, like mandelbulb). First cut built
-2026-12-01 (web TV v77, heavy rotation only); phase 2 and later are open. Keeps the 2D knob names so mappings and
+2026-12-01 (web TV v77, heavy rotation only); jagged fin edges fixed the same day (v78, see docs/developer/rendering.md:
+lobe-wide slope bound, true-max normalisation, bigger step budget). Phase 2 and later are open. Keeps the 2D knob names so mappings and
 presets carry over; the formula helpers (`lr`, `makeShape`, palette, `blackToAlpha`) are duplicated, not shared.
 
 ## The shape

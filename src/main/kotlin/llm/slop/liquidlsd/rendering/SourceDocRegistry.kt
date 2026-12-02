@@ -676,7 +676,7 @@ object SourceDocRegistry {
         "superformula_3d/Hue Offset" to "Rotates the palette hue.",
         "superformula_3d/Saturation" to "Colour saturation.",
         "superformula_3d/Brightness" to "Overall brightness multiplier; 0.5 is neutral.",
-        "superformula_3d/Quality" to "Ray-march step budget: higher catches thinner fins and costs more.",
+        "superformula_3d/Quality" to "Ray-march step budget: very spiky shapes need more steps; low values can leave holes in them. Costs more only where it is needed.",
 
         "metaballs/MaxPoints" to "Number of balls, 4 to 12.",
         "metaballs/Balls" to "Number of balls, 4 to 12.",

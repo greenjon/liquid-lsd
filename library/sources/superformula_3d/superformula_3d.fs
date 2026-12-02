@@ -43,22 +43,24 @@
 //   surface(theta, phi) = ( r1(theta) cos theta  r2(phi) cos phi,  r1(theta) sin theta  r2(phi) cos phi,  r2(phi) sin phi )
 // r1 runs around the equator (Symmetry lobes), r2 from pole to pole (Tiers lobes). The inside test has a
 // closed form: undo r1 in the xy plane, then the point q = (|xy| / r1(theta), z) is inside when
-// |q| < r2(atan(q.y, q.x)). That value is no distance (spikes make it overestimate badly), so the ray takes
-// fixed steps through the bounding sphere testing its sign and bisects at the first crossing: every
-// supershape is star-shaped from its centre, so the sign test is exact and the cost is fixed.
+// |q| < r2(atan(q.y, q.x)). That value is no distance (spikes make it overestimate badly), so field() turns it
+// into a lower bound on the distance and the ray marches on that inside the bounding sphere, then bisects at
+// the first sign change. Every supershape is star-shaped from its centre, so the sign test is exact.
 // Radii are handled in log2 space and normalised (as in the 2D superformula source) so nothing overflows.
 
 const float TAU = 6.28318530717958647692;
 const float PI = 3.14159265358979323846;
 const float HALF_PI = 1.57079632679489661923;
-const int MAX_STEPS = 128;   // loop bounds must be constant; Quality picks the live count
-const float BOUND = 1.3;
-const float CORE = 0.2;      // radius of the core sphere joined to every shape     // bounding sphere of the normalised shape (radii are at most 1, a little more when Stretch != 0)
+const int MAX_STEPS = 800;   // loop bounds must be constant; Quality picks the live budget
+const float BOUND = 1.15;    // bounding sphere of the normalised shape (radii are at most 1, a little more when Stretch != 0)
+const float CORE = 0.2;      // radius of the core sphere joined to every shape
+const float RMAX = 1.1;      // the normalised shape stays inside this radius (radii are at most 1)
 
 #define Brightness_ (Brightness * 2.0)
 
-// Exponents and aspect for one axis. n = (n1, n2, n3), ab = (a, b), norm = log2 radii (x = 0, x = pi/2, max).
-struct Shape { vec3 n; vec2 ab; vec3 norm; };
+// Exponents and aspect for one axis. n = (n1, n2, n3), ab = (a, b), norm = log2 radii (x = 0, x = pi/2, max),
+// lip = the largest slope of the normalised radius over the axis angle (see slopeBound).
+struct Shape { vec3 n; vec2 ab; vec3 norm; float lip; };
 
 // log2 of the raw radius at superformula angle x; clamped so tiny sums never overflow.
 float lr(float x, vec3 n, vec2 ab) {
@@ -77,11 +79,29 @@ Shape makeShape(float spike, float pinch, float bulge, float round) {
     sh.n = vec3(n1, exp(mix(l2, log(2.0), r)), exp(mix(l3, log(2.0), r)));
     float a = exp2(Stretch * 0.8 * (1.0 - r));
     sh.ab = vec2(a, 1.0 / a);
+    // One lobe (x = 0..pi/2; every lobe is the same, and Broken has the same values) sampled once per pixel:
+    // the largest radius normalises the shape to 1 (three samples missed the peak of some bulging lobes, and
+    // the shape then poked out of its bound), and the steepest step bounds the slope for the march.
     float l0 = lr(0.0, sh.n, sh.ab);
-    float l1 = lr(HALF_PI * 0.5, sh.n, sh.ab);
-    float lh = lr(HALF_PI, sh.n, sh.ab);
-    sh.norm = vec3(l0, lh, max(l0, max(l1, lh)));
+    float lmax = l0;
+    float lprev = l0;
+    float dmax = 0.0;
+    for (int k = 1; k <= 24; k++) {
+        float l = lr(float(k) * (HALF_PI / 24.0), sh.n, sh.ab);
+        lmax = max(lmax, l);
+        dmax = max(dmax, abs(exp2(l) - exp2(lprev)));
+        lprev = l;
+    }
+    sh.norm = vec3(l0, lprev, lmax);
+    sh.lip = dmax * exp2(-lmax) / (HALF_PI / 24.0);   // largest |d r / d x| of the normalised radius
     return sh;
+}
+
+// Largest |d r / d angle| of one axis: x = m angle / 4, with the lobe count rounded up (steeper), which also
+// covers a crossfade. The local slope at a sample point misses a razor fin next to a flat valley floor, and
+// the march then steps straight through the fin; this bound does not.
+float slopeBound(Shape sh, float count, float maxCount, float per) {
+    return sh.lip * min(ceil(clamp(count, 1.0, maxCount)), maxCount) * per * 0.25;
 }
 
 // Normalised radius at angle ang (measured from start) for lobe count m over a full turn.
@@ -115,9 +135,10 @@ vec3 twist(vec3 p) {
     return vec3(c * p.x - s * p.y, s * p.x + c * p.y, p.z);
 }
 
-// Inside test in shape space: negative inside. The value is made roughly a distance near the surface: scaled
-// by r1 and divided by the slope of both radii (as the 2D source does, r' / r by forward difference), else it
-// overestimates badly beside thin fins and spikes. It only shortens steps, never lengthens them.
+// Inside test in shape space: negative inside. The value is made a distance bound: scaled by r1, then divided
+// by the slope of both radii, both the local one (r' / r by forward difference, as the 2D source does) and the
+// lobe-wide bound (slopeBound over the distance from the centre, plus the shear Twist adds), whichever is
+// steeper. Without that it overestimates beside thin fins and the march leaves combs on their edges.
 // A small core sphere is joined in so a very spiky setting is an urchin, not a few invisible needles.
 // ang = (theta, phi) of the point, for colouring.
 float field(vec3 p, bool broken, Shape se, Shape sp, out vec2 ang) {
@@ -134,7 +155,13 @@ float field(vec3 p, bool broken, Shape se, Shape sp, out vec2 ang) {
     float s1 = min(abs(axisRadius(th2, Symmetry, 16.0, 1.0, broken, se) - r1) / (EPS * r1), 30.0);
     float s2 = min(abs(axisRadius(ph + HALF_PI + EPS, Tiers, 8.0, 2.0, broken, sp) - r2) / (EPS * r2), 30.0);
     ang = vec2(th, ph);
-    float d = (length(q) - r2) * min(r1, 1.0) / sqrt(1.0 + s1 * s1 + s2 * s2);
+    float f = (length(q) - r2) * min(r1, 1.0);
+    float lp = max(length(p), CORE);
+    float sh = se.lip * Twist * 2.4;
+    float g = (se.lip * se.lip + sp.lip * sp.lip) / (lp * lp) + sh * sh;
+    float d = f / sqrt(1.0 + max(s1 * s1 + s2 * s2, g));
+    // the normalised shape stays inside radius RMAX, so that is a second lower bound: much the larger far out
+    d = max(d, length(p) - RMAX);
     return min(d, length(p) - CORE);
 }
 
@@ -172,13 +199,15 @@ void main() {
     bool broken = Broken >= 0.5;
     int style = clamp(int(floor(ColorMethod + 0.5)), 0, 1);
     int pmode = clamp(int(floor(PaletteMode + 0.5)), 0, 3);
-    int steps = int(40.0 + 88.0 * clamp(Quality, 0.0, 1.0) + 0.5);
+    int steps = int(160.0 + 640.0 * clamp(Quality, 0.0, 1.0) + 0.5);
 
     float mp = mod(MorphPhase * 0.9, TAU * 6.0);
     float wob = Morph * 0.35;
     Shape se = makeShape(Spike + wob * sin(mp), Pinch + wob * sin(mp * 0.73 + 1.7), Bulge + wob * sin(mp * 1.31 + 4.1), 0.0);
     // the pole-to-pole curve wobbles on its own phase, so the two axes don't breathe in step
     Shape sp = makeShape(Spike + wob * sin(mp * 0.87 + 2.3), Pinch + wob * sin(mp * 0.61 + 0.4), Bulge + wob * sin(mp * 1.13 + 5.2), RoundPoles);
+    se.lip = slopeBound(se, Symmetry, 16.0, 1.0);
+    sp.lip = slopeBound(sp, Tiers, 8.0, 2.0);
 
     // Camera orbits the shape axis (z up); the shape spins about its own axis.
     float orbit = mod(OrbitPhase * 0.5, TAU);
@@ -200,10 +229,11 @@ void main() {
         float sq = sqrt(disc);
         float t0 = max(-b - sq, 0.0);
         float t1 = -b + sq;
-        // steps shrink near the surface (grazing rays would otherwise miss and leave stair steps) but never
-        // grow past twice the even spacing, because the field overestimates beside thin spikes
-        float dtMax = 2.0 * (t1 - t0) / float(steps);
-        float dtMin = 0.06 * dtMax;
+        // steps follow the distance bound; never longer than 1/40 of the chord (a safety net) and never shorter
+        // than half a pixel (thinner than that is not visible anyway). Quality is the step budget: most rays
+        // finish in a few dozen steps, but rays that graze a spiky shape crawl, and a small budget left holes.
+        float dtMax = (t1 - t0) / 40.0;
+        float pxw = 0.5 / (RENDERSIZE.y * 1.9);      // half a pixel per unit of ray length
         vec2 ang;
         float hit = -1.0;
         float t = t0;
@@ -212,7 +242,7 @@ void main() {
             if (i >= steps || t > t1) break;
             float f = field(so + sd * t, broken, se, sp, ang);
             if (f < 0.0) { hit = t; break; }
-            dt = clamp(f * 0.7, dtMin, dtMax);
+            dt = clamp(f * 0.9, max(pxw * t, 1e-4), dtMax);
             t += dt;
         }
         if (hit > 0.0) {
