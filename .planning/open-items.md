@@ -65,8 +65,7 @@ Report: `.planning/audit-2026-11-15.md` (lane files in `.planning/audit-2026-11-
 ## Left open by the 2026-12-02 audit
 
 Report: `.planning/audit-2026-12-02.md`.
-- Old controller/macro bindings on LFO/audio roll ranges keep their pre-2026-11-18 names and miss ENDS mode (L1-2, owner call).
 - Morph turnaround tolerance can resample ~0.12 from the end (L1-6, owner call).
 - `drawModulatorRange` per-frame allocation (L1-5); leftover-LFO drop shifts index-based modulator paths (L1-7); relink appends without undo, FX relinks to the A/B queue (L1-8).
 - Web: SLIDES at rest blinks black while the window edge is dragged (L6-3 rest); relay `LSD_TOKEN` visible in `ps`; compat.test `:has()` reason stale.
-- Wallpaper FX in the clean-room ledger? (L7-3); seven stale tours (L4-2).
+- Seven stale tours (L4-2): owner said re-render (2026-12-02); needs the laptop on mains (~3 h GPU run), then publish_site.sh.
