@@ -1,5 +1,11 @@
 ## [Unreleased]
 
+### New Source: Superformula (`library/sources/superformula/`, `src/main/resources/stock_defaults/sources/superformula.json`, `web/shaders/superformula.frag`)
+- **New: Superformula,** one organic shape from the Gielis superformula: circles, polygons, stars, flowers, starfish and pinched blobs. It is drawn as 1 to 12 nested copies that stream out of the centre (Flow Speed), each a little behind in time (Ring Lag), so a change grows outward. Fill, outline or glow.
+- **Symmetry** sets the lobe count. It sits on whole numbers and crossfades quickly from one count to the next; switch on **Broken** and it runs free, with the seam of a half-finished lobe showing.
+- **Spike, Pinch and Bulge** are the formula's three exponents, scaled so the whole knob is useful (Pinch and Bulge both at 50% draw a circle); **Link** ties Bulge to Pinch, **Stretch** skews the lobes, **Morph** wobbles the shape on its own.
+- Out of the box the shape bristles on the kick, swells with the bass, takes a new lobe count every 4 bars, adds copies on the drop and streams faster as the track builds. The die keeps Broken off. About 5 ms a frame at 1080p on an Intel UHD at the defaults, 25 ms with 12 copies and antialiasing. Also on the web TV rotation (TV v76).
+
 ### Modulation: One LFO per Parameter (`models/PresetModels.kt`, `ui/Lfo2Section.kt`, `ui/OscilloscopeDrawer.kt`, `ui/ParametersRenderer.kt`, `ui/PropertiesPanel.kt`, `parameters/ModulatorPropertyAccessor.kt`, `stock_defaults/sources/mandala.json`, `stock_defaults/sources/cyclic_mutant.json`)
 - **Fixed: a muted second LFO could look, or become, live.** Presets from the days of two LFO columns could still carry a second, muted LFO modulator on a parameter. The scope and the cell readout drew it mixed in with the real LFO, so it looked as if LFO 2 was on, and unmuting the cell (or VAL's mute all / unmute all) switched it on for real. A parameter now keeps one LFO when a preset or session loads (the live one, else the first), and Mandala (L3, Hue Offset, Recipe Select) and Mutant Automaton (Mutate) no longer ship the extra one.
 - **Fixed: the scope and the cell readouts show only modulators that are on.** When every modulator in a cell is muted they still preview what it would do, as before.

@@ -890,6 +890,22 @@ preset("web-metaballs-ambient", "metaballs", {
 }, ["ambient", "bar", "amp"],
     "A slow two-tone goo; blobs grow with the overall level.")
 
+# superformula
+preset("web-superformula-groove", "superformula", {
+    "Symmetry": (5, lfo(32, 0.2, wave=SQ)), "Spike": (0.55, kick(0.25, 160)), "Pinch": 0.7, "Bulge": 0.4,
+    "Rings": 6, "RingSpacing": 0.4, "RingLag": 0.35, "FlowSpeed": (0.25, amp(0.2)), "RotateSpeed": 0.15,
+    "Morph": 0.35, "MorphSpeed": 0.3, "Size": (0.7, bass(0.12)), "Thickness": 0.35, "ColorMethod": 0.0,
+    "PaletteMode": 0.0, "HueOffset": (0.0, lfo(48, 1.0)), "Saturation": 0.85, "Brightness": 0.55,
+}, ["groove", "bar", "kick", "bass", "amp"],
+    "Nested superformula shapes streaming out of the centre; the kick makes them bristle, the lobe count changes every 16 bars.")
+preset("web-superformula-ambient", "superformula", {
+    "Symmetry": (6, lfo(64, 0.13)), "Spike": (0.4, amp(0.15, **AMB)), "Pinch": 0.6, "Bulge": 0.3,
+    "Rings": 8, "RingSpacing": 0.3, "RingLag": 0.6, "FlowSpeed": 0.1, "RotateSpeed": 0.05,
+    "Morph": 0.5, "MorphSpeed": 0.15, "Size": 0.75, "Thickness": 0.3, "ColorMethod": 2.0,
+    "PaletteMode": 2.0, "HueOffset": (0.0, lfo(96, 1.0)), "Saturation": 0.75, "Brightness": 0.5,
+}, ["ambient", "bar", "amp"],
+    "Slow glowing outlines of a flower that slides between lobe counts, each echo a moment behind.")
+
 # quasicrystal
 preset("web-quasi-groove", "quasicrystal", {
     "Symmetries": (7, lfo(32, 0.34, wave=SQ)), "ColorMethod": 1.0, "PaletteMode": 0.0, "Frequency": (0.35, bass(0.2)),

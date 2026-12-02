@@ -28,7 +28,7 @@ Streams are not files, so they cannot be saved as presets, added to playlists or
 
 ## Built-In Generators
 
-Liquid LSD includes a curated suite of 37 built-in procedural generators spanning harmonic geometry, 3D raymarching, 3D fractals, volumetric gas, 4D polytopes, organic fluid dynamics, living simulations, acoustic wavefields, two audio visualizers that draw the sound itself, and a set of light generators that run comfortably on integrated graphics.
+Liquid LSD includes a curated suite of 38 built-in procedural generators spanning harmonic geometry, 3D raymarching, 3D fractals, volumetric gas, 4D polytopes, organic fluid dynamics, living simulations, acoustic wavefields, two audio visualizers that draw the sound itself, and a set of light generators that run comfortably on integrated graphics.
 
 The raymarchers (Icosa-H3, Gyroid Hyperspace, 4D Hyper-Slice, Nebula Volume and the fractals below) show a gauge mark in the browser: they are GPU-intensive and can run slowly on integrated graphics. The fractals are tuned for a mid-range discrete GPU (an RTX A2000 or better); every one has a **Quality** knob, and lowering it is the first thing to try if a deck stutters.
 
@@ -319,6 +319,17 @@ Four to twelve balls on Lissajous orbits merge into one field.
 - **Balls, Ball Size, Size Variance**: How many, how big, and how different in size.
 - **Style**: Shaded blobs, iso-line contours, neon outlines or a gooey two-tone.
 - **Orbit Speed, Orbit Spread, Merge, Softness**: Motion and how readily the balls fuse.
+
+### Superformula (`superformula`)
+
+One organic shape from the Gielis superformula (circle, polygon, star, flower, starfish, pinched blob), drawn as nested copies that grow out of the centre, each a little behind in time, so every change ripples outward. Light enough for integrated graphics.
+
+- **Symmetry, Broken**: The lobe count, 1 to 16. It sits on whole numbers and crossfades quickly between them, so an LFO steps it cleanly. With **Broken** on it runs free and the curve no longer closes: a half-finished lobe leaves a seam.
+- **Spike, Pinch, Bulge, Link, Stretch**: The shape. Spike goes from puffy to spiky, Pinch pulls the lobes in, Bulge squares them out; Pinch and Bulge both at 50% draw a circle. Link makes Bulge follow Pinch; Stretch skews each lobe.
+- **Rings, Ring Spacing, Ring Lag, Flow Speed**: How many copies (1 to 12), how far apart, how far behind in time each outer copy runs, and how fast they stream out of the centre (negative: into it).
+- **Rotate Speed, Morph, Morph Speed**: Spin, and how far and fast Spike, Pinch and Bulge wobble on their own.
+- **Size, Thickness, Style**: Size of the outer copy; width of the outline and glow; fill, outline or glow.
+- **Palette, Hue Offset, Saturation, Brightness, Quality**: As in Metaballs; Quality from 50% adds antialiasing.
 
 ### Wave Ripples (`wave_ripples`)
 

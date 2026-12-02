@@ -334,6 +334,12 @@
       "description": "Mutant Automaton (self-mutating cyclic CA) generator"
     },
     {
+      "desktop": "library/sources/superformula/superformula.fs",
+      "web": "web/shaders/superformula.frag",
+      "mode": "auto_shader",
+      "description": "Superformula (Gielis shapes) generator"
+    },
+    {
       "desktop": "library/sources/metaballs/metaballs.fs",
       "web": "web/shaders/metaballs.frag",
       "mode": "auto_shader",

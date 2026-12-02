@@ -790,6 +790,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#superformula-superformula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Superformula (superformula)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#wave-ripples-wave_ripples" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -942,6 +953,17 @@
     <span class="md-ellipsis">
       
         Feedback
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wallpaper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wallpaper
       
     </span>
   </a>
@@ -2297,6 +2319,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#superformula-superformula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Superformula (superformula)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#wave-ripples-wave_ripples" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2456,6 +2489,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#wallpaper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wallpaper
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#loading-your-own-isf-shaders" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2598,7 +2642,7 @@
 <p>Streams are not files, so they cannot be saved as presets, added to playlists or queued.</p>
 <hr />
 <h2 id="built-in-generators">Built-In Generators</h2>
-<p>Liquid LSD includes a curated suite of 37 built-in procedural generators spanning harmonic geometry, 3D raymarching, 3D fractals, volumetric gas, 4D polytopes, organic fluid dynamics, living simulations, acoustic wavefields, two audio visualizers that draw the sound itself, and a set of light generators that run comfortably on integrated graphics.</p>
+<p>Liquid LSD includes a curated suite of 38 built-in procedural generators spanning harmonic geometry, 3D raymarching, 3D fractals, volumetric gas, 4D polytopes, organic fluid dynamics, living simulations, acoustic wavefields, two audio visualizers that draw the sound itself, and a set of light generators that run comfortably on integrated graphics.</p>
 <p>The raymarchers (Icosa-H3, Gyroid Hyperspace, 4D Hyper-Slice, Nebula Volume and the fractals below) show a gauge mark in the browser: they are GPU-intensive and can run slowly on integrated graphics. The fractals are tuned for a mid-range discrete GPU (an RTX A2000 or better); every one has a <strong>Quality</strong> knob, and lowering it is the first thing to try if a deck stutters.</p>
 <p><strong>Decks off air cost less.</strong> Deck PV only feeds its monitor, so it renders at half the output size (full size when you send it out over Spout / Syphon / PipeWire). With <strong>Off-air decks at half frame rate</strong> on (<em>Preferences &gt; General</em>, on by default), a deck the output can't show at the moment (A or B faded fully across, a deck or the master at level 0, and PV) renders every other frame, leaving the GPU to the decks on air. Its monitor runs at half rate, and simulations and feedback trails on it advance at half speed until it comes on air. A deck you stream always renders every frame.</p>
 <p><strong>Black is transparent.</strong> Generators let the BG deck (or any layer beneath them) show through wherever they are black: a source's alpha follows its brightest colour channel, so bright areas cover what is behind and dark areas reveal it. Over a black BG nothing changes.</p>
@@ -2857,6 +2901,16 @@
 <li><strong>Style</strong>: Shaded blobs, iso-line contours, neon outlines or a gooey two-tone.</li>
 <li><strong>Orbit Speed, Orbit Spread, Merge, Softness</strong>: Motion and how readily the balls fuse.</li>
 </ul>
+<h3 id="superformula-superformula">Superformula (<code>superformula</code>)</h3>
+<p>One organic shape from the Gielis superformula (circle, polygon, star, flower, starfish, pinched blob), drawn as nested copies that grow out of the centre, each a little behind in time, so every change ripples outward. Light enough for integrated graphics.</p>
+<ul>
+<li><strong>Symmetry, Broken</strong>: The lobe count, 1 to 16. It sits on whole numbers and crossfades quickly between them, so an LFO steps it cleanly. With <strong>Broken</strong> on it runs free and the curve no longer closes: a half-finished lobe leaves a seam.</li>
+<li><strong>Spike, Pinch, Bulge, Link, Stretch</strong>: The shape. Spike goes from puffy to spiky, Pinch pulls the lobes in, Bulge squares them out; Pinch and Bulge both at 50% draw a circle. Link makes Bulge follow Pinch; Stretch skews each lobe.</li>
+<li><strong>Rings, Ring Spacing, Ring Lag, Flow Speed</strong>: How many copies (1 to 12), how far apart, how far behind in time each outer copy runs, and how fast they stream out of the centre (negative: into it).</li>
+<li><strong>Rotate Speed, Morph, Morph Speed</strong>: Spin, and how far and fast Spike, Pinch and Bulge wobble on their own.</li>
+<li><strong>Size, Thickness, Style</strong>: Size of the outer copy; width of the outline and glow; fill, outline or glow.</li>
+<li><strong>Palette, Hue Offset, Saturation, Brightness, Quality</strong>: As in Metaballs; Quality from 50% adds antialiasing.</li>
+</ul>
 <h3 id="wave-ripples-wave_ripples">Wave Ripples (<code>wave_ripples</code>)</h3>
 <p>Interference of two to eight travelling circular waves from orbiting sources.</p>
 <ul>
@@ -3011,6 +3065,18 @@
 <li><strong>Blend Mode</strong> — How the fed-back frame combines with the new one.</li>
 </ul>
 <p>Feedback is one of the most expressive parts of the system. It rewards experimentation.</p>
+<hr />
+<h2 id="wallpaper">Wallpaper</h2>
+<p><strong>Wallpaper</strong> tiles a window of the picture across the whole screen, using any of the 17 wallpaper groups: the 17 ways a pattern can repeat on a flat surface. Where Kaleidoscope folds the picture around one centre, Wallpaper repeats it endlessly in every direction.</p>
+<ul>
+<li><strong>Group</strong> — Which of the 17 groups, named in the standard crystallographic notation with a hint. They run from the plain to the busiest: slanted cells (<em>p1</em>, <em>p2</em>), rectangular cells with mirrors and glides (<em>pm</em> to <em>cmm</em>; a glide is a flip plus a half-cell slide), square cells with quarter turns (<em>p4</em>, <em>p4m</em>, <em>p4g</em>) and hexagonal cells with third and sixth turns (<em>p3</em> to <em>p6m</em>, the last a full hexagonal kaleidoscope). Each roll picks a new one.</li>
+<li><strong>Scale</strong> — How many cells fit on the screen, from about 2 to 32 high. The Metaknob drives it, and the kick punches it in.</li>
+<li><strong>Rotation</strong> — Turns the whole wallpaper.</li>
+<li><strong>Offset X / Y</strong> — Slides the wallpaper. The stock setting drifts it sideways over 32 beats.</li>
+<li><strong>Source X / Y</strong> and <strong>Source Size</strong> — Which part of the picture fills a cell, and how much of it. These change the look the most: move them across the picture to find different patterns in the same source.</li>
+<li><strong>Cell Shape</strong> — Leans the slanted cells (<em>p1</em>, <em>p2</em>) or stretches the rectangular ones (<em>pm</em> to <em>cmm</em>). Square and hexagonal groups ignore it.</li>
+</ul>
+<p>The <strong>wallpaper</strong> factory chain runs it on its own, rolling a new group each time it loads.</p>
 <hr />
 <h2 id="loading-your-own-isf-shaders">Loading Your Own ISF Shaders</h2>
 <p>Liquid LSD uses the standard <strong>Interactive Shader Format (ISF v2.0)</strong> for custom generators, effects, and transitions. Any ISF shader from <a href="https://editor.isf.video">editor.isf.video</a> or similar sources will load directly into the app.</p>

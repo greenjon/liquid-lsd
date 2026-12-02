@@ -1318,6 +1318,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#new-source-superformula-librarysourcessuperformula-srcmainresourcesstock_defaultssourcessuperformulajson-webshaderssuperformulafrag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New Source: Superformula (library/sources/superformula/, src/main/resources/stock_defaults/sources/superformula.json, web/shaders/superformula.frag)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#modulation-one-lfo-per-parameter-modelspresetmodelskt-uilfo2sectionkt-uioscilloscopedrawerkt-uiparametersrendererkt-uipropertiespanelkt-parametersmodulatorpropertyaccessorkt-stock_defaultssourcesmandalajson-stock_defaultssourcescyclic_mutantjson" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1333,6 +1344,17 @@
     <span class="md-ellipsis">
       
         New Source: Mutant Automaton (library/sources/cyclic_mutant/, src/main/resources/stock_defaults/sources/cyclic_mutant.json, web/shaders/cyclic_mutant.frag)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#new-effect-wallpaper-srcmainresourcesdefault_filterswallpaperfs-renderingisfisffilterregistrykt-srcmainresourcesstock_defaultsfilterswallpaperjson-webshadersfxwallpaperfs-webfxchainsweb-wallpaperlsdfxchain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New Effect: Wallpaper (src/main/resources/default_filters/wallpaper.fs, rendering/isf/ISFFilterRegistry.kt, src/main/resources/stock_defaults/filters/wallpaper.json, web/shaders/fx/wallpaper.fs, web/fxchains/web-wallpaper.lsdfxchain)
       
     </span>
   </a>
@@ -8193,6 +8215,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#new-source-superformula-librarysourcessuperformula-srcmainresourcesstock_defaultssourcessuperformulajson-webshaderssuperformulafrag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New Source: Superformula (library/sources/superformula/, src/main/resources/stock_defaults/sources/superformula.json, web/shaders/superformula.frag)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#modulation-one-lfo-per-parameter-modelspresetmodelskt-uilfo2sectionkt-uioscilloscopedrawerkt-uiparametersrendererkt-uipropertiespanelkt-parametersmodulatorpropertyaccessorkt-stock_defaultssourcesmandalajson-stock_defaultssourcescyclic_mutantjson" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8208,6 +8241,17 @@
     <span class="md-ellipsis">
       
         New Source: Mutant Automaton (library/sources/cyclic_mutant/, src/main/resources/stock_defaults/sources/cyclic_mutant.json, web/shaders/cyclic_mutant.frag)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#new-effect-wallpaper-srcmainresourcesdefault_filterswallpaperfs-renderingisfisffilterregistrykt-srcmainresourcesstock_defaultsfilterswallpaperjson-webshadersfxwallpaperfs-webfxchainsweb-wallpaperlsdfxchain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New Effect: Wallpaper (src/main/resources/default_filters/wallpaper.fs, rendering/isf/ISFFilterRegistry.kt, src/main/resources/stock_defaults/filters/wallpaper.json, web/shaders/fx/wallpaper.fs, web/fxchains/web-wallpaper.lsdfxchain)
       
     </span>
   </a>
@@ -15019,6 +15063,13 @@
   <h1>Release Notes</h1>
 
 <h2 id="unreleased">[Unreleased]</h2>
+<h3 id="new-source-superformula-librarysourcessuperformula-srcmainresourcesstock_defaultssourcessuperformulajson-webshaderssuperformulafrag">New Source: Superformula (<code>library/sources/superformula/</code>, <code>src/main/resources/stock_defaults/sources/superformula.json</code>, <code>web/shaders/superformula.frag</code>)</h3>
+<ul>
+<li><strong>New: Superformula,</strong> one organic shape from the Gielis superformula: circles, polygons, stars, flowers, starfish and pinched blobs. It is drawn as 1 to 12 nested copies that stream out of the centre (Flow Speed), each a little behind in time (Ring Lag), so a change grows outward. Fill, outline or glow.</li>
+<li><strong>Symmetry</strong> sets the lobe count. It sits on whole numbers and crossfades quickly from one count to the next; switch on <strong>Broken</strong> and it runs free, with the seam of a half-finished lobe showing.</li>
+<li><strong>Spike, Pinch and Bulge</strong> are the formula's three exponents, scaled so the whole knob is useful (Pinch and Bulge both at 50% draw a circle); <strong>Link</strong> ties Bulge to Pinch, <strong>Stretch</strong> skews the lobes, <strong>Morph</strong> wobbles the shape on its own.</li>
+<li>Out of the box the shape bristles on the kick, swells with the bass, takes a new lobe count every 4 bars, adds copies on the drop and streams faster as the track builds. The die keeps Broken off. About 5 ms a frame at 1080p on an Intel UHD at the defaults, 25 ms with 12 copies and antialiasing. Also on the web TV rotation (TV v76).</li>
+</ul>
 <h3 id="modulation-one-lfo-per-parameter-modelspresetmodelskt-uilfo2sectionkt-uioscilloscopedrawerkt-uiparametersrendererkt-uipropertiespanelkt-parametersmodulatorpropertyaccessorkt-stock_defaultssourcesmandalajson-stock_defaultssourcescyclic_mutantjson">Modulation: One LFO per Parameter (<code>models/PresetModels.kt</code>, <code>ui/Lfo2Section.kt</code>, <code>ui/OscilloscopeDrawer.kt</code>, <code>ui/ParametersRenderer.kt</code>, <code>ui/PropertiesPanel.kt</code>, <code>parameters/ModulatorPropertyAccessor.kt</code>, <code>stock_defaults/sources/mandala.json</code>, <code>stock_defaults/sources/cyclic_mutant.json</code>)</h3>
 <ul>
 <li><strong>Fixed: a muted second LFO could look, or become, live.</strong> Presets from the days of two LFO columns could still carry a second, muted LFO modulator on a parameter. The scope and the cell readout drew it mixed in with the real LFO, so it looked as if LFO 2 was on, and unmuting the cell (or VAL's mute all / unmute all) switched it on for real. A parameter now keeps one LFO when a preset or session loads (the live one, else the first), and Mandala (L3, Hue Offset, Recipe Select) and Mutant Automaton (Mutate) no longer ship the extra one.</li>
@@ -15032,6 +15083,12 @@
 <li><strong>Kicks stamp shapes into the grid:</strong> pinwheels that seed new spirals, ring waves and static discs. Mutations add a few more (Stamps per Mutation).</li>
 <li><strong>The grid breathes</strong> from 128 to 256 to 512 cells and back every four mutations, or holds one size (Grid).</li>
 <li>Knobs: Wildness (spiral rules only, up to all twelve rules with jitter), Speed, Stamp Size and Stamps per Mutation. About 4 to 10 ms a frame at 1080p on an Intel UHD at full speed. Also on the web TV rotation (TV v74).</li>
+</ul>
+<h3 id="new-effect-wallpaper-srcmainresourcesdefault_filterswallpaperfs-renderingisfisffilterregistrykt-srcmainresourcesstock_defaultsfilterswallpaperjson-webshadersfxwallpaperfs-webfxchainsweb-wallpaperlsdfxchain">New Effect: Wallpaper (<code>src/main/resources/default_filters/wallpaper.fs</code>, <code>rendering/isf/ISFFilterRegistry.kt</code>, <code>src/main/resources/stock_defaults/filters/wallpaper.json</code>, <code>web/shaders/fx/wallpaper.fs</code>, <code>web/fxchains/web-wallpaper.lsdfxchain</code>)</h3>
+<ul>
+<li><strong>New: Wallpaper,</strong> an FX that tiles a window of the picture across the screen in any of the 17 wallpaper groups, from plain repeats (<em>p1</em>) through mirrors and glides to quarter turns (<em>p4m</em>) and full hexagonal kaleidoscopes (<em>p6m</em>). The Group list gives each its standard name and a hint ("p4g · square, turns + offset mirrors").</li>
+<li>Knobs: Group, Scale (the Metaknob, punched in by the kick), Rotation, Offset X/Y (drifting sideways over 32 beats), Source X/Y and Source Size (which part of the picture fills a cell), and Cell Shape (leans or stretches the slanted and rectangular cells). A roll picks any of the 17 groups and a new window of the picture. One texture read a pixel, so it is as cheap as Kaleidoscope.</li>
+<li><strong>New factory chain: wallpaper.</strong> Also in the web TV's FX rotation (TV v75).</li>
 </ul>
 <h3 id="web-tv-video-and-motion-switches-fewer-settings-webuijs-weblitejs-webrendererjs-webautopilotjs-webindexhtml-webtvcss-webchecksui_checkhtml-webcheckslite_checkmjs">Web TV: VIDEO and MOTION Switches, Fewer Settings (<code>web/ui.js</code>, <code>web/lite.js</code>, <code>web/renderer.js</code>, <code>web/autopilot.js</code>, <code>web/index.html</code>, <code>web/tv.css</code>, <code>web/checks/ui_check.html</code>, <code>web/checks/lite_check.mjs</code>)</h3>
 <ul>

@@ -73,6 +73,7 @@ To preserve the right to commercially distribute or monetize Liquid LSD:
 | **Cyclic CA** | `library/sources/cyclic_ca/cyclic_ca.fs` | Liquid LSD Engine (Cleanroom) | MIT | Approved | Cyclic cellular automaton on a persistent 256 x 256 grid (Moore, von Neumann and extended neighbourhoods). |
 | **Mutant Automaton** | `library/sources/cyclic_mutant/cyclic_mutant.fs` | Liquid LSD Engine (Cleanroom) | MIT | Approved | Cyclic cellular automaton whose rule mutates on a trigger without reseeding, with pinwheel, ring and static stamps and a 128 / 256 / 512 grid. |
 | **Metaballs** | `library/sources/metaballs/metaballs.fs` | Liquid LSD Engine (Cleanroom) | MIT | Approved | 2D metaball field from 4 to 12 orbiting balls with shaded, contour, neon and two-tone styles. |
+| **Superformula** | `library/sources/superformula/superformula.fs` | Liquid LSD Engine (Cleanroom) | MIT | Approved | Gielis superformula shape as 1 to 12 nested echo copies with fill, outline and glow styles. |
 | **Wave Ripples** | `library/sources/wave_ripples/wave_ripples.fs` | Liquid LSD Engine (Cleanroom) | MIT | Approved | Interference of 2 to 8 travelling circular waves from orbiting sources. |
 | **Aurora Ribbons** | `library/sources/aurora_ribbons/aurora_ribbons.fs` | Liquid LSD Engine (Cleanroom) | MIT | Approved | Layered aurora curtains over a starfield, with mountain and water-reflection options. |
 | **Isometric Voxels** | `library/sources/isometric_voxels/isometric_voxels.fs` | Liquid LSD Engine (Cleanroom) | MIT | Approved | Isometric cube field with analytic per-layer occlusion. |
@@ -122,6 +123,7 @@ To preserve the right to commercially distribute or monetize Liquid LSD:
 - **Hyperbolic tilings** (`hyperbolic_tiling`): Coxeter reflection groups and the Poincare disk model are textbook mathematics; no code was copied.
 - **Cyclic cellular automata** (`cyclic_ca`, `cyclic_mutant`): the cyclic CA is due to David Griffeath and colleagues (1990s), and the Hodgepodge machine to Gerhardt and Schuster (1989). Only the published rules are used.
 - **Metaballs** (`metaballs`): the blobby-objects field model is due to Jim Blinn (1982).
+- **Superformula** (`superformula`): the superformula is due to Johan Gielis (2003, American Journal of Botany). Only the published formula is used.
 - **Cellular noise** (`voronoi_cells`): Steven Worley (1996). Only the published definition is used.
 - **Kali set** (`kali_set`): named after the Kali (Kaliset) inversion-fold iteration of the demoscene; only the mathematical definition z -> |z|/(z.z) - c was used.
 - **Girih and Hankin strapwork** (`girih_stars`): Hankin's polygons-in-contact method (described by Kaplan and others); only the geometric construction is used.

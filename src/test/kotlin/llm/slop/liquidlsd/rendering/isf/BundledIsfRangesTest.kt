@@ -11,7 +11,7 @@ class BundledIsfRangesTest {
         "colorMode", "palette", "mode", "segments", "pixelSize", "latticeMode", "colorDepth", "symmetry",
         "scanlineCount", "strobeMode", "rate", "spiralArms", "fbKaleido",
         "Symmetries", "ColorMode", "FrequencyM", "FrequencyN", "FrequencyL", "PaletteMode", "Detail",
-        "MaxPoints", "SurfaceType", "ColorMethod", "FractalType", "SeedShape", "P", "Q", "Outside", "Neighborhood", "RatioPreset", "Ribbons", "GridMode",
+        "MaxPoints", "SurfaceType", "ColorMethod", "FractalType", "SeedShape", "P", "Q", "Outside", "Neighborhood", "RatioPreset", "Ribbons", "GridMode", "Symmetry", "Rings",
         "Mode", "Layout", "Iterations", "TrapMode", "PlateShape"
     )
     private val inputRegex = Regex("""\{[^{}]*"TYPE"\s*:\s*"float"[^{}]*\}""")
