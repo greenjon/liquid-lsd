@@ -11,7 +11,7 @@ import kotlin.math.roundToInt
 
 object Lfo2Section {
     // Indexed by GeneratorModMode.ordinal, so an off LFO 2 reads "Off" instead of "AM".
-    private val modeLabels = arrayOf("Off", "AM (Depth)", "PM (Phase)", "ADD (Additive)")
+    private val modeLabels = arrayOf("Off", "AM (Amount)", "PM (Phase)", "ADD (Additive)")
     private val modUnitLabels = arrayOf("Time", "Beat", "Frame")
     private val modeIdx = ImInt()
     private val modUnitIdx = ImInt()
@@ -123,7 +123,7 @@ object Lfo2Section {
                 generatorModDepthMax = if (existing.generatorModDepth == 0.0f) nextDepth else existing.generatorModDepthMax
             ))
         }
-        itemTooltip("Select modulation target/mode for LFO 2:\nOff: LFO 2 does nothing.\nAM: Modulates LFO 1's Depth.\nPM: Modulates LFO 1's Phase/Frequency.\nADD: Adds LFO 2 directly to LFO 1's output.")
+        itemTooltip("Select modulation target/mode for LFO 2:\nOff: LFO 2 does nothing.\nAM: Modulates LFO 1's Amount.\nPM: Modulates LFO 1's Phase/Frequency.\nADD: Adds LFO 2 directly to LFO 1's output.")
         ImGui.popItemWidth()
         if (bypassed) ImGui.pushStyleVar(imgui.flag.ImGuiStyleVar.Alpha, 0.5f)
 

@@ -349,8 +349,8 @@ object CustomRangeSlider {
                 maxVal = hi
             )
         }
-        fun caption(text: String, x: Float, y: Float, cw: Float, prop: String, lo: Float, hi: Float, about: String) =
-            drawMinMaxBoundLabel(session, text, isMacroLearning, x, y, cw, paramKey, modulatorId, prop, lo, hi, about = about) { bind(prop, lo, hi) }
+        fun caption(text: String, x: Float, y: Float, cw: Float, prop: String, lo: Float, hi: Float, about: String, learnName: String = text) =
+            drawMinMaxBoundLabel(session, text, isMacroLearning, x, y, cw, paramKey, modulatorId, prop, lo, hi, about = about, learnName = learnName) { bind(prop, lo, hi) }
 
         if (!effectiveIsRandomizable) {
             val labelY = startY - 14f
@@ -431,8 +431,8 @@ object CustomRangeSlider {
                     else -> "${row.prop}Min" to "${row.prop}Max"
                 }
                 if (row.rolls) {
-                    caption(row.name, textBoxesStartX, labelY, boxWidth, loProp, row.limitLo, row.limitHi, "The lowest a roll can put ${row.name}.")
-                    caption("to", textBoxesStartX + boxWidth + boxSpacing, labelY, boxWidth, hiProp, row.limitLo, row.limitHi, "The highest a roll can put ${row.name}.")
+                    caption(row.name, textBoxesStartX, labelY, boxWidth, loProp, row.limitLo, row.limitHi, "The lowest a roll can put ${row.name}.", "${row.name} roll low")
+                    caption("to", textBoxesStartX + boxWidth + boxSpacing, labelY, boxWidth, hiProp, row.limitLo, row.limitHi, "The highest a roll can put ${row.name}.", "${row.name} roll high")
                     val loLock = minMaxLock(paramKey, modulatorId, loProp)
                     val hiLock = minMaxLock(paramKey, modulatorId, hiProp)
                     drawTextInput(session, "${idPrefix}_${row.prop}_r_lo", row.lo, row.limitLo, row.limitHi, textBoxesStartX, y, boxWidth, null, { row.setRange(it, maxOf(it, row.hi)) }, formatValue, macroBindingInfo = loLock, displayScale = displayScale)
@@ -472,11 +472,14 @@ object CustomRangeSlider {
         macroModId: String? = modulatorId,
         macroProp: String? = propertyName,
         about: String? = null,
+        learnName: String = text,
         onBind: () -> Unit
     ) {
         val captionHeight = session.uiTheme.withFont(UITheme.FontLevel.CAPTION) { ImGui.getTextLineHeight() }
         ImGui.setCursorScreenPos(x, y)
-        ImGui.invisibleButton("##bound_label_$text", w, captionHeight)
+        // IDs by property: two roll rows both caption their high end "to" (audit 2026-12-02 L1-1).
+        val idKey = propertyName ?: text
+        ImGui.invisibleButton("##bound_label_$idKey", w, captionHeight)
         val isHovered = ImGui.isItemHovered()
         if (isMacroLearning && ImGui.isItemClicked(0)) {
             onBind()
@@ -496,7 +499,7 @@ object CustomRangeSlider {
         val isMidiLearningThis = targetPath != null && session.parametersState.isMidiTargetLearning(targetPath)
 
         pushOpenDropdownPadding()
-        if (ImGui.beginPopupContextItem("bnd_ctx_$text")) {
+        if (ImGui.beginPopupContextItem("bnd_ctx_$idKey")) {
             pushOpenDropdownFont()
             if (targetPath != null) {
                 if (isOscLearningThis) {
@@ -504,12 +507,12 @@ object CustomRangeSlider {
                         llm.slop.liquidlsd.osc.OscLearnState.cancelLearn()
                     }
                 } else {
-                    if (ImGui.menuItem(if (macroInfo != null) "${Icons.ACTIVITY} OSC Learn (locked by ${macroInfo.badgeLabel})" else "${Icons.ACTIVITY} OSC Learn ($text)", "", false, macroInfo == null)) {
+                    if (ImGui.menuItem(if (macroInfo != null) "${Icons.ACTIVITY} OSC Learn (locked by ${macroInfo.badgeLabel})" else "${Icons.ACTIVITY} OSC Learn ($learnName)", "", false, macroInfo == null)) {
                         llm.slop.liquidlsd.osc.OscLearnState.startLearn(
                             parameterPath = targetPath,
                             minVal = minLimit,
                             maxVal = maxLimit,
-                            displayLabel = "$paramKey ($text)"
+                            displayLabel = "$paramKey ($learnName)"
                         )
                     }
                 }
@@ -524,11 +527,11 @@ object CustomRangeSlider {
                         session.parametersState.midiLearnTarget = null
                     }
                 } else {
-                    if (ImGui.menuItem(if (macroInfo != null) "${Icons.SETTINGS} MIDI Learn (locked by ${macroInfo.badgeLabel})" else "${Icons.SETTINGS} MIDI Learn ($text)", "", false, macroInfo == null)) {
+                    if (ImGui.menuItem(if (macroInfo != null) "${Icons.SETTINGS} MIDI Learn (locked by ${macroInfo.badgeLabel})" else "${Icons.SETTINGS} MIDI Learn ($learnName)", "", false, macroInfo == null)) {
                         session.parametersState.startMidiLearn(
                             MidiLearnTarget.ModulatorProperty(
                                 fullPath = targetPath,
-                                label = "$paramKey ($text)",
+                                label = "$paramKey ($learnName)",
                                 min = minLimit,
                                 max = maxLimit
                             )

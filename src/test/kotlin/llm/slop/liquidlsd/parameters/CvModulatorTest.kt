@@ -422,6 +422,23 @@ class CvModulatorTest {
     }
 
     @Test
+    fun rowPasteKeepsAnInvertedRange() {
+        // Min above Max (an ENDS roll can land there) is a negative Amount; paste must not flatten it to 0.
+        val sourceParam = ModulatableParameter(baseValue = 0.5f, minClamp = 0f, maxClamp = 1f)
+        sourceParam.modulators.add(CvModulator(sourceId = "lfo", depth = -0.3f, dcOffset = 0.6f))
+        val rowData = RowClipboardData("Deck A/Geometry/Zoom", sourceParam.toDto())
+        val mixer = mockk<Mixer>()
+        val deck = mockk<Deck>()
+        every { mixer.deckA } returns deck
+        every { deck.source } returns mockk {
+            every { parameters } returns linkedMapOf("Zoom" to sourceParam)
+        }
+        val destParam = ModulatableParameter(baseValue = 0f, minClamp = 0f, maxClamp = 1f)
+        ClipboardManager.applyRowClipboard(destParam, rowData, mixer)
+        assertEquals(-0.3f, destParam.modulators.single().depth, 0.001f)
+    }
+
+    @Test
     fun testForbiddenRandomizeRandomizer() {
         val disabledParam = ModulatableParameter(baseValue = 0.5f, isRandomizeDisabled = true)
         assertTrue(disabledParam.isRandomizeDisabled)

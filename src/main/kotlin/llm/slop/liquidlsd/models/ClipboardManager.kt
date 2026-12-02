@@ -156,9 +156,10 @@ object ClipboardManager {
 
             fun scaleEnd(v: Float) = (if (modDto.operator == "ADD") v * depthScale else v).coerceIn(-1f, 1f)
 
-            // Amount reaches 2 on unipolar sources (Min -1, Max 1), so it is not capped at 1.
+            // Amount reaches 2 on unipolar sources (Min -1, Max 1), so it is not capped at 1. It is negative when Min
+            // sits above Max (an ENDS roll can do that): keep the sign, or the pasted range flattens to nothing.
             modDto.copy(
-                depth = depthVal.coerceIn(0f, 2f),
+                depth = depthVal.coerceIn(-2f, 2f),
                 depthMin = depthMinVal.coerceIn(0f, 2f),
                 depthMax = depthMaxVal.coerceIn(0f, 2f),
                 lfoMinRollMin = scaleEnd(modDto.lfoMinRollMin),

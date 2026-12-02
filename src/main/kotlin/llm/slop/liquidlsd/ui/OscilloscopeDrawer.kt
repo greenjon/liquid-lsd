@@ -21,7 +21,8 @@ import kotlin.math.abs
  * muted does it fall back to all of them, so a muted cell still shows what it would do.
  */
 fun previewModulators(mods: List<llm.slop.liquidlsd.parameters.CvModulator>): List<llm.slop.liquidlsd.parameters.CvModulator> =
-    if (mods.any { !it.bypassed }) mods.filter { !it.bypassed } else mods
+    // Called per modulated cell per frame: only a mix of live and muted ones needs a new list.
+    if (mods.none { it.bypassed } || mods.all { it.bypassed }) mods else mods.filter { !it.bypassed }
 
 object OscilloscopeDrawer {
 
