@@ -2279,6 +2279,9 @@ The evaluator and the web port only read <code>depth</code>/<code>dcOffset</code
 <li><strong>Dual-Trace Scope</strong>: In <code>OscilloscopeDrawer.drawOscilloscope</code>, <code>ghostHistory</code> receives the un-followed raw band energy ($35\%$ alpha) while the main line plots the filtered follower output.</li>
 </ul>
 <h3 id="lfo-2-modulator-only-evaluated-when-sourceid-lfo">LFO 2 (Modulator) — only evaluated when <code>sourceId == "lfo"</code></h3>
+<p>A parameter has one <code>lfo</code> modulator; LFO 2 is the <code>mod*</code> fields of that modulator. <code>oneLfoPerParameter</code>
+(<code>models/PresetModels.kt</code>) enforces it on load: it keeps the first live (not bypassed) <code>lfo</code> modulator, else the first,
+and drops the others.</p>
 <p>LFO 2 is a second oscillator that modulates properties of LFO 1. It has its own waveform,
 speed, phase, slope, morph, and hold:</p>
 <table>
@@ -2542,7 +2545,7 @@ using the standard hierarchical path format (e.g. <code>"Deck A/Mandala/Lobes"</
 <p>The randomization parameters (<code>Mixer/randDeckA</code>, <code>randDeckB</code>, <code>randDeckBG</code>, <code>randDeckPV</code>, <code>randAll</code>) operate as continuous morphing controllers:
 * <strong>Two-State Snapshot Model</strong>: Each <code>DeckMorphController</code> maintains two state snapshots (<code>state0</code> and <code>state1</code>) storing base values and all active modulator parameters.
 * <strong>In-Place Zero-Allocation Lerping</strong>: Per-frame interpolation mutates runtime fields directly on <code>CvModulator</code> and <code>ModulatableParameter</code> without creating garbage collection pressure on the render thread.
-* <strong>Boundary Hysteresis</strong>: Re-rolls opposite state targets at the $0.01$ and $0.99$ normalized thresholds via a flip-flop state machine (<code>READY_FOR_ONE</code> / <code>READY_FOR_ZERO</code>).
+* <strong>Boundary Hysteresis</strong>: Re-rolls opposite state targets at the $0.01$ and $0.99$ normalized thresholds via a flip-flop state machine (<code>READY_FOR_ONE</code> / <code>READY_FOR_ZERO</code>). A turnaround that came within 0.6 of a frame step of an end (<code>prevDelta</code> against <code>delta</code>, the step capped at <code>MAX_TURNAROUND_STEP</code> = 0.2) counts as reaching it, so a fast LFO whose frames straddle its peak still moves on to a new state.
 * <strong>Shortest-Path Angle/Hue Wrapping</strong>: Uses modular circular arithmetic on angle and hue parameters to prevent unwanted unwinding spins.</p>
 
 

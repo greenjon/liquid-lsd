@@ -1318,6 +1318,61 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#audit-2026-12-02-web-tv-fixes-tv-v80-weblitejs-webrendererjs-webuijs-webindexhtml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audit 2026-12-02: Web TV Fixes, TV v80 (web/lite.js, web/renderer.js, web/ui.js, web/index.html)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#audit-2026-12-02-modulation-fixes-uicustomrangesliderkt-modelsclipboardmanagerkt-uilfo2sectionkt-uioscilloscopedrawerkt-renderingsourcedocregistrykt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audit 2026-12-02: Modulation Fixes (ui/CustomRangeSlider.kt, models/ClipboardManager.kt, ui/Lfo2Section.kt, ui/OscilloscopeDrawer.kt, rendering/SourceDocRegistry.kt)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#web-tv-relay-restart-without-root-serverserverjs-serverlsd_relay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Web TV Relay: Restart Without Root (server/server.js, server/lsd_relay)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spaz-radio-and-liquid-lsd-apps-content-updates-and-paused-pictures-androidlsd-visuals-webembedjs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spaz Radio and Liquid LSD Apps: Content Updates and Paused Pictures (android/lsd-visuals/, web/embed.js)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#web-tv-hard-kifs-channel-webpresetsweb-kifs-hardlsd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Web TV: Hard KIFS Channel (web/presets/web-kifs-hard.lsd)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#new-source-superformula-3d-librarysourcessuperformula_3d-srcmainresourcesstock_defaultssourcessuperformula_3djson-webshaderssuperformula_3dfrag" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8237,6 +8292,61 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#audit-2026-12-02-web-tv-fixes-tv-v80-weblitejs-webrendererjs-webuijs-webindexhtml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audit 2026-12-02: Web TV Fixes, TV v80 (web/lite.js, web/renderer.js, web/ui.js, web/index.html)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#audit-2026-12-02-modulation-fixes-uicustomrangesliderkt-modelsclipboardmanagerkt-uilfo2sectionkt-uioscilloscopedrawerkt-renderingsourcedocregistrykt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audit 2026-12-02: Modulation Fixes (ui/CustomRangeSlider.kt, models/ClipboardManager.kt, ui/Lfo2Section.kt, ui/OscilloscopeDrawer.kt, rendering/SourceDocRegistry.kt)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#web-tv-relay-restart-without-root-serverserverjs-serverlsd_relay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Web TV Relay: Restart Without Root (server/server.js, server/lsd_relay)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spaz-radio-and-liquid-lsd-apps-content-updates-and-paused-pictures-androidlsd-visuals-webembedjs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spaz Radio and Liquid LSD Apps: Content Updates and Paused Pictures (android/lsd-visuals/, web/embed.js)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#web-tv-hard-kifs-channel-webpresetsweb-kifs-hardlsd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Web TV: Hard KIFS Channel (web/presets/web-kifs-hard.lsd)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#new-source-superformula-3d-librarysourcessuperformula_3d-srcmainresourcesstock_defaultssourcessuperformula_3djson-webshaderssuperformula_3dfrag" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -15107,6 +15217,34 @@
   <h1>Release Notes</h1>
 
 <h2 id="unreleased">[Unreleased]</h2>
+<h3 id="audit-2026-12-02-web-tv-fixes-tv-v80-weblitejs-webrendererjs-webuijs-webindexhtml">Audit 2026-12-02: Web TV Fixes, TV v80 (<code>web/lite.js</code>, <code>web/renderer.js</code>, <code>web/ui.js</code>, <code>web/index.html</code>)</h3>
+<ul>
+<li><strong>Fixed: a <code>?motion=</code> in the address no longer undoes your MOTION pick on a reload.</strong> Switching MOTION (the switch, <code>O</code> or the menu) now takes it out of the address, as VIDEO already did with <code>?video=</code>.</li>
+<li><strong>Fixed: SLIDES on the full visuals no longer stretches the still for a whole TIME</strong> when the window changes size during the fade (toggling fullscreen, say); it takes a fresh still at the new size.</li>
+<li><strong>Fixed: a held collage stays held when a live show starts</strong> (SLIDES HOLD works over live shows; the TV used to let go of it).</li>
+<li><strong>Fixed: an unknown <code>?video=</code> value</strong> (<code>?video=FULL</code>, say) no longer skips the startup preloads while still starting the full visuals.</li>
+<li><strong>Changed: tooltips name the menus that exist now:</strong> MENU is "sound, picture and TV settings", the scene buttons say <em>scene</em>, and RESET says it leaves the MOTION choice alone too.</li>
+</ul>
+<h3 id="audit-2026-12-02-modulation-fixes-uicustomrangesliderkt-modelsclipboardmanagerkt-uilfo2sectionkt-uioscilloscopedrawerkt-renderingsourcedocregistrykt">Audit 2026-12-02: Modulation Fixes (<code>ui/CustomRangeSlider.kt</code>, <code>models/ClipboardManager.kt</code>, <code>ui/Lfo2Section.kt</code>, <code>ui/OscilloscopeDrawer.kt</code>, <code>rendering/SourceDocRegistry.kt</code>)</h3>
+<ul>
+<li><strong>Fixed: right-clicking the second roll row's "to" learned the first row's bound.</strong> Both rows' "to" captions shared one ID, so their MIDI/OSC Learn menus ran together. Each caption now learns its own bound, and the Learn label names it (e.g. "Max roll high").</li>
+<li><strong>Fixed: pasting a row with Min above Max</strong> (an ENDS roll can do that) no longer flattens the pasted range to nothing.</li>
+<li><strong>Changed: LFO 2's AM mode reads "AM (Amount)"</strong>, the word the range rows use.</li>
+<li>The Superformula 3D description in the source docs mentions the Glass style.</li>
+</ul>
+<h3 id="web-tv-relay-restart-without-root-serverserverjs-serverlsd_relay">Web TV Relay: Restart Without Root (<code>server/server.js</code>, <code>server/lsd_relay</code>)</h3>
+<ul>
+<li><strong>Changed (relay, for whoever runs it):</strong> a control socket (<code>LSD_CONTROL_SOCKET</code>, default <code>/var/run/lsd_relay/control.sock</code>) takes one command, <code>exit</code>, which closes every viewer (they reconnect) and stops the relay with status 0, so the rc script starts a fresh copy. The rc script now makes the socket's folder and reads rc.conf before it builds the command line.</li>
+</ul>
+<h3 id="spaz-radio-and-liquid-lsd-apps-content-updates-and-paused-pictures-androidlsd-visuals-webembedjs">Spaz Radio and Liquid LSD Apps: Content Updates and Paused Pictures (<code>android/lsd-visuals/</code>, <code>web/embed.js</code>)</h3>
+<ul>
+<li><strong>Fixed: downloaded content could be half-staged or replayed</strong> (a race between staging and the live folder, a deleted live folder, a repeated manifest); the engine level is now 4.</li>
+<li><strong>Fixed: the live relay connection now closes while the picture is paused</strong> (app in the background, visuals off) and reopens on resume.</li>
+</ul>
+<h3 id="web-tv-hard-kifs-channel-webpresetsweb-kifs-hardlsd">Web TV: Hard KIFS Channel (<code>web/presets/web-kifs-hard.lsd</code>)</h3>
+<ul>
+<li><strong>Fixed: the web TV's hard KIFS channel (web-kifs-hard) now also rolls the icosahedral Fractal Type.</strong></li>
+</ul>
 <h3 id="new-source-superformula-3d-librarysourcessuperformula_3d-srcmainresourcesstock_defaultssourcessuperformula_3djson-webshaderssuperformula_3dfrag">New Source: Superformula 3D (<code>library/sources/superformula_3d/</code>, <code>src/main/resources/stock_defaults/sources/superformula_3d.json</code>, <code>web/shaders/superformula_3d.frag</code>)</h3>
 <ul>
 <li><strong>New: Superformula 3D,</strong> the Gielis supershape: one lit solid made from two superformulas, one around the equator and one from pole to pole. Spheres, cushions, crowns, urchins, gems, star fruit and twisted columns, coloured per lobe (<strong>Facets</strong>), drawn as a glowing <strong>Wire</strong> globe, or as <strong>Glass</strong>: up to 4 nested see-through shells (<strong>Rings</strong>) that grow out of the centre (<strong>Flow Speed</strong>), each a little behind in time (<strong>Ring Lag</strong>), as in the 2D Superformula. GPU-heavy (gauge mark), meant for a discrete GPU: at 1080p on an RTX A2000 about 10 ms a frame at the defaults, 16 ms for very spiky shapes, about 18 ms for 3 or 4 glass shells (2 is the default), and an Intel UHD needs about 60 ms at the defaults. Thin fins and spikes keep clean edges (an earlier build left jagged combs on them).</li>

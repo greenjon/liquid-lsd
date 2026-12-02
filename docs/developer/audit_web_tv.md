@@ -30,6 +30,7 @@ A full audit covers the TV, so its tag also counts as a TV baseline.
 |---|---|---|---|
 | 2026-11-15 (full, lane 6) | `audit-2026-11-15` | v47 | report at `.planning/audit-2026-11-15.md`, findings L6-1..16 |
 | 2026-11-26 (TV only) | `tv-audit-2026-11-26` | v71 | report at `.planning/tv-audit-2026-11-26.md` |
+| 2026-12-02 (in the full audit) | `tv-audit-2026-12-02` | v80 | report at `.planning/audit-2026-12-02.md` (lane 6 findings L6-1..7) |
 
 Scope a run with `git log --oneline <tag>..HEAD -- web server scripts/publish_web_tv.sh scripts/make_content_manifest.py tests/web playwright.config.ts`
 and list the TV versions it spans (`git log --oneline <tag>..HEAD | grep -o 'TV v[0-9]*'`).
@@ -184,7 +185,7 @@ The app (`~/projects/spazradio`) loads the TV in a WebView with `?embed`, drives
   `docs/release_notes.md`.
 - Every viewer control has a hover hint that matches what it does now. Removed controls and keys are gone from hints,
   menus and the about/keys page (v68 removed channel skip; v69 removed the B key and ANNOUNCE SCENES).
-- The about/keys page (`?`) matches the actual key map, and each key matches its button's first letter, except K, L, D and E (media-player habit, download, effects), which the keys page spells out.
+- The about/keys page (`?`) matches the actual key map, and each key matches its button's first letter, except K, L, D and O (media-player habit, download, MOTION), which the keys page spells out.
 - The dark and light themes both define every colour token in `web/tv.css`.
 - The banned terms from the full audit's lane 5 do not appear in web UI text.
 - `docs/developer/web_subsystem.md` matches the code, and the user docs about the web TV match the current menu.

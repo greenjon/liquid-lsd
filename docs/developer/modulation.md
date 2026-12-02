@@ -173,6 +173,10 @@ When a modulator uses an audio level or hit source (`audio_amp|bass|mid|himid|hi
 
 ### LFO 2 (Modulator) — only evaluated when `sourceId == "lfo"`
 
+A parameter has one `lfo` modulator; LFO 2 is the `mod*` fields of that modulator. `oneLfoPerParameter`
+(`models/PresetModels.kt`) enforces it on load: it keeps the first live (not bypassed) `lfo` modulator, else the first,
+and drops the others.
+
 LFO 2 is a second oscillator that modulates properties of LFO 1. It has its own waveform,
 speed, phase, slope, morph, and hold:
 
@@ -377,6 +381,6 @@ The master crossfader (`Mixer/crossfade`) implements a performance takeover work
 The randomization parameters (`Mixer/randDeckA`, `randDeckB`, `randDeckBG`, `randDeckPV`, `randAll`) operate as continuous morphing controllers:
 * **Two-State Snapshot Model**: Each `DeckMorphController` maintains two state snapshots (`state0` and `state1`) storing base values and all active modulator parameters.
 * **In-Place Zero-Allocation Lerping**: Per-frame interpolation mutates runtime fields directly on `CvModulator` and `ModulatableParameter` without creating garbage collection pressure on the render thread.
-* **Boundary Hysteresis**: Re-rolls opposite state targets at the $0.01$ and $0.99$ normalized thresholds via a flip-flop state machine (`READY_FOR_ONE` / `READY_FOR_ZERO`).
+* **Boundary Hysteresis**: Re-rolls opposite state targets at the $0.01$ and $0.99$ normalized thresholds via a flip-flop state machine (`READY_FOR_ONE` / `READY_FOR_ZERO`). A turnaround that came within 0.6 of a frame step of an end (`prevDelta` against `delta`, the step capped at `MAX_TURNAROUND_STEP` = 0.2) counts as reaching it, so a fast LFO whose frames straddle its peak still moves on to a new state.
 * **Shortest-Path Angle/Hue Wrapping**: Uses modular circular arithmetic on angle and hue parameters to prevent unwanted unwinding spins.
 

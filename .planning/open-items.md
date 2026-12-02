@@ -61,3 +61,12 @@ Report: `.planning/audit-2026-11-15.md` (lane files in `.planning/audit-2026-11-
 - Relay fix (L6-1) needs a `server/server.js` deploy to the spaz.org VPS; `streams/playing-jsonp` should be served as `text/javascript` (spaz.org admin, L6-13).
 - Proposed checks not built: layering ratchet for every package (L2-24; macro/ ↛ ui/ is now enforced), no theme forks/literals (L2-25), doc identifiers exist (L2-26), thread inventory (L2-27), stock-set and profile claims (L2-28..30), `checkWebSync` in the build + WebSyncTest covering catalog.json and mandala_recipes.json (L6-15).
 - Owner decisions: section E of the report (notes entry points L4-9, README themes L4-16, unused screenshots L4-20, tour re-render L4-22, web tempo golden vectors L6-14, licensing L7-1..6, 10, 11, 13, 14, and the "To confirm" ledger rows).
+
+## Left open by the 2026-12-02 audit
+
+Report: `.planning/audit-2026-12-02.md`.
+- Old controller/macro bindings on LFO/audio roll ranges keep their pre-2026-11-18 names and miss ENDS mode (L1-2, owner call).
+- Morph turnaround tolerance can resample ~0.12 from the end (L1-6, owner call).
+- `drawModulatorRange` per-frame allocation (L1-5); leftover-LFO drop shifts index-based modulator paths (L1-7); relink appends without undo, FX relinks to the A/B queue (L1-8).
+- Web: SLIDES at rest blinks black while the window edge is dragged (L6-3 rest); relay `LSD_TOKEN` visible in `ps`; compat.test `:has()` reason stale.
+- Wallpaper FX in the clean-room ledger? (L7-3); seven stale tours (L4-2).

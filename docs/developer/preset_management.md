@@ -228,7 +228,7 @@ Unifies the formerly separate `FXPresetListPanel` (single `.lsdfx` presets) and 
 ## 11. Queue Edits (`ui/browser/QueueOps.kt`, `QueueDrop.kt`, `QueueSplit.kt`)
 
 - `QueueOps` edits any of the five queues by index (cursor, play now, move, remove, `insert`, `clear`, `edit`) and pushes one restore-only undo step per edit (items, playing position, shuffle history). Callers: each queue panel's Clear, drops from the browser onto a queue (`QueueDrop`, which also refuses items of the wrong kind), the playlist menu's play now / insert / append, the controller's queue knobs (`QueueKnobs`).
-- Appends go through `QueueOps.append` (expands playlists, one undo step, flash): `LibraryNavigation.enqueue` (Q / Shift+Q, toolbar, controller), `BrowserPane.enqueueCursorPlaylist`, and the browser and queue panels' Add to … Queue menu items. Not through `QueueOps`: relinking a missing item (`MissingItemsPanel`) and the queue managers' own play-now paths.
+- Appends go through `QueueOps.append` (expands playlists, one undo step, flash): `LibraryNavigation.enqueue` (Q / Shift+Q, toolbar, controller), `BrowserPane.enqueueCursorPlaylist`, and the browser and queue panels' Add to … Queue menu items. The playlist context menu in `BrowserPane` (Add to the bottom of …, Add All to … FX Queue, Add Playlist to Transition Queue) wraps the manager's own append in `QueueOps.edit` instead, also one undo step. Not through `QueueOps`: relinking a missing item (`MissingItemsPanel`) and the queue managers' own play-now paths.
 - `QueueSplit` shows the five queues (`QueuesPane`) under the browser in Library FULL; a browser row dragged onto a queue lands at the drop position.
 
 ## 12. Fractal Flame Garden and Imports (`presets/Garden.kt`, `GardenThumbnails.kt`, `FlameImportOps.kt`)

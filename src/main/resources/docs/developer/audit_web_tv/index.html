@@ -1818,6 +1818,12 @@ A full audit covers the TV, so its tag also counts as a TV baseline.</p>
 <td>v71</td>
 <td>report at <code>.planning/tv-audit-2026-11-26.md</code></td>
 </tr>
+<tr>
+<td>2026-12-02 (in the full audit)</td>
+<td><code>tv-audit-2026-12-02</code></td>
+<td>v80</td>
+<td>report at <code>.planning/audit-2026-12-02.md</code> (lane 6 findings L6-1..7)</td>
+</tr>
 </tbody>
 </table>
 <p>Scope a run with <code>git log --oneline &lt;tag&gt;..HEAD -- web server scripts/publish_web_tv.sh scripts/make_content_manifest.py tests/web playwright.config.ts</code>
@@ -2070,7 +2076,7 @@ should fail visibly, retry with backoff, and leave the rest of the TV working.</
   <code>docs/release_notes.md</code>.</li>
 <li>Every viewer control has a hover hint that matches what it does now. Removed controls and keys are gone from hints,
   menus and the about/keys page (v68 removed channel skip; v69 removed the B key and ANNOUNCE SCENES).</li>
-<li>The about/keys page (<code>?</code>) matches the actual key map, and each key matches its button's first letter, except K, L, D and E (media-player habit, download, effects), which the keys page spells out.</li>
+<li>The about/keys page (<code>?</code>) matches the actual key map, and each key matches its button's first letter, except K, L, D and O (media-player habit, download, MOTION), which the keys page spells out.</li>
 <li>The dark and light themes both define every colour token in <code>web/tv.css</code>.</li>
 <li>The banned terms from the full audit's lane 5 do not appear in web UI text.</li>
 <li><code>docs/developer/web_subsystem.md</code> matches the code, and the user docs about the web TV match the current menu.</li>

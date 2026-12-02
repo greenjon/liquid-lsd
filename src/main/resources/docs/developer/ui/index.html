@@ -1927,21 +1927,23 @@
 </ul>
 <h3 id="6a-cvmodulatorsliderhelperskt-randomizable-slider-callback-bundle">6a. <code>CvModulatorSliderHelpers.kt</code> — Randomizable Slider Callback Bundle</h3>
 <p>Every <code>drawCustomRangeSlider</code> call operating on a <code>CvModulator</code> field requires three structurally identical callbacks: <code>onRandomizableChanged</code>, <code>onRangeChanged</code>, and <code>onValueChanged</code>. The helper function <code>cvModulatorSlider(...)</code> generates all three from a minimal description of which field is being bound:</p>
-<pre><code class="language-kotlin">val depthCbs = cvModulatorSlider(
+<pre><code class="language-kotlin">// The audio follower's Attack (AudioModulatorSection). The modulator's range itself (Min/Max, Base/Amount)
+// is drawn by drawModulatorRange instead, with its own roll rows.
+val attackCbs = cvModulatorSlider(
     existing = existing,
-    getValue = { depth }, getMin = { depthMin }, getMax = { depthMax },
-    minLimit = 0f, maxLimit = 1f,
-    copyWithRandomize = { enabled, nMin, nMax -&gt; copy(randomizeDepth = enabled, depthMin = nMin, depthMax = nMax) },
-    copyWithRange   = { sMin, sMax, v -&gt; copy(depthMin = sMin, depthMax = sMax, depth = v) },
-    copyWithValue   = { v -&gt; copy(depth = v, depthMin = v, depthMax = v) },
-    randomizeNow    = { randomizeDepth() },
+    getValue = { attackMs }, getMin = { attackMsMin }, getMax = { attackMsMax },
+    minLimit = 0f, maxLimit = 500f, defaultOffset = 20f,
+    copyWithRandomize = { enabled, nMin, nMax -&gt; copy(randomizeAttackMs = enabled, attackMsMin = nMin, attackMsMax = nMax) },
+    copyWithRange   = { sMin, sMax, v -&gt; copy(attackMsMin = sMin, attackMsMax = sMax, attackMs = v) },
+    copyWithValue   = { v -&gt; copy(attackMs = v, attackMsMin = v, attackMsMax = v) },
+    randomizeNow    = { randomizeAttackMs() },
     onReplace = onReplace,
 )
 // Pass callbacks directly into drawCustomRangeSlider named arguments:
-//   onRandomizableChanged = depthCbs.onRandomizableChanged
-//   onRandomizeNow        = depthCbs.onRandomizeNow
-//   onRangeChanged        = depthCbs.onRangeChanged
-//   onValueChanged        = depthCbs.onValueChanged
+//   onRandomizableChanged = attackCbs.onRandomizableChanged
+//   onRandomizeNow        = attackCbs.onRandomizeNow
+//   onRangeChanged        = attackCbs.onRangeChanged
+//   onValueChanged        = attackCbs.onValueChanged
 </code></pre>
 <p><strong>Standard expansion logic</strong> (<code>defaultOffset = 0.1f</code>): when enabling randomization and the range is currently collapsed (min == max), the range expands by <code>±defaultOffset</code>, clamped to <code>[minLimit, maxLimit]</code>. Sliders with non-standard expansion (e.g. beat subdivision uses index stepping, period/frame use multiplicative halving/doubling) keep their <code>onRandomizableChanged</code> inline and use the helper only for <code>onRangeChanged</code> / <code>onValueChanged</code>.</p>
 <p><strong>Files using this helper:</strong> <code>Lfo1Section</code>, <code>Lfo2Section</code>, <code>AudioModulatorSection</code>, <code>MidiModulatorSection</code>.</p>

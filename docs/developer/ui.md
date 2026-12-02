@@ -136,21 +136,23 @@ Each deck preview monitor (`DeckControlPanel.drawDeckControls`) carries the same
 Every `drawCustomRangeSlider` call operating on a `CvModulator` field requires three structurally identical callbacks: `onRandomizableChanged`, `onRangeChanged`, and `onValueChanged`. The helper function `cvModulatorSlider(...)` generates all three from a minimal description of which field is being bound:
 
 ```kotlin
-val depthCbs = cvModulatorSlider(
+// The audio follower's Attack (AudioModulatorSection). The modulator's range itself (Min/Max, Base/Amount)
+// is drawn by drawModulatorRange instead, with its own roll rows.
+val attackCbs = cvModulatorSlider(
     existing = existing,
-    getValue = { depth }, getMin = { depthMin }, getMax = { depthMax },
-    minLimit = 0f, maxLimit = 1f,
-    copyWithRandomize = { enabled, nMin, nMax -> copy(randomizeDepth = enabled, depthMin = nMin, depthMax = nMax) },
-    copyWithRange   = { sMin, sMax, v -> copy(depthMin = sMin, depthMax = sMax, depth = v) },
-    copyWithValue   = { v -> copy(depth = v, depthMin = v, depthMax = v) },
-    randomizeNow    = { randomizeDepth() },
+    getValue = { attackMs }, getMin = { attackMsMin }, getMax = { attackMsMax },
+    minLimit = 0f, maxLimit = 500f, defaultOffset = 20f,
+    copyWithRandomize = { enabled, nMin, nMax -> copy(randomizeAttackMs = enabled, attackMsMin = nMin, attackMsMax = nMax) },
+    copyWithRange   = { sMin, sMax, v -> copy(attackMsMin = sMin, attackMsMax = sMax, attackMs = v) },
+    copyWithValue   = { v -> copy(attackMs = v, attackMsMin = v, attackMsMax = v) },
+    randomizeNow    = { randomizeAttackMs() },
     onReplace = onReplace,
 )
 // Pass callbacks directly into drawCustomRangeSlider named arguments:
-//   onRandomizableChanged = depthCbs.onRandomizableChanged
-//   onRandomizeNow        = depthCbs.onRandomizeNow
-//   onRangeChanged        = depthCbs.onRangeChanged
-//   onValueChanged        = depthCbs.onValueChanged
+//   onRandomizableChanged = attackCbs.onRandomizableChanged
+//   onRandomizeNow        = attackCbs.onRandomizeNow
+//   onRangeChanged        = attackCbs.onRangeChanged
+//   onValueChanged        = attackCbs.onValueChanged
 ```
 
 **Standard expansion logic** (`defaultOffset = 0.1f`): when enabling randomization and the range is currently collapsed (min == max), the range expands by `±defaultOffset`, clamped to `[minLimit, maxLimit]`. Sliders with non-standard expansion (e.g. beat subdivision uses index stepping, period/frame use multiplicative halving/doubling) keep their `onRandomizableChanged` inline and use the helper only for `onRangeChanged` / `onValueChanged`.

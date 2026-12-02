@@ -1,5 +1,28 @@
 ## [Unreleased]
 
+### Audit 2026-12-02: Web TV Fixes, TV v80 (`web/lite.js`, `web/renderer.js`, `web/ui.js`, `web/index.html`)
+- **Fixed: a `?motion=` in the address no longer undoes your MOTION pick on a reload.** Switching MOTION (the switch, `O` or the menu) now takes it out of the address, as VIDEO already did with `?video=`.
+- **Fixed: SLIDES on the full visuals no longer stretches the still for a whole TIME** when the window changes size during the fade (toggling fullscreen, say); it takes a fresh still at the new size.
+- **Fixed: a held collage stays held when a live show starts** (SLIDES HOLD works over live shows; the TV used to let go of it).
+- **Fixed: an unknown `?video=` value** (`?video=FULL`, say) no longer skips the startup preloads while still starting the full visuals.
+- **Changed: tooltips name the menus that exist now:** MENU is "sound, picture and TV settings", the scene buttons say *scene*, and RESET says it leaves the MOTION choice alone too.
+
+### Audit 2026-12-02: Modulation Fixes (`ui/CustomRangeSlider.kt`, `models/ClipboardManager.kt`, `ui/Lfo2Section.kt`, `ui/OscilloscopeDrawer.kt`, `rendering/SourceDocRegistry.kt`)
+- **Fixed: right-clicking the second roll row's "to" learned the first row's bound.** Both rows' "to" captions shared one ID, so their MIDI/OSC Learn menus ran together. Each caption now learns its own bound, and the Learn label names it (e.g. "Max roll high").
+- **Fixed: pasting a row with Min above Max** (an ENDS roll can do that) no longer flattens the pasted range to nothing.
+- **Changed: LFO 2's AM mode reads "AM (Amount)"**, the word the range rows use.
+- The Superformula 3D description in the source docs mentions the Glass style.
+
+### Web TV Relay: Restart Without Root (`server/server.js`, `server/lsd_relay`)
+- **Changed (relay, for whoever runs it):** a control socket (`LSD_CONTROL_SOCKET`, default `/var/run/lsd_relay/control.sock`) takes one command, `exit`, which closes every viewer (they reconnect) and stops the relay with status 0, so the rc script starts a fresh copy. The rc script now makes the socket's folder and reads rc.conf before it builds the command line.
+
+### Spaz Radio and Liquid LSD Apps: Content Updates and Paused Pictures (`android/lsd-visuals/`, `web/embed.js`)
+- **Fixed: downloaded content could be half-staged or replayed** (a race between staging and the live folder, a deleted live folder, a repeated manifest); the engine level is now 4.
+- **Fixed: the live relay connection now closes while the picture is paused** (app in the background, visuals off) and reopens on resume.
+
+### Web TV: Hard KIFS Channel (`web/presets/web-kifs-hard.lsd`)
+- **Fixed: the web TV's hard KIFS channel (web-kifs-hard) now also rolls the icosahedral Fractal Type.**
+
 ### New Source: Superformula 3D (`library/sources/superformula_3d/`, `src/main/resources/stock_defaults/sources/superformula_3d.json`, `web/shaders/superformula_3d.frag`)
 - **New: Superformula 3D,** the Gielis supershape: one lit solid made from two superformulas, one around the equator and one from pole to pole. Spheres, cushions, crowns, urchins, gems, star fruit and twisted columns, coloured per lobe (**Facets**), drawn as a glowing **Wire** globe, or as **Glass**: up to 4 nested see-through shells (**Rings**) that grow out of the centre (**Flow Speed**), each a little behind in time (**Ring Lag**), as in the 2D Superformula. GPU-heavy (gauge mark), meant for a discrete GPU: at 1080p on an RTX A2000 about 10 ms a frame at the defaults, 16 ms for very spiky shapes, about 18 ms for 3 or 4 glass shells (2 is the default), and an Intel UHD needs about 60 ms at the defaults. Thin fins and spikes keep clean edges (an earlier build left jagged combs on them).
 - **Symmetry** (lobes around) and **Tiers** (lobes pole to pole) sit on whole numbers and crossfade quickly between them; **Broken** lets both run free with their seams showing. **Spike, Pinch, Bulge, Link, Stretch** work as in the 2D Superformula, so mappings carry over. **Round Poles** keeps the equator spiky while rounding the poles, and **Twist** turns the lobes with height.

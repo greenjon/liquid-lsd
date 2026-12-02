@@ -24,6 +24,7 @@ The next audit starts from `git describe --tags --match 'audit-*' --abbrev=0`.
 | 2026-10-07 | none | first roundup |
 | 2026-10-29 | `audit-2026-10-29` → `fa4335e` | tagged afterwards; report is at `git show 4fa7646^:.planning/audit-2026-10-29.md` |
 | 2026-11-15 | `audit-2026-11-15` | first audit run from this blueprint |
+| 2026-12-02 | `audit-2026-12-02` | scoped to the changes since the 2026-11-15 audit and the 2026-11-26 TV audit |
 
 ## Lanes
 

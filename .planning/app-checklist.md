@@ -442,6 +442,14 @@ auto 2026-11-06, headless Firefox, local web/ (TV v26, same version as live): ui
 - [ ] During a live desktop broadcast: VIDEO and MOTION still work; the collage quietly stays the collage; full slides take a still every TIME on the bar.
 - [ ] MENU: SOUND has no REACT; the new PICTURE page (VIDEO, MOTION, REDUCED MOTION, BIG GPU SCENES); TV has SPAZ LOGOS. The `?` page lists `V` and `O`.
 
+## 16f. Audit fixes (2026-12-02, TV v80)
+
+- [ ] Modulation editor, ENDS roll space with both rows rolling: right-click each row's "to" caption; each menu names its own bound ("Min roll high" / "Max roll high") and MIDI Learn moves only that bound.
+- [ ] Copy a row whose LFO has Min above Max, paste it on another parameter: the pasted range is the same, not flat.
+- [ ] LFO 2 Modulation Mode reads "AM (Amount)".
+- [ ] Web TV: open `?motion=slides`, press O, reload: stays ANIMATED. Full video SLIDES, toggle fullscreen during the fade: the still is sharp at the new size.
+- [ ] Web TV collage with SLIDES HOLD on when a live show starts: it stays held.
+
 ## 17. Before release
 
 - [ ] Walkthrough videos re-rendered where `scripts/tour_staleness.py` says (much of the UI they show changed).
