@@ -65,7 +65,6 @@ Report: `.planning/audit-2026-11-15.md` (lane files in `.planning/audit-2026-11-
 ## Left open by the 2026-12-02 audit
 
 Report: `.planning/audit-2026-12-02.md`.
-- Morph turnaround tolerance can resample ~0.12 from the end (L1-6, owner call).
 - `drawModulatorRange` per-frame allocation (L1-5); leftover-LFO drop shifts index-based modulator paths (L1-7); relink appends without undo, FX relinks to the A/B queue (L1-8).
 - Web: SLIDES at rest blinks black while the window edge is dragged (L6-3 rest); relay `LSD_TOKEN` visible in `ps`; compat.test `:has()` reason stale.
-- Seven stale tours (L4-2): owner said re-render (2026-12-02); needs the laptop on mains (~3 h GPU run), then publish_site.sh.
+- Seven stale tours (L4-2): owner re-renders them on AC (~3 h GPU run: `scripts/render_tour.sh --all tours/out --tour-hidden`), then publish_site.sh.
