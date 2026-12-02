@@ -121,6 +121,41 @@ class MorphStateTest {
     }
 
     @Test
+    fun fastTriangleAdvancesEvenWhenNoFrameHitsTheEnds() {
+        // A triangle moving 1/16 per frame whose frames straddle the true ends, so the nearest ones are 0.969 and 0.031:
+        // every half cycle must still pick a new state, A>B>C>D, not A>B>A>B.
+        val param = ModulatableParameter(baseValue = 0.5f, minClamp = 0f, maxClamp = 1f, randomizeBase = true).apply {
+            baseMin = 0.0f
+            baseMax = 1.0f
+        }
+        val controller = DeckMorphController { listOf(param) }
+        controller.initFromCurrentState()
+        val up = (0..15).map { 0.03125f + it * 0.0625f }
+        val cycle = up + up.reversed()
+        var flips = 0
+        var last = controller.latchTarget
+        repeat(3) {
+            for (v in cycle) {
+                controller.update(v)
+                if (controller.latchTarget != last) { flips++; last = controller.latchTarget }
+            }
+        }
+        assertEquals(5, flips) // up, down, up, down, up (the third cycle's last trough comes on the next frame)
+    }
+
+    @Test
+    fun slowKnobTurnBackBelowTheTopDoesNotAdvance() {
+        val param = ModulatableParameter(baseValue = 0.5f, minClamp = 0f, maxClamp = 1f, randomizeBase = true).apply {
+            baseMin = 0.0f
+            baseMax = 1.0f
+        }
+        val controller = DeckMorphController { listOf(param) }
+        controller.initFromCurrentState()
+        for (v in listOf(0.5f, 0.7f, 0.9f, 0.95f, 0.9f, 0.6f)) controller.update(v)
+        assertEquals(BoundaryTarget.READY_FOR_ONE, controller.latchTarget)
+    }
+
+    @Test
     fun testDeckMorphControllerRespectsRandomizeBaseDisabled() {
         val param = ModulatableParameter(baseValue = 0.35f, minClamp = 0f, maxClamp = 1f, randomizeBase = false)
         val controller = DeckMorphController { listOf(param) }

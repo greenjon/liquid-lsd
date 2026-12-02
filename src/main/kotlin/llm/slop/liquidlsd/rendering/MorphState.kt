@@ -4,6 +4,7 @@ import llm.slop.liquidlsd.parameters.CvModulator
 import llm.slop.liquidlsd.parameters.MeterType
 import llm.slop.liquidlsd.parameters.ModulatableParameter
 import kotlin.math.PI
+import kotlin.math.abs
 
 enum class BoundaryTarget {
     READY_FOR_ONE,
@@ -167,6 +168,9 @@ interface GenomeMorph {
     fun onMorphUpdate(a: DeckMorphSnapshot, b: DeckMorphSnapshot, t: Float)
 }
 
+/** Largest per-frame step a turnaround may make up for (beyond it the wave is a flicker, not a glide). */
+private const val MAX_TURNAROUND_STEP = 0.2f
+
 class DeckMorphController(
     private val sourceProvider: () -> Any? = { null },
     private val paramsProvider: () -> List<ModulatableParameter>
@@ -196,7 +200,11 @@ class DeckMorphController(
     fun resetTracking() {
         hasPrevV = false
         prevV = 0.5f
+        prevDelta = 0f
     }
+
+    /** The last frame's step (v - previous v), so a turnaround just short of 0 or 1 can count as reaching it. */
+    private var prevDelta: Float = 0f
 
     /**
      * Initializes state0 and state1 from current parameter values.
@@ -300,15 +308,24 @@ class DeckMorphController(
                 sampleNewState(state0)
                 latchTarget = BoundaryTarget.READY_FOR_ZERO
             } else {
-                // Standard bidirectional ping-pong boundary crossing state machine
-                if (latchTarget == BoundaryTarget.READY_FOR_ONE && v >= 0.99f) {
+                // Standard bidirectional ping-pong boundary crossing state machine. A fast wave (a triangle of a beat
+                // or two) moves several percent per frame, so the frame nearest its peak often lands short of 0.99 and
+                // the morph would bounce between the same two states. A turnaround that came within about half a frame
+                // step of the end counts as reaching it: sampled frames straddle the true peak, so the nearest one is
+                // at most half a step short (0.6 allows for frame jitter; a hand on a knob moves too slowly to trip it).
+                val tolerance = 0.6f * maxOf(abs(prevDelta), abs(delta)).coerceAtMost(MAX_TURNAROUND_STEP)
+                val peakedNearOne = prevDelta > 0f && delta < 0f && prevV + tolerance >= 0.99f
+                val troughedNearZero = prevDelta < 0f && delta > 0f && prevV - tolerance <= 0.01f
+                if (latchTarget == BoundaryTarget.READY_FOR_ONE && (v >= 0.99f || peakedNearOne)) {
                     latchTarget = BoundaryTarget.READY_FOR_ZERO
                     sampleNewState(state0)
-                } else if (latchTarget == BoundaryTarget.READY_FOR_ZERO && v <= 0.01f) {
+                } else if (latchTarget == BoundaryTarget.READY_FOR_ZERO && (v <= 0.01f || troughedNearZero)) {
                     latchTarget = BoundaryTarget.READY_FOR_ONE
                     sampleNewState(state1)
                 }
             }
+            // Wraps are jumps, not slopes: they must not read as a turnaround next frame.
+            prevDelta = if (abs(delta) > 0.4f) 0f else if (delta != 0f) delta else prevDelta
         } else {
             if (latchTarget == BoundaryTarget.READY_FOR_ONE && v >= 0.99f) {
                 latchTarget = BoundaryTarget.READY_FOR_ZERO
