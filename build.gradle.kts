@@ -669,6 +669,13 @@ tasks.processResources {
             cd "${'$'}SCRIPT_DIR"
             # NVIDIA's threaded optimizations held on to about 20 MB of memory a minute under X11.
             export __GL_THREADED_OPTIMIZATIONS="${'$'}{__GL_THREADED_OPTIMIZATIONS:-0}"
+            # Hybrid-graphics laptops (NVIDIA plus an Intel or AMD GPU): render on the NVIDIA GPU through PRIME render
+            # offload, as `gradle run` does, rather than the integrated one the desktop runs on. LSD_GPU=integrated
+            # keeps the default GPU; a vendor already chosen with __GLX_VENDOR_LIBRARY_NAME is left alone.
+            if [ "${'$'}{LSD_GPU:-}" != "integrated" ] && [ -z "${'$'}{__GLX_VENDOR_LIBRARY_NAME:-}" ] && [ -e /proc/driver/nvidia/version ] \
+                && grep -qsvx 0x10de /sys/class/drm/card[0-9]*/device/vendor; then
+                export __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia __VK_LAYER_NV_optimus=NVIDIA_only
+            fi
             # Java writes file names in the locale's charset: under LANG=C a preset named "Café" would be saved as "Caf?".
             if [ "${'$'}(locale charmap 2>/dev/null)" != "UTF-8" ]; then
                 for l in C.UTF-8 C.utf8 en_US.UTF-8 en_US.utf8; do
@@ -693,6 +700,13 @@ tasks.processResources {
             cd "${'$'}SCRIPT_DIR"
             # NVIDIA's threaded optimizations held on to about 20 MB of memory a minute under X11.
             export __GL_THREADED_OPTIMIZATIONS="${'$'}{__GL_THREADED_OPTIMIZATIONS:-0}"
+            # Hybrid-graphics laptops (NVIDIA plus an Intel or AMD GPU): render on the NVIDIA GPU through PRIME render
+            # offload, as `gradle run` does, rather than the integrated one the desktop runs on. LSD_GPU=integrated
+            # keeps the default GPU; a vendor already chosen with __GLX_VENDOR_LIBRARY_NAME is left alone.
+            if [ "${'$'}{LSD_GPU:-}" != "integrated" ] && [ -z "${'$'}{__GLX_VENDOR_LIBRARY_NAME:-}" ] && [ -e /proc/driver/nvidia/version ] \
+                && grep -qsvx 0x10de /sys/class/drm/card[0-9]*/device/vendor; then
+                export __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia __VK_LAYER_NV_optimus=NVIDIA_only
+            fi
             # Java writes file names in the locale's charset: under LANG=C a preset named "Café" would be saved as "Caf?".
             if [ "${'$'}(locale charmap 2>/dev/null)" != "UTF-8" ]; then
                 for l in C.UTF-8 C.utf8 en_US.UTF-8 en_US.utf8; do

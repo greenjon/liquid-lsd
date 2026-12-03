@@ -1,5 +1,8 @@
 ## [Unreleased]
 
+### Linux Launcher: NVIDIA GPU on Hybrid Laptops (`build.gradle.kts`, `run-linux.sh`, `run-linux-arm.sh`)
+- **Fixed: on a laptop with NVIDIA graphics next to an Intel or AMD chip, the downloaded Linux build ran on the integrated GPU,** so heavy sources stuttered or had to run at lower quality. `run-linux.sh` now renders on the NVIDIA GPU (PRIME render offload), as running from Gradle already did. Machines with only an NVIDIA GPU, or none, are unchanged. To keep the integrated GPU, start it with `LSD_GPU=integrated ./run-linux.sh`; a `__GLX_VENDOR_LIBRARY_NAME` you set yourself is left alone.
+
 ### Audit 2026-12-02: Web TV Fixes, TV v80 (`web/lite.js`, `web/renderer.js`, `web/ui.js`, `web/index.html`)
 - **Fixed: a `?motion=` in the address no longer undoes your MOTION pick on a reload.** Switching MOTION (the switch, `O` or the menu) now takes it out of the address, as VIDEO already did with `?video=`.
 - **Fixed: SLIDES on the full visuals no longer stretches the still for a whole TIME** when the window changes size during the fade (toggling fullscreen, say); it takes a fresh still at the new size.

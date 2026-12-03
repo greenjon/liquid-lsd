@@ -15,6 +15,8 @@ Or with the launcher in an unzipped release, which passes the options on to the 
 run-windows.bat [OPTIONS]           # Windows
 ```
 
+**Which GPU (Linux).** On a laptop with an NVIDIA GPU next to an Intel or AMD one, `run-linux.sh` renders on the NVIDIA GPU (PRIME render offload), as `./gradlew run` does. To use the integrated GPU instead, start it with `LSD_GPU=integrated ./run-linux.sh` (or `./gradlew run -PnoNvidia`). If you set `__GLX_VENDOR_LIBRARY_NAME` yourself, the launcher leaves the choice to you.
+
 ## Available Startup Options
 
 ### 1. Automated UI Screenshot Capture
