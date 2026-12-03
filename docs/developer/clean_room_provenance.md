@@ -5,6 +5,8 @@ file is the ledger. Add a row **before** a new algorithm ships, not after. It re
 items only the owner can confirm are marked **To confirm** and should be settled (and ideally attested in writing) before a
 commercial release.
 
+> **Release status.** Release builds do not include the Fractal Flame code (owner's decision 2026-12-03, pending the provenance questions above); the code remains in the public source repository. It is built with `-Pflames=true`. See `docs/developer/flame_source.md`.
+
 ## The rules
 
 - **Allowed sources:** a published paper, our own derivation, textbook mathematics, and black-box observation of a

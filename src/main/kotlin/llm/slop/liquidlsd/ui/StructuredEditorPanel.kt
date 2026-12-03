@@ -115,9 +115,8 @@ object StructuredEditorPanel {
         val deck = listOf(mixer.deckA, mixer.deckB, mixer.deckBG, mixer.deckPV)[index]
         ImGui.sameLine()
         if (ButtonChrome.button("\u2605##keep", 26f, h)) {
-            val lineage = (source as? llm.slop.liquidlsd.rendering.FlameSource)?.currentLineage()
-            val file = llm.slop.liquidlsd.presets.Garden.keep(deck, -1, lineage?.parents ?: emptyList(), lineage?.parentTags ?: emptyList())
-            kept[deckLabel] = file.nameWithoutExtension to llm.slop.liquidlsd.utils.TimeSource.getEpochMillis() + KEPT_SHOW_MS
+            val file = (source as? llm.slop.liquidlsd.rendering.GenomeMorph)?.keep(deck)
+            if (file != null) kept[deckLabel] = file.nameWithoutExtension to llm.slop.liquidlsd.utils.TimeSource.getEpochMillis() + KEPT_SHOW_MS
         }
         itemTooltip("Keep: save what is playing as a new offspring in the Garden (library/presets/garden/); mid-morph, the nearer end.\nThe Pool and Breed strategies draw from the Garden.")
         ImGui.sameLine()

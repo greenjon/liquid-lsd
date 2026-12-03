@@ -37,8 +37,8 @@ object PresetMigrator {
         val metaFile = File(LIBRARY_ROOT, "sources/${dto.visualSourceType}/meta.json")
         val sanitizedParams = LinkedHashMap<String, ParameterDto>()
 
-        // The flame genome is built in code: meta.json lists only the tone-map inputs, so pruning to it would strip the genome
-        if (dto.visualSourceType == llm.slop.liquidlsd.rendering.FlameSource.SOURCE_ID) {
+        // An extension source may build its parameters in code (the flame genome): meta.json then lists only some, so pruning to it would strip the rest
+        if (llm.slop.liquidlsd.rendering.SourceExtensions.keepsAllPresetParameters(dto.visualSourceType)) {
             sanitizedParams.putAll(dto.parameters)
         } else if (metaFile.exists()) {
             try {

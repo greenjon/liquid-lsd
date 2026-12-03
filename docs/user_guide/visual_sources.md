@@ -429,6 +429,8 @@ An oscilloscope in a feedback loop, in the spirit of classic music visualizers: 
 
 ### Fractal Flame (`fractal_flame`, experimental)
 
+**Not in release builds for now.** Where some of the variations came from is not settled, so the downloads leave the Fractal Flame out. Everything below describes a build made with `-Pflames=true` (see `docs/developer/flame_source.md`). Without it, there is no Fractal Flame source, no Flame rows in Preferences and no Import Flame item, and flame presets (Garden, imported flames) show ⚠ in the browser and won't load.
+
 A fractal-flame generator: millions of points are pushed through a handful of randomly chosen transforms (xforms), splatted into a density buffer and tone-mapped, which gives the feathered, glowing filaments the technique is known for. It is the one generator built around **evolving** a look rather than just tweaking it. The math follows Draves & Reckase, "The Fractal Flame Algorithm" (credited in the licenses page, under Algorithm Credits).
 
 **The genome.** A flame is up to six xforms (`X1`..`X6`) plus an optional final xform (`XF`). Each xform has a weight and colour, a *pre* and a *post* affine (rotate, scale, shear, move) and four variation slots. A variation is one of 98 shape functions: the paper's 49 (linear, sinusoidal, spherical, swirl, julia, blob, ...), 46 more (exp, log, the trigonometric and hyperbolic family, wedge, curve, bipolar, flux, ...), hemisphere, plusrecip and pre_blur (which blurs the point before the other variations act, so pair it with one); slots with parameters show them under variation-specific names. Every field is an ordinary parameter, so modulators, macros and MIDI/OSC learn work on all of them.
@@ -460,7 +462,7 @@ The Garden starts with about 150 curated flames (`library/presets/garden/curated
 
 **Importing `.flame` files.** In the Sources browser, the `...` menu has **Import Flame...**. Pick a flame genome (your own file) and every flame in it becomes a Fractal Flame preset in `library/presets/imported-flames/`. Xforms, affines, the final xform, up to three variations per xform and the camera come across. Variations Fractal Flame does not have (super_shape, lazysusan and mobius are the ones skipped for now; `linear3D` and `spherical3D` come in as their flat twins `linear` and `spherical`, and the notes say so), values beyond a parameter's range, the tone settings, and any 3D camera do not (the palette does come across and is saved inside the preset, so it stays portable); the preset's notes say what was dropped. Imported flames come in with Toe 0 (the original has no toe, and a toe wipes out a sparse flame), a Softness from the original's filter, Smooth 0.5, and Decay 0.85, because they were made for millions of samples and this generator draws far fewer; lower it for crisp, trail-free frames. Flames whose attractor spreads far beyond the view (rings2-1.flame is one) still look sparse on a large deck even with Smooth (raise it, or Softness, for a softer look): a flame's shape is exact, but its smoothness needs samples. They are a starting point: tune Exposure, Decay and Toe to taste, and breed or mutate them like any other.
 
-Fractal Flame is experimental in this build: it is listed with the other sources, but the web player can't play it yet.
+Fractal Flame is experimental: in a build that has it, it is listed with the other sources, but the web player can't play it yet.
 
 ---
 

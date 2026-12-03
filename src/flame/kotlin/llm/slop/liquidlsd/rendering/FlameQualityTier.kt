@@ -14,5 +14,8 @@ enum class FlameQualityTier(val label: String, val points: Float, val passes: In
 
     companion object {
         const val REFERENCE_PASSES = 4
+
+        /** The tier saved under [name] in the preferences (UITheme.flameQuality); Medium for an unknown name. */
+        fun fromName(name: String): FlameQualityTier = entries.firstOrNull { it.name == name } ?: MEDIUM
     }
 }

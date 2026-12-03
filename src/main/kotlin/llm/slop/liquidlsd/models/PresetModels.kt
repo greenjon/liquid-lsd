@@ -302,7 +302,7 @@ data class DeckPresetDto(
     val macroBank: llm.slop.liquidlsd.macro.MacroBank? = null,
     /** How an evolving source picks its next morph target (SamplerStrategy name). Null = not saved: the deck keeps its current setting. */
     val samplerStrategy: String? = null,
-    /** Custom 256-colour palette of a Fractal Flame source, base64 of 768 RGB bytes. Null = the procedural default. */
+    /** Custom palette of a [llm.slop.liquidlsd.rendering.CustomPaletteSource] (the Fractal Flame: 256 colours, base64 of 768 RGB bytes). Null = the procedural default. */
     val palette: String? = null
 )
 
@@ -594,7 +594,7 @@ fun Deck.toDto(name: String, tags: List<String> = emptyList()): DeckPresetDto {
         globalAlpha = source.globalAlpha.toDto(),
         isEmpty = isEmpty,
         samplerStrategy = morphController.strategy.takeIf { it != llm.slop.liquidlsd.rendering.SamplerStrategy.MUTATE }?.name,
-        palette = (source as? llm.slop.liquidlsd.rendering.FlameSource)?.customPalette?.let { java.util.Base64.getEncoder().encodeToString(it) }
+        palette = (source as? llm.slop.liquidlsd.rendering.CustomPaletteSource)?.customPalette?.let { java.util.Base64.getEncoder().encodeToString(it) }
     )
 }
 
@@ -628,7 +628,7 @@ fun Deck.applyDto(dto: DeckPresetDto): Boolean {
         dynObj.update()
     }
     // A clone starts without a palette, but a preset without one must also not keep a previous deck's.
-    (source as? llm.slop.liquidlsd.rendering.FlameSource)?.customPalette =
+    (source as? llm.slop.liquidlsd.rendering.CustomPaletteSource)?.customPalette =
         dto.palette?.let { runCatching { java.util.Base64.getDecoder().decode(it) }.getOrNull() }
 
     // Framing: defaults, then the preset's values if it has them

@@ -24,7 +24,9 @@ class StockDefaultsTest {
     }
     private fun files(kind: String) =
         File(root, "src/main/resources/stock_defaults/$kind").listFiles { f -> f.extension == "json" }!!.sortedBy { it.name }
-    private val sourceFiles get() = files("sources")
+    /** Stock sources, plus the shipped defaults of the extension sources this build has (src/flame/: -Pflames=true). */
+    private val sourceFiles get() = files("sources") + llm.slop.liquidlsd.rendering.SourceExtensions.bundledSourceIds
+        .map { File(root, "src/flame/resources/stock_defaults/sources/$it.json") }.filter { it.exists() }
 
     private fun parse(file: File) = json.parseToJsonElement(file.readText()).jsonObject
 
@@ -35,9 +37,8 @@ class StockDefaultsTest {
 
     /** (min, default, max) of each float parameter of a bundled source. */
     private fun ranges(id: String): Map<String, Triple<Float, Float, Float>> {
-        if (id == "fractal_flame") {
-            return llm.slop.liquidlsd.rendering.FlameGenome.buildParameters()
-                .mapValues { Triple(it.value.minClamp, it.value.baseValue, it.value.maxClamp) }
+        llm.slop.liquidlsd.rendering.SourceExtensions.codeBuiltParameters(id)?.let { params ->
+            return params.mapValues { Triple(it.value.minClamp, it.value.baseValue, it.value.maxClamp) }
         }
         val meta = File(root, "src/main/resources/default_sources/$id/meta.json")
         if (meta.exists()) {
@@ -147,7 +148,7 @@ class StockDefaultsTest {
         var randomized = 0
         for (file in sourceFiles) {
             val id = file.nameWithoutExtension
-            if (id == "fractal_flame") continue // the genome picks its own morph targets
+            if (llm.slop.liquidlsd.rendering.SourceExtensions.keepsAllPresetParameters(id)) continue // a genome picks its own morph targets
             randomized += assertRandomRangesFit(id, shippedParams(file), ranges(id))
         }
         assertTrue(randomized > 0)

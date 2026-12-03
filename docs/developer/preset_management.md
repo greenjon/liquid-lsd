@@ -19,7 +19,7 @@ Besides preset, chain and playlist files, it writes the 60 s session autosave (s
 
 ### Auto-Healing Preset Loader (`sanitizePresetDto`)
 To keep folder-style sources' presets in step with their parameter list:
-- When `DeckOps.request` reads a preset file on `presetIoExecutor`, `PresetMigrator.sanitizePresetDto(dto)` checks the parameter map against the source's `library/sources/<id>/meta.json`. Only folder-style sources have one (`mandala`; `fractal_flame` is skipped because its genome is built in code); ISF sources pass through unchanged.
+- When `DeckOps.request` reads a preset file on `presetIoExecutor`, `PresetMigrator.sanitizePresetDto(dto)` checks the parameter map against the source's `library/sources/<id>/meta.json`. Only folder-style sources have one (`mandala`; `fractal_flame` is skipped because its genome is built in code, via `SourceExtensions.keepsAllPresetParameters`); ISF sources pass through unchanged.
 - **Fills Missing Parameters**: adds a default `ParameterDto` for any parameter the `meta.json` lists and the preset lacks.
 - **Prunes Obsolete Keys**: drops parameters the `meta.json` no longer lists. A missing `globalAlpha` is filled in too. Legacy deck feedback values are dropped when the file is rewritten for another reason; on their own they don't trigger a rewrite (deck feedback is gone, `rendering.md`).
 - **Background Auto-Save**: If schema changes are detected, `DeckOps` immediately and quietly rewrites the updated `.lsd` file to disk on `presetIoExecutor` without blocking the main rendering thread.
@@ -147,7 +147,7 @@ Three kinds, one entry per item, every entry written with `/` separators (a play
 To ensure users never start with a blank screen on clean git clones or new releases while protecting user customizations:
 
 ### Version-Controlled Defaults (`defaults/`)
-- Curated presets and playlists are kept under version control in `defaults/presets/` (the Garden flames) and `defaults/playlists/`.
+- Curated presets and playlists are kept under version control in `defaults/presets/` (the Garden flames, bundled only with `-Pflames=true`) and `defaults/playlists/`.
 - **Factory presets and FX chains come from the web TV content**: `prepareDefaultAssets` also ships every `web/presets/web-*.lsd` and `web/fxchains/web-*.lsdfxchain` (made by `scripts/gen_web_presets.py`), dropping the `web-` prefix from the file name and `name` and the `web` tag. One set of files serves both apps; edit them there, not in `defaults/`. A name that clashes with a `defaults/` file fails the build. `StockDefaultsTest` checks every parameter they set exists on the desktop's source or filter.
 - **Syncing from Library**: Developers can run `./gradlew syncDefaultsFromLibrary` to copy curated `.lsd` presets from `library/presets/` and `.lsdplay` setlists from `library/playlists/` into `defaults/`.
 - **Automated Packaging (`prepareDefaultAssets`)**: During build, Gradle automatically generates `manifest.txt` indices and packages the contents of `defaults/` into the classpath (`/default_presets/`, `/default_playlists/`, `/default_fx_chains/` and the transition folders).
@@ -232,6 +232,8 @@ Unifies the formerly separate `FXPresetListPanel` (single `.lsdfx` presets) and 
 - `QueueSplit` shows the five queues (`QueuesPane`) under the browser in Library FULL; a browser row dragged onto a queue lands at the drop position.
 
 ## 12. Fractal Flame Garden and Imports (`presets/Garden.kt`, `GardenThumbnails.kt`, `FlameImportOps.kt`)
+
+These files live in `src/flame/` and exist only in a `-Pflames=true` build; release builds have none of this section (see `flame_source.md`).
 
 - Kept offspring are ordinary `.lsd` presets in `library/presets/garden/` (tags `garden`, `gen:N`, `parent:<name>`), with a `<name>.png` thumbnail. `Garden.pool(sourceId)` returns a `@Volatile` immutable snapshot (never touches the disk on Thread 0) and queues one coalesced rescan per call on `presetIoExecutor` to pick up outside changes; `Garden.refreshPool` rebuilds it at startup and after a Keep.
 - `GardenThumbnails.capture` reads the deck's texture back on Thread 0; the PNG encode and write run on `presetIoExecutor`.

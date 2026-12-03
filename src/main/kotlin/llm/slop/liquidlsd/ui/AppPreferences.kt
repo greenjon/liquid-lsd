@@ -36,8 +36,8 @@ data class AppPreferences(
     val fxSwapFadeMs: Int = 150,
     /** GPU time per Fractal Flame deck the auto-governor aims for, in ms (0 = off, full quality). */
     val flameBudgetMs: Float = 3f,
-    /** Fractal Flame cost tier (points ceiling, passes, sprite size); per machine, not per preset. */
-    val flameQuality: llm.slop.liquidlsd.rendering.FlameQualityTier = llm.slop.liquidlsd.rendering.FlameQualityTier.MEDIUM,
+    /** Fractal Flame cost tier name (FlameQualityTier: points ceiling, passes, sprite size); per machine, not per preset. Kept as a name so builds without flames keep the setting. */
+    val flameQuality: String = "MEDIUM",
     /** Off-air decks render every other frame (see DeckRenderBudget). */
     val offAirHalfRate: Boolean = true,
     val sequencerEnabled: Boolean = true,

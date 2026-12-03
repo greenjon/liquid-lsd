@@ -19,6 +19,7 @@ import imgui.flag.ImGuiWindowFlags
 import imgui.type.ImString
 import llm.slop.liquidlsd.SessionContext
 import llm.slop.liquidlsd.rendering.Mixer
+import llm.slop.liquidlsd.rendering.SourceExtensions
 import llm.slop.liquidlsd.presets.BgQueueManager
 import llm.slop.liquidlsd.presets.FXBgQueueManager
 import llm.slop.liquidlsd.presets.FXQueueManager
@@ -818,25 +819,17 @@ object BrowserPane {
         session.uiTheme.withFont(UITheme.FontLevel.BODY) {
             if (ButtonChrome.button("${Icons.MORE_VERTICAL}##browser_more", btnSize, btnSize)) ImGui.openPopup("browser_more_popup")
         }
-        itemTooltip("More: restore the factory presets, or import a .flame file as Fractal Flame presets.")
+        itemTooltip(listOf("More: restore the factory presets").plus(SourceExtensions.all.mapNotNull { it.browserMoreHint }).joinToString(", or ") + ".")
         pushOpenDropdownPadding()
         if (ImGui.beginPopup("browser_more_popup")) {
             pushOpenDropdownFont()
             if (ImGui.menuItem("Restore Factory Presets")) FileSystemManager.restoreFactoryPresets()
-            if (ImGui.menuItem("Import Flame...")) flameImportBrowser.open(ImGuiFileBrowser.Mode.LOAD, File(".").canonicalFile, "", listOf(".flame"))
-            itemTooltip("Import a .flame genome (your own file) as Fractal Flame presets in library/presets/imported-flames/.\nVariations the generator does not have are skipped; the preset's notes list what was dropped.")
+            SourceExtensions.all.forEach { it.drawBrowserMoreMenu() }
             popOpenDropdownFont()
             ImGui.endPopup()
         }
         popOpenDropdownPadding()
-        flameImportBrowser.draw { file -> importFlame(file) }
-    }
-
-    private val flameImportBrowser = ImGuiFileBrowser("##flameImportBrowser")
-
-    /** Runs off thread 0; [llm.slop.liquidlsd.presets.FlameImportOps] posts the result toast when it finishes. */
-    private fun importFlame(file: File) {
-        llm.slop.liquidlsd.presets.FlameImportOps.importFile(file)
+        SourceExtensions.all.forEach { it.drawBrowserDialogs() }
     }
 
     /** The missing item waiting for the Locate file picker: its kind and playlist token. */

@@ -24,6 +24,11 @@ repositories {
     mavenCentral()
 }
 
+// -Pflames=true builds the Fractal Flame source (src/flame/, src/flameTest/, the curated Garden presets and the flame tools).
+// Off by default, so release builds (CI's packageZips) leave it out: its provenance is unresolved (docs/developer/clean_room_provenance.md).
+// checkNoFlames fails a flameless package that still carries any of it.
+val flames = (findProperty("flames") as String?)?.toBoolean() ?: false
+
 val lwjglVersion = "3.3.3"
 // imgui-java: 1.92.7.1 (Dear ImGui 1.92, universal macOS arm64/x64). See docs/developer/imgui_upgrade_guide.md.
 val imguiVersion = "1.92.7.1"
@@ -129,8 +134,16 @@ kotlin {
     sourceSets {
         main {
             kotlin.exclude("**/ANDROID-REFERENCE/**")
+            if (flames) kotlin.srcDir("src/flame/kotlin")
+        }
+        test {
+            if (flames) kotlin.srcDir("src/flameTest/kotlin")
         }
     }
+}
+
+sourceSets {
+    main { if (flames) resources.srcDir("src/flame/resources") }
 }
 
 tasks.withType<JavaExec> {
@@ -297,6 +310,10 @@ abstract class PrepareDefaultAssetsTask : DefaultTask() {
     @get:Input
     abstract val appVersion: Property<String>
 
+    /** Ship the curated Garden flames (defaults/presets/garden/): only in a -Pflames=true build. */
+    @get:Input
+    abstract val includeFlames: Property<Boolean>
+
     @get:OutputDirectory
     abstract val outputDir: DirectoryProperty
 
@@ -330,7 +347,7 @@ abstract class PrepareDefaultAssetsTask : DefaultTask() {
         presetLines += shipWebContent(webPresetsDir.get().asFile, "lsd", presetsOut)
         // the curated Garden flames (defaults/presets/garden/**): .lsd presets and their thumbnails, keeping their sub-folders
         val gardenIn = File(presetsIn, "garden")
-        if (gardenIn.exists()) {
+        if (includeFlames.get() && gardenIn.exists()) {
             gardenIn.walkTopDown().filter { it.isFile && it.extension.lowercase() in setOf("lsd", "png") }.sortedBy { it.path }.forEach { f ->
                 val rel = f.relativeTo(presetsIn).path.replace(File.separatorChar, '/')
                 File(presetsOut, rel).also { it.parentFile.mkdirs() }.let { f.copyTo(it, overwrite = true) }
@@ -412,6 +429,7 @@ val prepareDefaultAssets = tasks.register<PrepareDefaultAssetsTask>("prepareDefa
     webPresetsDir.set(layout.projectDirectory.dir("web/presets"))
     webFxChainsDir.set(layout.projectDirectory.dir("web/fxchains"))
     appVersion.set(project.version.toString())
+    includeFlames.set(flames)
     outputDir.set(layout.buildDirectory.dir("generated/default_assets"))
 }
 
@@ -486,7 +504,9 @@ tasks.processResources {
     dependsOn(prepareDefaultAssets)
     from("library/sources") {
         into("default_sources")
+        if (!flames) exclude("fractal_flame/**")
     }
+    inputs.property("flames", flames)
     from(layout.buildDirectory.dir("generated/default_assets"))
 }
 
@@ -820,6 +840,32 @@ tasks.processResources {
     }
 }
 
+// A build without -Pflames=true must carry no Fractal Flame: no flame or Garden class, no fractal_flame source, no Garden presets.
+val checkNoFlames = tasks.register("checkNoFlames") {
+    group = "verification"
+    description = "Fails if the shadow jar (or build/dist) of a build without -Pflames=true contains any Fractal Flame code or content."
+    dependsOn("shadowJar")
+    mustRunAfter(packageThumbDrive) // so a packaging run checks the finished build/dist too
+    val jar = tasks.named("shadowJar").map { it.outputs.files.singleFile }
+    val dist = file("build/dist")
+    val enabled = !flames
+    onlyIf { enabled }
+    doLast {
+        val bad = Regex("""(^|/)(Flame[A-Z][^/]*|Garden(Kt)?|Garden\$[^/]*|GenomePool[^/]*|PoolMember)\.class$|(^|/)fractal_flame(/|\.json$)|^default_presets/garden/|^META-INF/services/llm\.slop\.liquidlsd\.rendering\.SourceExtension$""")
+        val found = ZipFile(jar.get()).use { z -> z.entries().asSequence().map { it.name }.filter { bad.containsMatchIn(it) }.toList() }
+        val distFound = if (dist.isDirectory) dist.walkTopDown()
+            .filter { it.isFile && it.extension.lowercase() == "lsd" && it.readText().contains("\"fractal_flame\"") }
+            .map { it.relativeTo(dist).path }.toList() else emptyList()
+        if (found.isNotEmpty() || distFound.isNotEmpty()) {
+            throw GradleException("Fractal Flame content in a build without -Pflames=true:\n" + (found + distFound).take(20).joinToString("\n"))
+        }
+        println("checkNoFlames: ${jar.get().name} carries no Fractal Flame")
+    }
+}
+
+// every platform zip is checked before it is written
+tasks.withType<Zip>().matching { it.name.startsWith("zip") }.configureEach { dependsOn(checkNoFlames) }
+
 val zipWindows = tasks.register<Zip>("zipWindows") {
     dependsOn(packageThumbDrive)
     archiveFileName.set("liquid-lsd-windows-x64.zip")
@@ -948,28 +994,30 @@ val captureResponsiveApp = tasks.register<JavaExec>("captureResponsiveApp") {
     )
 }
 
-val flameStats = tasks.register<JavaExec>("flameStats") {
-    group = "tools"
-    description = "Ranks the variations used by folders of .flame files. -Pargs=\"--source label=dir ... --out build/flame-stats\""
-    classpath = sourceSets["main"].runtimeClasspath
-    mainClass.set("llm.slop.liquidlsd.tools.FlameStats")
-    args = (project.findProperty("args") as String? ?: "").split(" ").filter { it.isNotBlank() }
-}
+if (flames) {
+    val flameStats = tasks.register<JavaExec>("flameStats") {
+        group = "tools"
+        description = "Ranks the variations used by folders of .flame files. -Pargs=\"--source label=dir ... --out build/flame-stats\""
+        classpath = sourceSets["main"].runtimeClasspath
+        mainClass.set("llm.slop.liquidlsd.tools.FlameStats")
+        args = (project.findProperty("args") as String? ?: "").split(" ").filter { it.isNotBlank() }
+    }
 
-val compareVariation = tasks.register<JavaExec>("compareVariation") {
-    group = "tools"
-    description = "Compares our shader's variation with an observed table. -Pargs=\"name table.csv [--p a,b,c,d] [--w 1]\""
-    classpath = sourceSets["main"].runtimeClasspath
-    mainClass.set("llm.slop.liquidlsd.tools.FlameVariationCompare")
-    args = (project.findProperty("args") as String? ?: "").split(" ").filter { it.isNotBlank() }
-}
+    val compareVariation = tasks.register<JavaExec>("compareVariation") {
+        group = "tools"
+        description = "Compares our shader's variation with an observed table. -Pargs=\"name table.csv [--p a,b,c,d] [--w 1]\""
+        classpath = sourceSets["main"].runtimeClasspath
+        mainClass.set("llm.slop.liquidlsd.tools.FlameVariationCompare")
+        args = (project.findProperty("args") as String? ?: "").split(" ").filter { it.isNotBlank() }
+    }
 
-val curateFlames = tasks.register<JavaExec>("curateFlames") {
-    group = "tools"
-    description = "Searches for interesting Fractal Flame genomes offline (needs a GL context). Pass options with -Pargs=\"--candidates 20000 --out build/curated-flames\"."
-    classpath = sourceSets["main"].runtimeClasspath
-    mainClass.set("llm.slop.liquidlsd.tools.FlameCurator")
-    args = (project.findProperty("args") as String? ?: "").split(" ").filter { it.isNotBlank() }
+    val curateFlames = tasks.register<JavaExec>("curateFlames") {
+        group = "tools"
+        description = "Searches for interesting Fractal Flame genomes offline (needs a GL context). Pass options with -Pargs=\"--candidates 20000 --out build/curated-flames\"."
+        classpath = sourceSets["main"].runtimeClasspath
+        mainClass.set("llm.slop.liquidlsd.tools.FlameCurator")
+        args = (project.findProperty("args") as String? ?: "").split(" ").filter { it.isNotBlank() }
+    }
 }
 
 val captureUiLab = tasks.register<JavaExec>("captureUiLab") {

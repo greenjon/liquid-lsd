@@ -37,8 +37,8 @@ class VisualSourceManifestTest {
 
                 assertEquals(folder.name, meta.id, "Source folder name and meta.id should match")
                 assertTrue(meta.name.isNotBlank(), "Source display name must not be blank")
-                // the Fractal Flame builds all of its parameters in code (FlameGenome), so its meta.json lists none
-                if (meta.id != FlameSource.SOURCE_ID) assertTrue(meta.parameters.isNotEmpty(), "Source should define parameters")
+                // an extension source (the Fractal Flame) may build all of its parameters in code, so its meta.json lists none
+                if (meta.id !in SourceExtensions.EXTENSION_SOURCE_IDS) assertTrue(meta.parameters.isNotEmpty(), "Source should define parameters")
 
                 discoveredIds.add(meta.id)
             } else if (isfFile != null) {
@@ -145,7 +145,10 @@ class VisualSourceManifestTest {
         fun files(root: File) = root.walkTopDown().filter { it.isFile }
             .associate { it.relativeTo(root).path.replace('\\', '/') to it.readBytes() }
         val a = files(library)
-        val b = files(mirror)
+        // an extension source's mirror lives with the extension (src/flame/resources/default_sources/fractal_flame)
+        val b = files(mirror) + SourceExtensions.EXTENSION_SOURCE_IDS.flatMap { id ->
+            files(File("src/flame/resources/default_sources")).filterKeys { it.startsWith("$id/") }.toList()
+        }
         val problems = (a.keys + b.keys).sorted().mapNotNull { path ->
             when {
                 path !in b -> "only in library/sources: $path"
@@ -154,6 +157,6 @@ class VisualSourceManifestTest {
                 else -> null
             }
         }
-        assertTrue(problems.isEmpty(), "Copy library/sources over src/main/resources/default_sources:\n" + problems.joinToString("\n"))
+        assertTrue(problems.isEmpty(), "Copy library/sources over src/main/resources/default_sources (an extension source: src/flame/resources/default_sources):\n" + problems.joinToString("\n"))
     }
 }

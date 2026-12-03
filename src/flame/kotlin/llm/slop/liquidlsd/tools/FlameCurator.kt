@@ -82,7 +82,7 @@ object FlameCurator {
     private fun run(cfg: Config) {
         // judge every flame at full points, as a machine without a governor would draw it (in-memory settings only)
         llm.slop.liquidlsd.ui.UITheme.flameBudgetMs = 0f
-        llm.slop.liquidlsd.ui.UITheme.flameQuality = FlameQualityTier.MEDIUM
+        llm.slop.liquidlsd.ui.UITheme.flameQuality = FlameQualityTier.MEDIUM.name
         val shader = Shader(resource("shaders/blit.vert"), resource("default_sources/fractal_flame/shader.frag"))
         val src = FlameSource(FlameSource.SOURCE_ID, "Fractal Flame", shader, FlameGenome.buildParameters(), ownsShader = true)
         val params = src.parameters

@@ -134,7 +134,7 @@ object UITheme {
         get() = settings.flameBudgetMs
         set(value) { settings = settings.copy(flameBudgetMs = value.coerceIn(0f, FLAME_BUDGET_MAX_MS)) }
 
-    var flameQuality: llm.slop.liquidlsd.rendering.FlameQualityTier
+    var flameQuality: String
         get() = settings.flameQuality
         set(value) { settings = settings.copy(flameQuality = value) }
 

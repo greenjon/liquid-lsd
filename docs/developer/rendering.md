@@ -96,12 +96,12 @@ Liquid LSD supports arbitrary user-defined render resolutions and aspect ratios 
 
 The engine loads its generators from `library/sources/` (stock ones are extracted there from `default_sources/` in the jar):
 
-- **`VisualSourceRegistry`** scans the source folders on startup. There are two kinds: an ISF `.fs` file (`<id>/<id>.fs`, loaded as an `ISFVisualSource`), which is every stock source but two, and the folder style (`meta.json` + `shader.frag`, built into a `DynamicVisualSource` and compiled against `blit.vert` or the folder's `shader.vert`), used only by `mandala` and `fractal_flame` (`FOLDER_STYLE_IDS`).
+- **`VisualSourceRegistry`** scans the source folders on startup. There are two kinds: an ISF `.fs` file (`<id>/<id>.fs`, loaded as an `ISFVisualSource`), which is every stock source but two, and the folder style (`meta.json` + `shader.frag`, built into a `DynamicVisualSource` and compiled against `blit.vert` or the folder's `shader.vert`), used by `mandala` (`FOLDER_STYLE_IDS`) and by the ids a `SourceExtension` bundles (`fractal_flame` in a `-Pflames=true` build; release builds have none, see [flame_source.md](flame_source.md)).
 - **Shader Ownership**: The master template in `VisualSourceRegistry` owns the OpenGL shader program (`ownsShader = true`). Deck clones share shader program handles safely (`ownsShader = false`) to eliminate duplicate compilation overhead.
-- **Polymorphic Draw Topology**: Visual source rendering in `Renderer.render()` is fully polymorphic with zero source-type checks (`is Mandala`, `is FlameSource`). Each visual generator overrides `DynamicVisualSource.drawTopology()`:
+- **Polymorphic Draw Topology**: Visual source rendering in `Renderer.render()` is fully polymorphic with zero source-type checks (`is Mandala`). Each visual generator overrides `DynamicVisualSource.drawTopology()`:
   - Default: Renders a fullscreen quad via `Geometry.drawFullscreenQuad()`.
   - `Mandala`: Binds ribbon VAO and draws triangle strips via `glDrawArrays(GL_TRIANGLE_STRIP, 0, (POINTS + 1) * 2)`.
-  - `FlameSource` (`fractal_flame`): runs `FlameEngine`'s inline iterate and splat passes (GPU point renderer, `GL_POINTS` into an fp16 density buffer) before the folder's `shader.frag` tone-maps; see [flame_source.md](flame_source.md).
+  - `FlameSource` (`fractal_flame`, `-Pflames=true` builds only; `src/flame/`): runs `FlameEngine`'s inline iterate and splat passes (GPU point renderer, `GL_POINTS` into an fp16 density buffer) before the folder's `shader.frag` tone-maps; see [flame_source.md](flame_source.md).
 - **Error Fallbacks**: If custom GLSL fails compilation, a fallback checkerboard shader is bound so the application avoids crashing.
 
 ---

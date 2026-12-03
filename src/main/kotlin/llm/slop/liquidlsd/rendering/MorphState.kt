@@ -166,6 +166,9 @@ interface GenomeMorph {
 
     /** Called after every morph update with the live snapshots (read-only) and the position [t] in 0..1. */
     fun onMorphUpdate(a: DeckMorphSnapshot, b: DeckMorphSnapshot, t: Float)
+
+    /** Keeps what [deck] is playing (mid-morph, the nearer end) as a new offspring in the Garden; the saved preset file. */
+    fun keep(deck: Deck): java.io.File
 }
 
 /** Largest per-frame step a turnaround may make up for (beyond it the wave is a flicker, not a glide). */

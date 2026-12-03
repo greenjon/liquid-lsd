@@ -114,7 +114,7 @@ internal class FlameEngine {
         collectGpuTime()
         glQueryCounter(queries[queryIdx * 2], GL_TIMESTAMP)
 
-        val tier = llm.slop.liquidlsd.ui.UITheme.flameQuality
+        val tier = FlameQualityTier.fromName(llm.slop.liquidlsd.ui.UITheme.flameQuality)
         val rows = ceil(tier.points * governor.scale * n).toInt().coerceIn(1, n)
         val hasFinal = !FlameGenome.finalIsIdentity(genome)
         val decay = v("Decay", 0f)

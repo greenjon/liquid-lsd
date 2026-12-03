@@ -30,7 +30,7 @@ class FlameSource(
     parameters = parameters,
     ownsShader = ownsShader,
     categories = categories
-), GenomeMorph, StructuredEditorSource {
+), GenomeMorph, StructuredEditorSource, CustomPaletteSource {
     private var engine: FlameEngine? = null
     private val genome = FloatArray(FlameGenome.PACKED_FLOATS)
 
@@ -159,6 +159,11 @@ class FlameSource(
     }
 
     /** Lineage of the genome showing now: that of the nearer morph end while a morph runs, else of the last randomize. */
+    override fun keep(deck: Deck): java.io.File {
+        val lineage = currentLineage()
+        return llm.slop.liquidlsd.presets.Garden.keep(deck, -1, lineage.parents, lineage.parentTags)
+    }
+
     fun currentLineage(): FlameLineage {
         if (!morphLive) return liveOrigin
         val end = if (morphT >= 0.5f) morphB else morphA
@@ -216,7 +221,7 @@ class FlameSource(
     }
 
     /** Imported 768-byte RGB palette; null = the procedural default. Saved with the preset. */
-    var customPalette: ByteArray? = null
+    override var customPalette: ByteArray? = null
         set(value) {
             field = value?.takeIf { it.size >= 768 }?.copyOf(768)
             paletteDirty = true

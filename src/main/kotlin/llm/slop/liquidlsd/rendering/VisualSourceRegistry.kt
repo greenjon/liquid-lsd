@@ -103,11 +103,8 @@ object VisualSourceRegistry {
         "scope"
     )
 
-    /** Branch-only sources extracted like defaults but not part of the stock set (no curated macros, not asserted by tests). */
-    internal val EXPERIMENTAL_SOURCE_IDS = listOf(FlameSource.SOURCE_ID)
-
-    /** Default sources shipped as a meta.json + shader.frag (+ vert) folder rather than a single ISF file. */
-    private val FOLDER_STYLE_IDS = setOf("mandala", FlameSource.SOURCE_ID)
+    /** Default sources shipped as a meta.json + shader.frag (+ vert) folder rather than a single ISF file (extension sources are too). */
+    private val FOLDER_STYLE_IDS = setOf("mandala")
 
     /** `<path under library/sources> <sha256>` for every version of a bundled source file we ever shipped (scripts/shipped_source_hashes.py). */
     internal fun shippedHashes(): Set<String> =
@@ -131,8 +128,9 @@ object VisualSourceRegistry {
         shipped: Set<String> = shippedHashes(),
         bundled: (String) -> ByteArray? = ::bundledBytes
     ) {
-        for (sourceId in DEFAULT_SOURCE_IDS + EXPERIMENTAL_SOURCE_IDS) {
-            val sourceFiles = if (sourceId in FOLDER_STYLE_IDS) {
+        val extensionIds = SourceExtensions.bundledSourceIds
+        for (sourceId in DEFAULT_SOURCE_IDS + extensionIds) {
+            val sourceFiles = if (sourceId in FOLDER_STYLE_IDS || sourceId in extensionIds) {
                 if (sourceId == "mandala") listOf("meta.json", "shader.frag", "shader.vert") else listOf("meta.json", "shader.frag")
             } else {
                 listOf("$sourceId.fs")
@@ -362,6 +360,10 @@ object VisualSourceRegistry {
 
 
     private fun loadFromFolder(folder: File) {
+        if (!SourceExtensions.isAvailable(folder.name)) {
+            logger.info { "Skipping library/sources/${folder.name}: this build does not include it" }
+            return
+        }
         val metaFile = File(folder, "meta.json")
         val shaderFile = File(folder, "shader.frag")
 
@@ -437,15 +439,12 @@ object VisualSourceRegistry {
                     recipe = initialRecipe,
                     categories = meta.categories.takeIf { it.isNotEmpty() } ?: listOf("Generator", "Geometric")
                 )
-            } else if (meta.id == FlameSource.SOURCE_ID) {
-                FlameSource(
-                    id = meta.id,
-                    displayName = meta.name,
-                    shader = shader,
-                    parameters = FlameGenome.buildParameters(),
-                    ownsShader = true,
-                    categories = meta.categories
-                )
+            } else if (meta.id in SourceExtensions.EXTENSION_SOURCE_IDS) {
+                SourceExtensions.createSource(meta, shader) ?: run {
+                    shader.dispose()
+                    logger.info { "Skipping source ${meta.id}: this build does not include it" }
+                    return
+                }
             } else {
                 DynamicVisualSource(
                     id = meta.id,

@@ -4,6 +4,10 @@ This document tracks the licensing, authorship, and commercial distribution righ
 
 ---
 
+> **Fractal Flame.** Release builds do not include the Fractal Flame code (owner's decision 2026-12-03, pending the provenance questions in `docs/developer/clean_room_provenance.md`); the code remains in the public source repository. It is built with `-Pflames=true`.
+
+---
+
 ## Licensing Policy
 To preserve the right to commercially distribute or monetize Liquid LSD:
 1. **Permissive Licenses Only**: All bundled shaders must use permissive licenses (MIT, BSD-2/3-Clause, Apache 2.0, CC0 / Public Domain) or be original cleanroom implementations.
