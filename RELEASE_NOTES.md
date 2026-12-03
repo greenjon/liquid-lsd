@@ -1,5 +1,11 @@
 ## [Unreleased]
 
+### Voronoi Cells: Shape and Weight, TV v81 (`library/sources/voronoi_cells/`, `stock_defaults/sources/voronoi_cells.json`, `web/shaders/voronoi_cells.frag`, `web/presets/web-voronoi-*.lsd`)
+- **Changed: Voronoi Cells' stepped Metric switch (Euclidean / Manhattan / Chebyshev) is replaced by a Shape knob** that sweeps smoothly from four-point stars (0) through diamonds (taxicab, about 30%) and round cells (55%, the default) to squares (chessboard, 100%), so an LFO or audio on it morphs the whole pattern. Saved presets that set Metric fall back to round cells.
+- **New: Weight** gives each cell its own pull: heavier cells push into their neighbours and the walls bend (the power-diagram look). 0 keeps every cell equal.
+- The stock default lets Shape drift over 8 bars and adds Weight on the kick. On the web TV, the groove channel drifts between diamonds and round cells with kick weight, and the hard channel flips between round and square every four beats.
+- Round cells draw a little faster than before; star shapes search further (about 11 ms at 1080p on an Intel UHD).
+
 ### Fractal Flame Left Out of Release Builds (`build.gradle.kts`, `src/flame/`, `SourceExtension.kt`)
 - **Changed: the Fractal Flame source is not in the release downloads for now.** Where some of its variations came from is not settled yet (see `docs/developer/clean_room_provenance.md`), so it stays out until it is. The code remains in the public source repository, and you can build it yourself (see below).
 - **If you had flame presets:** the Garden presets and imported `.flame` presets show ⚠ in the browser and won't load, as for any preset whose source is gone, and a saved session that had a flame deck opens with that deck empty. The files are not deleted; they work again in a build that has the flame. Fractal Flame is gone from the source list, Preferences has no Flame Quality or Flame GPU Budget rows, and the browser's **⋮** menu has only Restore Factory Presets (no Import Flame). Your saved Flame Quality setting is kept.

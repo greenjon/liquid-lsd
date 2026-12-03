@@ -10,17 +10,17 @@
       "randomizeBase": false,
       "modulators": []
     },
-    "SurfaceType": {
-      "baseValue": 0.0,
+    "Shape": {
+      "baseValue": 0.55,
       "baseMin": 0.0,
-      "baseMax": 2.0,
+      "baseMax": 1.0,
       "randomizeBase": false,
       "modulators": [
         {
           "sourceId": "lfo",
           "operator": "ADD",
-          "depth": 0.25,
-          "dcOffset": 0.25,
+          "depth": 0.225,
+          "dcOffset": 0.225,
           "waveform": "SQUARE",
           "genUnit": "BEAT",
           "subdivision": 8.0,
@@ -143,7 +143,7 @@
     "high",
     "fullframe"
   ],
-  "presetNotes": "Cells that flash and zoom on kicks; the distance metric flips every four beats.",
+  "presetNotes": "Cells that flash and zoom on kicks; every four beats they flip between round and square.",
   "globalAlpha": {
     "baseValue": 1.0,
     "baseMin": 0.0,

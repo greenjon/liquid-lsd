@@ -1011,19 +1011,21 @@ preset("web-feedback-ambient", "video_feedback", {
 
 # voronoi_cells
 preset("web-voronoi-groove", "voronoi_cells", {
-    "ColorMethod": 1.0, "SurfaceType": 0.0, "PaletteMode": 0.0, "CellScale": (0.35, lfo(16, 0.15)),
+    "ColorMethod": 1.0, "Shape": (0.3, lfo(32, 0.25)), "Weight": (0.0, kick(0.4)), "PaletteMode": 0.0,
+    "CellScale": (0.35, lfo(16, 0.15)),
     "Jitter": (0.8, mid(-0.3)), "Speed": 0.3, "EdgeWidth": (0.25, bass(0.15)), "EdgeGlow": (0.4, pulse(1, 0.25)),
     "HueOffset": (0.0, lfo(48, 1.0)), "Saturation": 0.75, "Brightness": 0.5,
-}, ["groove", "beat", "bar", "bass", "mid"],
-    "Glowing cells whose walls light up on every beat and thicken with the bass; mids straighten the grid.")
+}, ["groove", "beat", "bar", "bass", "mid", "kick"],
+    "Glowing cells whose walls light up on every beat and thicken with the bass; mids straighten the grid. "
+    "The cells drift between diamonds and round shapes, and some shoulder into their neighbours on the kick.")
 preset("web-voronoi-hard", "voronoi_cells", {
-    "ColorMethod": 2.0, "SurfaceType": (0.0, lfo(8, 0.5, wave=SQ)), "PaletteMode": 2.0, "CellScale": (0.4, kick(0.15, 200)),
+    "ColorMethod": 2.0, "Shape": (0.55, lfo(8, 0.45, wave=SQ)), "PaletteMode": 2.0, "CellScale": (0.4, kick(0.15, 200)),
     "Jitter": 0.8, "Speed": 0.4, "EdgeWidth": (0.25, hat(0.4)), "EdgeGlow": (0.4, kick(0.5, 150)),
     "HueOffset": (0.0, lfo(8, 1.0)), "Saturation": 0.8, "Brightness": 0.5,
 }, ["hard", "bar", "kick", "high"],
-    "Cells that flash and zoom on kicks; the distance metric flips every four beats.")
+    "Cells that flash and zoom on kicks; every four beats they flip between round and square.")
 preset("web-voronoi-ambient", "voronoi_cells", {
-    "ColorMethod": 0.0, "SurfaceType": 0.0, "PaletteMode": 1.0, "CellScale": 0.25, "Jitter": (0.7, lfo(64, 0.2)),
+    "ColorMethod": 0.0, "Shape": 0.55, "PaletteMode": 1.0, "CellScale": 0.25, "Jitter": (0.7, lfo(64, 0.2)),
     "Speed": 0.1, "EdgeWidth": 0.3, "EdgeGlow": (0.3, amp(0.2, **AMB)), "HueOffset": (0.0, lfo(96, 1.0)),
     "Saturation": 0.55, "Brightness": 0.5,
 }, ["ambient", "bar", "amp"],

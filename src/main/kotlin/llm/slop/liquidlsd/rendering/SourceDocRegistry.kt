@@ -57,7 +57,7 @@ object SourceDocRegistry {
         "kali_set" to "Kali-family inversion-fold fractal in the plane, coloured by orbit traps, with an animated constant.",
         "girih_stars" to "Islamic girih star-and-polygon strapwork on a square, hexagonal or 4.8.8 lattice, with adjustable contact angle and interlace.",
         "glitch_blocks" to "Procedural glitch generator with no image input: block displacement, scanline offsets, tearing, RGB split, posterise and dropouts over a test pattern.",
-        "voronoi_cells" to "Animated Worley/Voronoi cells with flat colours, cracked-glass edge glow, distance rings or a faceted gem look.",
+        "voronoi_cells" to "Animated Worley/Voronoi cells with flat colours, cracked-glass edge glow, distance rings or a faceted gem look; Shape morphs them from stars through diamonds and round cells to squares.",
         "spectrogram" to "Scrolling spectrogram of the live audio: time along one axis, frequency along the other, as a scroll, a rising sheet, a ring or a tunnel.",
         "scope" to "Audio oscilloscope in a feedback loop: the waveform or spectrum drawn as a line or ring that zooms, turns and smears into trails.",
     )
@@ -868,8 +868,8 @@ object SourceDocRegistry {
 
         "voronoi_cells/ColorMethod" to "Flat cell colours, cracked-glass edges, distance rings or a faceted gem.",
         "voronoi_cells/Style" to "Flat cell colours, cracked-glass edges, distance rings or a faceted gem.",
-        "voronoi_cells/SurfaceType" to "Distance measure: Euclidean, Manhattan or Chebyshev.",
-        "voronoi_cells/Metric" to "Distance measure: Euclidean, Manhattan or Chebyshev.",
+        "voronoi_cells/Shape" to "Cell shape, by changing what \"nearest\" means: four-point stars at 0, diamonds (taxicab) near 0.3, round cells at 0.55, squares (chessboard) at 1. Sweeps smoothly in between.",
+        "voronoi_cells/Weight" to "Gives each cell its own pull, so heavier cells push into their neighbours and the walls bend (a power diagram). 0 = every cell equal.",
         "voronoi_cells/PaletteMode" to "Which of four colour palettes to use.",
         "voronoi_cells/Palette" to "Which of four colour palettes to use.",
         "voronoi_cells/CellScale" to "Number of cells across the screen.",

@@ -1,6 +1,6 @@
 /*
 {
-    "DESCRIPTION": "Animated Worley/Voronoi cells: nine hashed feature points per pixel (3x3 neighbourhood), each orbiting on a small path, with the two nearest distances F1 and F2 shaded as flat cell colours, cracked-glass edge glow, distance rings or a faceted gem. Euclidean, Manhattan or Chebyshev metric.",
+    "DESCRIPTION": "Animated Worley/Voronoi cells: hashed feature points in a 3x3 neighbourhood (5x5 for star shapes), each orbiting on a small path, with the two nearest distances F1 and F2 shaded as flat cell colours, cracked-glass edge glow, distance rings or a faceted gem. Shape sweeps the distance measure (a Minkowski exponent) from four-point stars through diamonds (taxicab) and round cells to squares (chessboard); Weight gives each site its own pull so some cells push into their neighbours.",
     "CREDIT": "Liquid LSD",
     "ISFVSN": "2.0",
     "CATEGORIES": [
@@ -10,7 +10,8 @@
     "LSD_PHASES": {"SpeedPhase": ["Speed"]},
     "INPUTS": [
         { "NAME": "ColorMethod", "LABEL": "Style", "TYPE": "float", "DEFAULT": 1.0, "MIN": 0.0, "MAX": 3.0, "STEP": 1 },
-        { "NAME": "SurfaceType", "LABEL": "Metric", "TYPE": "float", "DEFAULT": 0.0, "MIN": 0.0, "MAX": 2.0, "STEP": 1 },
+        { "NAME": "Shape", "LABEL": "Shape", "TYPE": "float", "DEFAULT": 0.55, "MIN": 0.0, "MAX": 1.0 },
+        { "NAME": "Weight", "LABEL": "Weight", "TYPE": "float", "DEFAULT": 0.0, "MIN": 0.0, "MAX": 1.0 },
         { "NAME": "PaletteMode", "LABEL": "Palette", "TYPE": "float", "DEFAULT": 0.0, "MIN": 0.0, "MAX": 3.0, "STEP": 1 },
         { "NAME": "CellScale", "LABEL": "Cell Scale", "TYPE": "float", "DEFAULT": 0.35, "MIN": 0.0, "MAX": 1.0 },
         { "NAME": "Jitter", "LABEL": "Jitter", "TYPE": "float", "DEFAULT": 0.8, "MIN": 0.0, "MAX": 1.0 },
@@ -49,10 +50,31 @@ float u01(uint h, int shift) {
     return float((h >> uint(shift)) & 255u) * (1.0 / 255.0);
 }
 
-float metric(vec2 d, int m) {
-    if (m == 1) return abs(d.x) + abs(d.y);
-    if (m == 2) return max(abs(d.x), abs(d.y));
-    return length(d);
+// Shape 0..1 -> Minkowski exponent p, piecewise in log2(p): 0 = p 0.4 (four-point star), 0.3 = p 1 (diamond,
+// taxicab), 0.55 = p 2 (round), 1 = p 64 (square, as good as chessboard).
+float shapeExponent(float s) {
+    float l = s < 0.3 ? mix(-1.32, 0.0, s / 0.3)
+            : s < 0.55 ? mix(0.0, 1.0, (s - 0.3) / 0.25)
+            : 1.0 + 5.0 * pow((s - 0.55) / 0.45, 2.0);
+    return exp2(l);
+}
+
+// Minkowski distance, written as max * (...)^(1/p) so it stays finite for any p and tends to the chessboard
+// max as p grows. Divided by 2^(1/p - 1/2) so a diagonal neighbour is as far as under Euclid: cell size and
+// Edge Width look the same at every Shape.
+float metric(vec2 d, float p, float norm) {
+    vec2 a = abs(d);
+    float m = max(a.x, a.y);
+    if (m < 1e-6) return 0.0;
+    vec2 r = a / m;
+    return m * pow(pow(r.x, p) + pow(r.y, p), 1.0 / p) * norm;
+}
+
+// |x|^p + |y|^p: orders sites exactly as metric() does, one pow fewer. Only for p <= 16: above that a
+// distance under a few tenths underflows to 0 and F1 = F2 draws a false crack (metric() is used there).
+float powSum(vec2 d, float p) {
+    vec2 a = max(abs(d), vec2(1e-12));
+    return exp2(p * log2(a.x)) + exp2(p * log2(a.y));
 }
 
 vec3 hsv2rgb(vec3 c) {
@@ -75,14 +97,19 @@ vec3 hueRotate(vec3 c, float a) {
 }
 
 // Style shading for one sample. p is in cell units.
-vec3 shade(vec2 p, float tt, int style, int met, int pal, float jit, float ew, float aa, float gl) {
+vec3 shade(vec2 p, float tt, int style, float mp, float mn, float wt, int pal, float jit, float ew, float aa, float gl) {
     ivec2 ic = ivec2(floor(p));
     float f1 = 1e4;
     float f2 = 1e4;
     uint id1 = 0u;
     vec2 d1 = vec2(0.0);
-    for (int j = -1; j <= 1; j++) {
-        for (int i = -1; i <= 1; i++) {
+    // Below p = 1 the cells are stars: distance along an axis is cheap, so a site two cells away can be the
+    // nearest and a 3x3 search leaves straight seams. Search 5x5 there (25 sites instead of 9).
+    int rad = mp < 0.98 ? 2 : 1;
+    bool sums = wt <= 0.0 && mp <= 16.0;
+    for (int j = -2; j <= 2; j++) {
+        for (int i = -2; i <= 2; i++) {
+            if (abs(i) > rad || abs(j) > rad) continue;
             ivec2 c = ic + ivec2(i, j);
             uint h = hashCell(c);
             // Each feature point orbits its cell centre; integer cycle counts make the phase wrap seamless.
@@ -92,7 +119,10 @@ vec3 shade(vec2 p, float tt, int style, int met, int pal, float jit, float ew, f
             if ((h & 0x2000000u) != 0u) k.y = -k.y;
             vec2 o = 0.5 + 0.5 * jit * sin(TAU * (ph + k * tt));
             vec2 d = vec2(float(i), float(j)) + o - (p - vec2(ic));
-            float m = metric(d, met);
+            // Additively weighted: a heavier site reaches further, its border with a lighter one bends
+            // (the power-diagram look). Weight caps at 0.45 cell so no region outgrows the 3x3 search.
+            // Unweighted, the search compares p-th power sums and takes the root of F1 and F2 only.
+            float m = sums ? powSum(d, mp) : metric(d, mp, mn) - wt * u01(h * 2654435761u, 24);
             if (m < f1) {
                 f2 = f1;
                 f1 = m;
@@ -102,6 +132,10 @@ vec3 shade(vec2 p, float tt, int style, int met, int pal, float jit, float ew, f
                 f2 = m;
             }
         }
+    }
+    if (sums) {
+        f1 = pow(f1, 1.0 / mp) * mn;
+        f2 = pow(f2, 1.0 / mp) * mn;
     }
     float edge = max(f2 - f1, 0.0);
     float idv = u01(id1 >> 3u, 0) + 0.0039 * u01(id1, 24);
@@ -145,7 +179,9 @@ void main() {
     float aspect = RENDERSIZE.x / RENDERSIZE.y;
     vec2 uv = (isf_FragNormCoord - 0.5) * vec2(aspect, 1.0);
     int style = clamp(int(floor(ColorMethod + 0.5)), 0, 3);
-    int met = clamp(int(floor(SurfaceType + 0.5)), 0, 2);
+    float mp = shapeExponent(clamp(Shape, 0.0, 1.0));
+    float mn = exp2(0.5 - 1.0 / mp);
+    float wt = clamp(Weight, 0.0, 1.0) * 0.45;
     int pal = clamp(int(floor(PaletteMode + 0.5)), 0, 3);
     int q = clamp(int(floor(Detail + 0.5)), 1, 3);
 
@@ -164,11 +200,11 @@ void main() {
         col = vec3(0.0);
         for (int s = 0; s < 4; s++) {
             vec2 o = (vec2(float(s & 1), float(s >> 1)) - 0.5) * 0.5 * px;
-            col += shade(p + o, tt, style, met, pal, jit, ew, aa, EdgeGlow_);
+            col += shade(p + o, tt, style, mp, mn, wt, pal, jit, ew, aa, EdgeGlow_);
         }
         col *= 0.25;
     } else {
-        col = shade(p, tt, style, met, pal, jit, ew, aa, EdgeGlow_);
+        col = shade(p, tt, style, mp, mn, wt, pal, jit, ew, aa, EdgeGlow_);
     }
 
     col = hueRotate(col, HueOffset * TAU);

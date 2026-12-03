@@ -10,10 +10,10 @@
       "randomizeBase": false,
       "modulators": []
     },
-    "SurfaceType": {
-      "baseValue": 0.0,
+    "Shape": {
+      "baseValue": 0.55,
       "baseMin": 0.0,
-      "baseMax": 2.0,
+      "baseMax": 1.0,
       "randomizeBase": false,
       "modulators": []
     },

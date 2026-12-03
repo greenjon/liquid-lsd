@@ -402,9 +402,11 @@ A glitch and datamosh look with no image input: block displacement, scanline off
 
 Animated Worley cells.
 
-- **Style, Metric**: Flat cells, cracked-glass edges, distance rings or a faceted gem, with a Euclidean, Manhattan or Chebyshev distance.
-- **Cell Scale, Jitter, Speed, Edge Width, Edge Glow**: The cells.
-- **Relief, Zoom, Color Mode**: Embossed lighting, magnification, four colourings.
+- **Style**: Flat cells, cracked-glass edges, distance rings or a faceted gem.
+- **Shape**: What "nearest" means, which sets the cell shape: four-point stars at 0, diamonds (taxicab distance) near 0.3, round cells at 0.55 (the default), squares (chessboard distance) at 1. It sweeps smoothly, so an LFO on it morphs the whole pattern. It replaces the old stepped Metric switch.
+- **Weight**: Gives each cell its own pull. At 0 every cell is equal; turned up, heavier cells push into their neighbours and the walls bend (a power diagram).
+- **Cell Scale, Jitter, Speed, Edge Width, Edge Glow**: How many cells, how irregular, how fast they move, and the walls.
+- **Palette, Hue Offset, Saturation, Brightness, Quality**: Four colourings and the usual colour controls; Quality adds antialiasing.
 
 ### Spectrogram (`spectrogram`)
 

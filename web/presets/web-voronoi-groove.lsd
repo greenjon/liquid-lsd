@@ -10,12 +10,41 @@
       "randomizeBase": false,
       "modulators": []
     },
-    "SurfaceType": {
+    "Shape": {
+      "baseValue": 0.3,
+      "baseMin": 0.0,
+      "baseMax": 1.0,
+      "randomizeBase": false,
+      "modulators": [
+        {
+          "sourceId": "lfo",
+          "operator": "ADD",
+          "depth": 0.125,
+          "dcOffset": 0.125,
+          "waveform": "SINE",
+          "genUnit": "BEAT",
+          "subdivision": 32.0,
+          "slope": 0.5,
+          "phaseOffset": 0.0
+        }
+      ]
+    },
+    "Weight": {
       "baseValue": 0.0,
       "baseMin": 0.0,
-      "baseMax": 2.0,
+      "baseMax": 1.0,
       "randomizeBase": false,
-      "modulators": []
+      "modulators": [
+        {
+          "sourceId": "audio_flux_bass",
+          "operator": "ADD",
+          "depth": 0.4,
+          "dcOffset": 0.0,
+          "followerMode": "CUSTOM",
+          "attackMs": 4.0,
+          "decayMs": 220.0
+        }
+      ]
     },
     "PaletteMode": {
       "baseValue": 0.0,
@@ -144,9 +173,10 @@
     "bar",
     "bass",
     "mid",
+    "kick",
     "fullframe"
   ],
-  "presetNotes": "Glowing cells whose walls light up on every beat and thicken with the bass; mids straighten the grid.",
+  "presetNotes": "Glowing cells whose walls light up on every beat and thicken with the bass; mids straighten the grid. The cells drift between diamonds and round shapes, and some shoulder into their neighbours on the kick.",
   "globalAlpha": {
     "baseValue": 1.0,
     "baseMin": 0.0,
