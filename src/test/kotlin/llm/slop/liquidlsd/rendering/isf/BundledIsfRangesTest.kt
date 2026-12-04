@@ -8,6 +8,7 @@ import kotlin.test.assertTrue
 /** Bundled ISF inputs stay 0..1 / -1..1 (shown as percent) unless they are enums, counts or angles; see DECISIONS.md. */
 class BundledIsfRangesTest {
     private val discrete = setOf(
+        "tileSides", "tilesPerVertex", "depth",
         "colorMode", "palette", "mode", "segments", "pixelSize", "latticeMode", "colorDepth", "symmetry",
         "scanlineCount", "strobeMode", "rate", "spiralArms", "fbKaleido",
         "Symmetries", "ColorMode", "FrequencyM", "FrequencyN", "FrequencyL", "PaletteMode", "Detail",

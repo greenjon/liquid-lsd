@@ -154,6 +154,12 @@
       "description": "Wallpaper tiling in any of the 17 wallpaper symmetry groups"
     },
     {
+      "desktop": "src/main/resources/default_filters/gasket.fs",
+      "web": "web/shaders/fx/gasket.fs",
+      "mode": "auto_shader",
+      "description": "Gasket: mirrors and circle inversion pack the input into a Poincare-disk tiling"
+    },
+    {
       "desktop": "src/main/resources/default_filters/luma_displace.fs",
       "web": "web/shaders/fx/luma_displace.fs",
       "mode": "auto_shader",

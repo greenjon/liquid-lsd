@@ -164,6 +164,7 @@ Liquid LSD ships 36 FX chains in `library/fx_chains/`. Most of them move with th
 | **drop-weapon** | `radial_blur` → `rgb_split` → `pinch_bulge` | blur, glitch, bass-gated, kick, beat |
 | **elevation** | `3d_elevation` → `color_levels` | 3d, bar, bass, kick, mid |
 | **flir** | `thermal_scanner` → `retro_crt` | thermal, crt, bass, high, bar |
+| **gasket** | `gasket` | gasket, symmetry, kick, bar |
 | **glitch** | `rgb_split` → `vhs_glitch` | glitch, high, bass-gated |
 | **halftone-beat** | `halftone` | halftone, beat, bar, mid |
 | **hyperspace** | `kaleidoscope` → `feedback` → `gradient_map` | kaleidoscope, feedback, kick, bar |

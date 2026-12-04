@@ -140,6 +140,7 @@ Library tabs are now Sources, FX, Transitions, Queues, Macros.
 - [ ] FX queue arrow tooltips name the deck, say A and B share one position, and that a single effect replaces the whole chain.
   auto 2026-11-15 (round 8): they said "applied to whichever of Deck A/B the crossfader favours" but not the shared position; both added 2026-11-15 (untested).
 - [ ] Wallpaper FX (2026-12-01, new `wallpaper`, chain *wallpaper*): step Group through all 17 on a busy source. Each should tile cleanly with no seams or flicker; the slanted cells (p1, p2) and the glide groups (pg, pgg) look plainer by nature. Move Source X/Y/Size: the pattern changes a lot. Is the hex groups' default window too small (sparse dots on some sources)? Scale on the Metaknob, the kick punch, the sideways drift. Only checked on a CPU copy of the fold and by compiling the web shader, not seen on a GPU.
+- [ ] Gasket FX (2026-12-03, new `gasket`, chain *gasket*): on a busy source, step Tile Sides 3 to 8 and Tiles Per Vertex 3 to 8 (impossible pairs show the nearest valid one). Each should tile the disk with no seams. Sweep Bend 0 to 100% (exact at 50%, pinched above, crowded below) and Twist (shards). Is the rim fade the right width, or does the rim still shimmer at 1080p? Drift glide, Spin Speed, Zoom on the Metaknob, the kick punch, Depth Shade. Checked on a CPU copy of the fold, one web render and a desktop GL compile; not seen in the app.
 
 ## 6b. Factory presets and chains from the web TV (2026-11-12)
 

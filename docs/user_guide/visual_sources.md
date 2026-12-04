@@ -559,6 +559,25 @@ The **wallpaper** factory chain runs it on its own, rolling a new group each tim
 
 ---
 
+## Gasket
+
+**Gasket** folds the picture through mirrors and a mirroring circle, over and over, until it fills a disk with tiles that shrink without end toward the rim: a Poincaré-disk tiling. Where Kaleidoscope folds the picture around one centre and Wallpaper repeats it on a flat grid, Gasket packs it into circles within circles. The **Hyperbolic Tiling** source draws the same kind of tiling as coloured tiles; Gasket fills it with whatever comes before it in the chain.
+
+- **Tile Sides / Tiles Per Vertex** — The tiling: tiles with 3 to 8 sides, 3 to 8 of them meeting at each corner. Only pairs that curve enough tile the disk; for the others Tiles Per Vertex is raised to the nearest one that does (3 sides needs at least 7, 4 sides at least 5, 5 or 6 sides at least 4). Each roll picks a new pair.
+- **Bend** — At 50% the tiling is exact. Higher pushes the mirroring circle out: the tiles pinch and fewer copies fill the frame, until near 100% only a few bulging ones are left. Lower pulls it in and the tiles crowd toward the centre, overlapping. The stock setting breathes in and out of the exact tiling over four bars.
+- **Twist** — Turns the plane a little at every fold, so the tiling breaks into spiralling shards.
+- **Depth** — How many times a point may be folded, 4 to 32. Lower leaves the outer rings plain.
+- **Zoom** — Frames the disk; at 50% it fills the screen height. The Metaknob drives it, and the kick punches it in.
+- **Drift** — Slides the view through the tiling: tiles flow out of one side of the rim and in at the other. The stock setting glides there and back over 64 beats.
+- **Rotation / Spin Speed** — Turns the disk, or keeps it turning.
+- **Center X / Y** — Moves the disk on the screen.
+- **Source X / Y** and **Source Size** — Which part of the picture fills a tile, and how much of it. Move them across the picture to find different patterns in the same source.
+- **Depth Shade** — Darkens each deeper ring of tiles.
+
+Outside the disk the picture is mirrored in the rim. Tiles too small to see near the rim fade to the picture's average colour instead of shimmering. The **gasket** factory chain runs it on its own, rolling a new tiling each time it loads.
+
+---
+
 ## Loading Your Own ISF Shaders
 
 Liquid LSD uses the standard **Interactive Shader Format (ISF v2.0)** for custom generators, effects, and transitions. Any ISF shader from [editor.isf.video](https://editor.isf.video) or similar sources will load directly into the app.

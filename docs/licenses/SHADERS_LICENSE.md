@@ -22,6 +22,7 @@ To preserve the right to commercially distribute or monetize Liquid LSD:
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Kaleidoscope** | `default_filters/kaleidoscope.fs` | Liquid LSD Engine (Cleanroom) | MIT | Approved | Multi-axis polyhedral folding with aspect-ratio preservation and mirror boundary reflection. |
 | **Wallpaper** | `default_filters/wallpaper.fs` | Liquid LSD Engine (Cleanroom) | MIT | Approved | Lattice tiling in all 17 wallpaper groups: each pixel is folded into the group's fundamental domain (mirrors, glides, 2/3/4/6-fold turns) and samples a window of the input with mirror-wrap. |
+| **Gasket** | `default_filters/gasket.fs` | Liquid LSD Engine (Cleanroom) | MIT | Approved | Poincaré-disk tiling of the input: dihedral mirror folds and repeated inversion in a circle orthogonal to the rim (the (2,P,Q) reflection triangle), with Bend and Twist to break the tiling, a disk Möbius drift and a footprint fade near the rim. |
 | **Radial Blur** | `default_filters/radial_blur.fs` | Liquid LSD Engine (Cleanroom) | MIT | Approved | Stochastic dithered multi-tap radial zoom blur eliminating concentric stepping rings. |
 | **RGB Split** | `default_filters/rgb_split.fs` | Liquid LSD Engine (Cleanroom) | MIT | Approved | Dual-mode chromatic aberration: 3-tap discrete RGB glitch and 12-tap spectral lens dispersion. |
 | **Polar Tunnel** | `default_filters/polar_tunnel.fs` | Liquid LSD Engine (Cleanroom) | MIT | Approved | Aspect-preserving logarithmic polar coordinate tunnel with spiral twist and singularity depth fog. |

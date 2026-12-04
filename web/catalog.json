@@ -243,6 +243,11 @@
       "name": "Persistent 2-pass fluid curl-noise advection simulating organic liquid melting, ink diffusion, and viscous paint smearing"
     },
     {
+      "id": "gasket",
+      "file": "shaders/fx/gasket.fs",
+      "name": "Gasket: mirrors and circle inversion pack the input into a Poincare-disk tiling"
+    },
+    {
       "id": "gradient_map",
       "file": "shaders/fx/gradient_map.fs",
       "name": "Perceptual multi-stop gradient map and duotone colorizer with filmic palettes, cycling, and Oklab interpolation"
@@ -482,6 +487,11 @@
       "id": "web-flir",
       "file": "fxchains/web-flir.lsdfxchain",
       "name": "web-flir"
+    },
+    {
+      "id": "web-gasket",
+      "file": "fxchains/web-gasket.lsdfxchain",
+      "name": "web-gasket"
     },
     {
       "id": "web-glitch",

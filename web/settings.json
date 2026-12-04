@@ -54,7 +54,8 @@
     "web-halftone-beat",
     "web-motion",
     "web-lumakey",
-    "web-wallpaper"
+    "web-wallpaper",
+    "web-gasket"
   ],
   "fxPlaybackOrder": "random",
   "dropTransition": "laser_drop_flash",

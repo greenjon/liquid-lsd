@@ -1380,4 +1380,12 @@ WALLPAPER = slot("wallpaper", {"group": 16, "scale": (0.4, kick(0.05)), "rotatio
 WALLPAPER["parameters"]["group"].update(baseMin=0.0, baseMax=16.0, randomizeBase=True)   # any of the 17 groups
 chain("web-wallpaper", ["wallpaper", "symmetry", "kick", "bar"], WALLPAPER)
 
+GASKET = slot("gasket", {"tileSides": 4.0, "tilesPerVertex": 5.0, "bend": (0.5, lfo(16, 0.1)), "twist": 0.0, "depth": 24.0,
+                         "zoom": (0.5, kick(0.05)), "drift": (0.0, lfo(64, 0.4)), "rotation": 0.0, "spinSpeed": 0.05,
+                         "centerX": 0.0, "centerY": 0.0, "sourceX": 0.5, "sourceY": 0.5, "sourceSize": 0.5,
+                         "depthShade": 0.3})
+GASKET["parameters"]["tileSides"].update(baseMin=3.0, baseMax=8.0, randomizeBase=True)       # any tile shape
+GASKET["parameters"]["tilesPerVertex"].update(baseMin=3.0, baseMax=8.0, randomizeBase=True)  # raised when invalid
+chain("web-gasket", ["gasket", "symmetry", "kick", "bar"], GASKET)
+
 print("wrote presets and chains under", WEB)

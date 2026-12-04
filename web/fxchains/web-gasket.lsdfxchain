@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "name": "web-gasket",
+  "tags": [
+    "web",
+    "gasket",
+    "symmetry",
+    "kick",
+    "bar"
+  ],
+  "dryWet": {
+    "baseValue": 1.0,
+    "baseMin": 0.0,
+    "baseMax": 1.0,
+    "randomizeBase": false,
+    "modulators": []
+  },
+  "slots": [
+    {
+      "filterId": "gasket",
+      "enabled": true,
+      "dryWet": {
+        "baseValue": 1.0,
+        "baseMin": 0.0,
+        "baseMax": 1.0,
+        "randomizeBase": false,
+        "modulators": []
+      },
+      "parameters": {
+        "tileSides": {
+          "baseValue": 4.0,
+          "baseMin": 3.0,
+          "baseMax": 8.0,
+          "randomizeBase": true,
+          "modulators": []
+        },
+        "tilesPerVertex": {
+          "baseValue": 5.0,
+          "baseMin": 3.0,
+          "baseMax": 8.0,
+          "randomizeBase": true,
+          "modulators": []
+        },
+        "bend": {
+          "baseValue": 0.5,
+          "baseMin": 0.35,
+          "baseMax": 0.65,
+          "randomizeBase": true,
+          "modulators": [
+            {
+              "sourceId": "lfo",
+              "operator": "ADD",
+              "depth": 0.05,
+              "dcOffset": 0.05,
+              "waveform": "SINE",
+              "genUnit": "BEAT",
+              "subdivision": 16.0,
+              "slope": 0.5,
+              "phaseOffset": 0.0
+            }
+          ]
+        },
+        "twist": {
+          "baseValue": 0.0,
+          "baseMin": -0.3,
+          "baseMax": 0.3,
+          "randomizeBase": true,
+          "modulators": []
+        },
+        "depth": {
+          "baseValue": 24.0,
+          "baseMin": 4.0,
+          "baseMax": 32.0,
+          "randomizeBase": false,
+          "modulators": []
+        },
+        "zoom": {
+          "baseValue": 0.5,
+          "baseMin": 0.0,
+          "baseMax": 1.0,
+          "randomizeBase": false,
+          "modulators": [
+            {
+              "sourceId": "audio_flux_bass",
+              "operator": "ADD",
+              "depth": 0.05,
+              "dcOffset": 0.0,
+              "followerMode": "CUSTOM",
+              "attackMs": 4.0,
+              "decayMs": 220.0
+            }
+          ]
+        },
+        "drift": {
+          "baseValue": 0.0,
+          "baseMin": -0.3,
+          "baseMax": 0.3,
+          "randomizeBase": true,
+          "modulators": [
+            {
+              "sourceId": "lfo",
+              "operator": "ADD",
+              "depth": 0.4,
+              "dcOffset": 0.0,
+              "waveform": "SINE",
+              "genUnit": "BEAT",
+              "subdivision": 64.0,
+              "slope": 0.5,
+              "phaseOffset": 0.0
+            }
+          ]
+        },
+        "rotation": {
+          "baseValue": 0.0,
+          "baseMin": -0.9425,
+          "baseMax": 0.9425,
+          "randomizeBase": true,
+          "modulators": []
+        },
+        "spinSpeed": {
+          "baseValue": 0.05,
+          "baseMin": 0.025,
+          "baseMax": 0.075,
+          "randomizeBase": true,
+          "modulators": []
+        },
+        "centerX": {
+          "baseValue": 0.0,
+          "baseMin": -0.3,
+          "baseMax": 0.3,
+          "randomizeBase": true,
+          "modulators": []
+        },
+        "centerY": {
+          "baseValue": 0.0,
+          "baseMin": -0.3,
+          "baseMax": 0.3,
+          "randomizeBase": true,
+          "modulators": []
+        },
+        "sourceX": {
+          "baseValue": 0.5,
+          "baseMin": 0.35,
+          "baseMax": 0.65,
+          "randomizeBase": true,
+          "modulators": []
+        },
+        "sourceY": {
+          "baseValue": 0.5,
+          "baseMin": 0.35,
+          "baseMax": 0.65,
+          "randomizeBase": true,
+          "modulators": []
+        },
+        "sourceSize": {
+          "baseValue": 0.5,
+          "baseMin": 0.35,
+          "baseMax": 0.65,
+          "randomizeBase": true,
+          "modulators": []
+        },
+        "depthShade": {
+          "baseValue": 0.3,
+          "baseMin": 0.15,
+          "baseMax": 0.45,
+          "randomizeBase": true,
+          "modulators": []
+        }
+      }
+    },
+    null,
+    null
+  ]
+}

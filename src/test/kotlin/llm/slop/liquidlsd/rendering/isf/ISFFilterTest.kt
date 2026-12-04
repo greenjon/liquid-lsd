@@ -247,7 +247,9 @@ class ISFFilterTest {
             "vhs_glitch" to listOf("trackingJitter", "headSwitching", "ycDelay", "rfDropouts", "tapeNoise", "mixRatio"),
             "vortex_swirl" to listOf("twist", "radius", "dispersion", "spiralArms", "centerX", "centerY"),
             "faceted_glass" to listOf("facetScale", "refraction", "dispersion", "bevelStrength", "facetTilt"),
-            "wallpaper" to listOf("group", "scale", "rotation", "offsetX", "offsetY", "sourceX", "sourceY", "sourceSize", "cellShape")
+            "wallpaper" to listOf("group", "scale", "rotation", "offsetX", "offsetY", "sourceX", "sourceY", "sourceSize", "cellShape"),
+            "gasket" to listOf("tileSides", "tilesPerVertex", "bend", "twist", "depth", "zoom", "drift", "rotation", "spinSpeed",
+                "centerX", "centerY", "sourceX", "sourceY", "sourceSize", "depthShade")
         )
 
         val shader = mockk<Shader>(relaxed = true)

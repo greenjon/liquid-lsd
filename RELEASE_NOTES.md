@@ -1,5 +1,12 @@
 ## [Unreleased]
 
+### New FX: Gasket, TV v85 (`default_filters/gasket.fs`, `stock_defaults/filters/gasket.json`, `web/shaders/fx/gasket.fs`, `web/fxchains/web-gasket.lsdfxchain`)
+- **New: Gasket,** an effect that folds the picture through mirrors and a mirroring circle again and again, packing it into a disk of tiles that shrink without end toward the rim (a Poincaré-disk tiling). Any source becomes circles within circles.
+- **Tile Sides** and **Tiles Per Vertex** pick the tiling, 3 to 8 each; a pair that can't tile the disk raises Tiles Per Vertex. **Bend** pushes the circle off its exact place, so the tiling pinches or crowds into overlapping shards; **Twist** turns the plane at every fold for a shattered, spiralling look.
+- **Drift** glides through the tiling, **Spin Speed** turns it, **Zoom** frames the disk. The stock setting sways Drift over 64 beats, breathes Bend in and out of the exact tiling over four bars, puts Zoom on the Metaknob and punches it in on the kick.
+- **Source X / Y / Size** choose which part of the picture fills a tile. Tiles too small to see fade to the picture's average colour, so the rim doesn't shimmer; **Depth Shade** darkens deeper rings.
+- Light: a short fold loop and six texture reads per pixel. On the web TV rotation as the **gasket** chain (v85).
+
 ### New Source: Kuramoto Field, TV v84 (`library/sources/kuramoto/`, `stock_defaults/sources/kuramoto.json`, `web/shaders/kuramoto.frag`)
 - **New: Kuramoto Field,** a grid of coupled oscillators. Every cell has a phase that turns at its own speed and pulls towards its neighbours' phases (the Kuramoto model). **Coupling** sweeps the picture from shimmering static through travelling waves to big rotating spirals; **Spread** makes faster patches that send out rings; **Noise** keeps new spirals forming.
 - **Range** couples cells up to 8 apart for broad blobs and rings; with **Twist** (a lag in the pull) the waves travel, and high Twist breaks them into turbulence, or with Range into patches of order beside patches of chaos.
