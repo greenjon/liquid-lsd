@@ -114,6 +114,33 @@
         }
       ]
     },
+    "Turbulence": {
+      "note": "Hi-hats ripple the edges; the snare (off by default) adds a harder shake.",
+      "randomizeBase": true,
+      "baseMin": 0,
+      "baseMax": 0.15,
+      "modulators": [
+        {
+          "name": "hat ripple",
+          "sourceId": "audio_flux_high",
+          "operator": "ADD",
+          "depth": 0.3,
+          "followerMode": "PUNCHY",
+          "attackMs": 3,
+          "decayMs": 120
+        },
+        {
+          "name": "snare shake",
+          "sourceId": "audio_flux_himid",
+          "operator": "ADD",
+          "bypassed": true,
+          "depth": 0.4,
+          "followerMode": "PUNCHY",
+          "attackMs": 3,
+          "decayMs": 160
+        }
+      ]
+    },
     "Brightness": {
       "note": "Gentle loudness lift.",
       "modulators": [

@@ -203,7 +203,8 @@ High-iteration 2D escape-time fractals with smooth colouring and orbit traps.
 
 - **Fractal Type**: 0 = Julia set, 1 = Burning Ship Julia, 2 = relaxed Newton on z^3 - 1 (one colour family per root), 3 = Mandelbrot.
 - **Julia Radius, Julia Angle, Morph Speed**: Position of the Julia constant and how fast it orbits the origin, which morphs the set. In Newton they set the relaxation of the step. Mandelbrot ignores them.
-- **Power**: Exponent of the iteration (2 to 5); fractional values show a seam.
+- **Power**: Exponent of the iteration (2 to 6); fractional values show a seam.
+- **Turbulence**: Ripples the edges of the set without moving it, from a slight wobble to torn, smeared edges. The stock default ripples on the hi-hats (a snare shake is there, off). Newton ignores it.
 - **Detail**: Iteration cap (48 to 400). Above 0.75 it also turns on 2x2 antialiasing, which costs four times as much.
 - **Zoom, Center X/Y, Rotation**: Own camera, magnifying 0.3x to 3000x. fp32 breaks down at the top of the range (the image goes blocky); deep zoom is not supported.
 - **Color Mode, Color Cycle, Trap Glow**: Smooth escape count, orbit trap, final angle or monochrome; hue cycling speed and trap glow strength.

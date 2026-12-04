@@ -114,6 +114,33 @@
     }
    ]
   },
+  "Turbulence": {
+   "baseValue": 0.075,
+   "baseMin": 0.0,
+   "baseMax": 0.15,
+   "randomizeBase": true,
+   "modulators": [
+    {
+     "sourceId": "audio_flux_high",
+     "operator": "ADD",
+     "depth": 0.3,
+     "followerMode": "PUNCHY",
+     "attackMs": 3,
+     "decayMs": 120,
+     "dcOffset": 0.0
+    },
+    {
+     "sourceId": "audio_flux_himid",
+     "operator": "ADD",
+     "bypassed": true,
+     "depth": 0.4,
+     "followerMode": "PUNCHY",
+     "attackMs": 3,
+     "decayMs": 160,
+     "dcOffset": 0.0
+    }
+   ]
+  },
   "Brightness": {
    "baseValue": 0.5,
    "baseMin": 0.0,
@@ -218,6 +245,7 @@
   "amp",
   "bar",
   "bass",
+  "high",
   "kick",
   "mid",
   "fullframe"

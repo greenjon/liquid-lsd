@@ -1,6 +1,6 @@
 /*
 {
-    "DESCRIPTION": "High-iteration 2D escape-time fractals: Julia, Burning Ship Julia, relaxed Newton (cubic roots) and Mandelbrot, with smooth colouring, orbit traps, animated constant and a fractional power.",
+    "DESCRIPTION": "High-iteration 2D escape-time fractals: Julia, Burning Ship Julia, relaxed Newton (cubic roots) and Mandelbrot, with smooth colouring, orbit traps, animated constant, a fractional power and a turbulence that ripples the edges.",
     "CREDIT": "Liquid LSD",
     "LSD_COST": 3,
     "ISFVSN": "2.0",
@@ -14,6 +14,7 @@
         { "NAME": "JuliaRadius", "LABEL": "Julia Radius", "TYPE": "float", "DEFAULT": 0.65, "MIN": 0.0, "MAX": 1.0 },
         { "NAME": "JuliaAngle", "LABEL": "Julia Angle", "TYPE": "float", "DEFAULT": 0.1, "MIN": -1.0, "MAX": 1.0 },
         { "NAME": "Power", "LABEL": "Power", "TYPE": "float", "DEFAULT": 0.0, "MIN": 0.0, "MAX": 1.0 },
+        { "NAME": "Turbulence", "LABEL": "Turbulence", "TYPE": "float", "DEFAULT": 0.0, "MIN": 0.0, "MAX": 1.0 },
         { "NAME": "MorphSpeed", "LABEL": "Morph Speed", "TYPE": "float", "DEFAULT": 0.15, "MIN": -1.0, "MAX": 1.0 },
         { "NAME": "Detail", "LABEL": "Detail", "TYPE": "float", "DEFAULT": 0.5, "MIN": 0.0, "MAX": 1.0 },
         { "NAME": "Zoom", "LABEL": "Zoom", "TYPE": "float", "DEFAULT": 0.5, "MIN": 0.0, "MAX": 1.0 },
@@ -33,7 +34,8 @@
 // Inputs are normalized to 0..1 / -1..1; these remap them to the shader's working units.
 #define JuliaRadius_ (0.2+JuliaRadius*0.9)
 #define JuliaAngle_ (JuliaAngle*3.14159265)
-#define Power_ (2.0+Power*3.0)
+#define Power_ (2.0+Power*4.0)
+#define Turbulence_ (Turbulence*0.25)
 #define Zoom_ (Zoom<0.5?pow(0.3,1.0-2.0*Zoom):pow(3000.0,2.0*Zoom-1.0))
 #define Rotation_ (Rotation*3.14159265)
 #define ColorCycle_ (ColorCycle*0.6)
@@ -44,6 +46,7 @@ const float PI = 3.14159265358979323846;
 const int MAX_IT = 400;
 const float BAILOUT = 256.0;
 const float NEWTON_TOL = 1.0e-5;
+const float TURB_FREQ = 6.0;
 
 vec3 hsv2rgb(vec3 c) {
     vec4 K = vec4(1.0, 2.0 / 3.0, 1.0 / 3.0, 3.0);
@@ -65,7 +68,7 @@ vec2 cpow(vec2 z, float p) {
 
 // Returns (smooth iteration count, ring trap, cross trap, kind). kind: -1 = never escaped,
 // 0..2 = Newton root index, 3 = escaped.
-vec4 iterate(vec2 p, int type, int maxIt, vec2 c, float pw, out vec2 zOut) {
+vec4 iterate(vec2 p, int type, int maxIt, vec2 c, float pw, float turb, float turbPhase, out vec2 zOut) {
     vec2 z;
     vec2 k = p;
     float trapRing = 1.0e5;
@@ -106,6 +109,9 @@ vec4 iterate(vec2 p, int type, int maxIt, vec2 c, float pw, out vec2 zOut) {
         if (i >= maxIt) break;
         if (type == 1) z = abs(z);
         z = cpow(z, pw) + k;
+        // Turbulence: a bounded ripple, each axis pushed by a sine of the other (|push| <= turb), so the
+        // edges roughen while the set stays where it is. The ripple drifts with the morph clock.
+        z += turb * vec2(sin(TURB_FREQ * z.y + turbPhase), sin(TURB_FREQ * z.x - turbPhase));
         trapRing = min(trapRing, abs(length(z) - 1.0));
         trapCross = min(trapCross, min(abs(z.x), abs(z.y)));
         float r2 = dot(z, z);
@@ -183,7 +189,7 @@ void main() {
             vec2 uv = (isf_FragNormCoord + off / RENDERSIZE.xy - 0.5) * vec2(aspect, 1.0) * 2.0 * halfH;
             uv = vec2(cr * uv.x - sr * uv.y, sr * uv.x + cr * uv.y) + center;
             vec2 zEnd;
-            vec4 s = iterate(uv, type, maxIt, c, pw, zEnd);
+            vec4 s = iterate(uv, type, maxIt, c, pw, Turbulence_, MorphPhase, zEnd);
             col += shade(s, zEnd, maxIt);
         }
     }

@@ -39,6 +39,8 @@ Liquid LSD is a real-time, audio-reactive procedural visual synthesizer and VJ p
 | **Downbeat Detection** | `audio/BeatTrackerEngine.kt`, `cv/CVRegistry.kt`, `web/beattrack.js` | **v1.1** | **PENDING** | Bar-start (downbeat) detection on top of the beat tracker, a real `barPhase` source and beats-per-bar setting, tap override and confidence (Milestone 12). |
 | **Effect / Transition Crossovers** | `default_filters/*`, `default_transitions/*`, `rendering/isf/*` | **v1.1** | **PENDING** | Datamosh as an effect, Pixelate as a transition, and a design for running any effect as a transition (Milestone 13). |
 | **Warp Feedback Effect** | `default_filters/*`, `web/shaders/*` | **v1.1** | **PENDING** | Feedback through a warp field that varies with distance and angle from the centre (the MilkDrop look), audio response and random ranges (Milestone 14). |
+| **Snap Toggle in Final** | `cv/*` (`ModulatableParameter`), `rendering/isf/*`, `ui/*`, `web/evaluator.js` | **v1.1** | **PENDING** | Per-parameter switch in the Final cell that snaps the modulated value to the shader's whole-number steps, for parameters that declare them (Milestone 15). |
+| **Bulb Caverns (investigate)** | `default_sources/*`, `web/shaders/*` | **v1.1** | **PENDING** | Look into a negative-power Mandelbulb (z⁻ⁿ + c) as its own source with a fly-through camera inside the caverns; prototype first (Milestone 16). |
 | **Expanded FX Chain View** | `ui/PerformanceMatrixPanel.kt`, `ui/FxSlotCell.kt`, `macro/FxMacroSync.kt` | **Compost (v1.2)** | **SHELVED** | Mixxx-style 3-sub-row chain editing on the Performance matrix. Decided 2026-10-13: no milestone. Notes: `.planning/fx-chain-expanded-view-notes.md`. |
 
 ---
@@ -267,6 +269,34 @@ The stock Feedback effect (`default_filters/feedback.fs`) applies one zoom and o
 - [ ] **Audio response + random ranges**: bass on zoom-at-centre, flux on warp amount, mids on rotation; random ranges on the field controls so the deck die finds new motion.
 - [ ] Decide whether it replaces the stock Feedback effect or ships beside it. Keep the `feedback` id either way (saved chains and presets).
 - Maybe later: a small "warp preset" set (tunnel, whirlpool, breathing, drift) as shipped defaults.
+
+**Done means:** stock-set lists in DECISIONS.md and the user guide, web sync entry, release notes in both files, tooltips, shipped default with audio response and random ranges.
+
+### Milestone 15: Snap Toggle in Final
+> **Status**: Idea, agreed 2026-12-03 for v1.1, from Escape Time's Power (z² to z⁶).
+
+Escape Time's Power morphs smoothly between whole powers, but a fractional power draws a seam along one axis. A user switch to round the modulated value to whole powers would let an LFO jump 2, 3, 4, 5, 6 lobes on the beat with no seam, while switching it off keeps the smooth morph. The same applies to any parameter whose shader units have a natural grid (Mandelbulb Power, symmetry and fold counts, Depth-style counts).
+
+- [ ] **Shader hint**: an optional ISF key (e.g. `LSD_SNAP`: number of positions, 5 for Escape Time Power) naming the parameter's natural steps in its normalized 0..1 range. Parameters without it get no switch, since the app can't tell where a shader's whole numbers fall. Keep it separate from `STEP`, which always snaps.
+- [ ] **Snap switch in the Final cell**: per parameter, saved with the preset (default off). When on, `evaluate()` snaps the final value as it does for stepped parameters today (`baseValue` stays continuous; the meter shows ticks as for `MeterType.DISCRETE`).
+- [ ] **Web TV**: the same snap in `web/evaluator.js`, golden vectors regenerated.
+- [ ] Decide how it reads next to always-stepped (`STEP`) parameters, so the Final cell doesn't show a switch that does nothing.
+- Maybe: a glide time on the snapped value, for a short morph into each whole step (shows the seam only while it glides).
+
+**Done means:** user guide (modulation), tooltips, release notes in both files, the hint on Escape Time Power and Mandelbulb Power.
+
+### Milestone 16: Negative-Power Mandelbulb ("Bulb Caverns"), to investigate
+> **Status**: To investigate, noted 2026-12-03 from an outside suggestion (Mandelbulb with power flipped to −8). Not decided; prototype first.
+
+With a negative power (z → z⁻ⁿ + c) most points never pass the bailout, so the set is a solid ball with fractal tunnels eaten out of it, a cave look that neither Mandelbulb nor Mandelbox gives. It does not fit the existing Mandelbulb, so it would be a new source:
+
+- Mandelbulb's distance estimate (`0.5·log(r)·r/dr`) assumes a power above 1; with a negative power it overshoots. Its smooth escape colouring (`log(max(n,1.5))`) and bounding sphere (`1.25 + 0.75/(0.5n)`) break too.
+- One Power knob cannot sweep from +8 to −8: it passes n = 1 (linear) and n = 0 (constant), both blank. At most a switch, not a morph.
+- The caverns show only from inside, which the orbiting Mandelbulb camera never reaches. It needs an interior fly-through camera like Voronoi Dive's.
+
+- [ ] **Prototype**: a scratch shader with n from −2 to −12, comparing a derivative-based distance estimate with a step-size fudge factor against fixed-step marching. Judge the look and frame cost on the iGPU (target cost 3) before deciding anything.
+- [ ] **Camera**: a fly-through path inside the ball that doesn't clip walls (Mandelbox's distance-estimate push-out is a starting point), bar-synced flight phase.
+- [ ] If it's worth it: Power (negative range only), Julia Mix, orbit-trap colours, glow, the usual Quality/Zoom/Rotate inputs. Starting point: `default_sources/mandelbulb/mandelbulb.fs`.
 
 **Done means:** stock-set lists in DECISIONS.md and the user guide, web sync entry, release notes in both files, tooltips, shipped default with audio response and random ranges.
 

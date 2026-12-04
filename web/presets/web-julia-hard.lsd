@@ -107,6 +107,23 @@
       "baseMax": 0.4,
       "randomizeBase": true,
       "modulators": []
+    },
+    "Turbulence": {
+      "baseValue": 0.0,
+      "baseMin": 0.0,
+      "baseMax": 1.0,
+      "randomizeBase": false,
+      "modulators": [
+        {
+          "sourceId": "audio_flux_high",
+          "operator": "ADD",
+          "depth": 0.4,
+          "dcOffset": 0.0,
+          "followerMode": "CUSTOM",
+          "attackMs": 3.0,
+          "decayMs": 120.0
+        }
+      ]
     }
   },
   "tags": [
@@ -115,9 +132,10 @@
     "beat",
     "bar",
     "kick",
+    "high",
     "fullframe"
   ],
-  "presetNotes": "Kicks throw the Julia set into new shapes; the fractal family changes every four bars.",
+  "presetNotes": "Kicks throw the Julia set into new shapes and hi-hats ripple its edges; the fractal family changes every four bars.",
   "globalAlpha": {
     "baseValue": 1.0,
     "baseMin": 0.0,
