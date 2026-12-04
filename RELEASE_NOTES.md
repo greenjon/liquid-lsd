@@ -13,7 +13,7 @@
 - **New: Set** switches any family but Newton between its **Julia** set (morphs as the constant moves, the default) and its **Mandelbrot** set (holds still; pan and zoom it). Each Mandelbrot set is framed whole at Zoom 50%.
 - **Changed: Fractal Type now reads Classic, Burning Ship, Newton, Tricorn, Hybrid.** The old Mandelbrot type is Classic with Set on Mandelbrot. A saved preset that used it now shows the Tricorn; set Fractal Type to Classic and Set to Mandelbrot to get it back. No bundled preset used it. The dice stay on Julia sets, so they no longer land on the still Mandelbrot.
 - Hybrid sets shimmer more than Classic in their speckled bands while they morph; Color Mode 1 or 3, or a lower Color Cycle, calms them. Cost: Julia sets as before (under 1 ms at 1080p on the RTX A2000), Mandelbrot sets 1.5 to 4 ms.
-- Web TV: the shader is synced and the stock Escape Time look can roll the new families once the TV is next published; no channel features Hybrid yet.
+- Web TV: the shader is synced and the stock Escape Time look rolls the new families from TV v85; no channel features Hybrid yet.
 
 ### New Source: Kuramoto Field, TV v84 (`library/sources/kuramoto/`, `stock_defaults/sources/kuramoto.json`, `web/shaders/kuramoto.frag`)
 - **New: Kuramoto Field,** a grid of coupled oscillators. Every cell has a phase that turns at its own speed and pulls towards its neighbours' phases (the Kuramoto model). **Coupling** sweeps the picture from shimmering static through travelling waves to big rotating spirals; **Spread** makes faster patches that send out rings; **Noise** keeps new spirals forming.
