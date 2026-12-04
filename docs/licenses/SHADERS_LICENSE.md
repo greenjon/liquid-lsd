@@ -76,6 +76,7 @@ To preserve the right to commercially distribute or monetize Liquid LSD:
 | **Hyperbolic Tiling** | `library/sources/hyperbolic_tiling/hyperbolic_tiling.fs` | Liquid LSD Engine (Cleanroom) | MIT | Approved | Poincare-disk {P,Q} tiling by Coxeter-triangle mirror folds and circle inversion. |
 | **Cyclic CA** | `library/sources/cyclic_ca/cyclic_ca.fs` | Liquid LSD Engine (Cleanroom) | MIT | Approved | Cyclic cellular automaton on a persistent 256 x 256 grid (Moore, von Neumann and extended neighbourhoods). |
 | **Mutant Automaton** | `library/sources/cyclic_mutant/cyclic_mutant.fs` | Liquid LSD Engine (Cleanroom) | MIT | Approved | Cyclic cellular automaton whose rule mutates on a trigger without reseeding, with pinwheel, ring and static stamps and a 128 / 256 / 512 grid. |
+| **Kuramoto Field** | `library/sources/kuramoto/kuramoto.fs` | Liquid LSD Engine (Cleanroom) | MIT | Approved | Kuramoto coupled-oscillator field on a persistent grid with phase lag, nonlocal coupling, noise, drive and kick stamps. |
 | **Metaballs** | `library/sources/metaballs/metaballs.fs` | Liquid LSD Engine (Cleanroom) | MIT | Approved | 2D metaball field from 4 to 12 orbiting balls with shaded, contour, neon and two-tone styles. |
 | **Superformula** | `library/sources/superformula/superformula.fs` | Liquid LSD Engine (Cleanroom) | MIT | Approved | Gielis superformula shape as 1 to 12 nested echo copies with fill, outline and glow styles. |
 | **Superformula 3D** | `library/sources/superformula_3d/superformula_3d.fs` | Liquid LSD Engine (Cleanroom) | MIT | Approved | Raymarched Gielis supershape (two superformulas) with solid, wire and glass (nested shells) styles, twist and per-lobe colour. |
@@ -128,6 +129,7 @@ To preserve the right to commercially distribute or monetize Liquid LSD:
 - **Thin-film interference** (`thin_film`): the optical path difference 2 n d cos(theta) is textbook optics.
 - **Hyperbolic tilings** (`hyperbolic_tiling`): Coxeter reflection groups and the Poincare disk model are textbook mathematics; no code was copied.
 - **Cyclic cellular automata** (`cyclic_ca`, `cyclic_mutant`): the cyclic CA is due to David Griffeath and colleagues (1990s), and the Hodgepodge machine to Gerhardt and Schuster (1989). Only the published rules are used.
+- **Coupled oscillators** (`kuramoto`): the Kuramoto model (Kuramoto 1975), its phase-lag form (Sakaguchi & Kuramoto 1986) and nonlocal coupling (Kuramoto & Battogtokh 2002). Only the published equations are used.
 - **Metaballs** (`metaballs`): the blobby-objects field model is due to Jim Blinn (1982).
 - **Superformula** (`superformula`, `superformula_3d`): the superformula and its 3D spherical product (the supershape) are due to Johan Gielis (2003, American Journal of Botany). Only the published formulas are used.
 - **Cellular noise** (`voronoi_cells`, `voronoi_dive`): Steven Worley (1996). Only the published definition is used; the Minkowski p-norm and additively weighted Voronoi diagrams are textbook geometry.

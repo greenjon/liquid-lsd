@@ -88,6 +88,7 @@ object VisualSourceRegistry {
         "hyperbolic_tiling",
         "cyclic_ca",
         "cyclic_mutant",
+        "kuramoto",
         "metaballs",
         "superformula",
         "superformula_3d",

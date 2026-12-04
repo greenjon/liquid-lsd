@@ -320,6 +320,21 @@ Four to twelve balls on Lissajous orbits merge into one field.
 - **Balls, Ball Size, Size Variance**: How many, how big, and how different in size.
 - **Style**: Shaded blobs, iso-line contours, neon outlines or a gooey two-tone.
 - **Orbit Speed, Orbit Spread, Merge, Softness**: Motion and how readily the balls fuse.
+### Kuramoto Field (`kuramoto`)
+
+A grid of coupled oscillators (the Kuramoto model). Every cell holds a phase, shown as a colour, that turns at its own natural speed and pulls towards its neighbours' phases. Weak pulling leaves shimmering static; stronger pulling grows travelling waves and then big rotating spirals, each turning around a core where all the colours meet. The colours turn with **Drive**, which the stock default drives once a bar from the beat clock, and **Entrain** pulls the whole field into step with it: the stock default turns Entrain up on the drop, so the frame snaps into one pulsing colour.
+
+- **Coupling**: How hard each cell pulls towards its neighbours: static, then waves, then spirals. Breakdowns loosen it in the stock default.
+- **Spread**: How different the cells' natural speeds are. Faster patches become pacemakers that send out rings; at 0 the field settles.
+- **Noise**: Random jolts to every phase. A little keeps new spirals forming; a lot dissolves the field into static.
+- **Range**: How far each cell reaches, from the 8 nearest cells up to 8 cells away: broad blobs and rings. With Twist, patches of order sit beside patches of chaos.
+- **Twist**: A lag in the pull: waves travel and spirals turn tighter; high Twist breaks them into turbulence. Surges on the bass in the stock default.
+- **Entrain, Drive, Pulse Rate**: Entrain pulls every cell towards the Drive phase (a little leaves islands of waves, a lot locks the frame into one colour). Drive is the clock the colours turn with; Pulse Rate adds a free-running turn on top, either way.
+- **Kick, Kick Size, Reseed**: Kick is a trigger (hard kicks in the stock default): each rise past the middle punches in a spiral core, a pair of cores or a scrambled patch. Reseed scrambles everything and draws new natural speeds.
+- **Speed, Grid**: Simulated time per second; a 128, 256 or 512 cell grid (finer grids make smaller waves).
+- **View**: *Phase* colours by phase; *Pulse* flashes each cell as its phase passes zero, like fireflies, tinted by its natural speed; *Defects* darkens where neighbours disagree (spiral cores and packed waves; black shows the layer below); *Contours* draws lines along the wave fronts.
+- **Bands, Palette, Hue Offset, Saturation, Brightness**: How many times the palette repeats around one turn, four palettes, and the usual colour controls.
+
 
 ### Superformula (`superformula`)
 

@@ -247,6 +247,7 @@ class GeneratorDefaultsTest {
             "hyperbolic_tiling" to listOf("Speed", "Drift", "EdgeWidth", "Glow"),
             "cyclic_ca" to listOf("States", "Threshold", "Speed", "Density"),
             "cyclic_mutant" to listOf("Wildness", "Speed", "StampSize", "StampAmount"),
+            "kuramoto" to listOf("Coupling", "Spread", "Range", "Twist"),
             "superformula" to listOf("Symmetry", "Spike", "Pinch", "FlowSpeed"),
             "superformula_3d" to listOf("Symmetry", "Tiers", "Spike", "Twist"),
             "metaballs" to listOf("BallSize", "OrbitSpeed", "Merge", "Softness"),

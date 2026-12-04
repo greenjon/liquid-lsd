@@ -340,6 +340,12 @@
       "description": "Superformula (Gielis shapes) generator"
     },
     {
+      "desktop": "library/sources/kuramoto/kuramoto.fs",
+      "web": "web/shaders/kuramoto.frag",
+      "mode": "auto_shader",
+      "description": "Kuramoto Field (coupled oscillators) generator"
+    },
+    {
       "desktop": "library/sources/superformula_3d/superformula_3d.fs",
       "web": "web/shaders/superformula_3d.frag",
       "mode": "auto_shader",

@@ -1,0 +1,124 @@
+package llm.slop.liquidlsd.rendering.isf
+
+import llm.slop.liquidlsd.rendering.Shader
+import org.junit.jupiter.api.Assumptions.assumeTrue
+import org.lwjgl.glfw.GLFW.*
+import org.lwjgl.opengl.GL
+import org.lwjgl.opengl.GL33.*
+import java.awt.image.BufferedImage
+import java.io.File
+import javax.imageio.ImageIO
+import kotlin.test.Test
+
+/** SCRATCH (do not commit): renders cyclic_mutant with Mutate/Stamp driven over time, dumps PNGs and change stats. */
+class KuramotoScratchRenderTest {
+    private class Tex(val w: Int, val h: Int, val float: Boolean) {
+        val tex = glGenTextures(); val fbo = glGenFramebuffers()
+        init {
+            glBindTexture(GL_TEXTURE_2D, tex)
+            glTexImage2D(GL_TEXTURE_2D, 0, if (float) GL_RGBA32F else GL_RGBA8, w, h, 0, GL_RGBA, if (float) GL_FLOAT else GL_UNSIGNED_BYTE, 0L)
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR)
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE)
+            glBindFramebuffer(GL_FRAMEBUFFER, fbo)
+            glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, tex, 0)
+            glClearColor(0f, 0f, 0f, 0f); glClear(GL_COLOR_BUFFER_BIT)
+        }
+    }
+
+    @Test fun render() {
+        val env = System.getenv()
+        val outPath = env["MUT_OUT"]; assumeTrue(outPath != null)
+        val hasGlfw = try { glfwInit() } catch (e: Throwable) { false }
+        assumeTrue(hasGlfw)
+        glfwDefaultWindowHints(); glfwWindowHint(GLFW_VISIBLE, GLFW_FALSE)
+        glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3); glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3)
+        glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE); glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GLFW_TRUE)
+        val window = glfwCreateWindow(64, 64, "t", 0L, 0L); assumeTrue(window != 0L)
+        glfwMakeContextCurrent(window); GL.createCapabilities()
+        println("GL_RENDERER " + glGetString(GL_RENDERER))
+        val rules = (env["MUT_RULE"] ?: "").split(",").filter { it.isNotBlank() }.ifEmpty { listOf("") }
+        for (rule in rules) {
+        var src = File("library/sources/kuramoto/kuramoto.fs").readText()
+        
+        println("RULE '$rule'")
+        val header = ISFParser.parseHeader(src)!!
+        val vert = "#version 330 core\nlayout(location=0) in vec2 aPosition; layout(location=1) in vec2 aTexCoord; out vec2 vTexCoord;\n" +
+            "void main(){ vec2 p = vec2((gl_VertexID<<1)&2, gl_VertexID&2); vTexCoord=p; gl_Position=vec4(p*2.0-1.0,0.0,1.0);}\n"
+        val sh = Shader(vert, ISFParser.buildGLSLFragmentShader(src, header))
+        val W = (env["MUT_W"] ?: "480").toInt(); val H = (env["MUT_H"] ?: "270").toInt()
+        val frames = (env["MUT_FRAMES"] ?: "600").toInt()
+        val dumpEvery = (env["MUT_DUMP_EVERY"] ?: "60").toInt()
+        val statEvery = (env["MUT_STAT_EVERY"] ?: "30").toInt()
+        val mutPeriod = (env["MUT_PERIOD"] ?: "2.0").toFloat()     // seconds per Mutate rising edge (0 = never)
+        val stampPeriod = (env["MUT_STAMP"] ?: "0.5").toFloat()    // seconds per Stamp rising edge (0 = never)
+        val over = (env["MUT_OVER"] ?: "").split(",").filter { it.contains("=") }.associate { it.split("=").let { p -> p[0] to p[1].toFloat() } }
+        val tag = (env["MUT_TAG"] ?: "d") + (if (rule.isNotEmpty()) "_r$rule" else "")
+        val outDir = File(outPath!!).also { it.mkdirs() }
+        val passes = header.PASSES ?: emptyList()
+        fun dim(e: String?, base: Int): Int = e?.toIntOrNull() ?: base
+        val front = HashMap<String, Tex>(); val back = HashMap<String, Tex>()
+        for (p in passes) { val t = p.TARGET ?: continue
+            val w = dim(p.WIDTH, W); val h = dim(p.HEIGHT, H)
+            front[t] = Tex(w, h, p.FLOAT); back[t] = Tex(w, h, p.FLOAT) }
+        val final = Tex(W, H, false)
+        glBindVertexArray(glGenVertexArrays())
+        val buf = java.nio.ByteBuffer.allocateDirect(W * H * 4)
+        var prev: ByteArray? = null
+        val msList = ArrayList<Double>(); var pulse = 0f
+        for (frame in 1..frames) {
+            val t = frame / 60f + 3f
+            glUseProgram(sh.programId)
+            for (i in header.INPUTS) sh.setUniform(i.NAME, over[i.NAME] ?: i.DEFAULT?.toString()?.toFloatOrNull() ?: 0f)
+            val mut = if (mutPeriod > 0f && ((t - 3f) / mutPeriod) % 1f < 0.5f && t - 3f >= mutPeriod * 0.999f) 1f else 0f
+            val stp = if (stampPeriod > 0f && ((t - 3f) / stampPeriod) % 1f < 0.1f && t - 3f >= stampPeriod * 0.999f) 1f else 0f
+            if ("Kick" !in over) sh.setUniform("Kick", mut)
+            pulse += (over["PulseRate"] ?: 0.2f) / 60f; sh.setUniform("PulsePhase", pulse)
+            val drv = (env["MUT_DRIVE"] ?: "0").toFloat(); if (drv > 0f && "Drive" !in over) sh.setUniform("Drive", ((t - 3f) / drv) % 1f)
+            sh.setUniform("TIME", t); sh.setUniform("TIMEDELTA", 1f / 60f); sh.setUniform("FRAMEINDEX", frame - 1)
+            val t0 = System.nanoTime()
+            val list = if (passes.isEmpty()) listOf(null) else passes
+            for ((pi, p) in list.withIndex()) {
+                val last = pi == list.size - 1
+                val tgt = if (last) final else front[p!!.TARGET]
+                val rw = if (last) W else tgt!!.w; val rh = if (last) H else tgt!!.h
+                glBindFramebuffer(GL_FRAMEBUFFER, tgt!!.fbo); glViewport(0, 0, rw, rh)
+                sh.setUniform("PASSINDEX", pi); sh.setUniform("RENDERSIZE", rw.toFloat(), rh.toFloat())
+                var unit = 0
+                for ((name, b) in back) { glActiveTexture(GL_TEXTURE0 + unit); glBindTexture(GL_TEXTURE_2D, b.tex); sh.setUniform(name, unit); unit++ }
+                glDrawArrays(GL_TRIANGLES, 0, 3)
+                if (!last && p!!.TARGET != null) { val f = front[p.TARGET]!!; front[p.TARGET!!] = back[p.TARGET]!!; back[p.TARGET!!] = f }
+            }
+            glFinish(); val ms = (System.nanoTime() - t0) / 1e6
+            if (frame > 30) msList.add(ms)
+            if (frame % statEvery == 0 || frame % dumpEvery == 0) {
+                glBindFramebuffer(GL_FRAMEBUFFER, final.fbo); glReadPixels(0, 0, W, H, GL_RGBA, GL_UNSIGNED_BYTE, buf)
+                val cur = ByteArray(W * H * 4); buf.get(0, cur)
+                for (px in 0 until W * H) { val o = px * 4; val a = cur[o + 3].toInt() and 255
+                    for (ch in 0..2) cur[o + ch] = (((cur[o + ch].toInt() and 255) * a + 127) / 255).toByte() }
+                var changed = 0; var sum = 0L
+                for (px in 0 until W * H) {
+                    val o = px * 4
+                    sum += (cur[o].toInt() and 255) + (cur[o + 1].toInt() and 255) + (cur[o + 2].toInt() and 255)
+                    if (prev != null && (cur[o] != prev!![o] || cur[o + 1] != prev!![o + 1] || cur[o + 2] != prev!![o + 2])) changed++
+                }
+                val colors = HashSet<Int>(); for (px in 0 until W * H step 7) { val o = px * 4; colors.add(((cur[o].toInt() and 255) shl 16) or ((cur[o + 1].toInt() and 255) shl 8) or (cur[o + 2].toInt() and 255)) }
+                // ctrl readback
+                val cb = java.nio.ByteBuffer.allocateDirect(8)
+                glBindFramebuffer(GL_FRAMEBUFFER, back["ctrl"]!!.fbo); glReadPixels(0, 0, 2, 1, GL_RGBA, GL_UNSIGNED_BYTE, cb)
+                val m = (cb.get(0).toInt() and 255) + 256 * (cb.get(1).toInt() and 255); val lvl = (cb.get(5).toInt() and 255) % 4
+                println("STAT f=$frame changed=${"%.3f".format(changed.toDouble() / (W * H))} mean=${"%.1f".format(sum / (W * H * 3.0))} colors=${colors.size} m=$m level=$lvl ms=${"%.2f".format(ms)} err=${glGetError()}")
+                prev = cur
+                if (frame % dumpEvery == 0) {
+                    val img = BufferedImage(W, H, BufferedImage.TYPE_INT_RGB)
+                    for (y in 0 until H) for (x in 0 until W) { val o = ((H - 1 - y) * W + x) * 4
+                        img.setRGB(x, y, ((cur[o].toInt() and 255) shl 16) or ((cur[o + 1].toInt() and 255) shl 8) or (cur[o + 2].toInt() and 255)) }
+                    ImageIO.write(img, "png", File(outDir, "${tag}_f${"%04d".format(frame)}.png"))
+                }
+            }
+        }
+        msList.sort()
+        if (msList.isNotEmpty()) println("TIMING median=${"%.2f".format(msList[msList.size / 2])} p95=${"%.2f".format(msList[(msList.size * 95) / 100])} max=${"%.2f".format(msList.last())}")
+        }
+        glfwDestroyWindow(window)
+    }
+}

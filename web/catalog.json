@@ -106,6 +106,11 @@
       "name": "KIFS Storm: the original tumbling kaleidoscopic IFS"
     },
     {
+      "id": "kuramoto",
+      "file": "shaders/kuramoto.frag",
+      "name": "Kuramoto Field (coupled oscillators) generator"
+    },
+    {
       "id": "lenia",
       "file": "shaders/lenia.frag",
       "name": "Lenia"

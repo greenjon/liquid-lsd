@@ -1318,6 +1318,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#new-source-kuramoto-field-tv-v84-librarysourceskuramoto-stock_defaultssourceskuramotojson-webshaderskuramotofrag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New Source: Kuramoto Field, TV v84 (library/sources/kuramoto/, stock_defaults/sources/kuramoto.json, web/shaders/kuramoto.frag)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#new-source-voronoi-dive-tv-v82-librarysourcesvoronoi_dive-stock_defaultssourcesvoronoi_divejson-webshadersvoronoi_divefrag-webpresetsweb-dive-lsd" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8347,6 +8358,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#new-source-kuramoto-field-tv-v84-librarysourceskuramoto-stock_defaultssourceskuramotojson-webshaderskuramotofrag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New Source: Kuramoto Field, TV v84 (library/sources/kuramoto/, stock_defaults/sources/kuramoto.json, web/shaders/kuramoto.frag)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#new-source-voronoi-dive-tv-v82-librarysourcesvoronoi_dive-stock_defaultssourcesvoronoi_divejson-webshadersvoronoi_divefrag-webpresetsweb-dive-lsd" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -15327,6 +15349,14 @@
   <h1>Release Notes</h1>
 
 <h2 id="unreleased">[Unreleased]</h2>
+<h3 id="new-source-kuramoto-field-tv-v84-librarysourceskuramoto-stock_defaultssourceskuramotojson-webshaderskuramotofrag">New Source: Kuramoto Field, TV v84 (<code>library/sources/kuramoto/</code>, <code>stock_defaults/sources/kuramoto.json</code>, <code>web/shaders/kuramoto.frag</code>)</h3>
+<ul>
+<li><strong>New: Kuramoto Field,</strong> a grid of coupled oscillators. Every cell has a phase that turns at its own speed and pulls towards its neighbours' phases (the Kuramoto model). <strong>Coupling</strong> sweeps the picture from shimmering static through travelling waves to big rotating spirals; <strong>Spread</strong> makes faster patches that send out rings; <strong>Noise</strong> keeps new spirals forming.</li>
+<li><strong>Range</strong> couples cells up to 8 apart for broad blobs and rings; with <strong>Twist</strong> (a lag in the pull) the waves travel, and high Twist breaks them into turbulence, or with Range into patches of order beside patches of chaos.</li>
+<li><strong>In step with the music:</strong> the colours turn once a bar with the beat clock (<strong>Drive</strong>). <strong>Entrain</strong> pulls the whole field into step with it, and the stock default turns it up on the drop, so the frame snaps into one pulsing colour. Breakdowns loosen the field towards static; kicks punch in spiral cores, pairs of cores or scrambled patches (<strong>Kick</strong>, <strong>Kick Size</strong>).</li>
+<li>Four <strong>Views</strong>: Phase (colour), Pulse (cells flash like fireflies), Defects (dark where neighbours disagree: spiral cores and packed waves), Contours (lines along the wave fronts). Grid 128, 256 or 512 cells; Bands repeats the palette.</li>
+<li>Light: about 3 ms a frame at 1080p on an Intel UHD (up to about 8 ms at Grid 512 and full Range), no gauge mark. On the web TV rotation (v84).</li>
+</ul>
 <h3 id="new-source-voronoi-dive-tv-v82-librarysourcesvoronoi_dive-stock_defaultssourcesvoronoi_divejson-webshadersvoronoi_divefrag-webpresetsweb-dive-lsd">New Source: Voronoi Dive, TV v82 (<code>library/sources/voronoi_dive/</code>, <code>stock_defaults/sources/voronoi_dive.json</code>, <code>web/shaders/voronoi_dive.frag</code>, <code>web/presets/web-dive-*.lsd</code>)</h3>
 <ul>
 <li><strong>New: Voronoi Dive,</strong> an endless zoom into Voronoi cells: inside every cell are more cells, forever. Each generation brings its own shape (round, taxicab diamonds, chessboard squares, stars, bare cracks, weighted cells), in turn (<strong>Rule</strong> Cycle), at random, or fixed to <strong>Shape</strong> and <strong>Weight</strong>.</li>

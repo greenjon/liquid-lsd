@@ -1,5 +1,12 @@
 ## [Unreleased]
 
+### New Source: Kuramoto Field, TV v84 (`library/sources/kuramoto/`, `stock_defaults/sources/kuramoto.json`, `web/shaders/kuramoto.frag`)
+- **New: Kuramoto Field,** a grid of coupled oscillators. Every cell has a phase that turns at its own speed and pulls towards its neighbours' phases (the Kuramoto model). **Coupling** sweeps the picture from shimmering static through travelling waves to big rotating spirals; **Spread** makes faster patches that send out rings; **Noise** keeps new spirals forming.
+- **Range** couples cells up to 8 apart for broad blobs and rings; with **Twist** (a lag in the pull) the waves travel, and high Twist breaks them into turbulence, or with Range into patches of order beside patches of chaos.
+- **In step with the music:** the colours turn once a bar with the beat clock (**Drive**). **Entrain** pulls the whole field into step with it, and the stock default turns it up on the drop, so the frame snaps into one pulsing colour. Breakdowns loosen the field towards static; kicks punch in spiral cores, pairs of cores or scrambled patches (**Kick**, **Kick Size**).
+- Four **Views**: Phase (colour), Pulse (cells flash like fireflies), Defects (dark where neighbours disagree: spiral cores and packed waves), Contours (lines along the wave fronts). Grid 128, 256 or 512 cells; Bands repeats the palette.
+- Light: about 3 ms a frame at 1080p on an Intel UHD (up to about 8 ms at Grid 512 and full Range), no gauge mark. On the web TV rotation (v84).
+
 ### New Source: Voronoi Dive, TV v82 (`library/sources/voronoi_dive/`, `stock_defaults/sources/voronoi_dive.json`, `web/shaders/voronoi_dive.frag`, `web/presets/web-dive-*.lsd`)
 - **New: Voronoi Dive,** an endless zoom into Voronoi cells: inside every cell are more cells, forever. Each generation brings its own shape (round, taxicab diamonds, chessboard squares, stars, bare cracks, weighted cells), in turn (**Rule** Cycle), at random, or fixed to **Shape** and **Weight**.
 - **Synced to the bar:** with **Sync** on, the stock default moves on one generation every 4 bars (a beat-locked ramp on **Dive Clock**; set the LFO to 8 or 32 beats for 2 or 8 bars, or a falling ramp to zoom out). **Ease** makes the zoom surge on the downbeat and glide into the next. Sync off dives freely at **Dive Speed**.
