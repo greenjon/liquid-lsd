@@ -400,6 +400,12 @@
       "description": "Voronoi Cells generator"
     },
     {
+      "desktop": "library/sources/voronoi_dive/voronoi_dive.fs",
+      "web": "web/shaders/voronoi_dive.frag",
+      "mode": "auto_shader",
+      "description": "Voronoi Dive (endless zoom into nested Voronoi cells) generator"
+    },
+    {
       "desktop": "library/sources/spectrogram/spectrogram.fs",
       "web": "web/shaders/spectrogram.frag",
       "mode": "auto_shader",

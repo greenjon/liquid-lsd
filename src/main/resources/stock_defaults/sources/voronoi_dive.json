@@ -1,0 +1,200 @@
+{
+  "version": 1,
+  "sourceId": "voronoi_dive",
+  "parameters": {
+    "DiveClock": {
+      "note": "One generation every 4 bars: a rising ramp locked to the beat clock (Triangle at slope 100% and Morph 100%). Set its rate to 8 beats for 2 bars or 32 for 8 bars; a falling ramp (slope 0%) dives outward.",
+      "modulators": [
+        {
+          "name": "ramp 4 bars",
+          "sourceId": "lfo",
+          "operator": "ADD",
+          "waveform": "TRIANGLE",
+          "genUnit": "BEAT",
+          "subdivision": 16,
+          "depth": 0.5,
+          "dcOffset": 0.5,
+          "slope": 1.0,
+          "morph": 1.0
+        }
+      ]
+    },
+    "Ease": {
+      "randomizeBase": true,
+      "baseMin": 0.15,
+      "baseMax": 0.6
+    },
+    "Depth": {
+      "randomizeBase": true,
+      "baseMin": 0.2,
+      "baseMax": 0.7
+    },
+    "Rule": {
+      "randomizeBase": true,
+      "baseMin": 1,
+      "baseMax": 2
+    },
+    "Weight": {
+      "note": "Cells shoulder into their neighbours on the kick.",
+      "modulators": [
+        {
+          "name": "kick hit",
+          "sourceId": "audio_flux_bass",
+          "operator": "ADD",
+          "depth": 0.3,
+          "followerMode": "SNAP",
+          "attackMs": 0,
+          "decayMs": 120
+        }
+      ]
+    },
+    "ColorMethod": {
+      "randomizeBase": true,
+      "baseMin": 0,
+      "baseMax": 2
+    },
+    "CellScale": {
+      "randomizeBase": true,
+      "baseMin": 0.1,
+      "baseMax": 0.6
+    },
+    "EdgeWidth": {
+      "note": "Edges fatten with the bass.",
+      "randomizeBase": true,
+      "baseMin": 0.2,
+      "baseMax": 0.5,
+      "modulators": [
+        {
+          "name": "bass pulse",
+          "sourceId": "audio_bass",
+          "operator": "ADD",
+          "depth": 0.2,
+          "followerMode": "PUNCHY",
+          "attackMs": 5,
+          "decayMs": 150
+        }
+      ]
+    },
+    "EdgeGlow": {
+      "note": "Cracks flash on the kick.",
+      "randomizeBase": true,
+      "baseMin": 0.25,
+      "baseMax": 0.55,
+      "modulators": [
+        {
+          "name": "kick hit",
+          "sourceId": "audio_flux_bass",
+          "operator": "ADD",
+          "depth": 0.4,
+          "followerMode": "SNAP",
+          "attackMs": 0,
+          "decayMs": 35
+        }
+      ]
+    },
+    "Spin": {
+      "note": "A twist on the drop.",
+      "randomizeBase": true,
+      "baseMin": -0.4,
+      "baseMax": 0.4,
+      "modulators": [
+        {
+          "name": "drop twist",
+          "sourceId": "audio_drop",
+          "operator": "ADD",
+          "depth": 0.3
+        }
+      ]
+    },
+    "Jitter": {
+      "randomizeBase": true,
+      "baseMin": 0.5,
+      "baseMax": 1
+    },
+    "Wobble": {
+      "note": "Cells wobble more when loud.",
+      "randomizeBase": true,
+      "baseMin": 0.1,
+      "baseMax": 0.35,
+      "modulators": [
+        {
+          "name": "loudness swell",
+          "sourceId": "audio_amp",
+          "operator": "ADD",
+          "depth": 0.25,
+          "followerMode": "SMOOTH",
+          "attackMs": 40,
+          "decayMs": 400
+        }
+      ]
+    },
+    "HueStep": {
+      "randomizeBase": true,
+      "baseMin": 0.05,
+      "baseMax": 0.4
+    },
+    "PaletteMode": {
+      "randomizeBase": true,
+      "baseMin": 0,
+      "baseMax": 3
+    },
+    "HueOffset": {
+      "randomizeBase": true,
+      "baseMin": 0,
+      "baseMax": 0.6,
+      "modulators": [
+        {
+          "name": "slow hue drift",
+          "sourceId": "lfo",
+          "operator": "ADD",
+          "waveform": "TRIANGLE",
+          "genUnit": "BEAT",
+          "subdivision": 64,
+          "depth": 0.2,
+          "dcOffset": 0.2
+        }
+      ]
+    },
+    "Saturation": {
+      "randomizeBase": true,
+      "baseMin": 0.5,
+      "baseMax": 0.9
+    }
+  },
+  "macroBank": {
+    "knobs": [
+      {
+        "label": "DEPTH",
+        "bindings": [
+          {
+            "parameterId": "Depth"
+          }
+        ]
+      },
+      {
+        "label": "SCALE",
+        "bindings": [
+          {
+            "parameterId": "CellScale"
+          }
+        ]
+      },
+      {
+        "label": "SPIN",
+        "bindings": [
+          {
+            "parameterId": "Spin"
+          }
+        ]
+      },
+      {
+        "label": "GLOW",
+        "bindings": [
+          {
+            "parameterId": "EdgeGlow"
+          }
+        ]
+      }
+    ]
+  }
+}

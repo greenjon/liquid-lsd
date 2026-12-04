@@ -1501,6 +1501,10 @@
 <h1 id="shaders-license-audit-log">Shaders License Audit Log</h1>
 <p>This document tracks the licensing, authorship, and commercial distribution rights for all Interactive Shader Format (ISF) visual shaders, filters, and generators bundled with <strong>Liquid LSD</strong>.</p>
 <hr />
+<blockquote>
+<p><strong>Fractal Flame.</strong> Release builds do not include the Fractal Flame code (owner's decision 2026-12-03, pending the provenance questions in <code>docs/developer/clean_room_provenance.md</code>); the code remains in the public source repository. It is built with <code>-Pflames=true</code>.</p>
+</blockquote>
+<hr />
 <h2 id="licensing-policy">Licensing Policy</h2>
 <p>To preserve the right to commercially distribute or monetize Liquid LSD:
 1. <strong>Permissive Licenses Only</strong>: All bundled shaders must use permissive licenses (MIT, BSD-2/3-Clause, Apache 2.0, CC0 / Public Domain) or be original cleanroom implementations.
@@ -2014,7 +2018,15 @@
 <td style="text-align: left;">Liquid LSD Engine (Cleanroom)</td>
 <td style="text-align: left;">MIT</td>
 <td style="text-align: left;">Approved</td>
-<td style="text-align: left;">Animated Worley / Voronoi cells with F1 and F2 shading styles.</td>
+<td style="text-align: left;">Animated Worley / Voronoi cells with F1 and F2 shading styles; continuous Minkowski distance (stars to squares) and weighted sites.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Voronoi Dive</strong></td>
+<td style="text-align: left;"><code>library/sources/voronoi_dive/voronoi_dive.fs</code></td>
+<td style="text-align: left;">Liquid LSD Engine (Cleanroom)</td>
+<td style="text-align: left;">MIT</td>
+<td style="text-align: left;">Approved</td>
+<td style="text-align: left;">Endless zoom into nested Voronoi cells, a new distance rule per generation, beat-synced.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Spectrogram</strong></td>
@@ -2179,7 +2191,7 @@
 <li><strong>Cyclic cellular automata</strong> (<code>cyclic_ca</code>, <code>cyclic_mutant</code>): the cyclic CA is due to David Griffeath and colleagues (1990s), and the Hodgepodge machine to Gerhardt and Schuster (1989). Only the published rules are used.</li>
 <li><strong>Metaballs</strong> (<code>metaballs</code>): the blobby-objects field model is due to Jim Blinn (1982).</li>
 <li><strong>Superformula</strong> (<code>superformula</code>, <code>superformula_3d</code>): the superformula and its 3D spherical product (the supershape) are due to Johan Gielis (2003, American Journal of Botany). Only the published formulas are used.</li>
-<li><strong>Cellular noise</strong> (<code>voronoi_cells</code>): Steven Worley (1996). Only the published definition is used.</li>
+<li><strong>Cellular noise</strong> (<code>voronoi_cells</code>, <code>voronoi_dive</code>): Steven Worley (1996). Only the published definition is used; the Minkowski p-norm and additively weighted Voronoi diagrams are textbook geometry.</li>
 <li><strong>Kali set</strong> (<code>kali_set</code>): named after the Kali (Kaliset) inversion-fold iteration of the demoscene; only the mathematical definition z -&gt; |z|/(z.z) - c was used.</li>
 <li><strong>Girih and Hankin strapwork</strong> (<code>girih_stars</code>): Hankin's polygons-in-contact method (described by Kaplan and others); only the geometric construction is used.</li>
 <li><strong>Fractal Flame</strong> (<code>fractal_flame</code>): implemented from the published description in Scott Draves and Erik Reckase, "The Fractal Flame Algorithm" (2003, revised 2008): the iterated function system with non-linear variations, the log-density tone mapping and the 49 variation formulas of its Appendix A. The 46 further variations (ids 49-97 apart from the four not built) were implemented from a written mathematical specification (<code>.planning/flame-variations-spec.md</code>), not from any flame renderer's source. How that specification was produced is recorded, with its open items, in <code>docs/developer/clean_room_provenance.md</code>; check it before relying on this paragraph for a release. No source code of flam3, Apophysis, Electric Sheep or any other flame renderer was read or copied (clean-room, the same approach as the beat tracker). No genome archive is bundled. Verify the exact authors, year and revision against the paper before citing it in a commercial release; a trademark search for the user-facing names is also still open.</li>

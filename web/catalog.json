@@ -186,6 +186,11 @@
       "name": "Voronoi Cells generator"
     },
     {
+      "id": "voronoi_dive",
+      "file": "shaders/voronoi_dive.frag",
+      "name": "Voronoi Dive (endless zoom into nested Voronoi cells) generator"
+    },
+    {
       "id": "wave_ripples",
       "file": "shaders/wave_ripples.frag",
       "name": "Wave Ripples generator"

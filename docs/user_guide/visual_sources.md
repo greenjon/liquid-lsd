@@ -408,6 +408,21 @@ Animated Worley cells.
 - **Cell Scale, Jitter, Speed, Edge Width, Edge Glow**: How many cells, how irregular, how fast they move, and the walls.
 - **Palette, Hue Offset, Saturation, Brightness, Quality**: Four colourings and the usual colour controls; Quality adds antialiasing.
 
+### Voronoi Dive (`voronoi_dive`)
+
+An endless zoom into Voronoi cells: inside every cell are more cells, forever. Three generations are on screen at once, and the camera falls toward the middle of one cell. Each new generation brings its own cells and its own idea of "nearest", so the shapes keep changing on the way down: round, taxicab diamonds, chessboard squares, stars, bare glowing cracks, or weighted cells with bent walls.
+
+- **Sync, Dive Clock**: With Sync on (the default), Dive Clock is the way through the current generation, 0 to 1, and every time it wraps back to 0 the dive moves on one generation. The stock default drives it with a rising ramp LFO (Triangle at slope 100%) every 4 bars, so a new generation lands on the bar line and a tempo change only changes the speed. Change the LFO's rate to 8 beats for 2 bars or 32 for 8 bars; a falling ramp (slope 0%) zooms out. Without an LFO, move Dive Clock by hand to fly in and out.
+- **Dive Speed**: With Sync off, the dive runs freely at this speed; negative zooms out, 0 holds.
+- **Ease**: 0 is a steady zoom; higher surges at the start of each generation (on the downbeat) and glides into the next.
+- **Depth**: How much smaller each generation is than its parent, from about 2 to 8 child cells across.
+- **Rule, Shape, Weight**: Rule Cycle walks the six shapes in turn, Random picks one per generation, Fixed uses Shape and Weight (as in Voronoi Cells) for every generation. Weight adds to the rule's own, so a kick on Weight works in every mode.
+- **Style**: Cells (coloured glass with dark leading), Cracks (dark glass, glowing cracks) or Facets (lit gems).
+- **Cell Scale, Edge Width, Edge Glow, Spin, Jitter, Wobble**: Cells across the screen, the walls (parents thicker than children), a twist from each generation to the next, how irregular the cells are and how fast they drift.
+- **Hue Step, Palette, Hue Offset, Saturation, Brightness, Quality**: Colour change per generation and the usual colour controls.
+
+Medium GPU cost (no gauge mark): about 15 to 21 ms a frame at 1080p on an Intel UHD at the defaults, more for star shapes; fine on a discrete GPU and at the web TV's size.
+
 ### Spectrogram (`spectrogram`)
 
 The sound itself, scrolling: time runs along one axis and frequency along the other, so you can read the kick, the bassline and every note as it passes.

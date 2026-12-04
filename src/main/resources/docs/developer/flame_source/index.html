@@ -968,6 +968,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#build-flag-and-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build flag and layout
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#rendering-flameengine-opengl-33-core" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1481,6 +1492,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#build-flag-and-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build flag and layout
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#rendering-flameengine-opengl-33-core" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1611,7 +1633,16 @@
 
 
 <h1 id="fractal-flame-source">Fractal Flame Source</h1>
-<p>The Fractal Flame generator (<code>fractal_flame</code>, class <code>FlameSource</code>) is an evolving-genome source: a large parameter set, a GPU point renderer and a sampler that picks the next morph target. Math: Draves &amp; Reckase, "The Fractal Flame Algorithm" (clean-room, paper only). Status: experimental, extracted like the stock sources but listed in <code>VisualSourceRegistry.EXPERIMENTAL_SOURCE_IDS</code>. Planning notes and measurements live in <code>.planning/flame-source-plan.md</code> and <code>.planning/flame-source-handoff.md</code> (removed; in git at 4fa7646).</p>
+<p>The Fractal Flame generator (<code>fractal_flame</code>, class <code>FlameSource</code>) is an evolving-genome source: a large parameter set, a GPU point renderer and a sampler that picks the next morph target. Math: Draves &amp; Reckase, "The Fractal Flame Algorithm" (clean-room, paper only). Status: experimental, and left out of release builds (see Build flag below). Planning notes and measurements live in <code>.planning/flame-source-plan.md</code> and <code>.planning/flame-source-handoff.md</code> (removed; in git at 4fa7646).</p>
+<h2 id="build-flag-and-layout">Build flag and layout</h2>
+<p>Release builds do not include the Fractal Flame: the provenance of some variations is unresolved (<code>clean_room_provenance.md</code>, <code>docs/licenses/SHADERS_LICENSE.md</code>). The code stays in the public repository. The Gradle property <code>-Pflames=true</code> builds it in; the default is off, and CI's <code>packageZips</code> runs without it.</p>
+<ul>
+<li><strong>Folders.</strong> <code>src/flame/kotlin/llm/slop/liquidlsd/{rendering,presets,tools}/</code> holds <code>Flame*.kt</code>, <code>GenomePool.kt</code>, <code>Garden.kt</code>, <code>FlameImportOps.kt</code> and the offline tools; <code>src/flame/resources/</code> holds <code>default_sources/fractal_flame</code>, <code>stock_defaults/sources/fractal_flame.json</code> and <code>META-INF/services/llm.slop.liquidlsd.rendering.SourceExtension</code>. Tests are in <code>src/flameTest/</code>. <code>library/sources/fractal_flame</code> stays tracked as the dev runtime copy but is excluded from the jar without the flag. The curated Garden presets (<code>defaults/presets/garden/</code>) and the tasks <code>flameStats</code>, <code>compareVariation</code> and <code>curateFlames</code> also exist only with the flag.</li>
+<li><strong>The seam (<code>rendering/SourceExtension.kt</code>).</strong> Core code never names a flame class. <code>SourceExtension</code> is a <code>ServiceLoader</code> interface (bundled source ids, <code>createSource</code>, code-built parameters, Preferences rows, the browser More-menu items, a startup hook); <code>FlameExtension</code> implements it (rows Flame Quality and Flame GPU Budget, <strong>Import Flame...</strong>, the Garden scan at startup). <code>SourceExtensions.EXTENSION_SOURCE_IDS</code> (<code>fractal_flame</code>) lists ids only an extension can load: without one, <code>VisualSourceRegistry</code> skips a <code>library/sources/fractal_flame</code> folder left by an older build instead of loading it as an empty shader, and a preset of that source loads as a missing source. <code>CustomPaletteSource</code> is the interface for the preset palette; <code>GenomeMorph.keep(deck)</code> is the Garden Keep star.</li>
+<li><strong><code>AppPreferences.flameQuality</code></strong> is the tier name as a string, so a flameless build keeps the saved value.</li>
+<li><strong><code>checkNoFlames</code>.</strong> Every platform zip task depends on it. In a build without the flag it fails if the shadow jar (or any <code>.lsd</code> in <code>build/dist</code>) holds a flame or Garden class, <code>GenomePool</code>, the <code>fractal_flame</code> source, the Garden presets or the <code>SourceExtension</code> service file.</li>
+<li><strong>Run and test.</strong> <code>./gradlew run -Pflames=true</code>, <code>./gradlew test -Pflames=true</code> (without the flag the flame tests are not compiled), <code>./gradlew packageZips -Pflames=true</code> for a build that has it.</li>
+</ul>
 <h2 id="rendering-flameengine-opengl-33-core">Rendering (<code>FlameEngine</code>, OpenGL 3.3 core)</h2>
 <ol>
 <li>A ping-pong RGBA32F <strong>state texture</strong> (512x512, one IFS point per texel: x, y, colour, age).</li>
@@ -1646,7 +1677,7 @@
 <li>A saved session or preset keeps each parameter's saved <code>randomizeBase</code> flag, so old saves do not pick up a changed morph default; re-add the source.</li>
 <li><code>gradlew run</code> does not forward <code>-D</code> flags; the engine's measuring switches are env vars (<code>FLAME_N</code>, <code>FLAME_DENSITY</code>, <code>FLAME_SKIP</code>).</li>
 </ul>
-<p><strong>Shipping the curated set.</strong> The flames you keep after <code>--apply</code> are copied into <code>defaults/presets/garden/curated/</code> (<code>.lsd</code> plus thumbnail); <code>PrepareDefaultAssetsTask</code> adds everything under <code>defaults/presets/garden/</code> to the bundled presets manifest as <code>garden/curated/&lt;name&gt;</code>; <code>FileSystemManager.ensureDefaultLibrary</code> extracts them into <code>library/presets/garden/curated/</code> on first run without overwriting anything. <code>Garden.pool</code> walks its folder recursively, so Pool and Breed use them immediately. The set (158 flames from the second review round, 2026-10-12) is about 16 MB of resources.</p>
+<p><strong>Shipping the curated set.</strong> The flames you keep after <code>--apply</code> are copied into <code>defaults/presets/garden/curated/</code> (<code>.lsd</code> plus thumbnail); <code>PrepareDefaultAssetsTask</code> adds everything under <code>defaults/presets/garden/</code> to the bundled presets manifest as <code>garden/curated/&lt;name&gt;</code>; <code>FileSystemManager.ensureDefaultLibrary</code> extracts them into <code>library/presets/garden/curated/</code> on first run without overwriting anything. <code>Garden.pool</code> walks its folder recursively, so Pool and Breed use them immediately. The set (158 flames from the second review round, 2026-10-12) is about 16 MB of resources. It is bundled only with <code>-Pflames=true</code>.</p>
 
 
 

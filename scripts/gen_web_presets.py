@@ -212,7 +212,7 @@ def write_json(path, data):
 # Sources that fill the frame with colour: feedback and bloom chains wash them out to one flat colour,
 # so their presets are tagged `fullframe` and the autopilot skips those chains for them (web/pairing.js).
 FULL_FRAME_SOURCES = {"cyclic_ca", "cyclic_mutant", "kali_set", "glitch_blocks", "halftone_matrix", "quasicrystal", "thin_film",
-                      "voronoi_cells", "wave_ripples", "isometric_voxels", "girih_stars", "spectrogram",
+                      "voronoi_cells", "voronoi_dive", "wave_ripples", "isometric_voxels", "girih_stars", "spectrogram",
                       "apollonian", "escape_time", "nebula_volume", "pseudo_kleinian",
                       # additive neon that fills the frame: feedback and bloom wash it out
                       "kifs_storm"}
@@ -1030,6 +1030,29 @@ preset("web-voronoi-ambient", "voronoi_cells", {
     "Saturation": 0.55, "Brightness": 0.5,
 }, ["ambient", "bar", "amp"],
     "Large soft cells slowly reshuffling; the walls glow with the overall level.")
+
+# voronoi_dive: one generation per DiveClock ramp (TRIANGLE at slope 1 and morph 1 is a straight rising saw).
+def dive_ramp(beats):
+    m = lfo(beats, 1.0, wave="TRIANGLE", slope=1.0)
+    m["morph"] = 1.0
+    return m
+
+
+preset("web-dive-groove", "voronoi_dive", {
+    "Sync": 1.0, "DiveClock": (0.0, dive_ramp(16)), "Ease": 0.35, "Depth": 0.4, "Rule": 1.0, "Weight": (0.0, kick(0.3)),
+    "ColorMethod": 0.0, "CellScale": 0.3, "EdgeWidth": (0.3, bass(0.15)), "EdgeGlow": (0.4, kick(0.4, 150)),
+    "Spin": 0.15, "Jitter": 0.75, "Wobble": 0.2, "HueStep": 0.15, "PaletteMode": 0.0,
+    "HueOffset": (0.0, lfo(64, 1.0)), "Saturation": 0.75, "Brightness": 0.5,
+}, ["groove", "bar", "bass", "kick"],
+    "A dive into cells inside cells, one generation every four bars, each with its own shape: round, diamond, "
+    "square, star, bare cracks, weighted. The walls flash and the cells shoulder on the kick.")
+preset("web-dive-ambient", "voronoi_dive", {
+    "Sync": 1.0, "DiveClock": (0.0, dive_ramp(32)), "Ease": 0.6, "Depth": 0.3, "Rule": 2.0, "Weight": 0.0,
+    "ColorMethod": 1.0, "CellScale": 0.25, "EdgeWidth": 0.3, "EdgeGlow": (0.35, amp(0.25, **AMB)),
+    "Spin": -0.1, "Jitter": 0.7, "Wobble": 0.12, "HueStep": 0.3, "PaletteMode": 1.0,
+    "HueOffset": (0.0, lfo(96, 1.0)), "Saturation": 0.55, "Brightness": 0.5,
+}, ["ambient", "bar", "amp"],
+    "Glowing cracks inside cracks, a slow fall through one generation every eight bars; the glow follows the level.")
 
 # wave_ripples
 preset("web-ripples-groove", "wave_ripples", {

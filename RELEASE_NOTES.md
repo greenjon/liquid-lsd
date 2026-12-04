@@ -1,5 +1,12 @@
 ## [Unreleased]
 
+### New Source: Voronoi Dive, TV v82 (`library/sources/voronoi_dive/`, `stock_defaults/sources/voronoi_dive.json`, `web/shaders/voronoi_dive.frag`, `web/presets/web-dive-*.lsd`)
+- **New: Voronoi Dive,** an endless zoom into Voronoi cells: inside every cell are more cells, forever. Each generation brings its own shape (round, taxicab diamonds, chessboard squares, stars, bare cracks, weighted cells), in turn (**Rule** Cycle), at random, or fixed to **Shape** and **Weight**.
+- **Synced to the bar:** with **Sync** on, the stock default moves on one generation every 4 bars (a beat-locked ramp on **Dive Clock**; set the LFO to 8 or 32 beats for 2 or 8 bars, or a falling ramp to zoom out). **Ease** makes the zoom surge on the downbeat and glide into the next. Sync off dives freely at **Dive Speed**.
+- **Depth** (2 to 8 child cells across a parent), **Spin** (a twist per generation), three Styles (Cells, Cracks, Facets), **Hue Step** per generation. The kick flashes the cracks and bulges the cells; the drop adds a twist.
+- Medium GPU cost: about 15 to 21 ms a frame at 1080p on an Intel UHD (more for star shapes), no gauge mark.
+- On the web TV (v82) with two channels: groove (every 4 bars, shapes in turn) and ambient (glowing cracks, every 8 bars).
+
 ### Voronoi Cells: Shape and Weight, TV v81 (`library/sources/voronoi_cells/`, `stock_defaults/sources/voronoi_cells.json`, `web/shaders/voronoi_cells.frag`, `web/presets/web-voronoi-*.lsd`)
 - **Changed: Voronoi Cells' stepped Metric switch (Euclidean / Manhattan / Chebyshev) is replaced by a Shape knob** that sweeps smoothly from four-point stars (0) through diamonds (taxicab, about 30%) and round cells (55%, the default) to squares (chessboard, 100%), so an LFO or audio on it morphs the whole pattern. Saved presets that set Metric fall back to round cells.
 - **New: Weight** gives each cell its own pull: heavier cells push into their neighbours and the walls bend (the power-diagram look). 0 keeps every cell equal.

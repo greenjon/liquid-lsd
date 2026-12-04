@@ -99,6 +99,7 @@ object VisualSourceRegistry {
         "girih_stars",
         "glitch_blocks",
         "voronoi_cells",
+        "voronoi_dive",
         "spectrogram",
         "scope"
     )

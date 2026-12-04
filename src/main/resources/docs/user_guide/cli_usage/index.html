@@ -1610,6 +1610,7 @@
 ./run-mac-arm.command [OPTIONS]     # macOS, Apple silicon (run-mac-intel.command on Intel)
 run-windows.bat [OPTIONS]           # Windows
 </code></pre>
+<p><strong>Which GPU (Linux).</strong> On a laptop with an NVIDIA GPU next to an Intel or AMD one, <code>run-linux.sh</code> renders on the NVIDIA GPU (PRIME render offload), as <code>./gradlew run</code> does. To use the integrated GPU instead, start it with <code>LSD_GPU=integrated ./run-linux.sh</code> (or <code>./gradlew run -PnoNvidia</code>). If you set <code>__GLX_VENDOR_LIBRARY_NAME</code> yourself, the launcher leaves the choice to you.</p>
 <h2 id="available-startup-options">Available Startup Options</h2>
 <h3 id="1-automated-ui-screenshot-capture">1. Automated UI Screenshot Capture</h3>
 <p>Capture a crisp PNG screenshot of the application window and exit automatically:</p>

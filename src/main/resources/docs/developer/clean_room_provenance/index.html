@@ -1527,6 +1527,9 @@
 file is the ledger. Add a row <strong>before</strong> a new algorithm ships, not after. It records what the repository itself shows;
 items only the owner can confirm are marked <strong>To confirm</strong> and should be settled (and ideally attested in writing) before a
 commercial release.</p>
+<blockquote>
+<p><strong>Release status.</strong> Release builds do not include the Fractal Flame code (owner's decision 2026-12-03, pending the provenance questions above); the code remains in the public source repository. It is built with <code>-Pflames=true</code>. See <code>docs/developer/flame_source.md</code>.</p>
+</blockquote>
 <h2 id="the-rules">The rules</h2>
 <ul>
 <li><strong>Allowed sources:</strong> a published paper, our own derivation, textbook mathematics, and black-box observation of a
@@ -1798,9 +1801,16 @@ commercial release.</p>
 </tr>
 <tr>
 <td>Voronoi Cells source (<code>voronoi_cells</code>)</td>
-<td>Worley cellular noise: 3x3 neighbourhood feature points, F1 and F2 (Worley 1996)</td>
+<td>Worley cellular noise: 3x3 neighbourhood feature points, F1 and F2 (Worley 1996); Minkowski p-norm distance and additively weighted (power-style) Voronoi, both textbook; the idea of sweeping the distance came from a video the owner saw (no code seen)</td>
 <td>Written from the published definition; no third-party shader code read</td>
 <td><code>library/sources/voronoi_cells/voronoi_cells.fs</code></td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Voronoi Dive source (<code>voronoi_dive</code>)</td>
+<td>Worley cellular noise (as Voronoi Cells), Minkowski and additively weighted distances, a looping octave zoom (the infinite-zoom construction: layers at scale K^(i - f), keyed on the absolute layer index)</td>
+<td>Written from the published definitions; the idea of an endless Voronoi zoom whose distance rule changes per generation came from a video the owner saw (no code seen)</td>
+<td><code>library/sources/voronoi_dive/voronoi_dive.fs</code></td>
 <td>n/a</td>
 </tr>
 <tr>

@@ -900,6 +900,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#voronoi-dive-voronoi_dive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Voronoi Dive (voronoi_dive)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#spectrogram-spectrogram" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2440,6 +2451,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#voronoi-dive-voronoi_dive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Voronoi Dive (voronoi_dive)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#spectrogram-spectrogram" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2995,10 +3017,25 @@
 <h3 id="voronoi-cells-voronoi_cells">Voronoi Cells (<code>voronoi_cells</code>)</h3>
 <p>Animated Worley cells.</p>
 <ul>
-<li><strong>Style, Metric</strong>: Flat cells, cracked-glass edges, distance rings or a faceted gem, with a Euclidean, Manhattan or Chebyshev distance.</li>
-<li><strong>Cell Scale, Jitter, Speed, Edge Width, Edge Glow</strong>: The cells.</li>
-<li><strong>Relief, Zoom, Color Mode</strong>: Embossed lighting, magnification, four colourings.</li>
+<li><strong>Style</strong>: Flat cells, cracked-glass edges, distance rings or a faceted gem.</li>
+<li><strong>Shape</strong>: What "nearest" means, which sets the cell shape: four-point stars at 0, diamonds (taxicab distance) near 0.3, round cells at 0.55 (the default), squares (chessboard distance) at 1. It sweeps smoothly, so an LFO on it morphs the whole pattern. It replaces the old stepped Metric switch.</li>
+<li><strong>Weight</strong>: Gives each cell its own pull. At 0 every cell is equal; turned up, heavier cells push into their neighbours and the walls bend (a power diagram).</li>
+<li><strong>Cell Scale, Jitter, Speed, Edge Width, Edge Glow</strong>: How many cells, how irregular, how fast they move, and the walls.</li>
+<li><strong>Palette, Hue Offset, Saturation, Brightness, Quality</strong>: Four colourings and the usual colour controls; Quality adds antialiasing.</li>
 </ul>
+<h3 id="voronoi-dive-voronoi_dive">Voronoi Dive (<code>voronoi_dive</code>)</h3>
+<p>An endless zoom into Voronoi cells: inside every cell are more cells, forever. Three generations are on screen at once, and the camera falls toward the middle of one cell. Each new generation brings its own cells and its own idea of "nearest", so the shapes keep changing on the way down: round, taxicab diamonds, chessboard squares, stars, bare glowing cracks, or weighted cells with bent walls.</p>
+<ul>
+<li><strong>Sync, Dive Clock</strong>: With Sync on (the default), Dive Clock is the way through the current generation, 0 to 1, and every time it wraps back to 0 the dive moves on one generation. The stock default drives it with a rising ramp LFO (Triangle at slope 100%) every 4 bars, so a new generation lands on the bar line and a tempo change only changes the speed. Change the LFO's rate to 8 beats for 2 bars or 32 for 8 bars; a falling ramp (slope 0%) zooms out. Without an LFO, move Dive Clock by hand to fly in and out.</li>
+<li><strong>Dive Speed</strong>: With Sync off, the dive runs freely at this speed; negative zooms out, 0 holds.</li>
+<li><strong>Ease</strong>: 0 is a steady zoom; higher surges at the start of each generation (on the downbeat) and glides into the next.</li>
+<li><strong>Depth</strong>: How much smaller each generation is than its parent, from about 2 to 8 child cells across.</li>
+<li><strong>Rule, Shape, Weight</strong>: Rule Cycle walks the six shapes in turn, Random picks one per generation, Fixed uses Shape and Weight (as in Voronoi Cells) for every generation. Weight adds to the rule's own, so a kick on Weight works in every mode.</li>
+<li><strong>Style</strong>: Cells (coloured glass with dark leading), Cracks (dark glass, glowing cracks) or Facets (lit gems).</li>
+<li><strong>Cell Scale, Edge Width, Edge Glow, Spin, Jitter, Wobble</strong>: Cells across the screen, the walls (parents thicker than children), a twist from each generation to the next, how irregular the cells are and how fast they drift.</li>
+<li><strong>Hue Step, Palette, Hue Offset, Saturation, Brightness, Quality</strong>: Colour change per generation and the usual colour controls.</li>
+</ul>
+<p>Medium GPU cost (no gauge mark): about 15 to 21 ms a frame at 1080p on an Intel UHD at the defaults, more for star shapes; fine on a discrete GPU and at the web TV's size.</p>
 <h3 id="spectrogram-spectrogram">Spectrogram (<code>spectrogram</code>)</h3>
 <p>The sound itself, scrolling: time runs along one axis and frequency along the other, so you can read the kick, the bassline and every note as it passes.</p>
 <ul>
@@ -3019,6 +3056,7 @@
 <li>The trails buffer is square, so on a widescreen output about half of its height is visible.</li>
 </ul>
 <h3 id="fractal-flame-fractal_flame-experimental">Fractal Flame (<code>fractal_flame</code>, experimental)</h3>
+<p><strong>Not in release builds for now.</strong> Where some of the variations came from is not settled, so the downloads leave the Fractal Flame out. Everything below describes a build made with <code>-Pflames=true</code> (see <code>docs/developer/flame_source.md</code>). Without it, there is no Fractal Flame source, no Flame rows in Preferences and no Import Flame item, and flame presets (Garden, imported flames) show ⚠ in the browser and won't load.</p>
 <p>A fractal-flame generator: millions of points are pushed through a handful of randomly chosen transforms (xforms), splatted into a density buffer and tone-mapped, which gives the feathered, glowing filaments the technique is known for. It is the one generator built around <strong>evolving</strong> a look rather than just tweaking it. The math follows Draves &amp; Reckase, "The Fractal Flame Algorithm" (credited in the licenses page, under Algorithm Credits).</p>
 <p><strong>The genome.</strong> A flame is up to six xforms (<code>X1</code>..<code>X6</code>) plus an optional final xform (<code>XF</code>). Each xform has a weight and colour, a <em>pre</em> and a <em>post</em> affine (rotate, scale, shear, move) and four variation slots. A variation is one of 98 shape functions: the paper's 49 (linear, sinusoidal, spherical, swirl, julia, blob, ...), 46 more (exp, log, the trigonometric and hyperbolic family, wedge, curve, bipolar, flux, ...), hemisphere, plusrecip and pre_blur (which blurs the point before the other variations act, so pair it with one); slots with parameters show them under variation-specific names. Every field is an ordinary parameter, so modulators, macros and MIDI/OSC learn work on all of them.</p>
 <p><strong>Editing.</strong> Open the deck's Edit row, SRC sub-tab. The tab strip has <strong>Look</strong> (camera, tone, quality), <strong>Mods</strong> (the performance handles below and <code>Mutation</code>), one tab per active xform and <strong>XF</strong>. <code>+ Xn</code> at the end reveals the next unused xform.</p>
@@ -3066,7 +3104,7 @@
 <p><strong>Quality and performance.</strong> <strong>Flame Quality</strong> (Low / Medium / High, <em>Preferences &gt; General</em>) sets how many points, drawing passes per frame and what sprite size every flame deck uses on this machine; cost is roughly proportional to points times passes. It is a per-machine setting, not saved in presets, so a flame looks the same, only smoother or rougher, on a slower or faster GPU. Low suits integrated graphics. Under <em>Preferences &gt; General</em>, <strong>Flame GPU Budget (ms)</strong> (default 3 ms per flame deck, 0 = off) lets the app lower the point count automatically when a deck runs over budget and win it back when there is room, with unchanged brightness, so a show holds its frame rate on integrated GPUs. the Flame Quality tier's point count stays the ceiling.</p>
 <p><strong>Transparency.</strong> Black is transparent: the tone-map pass writes premultiplied alpha that follows the brightest channel, so a flame deck over the BG deck (or any layer beneath it) lets the background show through wherever the flame is dark. Brighter filaments cover more of what is behind them.</p>
 <p><strong>Importing <code>.flame</code> files.</strong> In the Sources browser, the <code>...</code> menu has <strong>Import Flame...</strong>. Pick a flame genome (your own file) and every flame in it becomes a Fractal Flame preset in <code>library/presets/imported-flames/</code>. Xforms, affines, the final xform, up to three variations per xform and the camera come across. Variations Fractal Flame does not have (super_shape, lazysusan and mobius are the ones skipped for now; <code>linear3D</code> and <code>spherical3D</code> come in as their flat twins <code>linear</code> and <code>spherical</code>, and the notes say so), values beyond a parameter's range, the tone settings, and any 3D camera do not (the palette does come across and is saved inside the preset, so it stays portable); the preset's notes say what was dropped. Imported flames come in with Toe 0 (the original has no toe, and a toe wipes out a sparse flame), a Softness from the original's filter, Smooth 0.5, and Decay 0.85, because they were made for millions of samples and this generator draws far fewer; lower it for crisp, trail-free frames. Flames whose attractor spreads far beyond the view (rings2-1.flame is one) still look sparse on a large deck even with Smooth (raise it, or Softness, for a softer look): a flame's shape is exact, but its smoothness needs samples. They are a starting point: tune Exposure, Decay and Toe to taste, and breed or mutate them like any other.</p>
-<p>Fractal Flame is experimental in this build: it is listed with the other sources, but the web player can't play it yet.</p>
+<p>Fractal Flame is experimental: in a build that has it, it is listed with the other sources, but the web player can't play it yet.</p>
 <hr />
 <h2 id="deck-transform-source-parameters-src-tab">Deck Transform &amp; Source Parameters (SRC Tab)</h2>
 <p>Every deck has an <strong>SRC</strong> tab (in its Edit row) that combines the deck's framing with the active generator's own parameters:</p>

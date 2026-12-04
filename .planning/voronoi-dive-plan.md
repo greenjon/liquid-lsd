@@ -1,5 +1,9 @@
 # Voronoi upgrade + Voronoi Dive plan (2026-12-03)
 
+Status: Part A shipped 15f1cc6 (TV v81). Part B built 2026-12-03 (TV v82); as-built notes in docs/developer/rendering.md
+("Voronoi Dive"). Differences from this plan: LSD_COST 2 (15 to 21 ms on Intel UHD at 1080p, not 8); the third level
+only draws in the second half of a generation; the "ramp" is a TRIANGLE LFO at slope 1 and morph 1 (no SAW waveform).
+
 Inspired by an animation the owner saw (an endless zoom into Voronoi cells, the distance rule changing each
 generation: ordinary, taxicab, chessboard, star-shaped, cracks, power diagrams). Only the idea was seen, no
 code; every technique below is textbook (Worley noise, Minkowski p-norms, power / weighted Voronoi, octave
