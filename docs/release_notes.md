@@ -15,12 +15,12 @@
 - Hybrid sets shimmer more than Classic in their speckled bands while they morph; Color Mode 1 or 3, or a lower Color Cycle, calms them. Cost: Julia sets as before (under 1 ms at 1080p on the RTX A2000), Mandelbrot sets 1.5 to 4 ms.
 - Web TV: the shader is synced and the stock Escape Time look rolls the new families from TV v85; no channel features Hybrid yet.
 
-### New Source: Kuramoto Field, TV v84 (`library/sources/kuramoto/`, `stock_defaults/sources/kuramoto.json`, `web/shaders/kuramoto.frag`)
+### New Source: Kuramoto Field, TV v85 (`library/sources/kuramoto/`, `stock_defaults/sources/kuramoto.json`, `web/shaders/kuramoto.frag`)
 - **New: Kuramoto Field,** a grid of coupled oscillators. Every cell has a phase that turns at its own speed and pulls towards its neighbours' phases (the Kuramoto model). **Coupling** sweeps the picture from shimmering static through travelling waves to big rotating spirals; **Spread** makes faster patches that send out rings; **Noise** keeps new spirals forming.
 - **Range** couples cells up to 8 apart for broad blobs and rings; with **Twist** (a lag in the pull) the waves travel, and high Twist breaks them into turbulence, or with Range into patches of order beside patches of chaos.
 - **In step with the music:** the colours turn once a bar with the beat clock (**Drive**). **Entrain** pulls the whole field into step with it, and the stock default turns it up on the drop, so the frame snaps into one pulsing colour. Breakdowns loosen the field towards static; kicks punch in spiral cores, pairs of cores or scrambled patches (**Kick**, **Kick Size**).
 - Four **Views**: Phase (colour), Pulse (cells flash like fireflies), Defects (dark where neighbours disagree: spiral cores and packed waves), Contours (lines along the wave fronts). Grid 128, 256 or 512 cells; Bands repeats the palette.
-- Light: about 3 ms a frame at 1080p on an Intel UHD (up to about 8 ms at Grid 512 and full Range), no gauge mark. On the web TV rotation (v84).
+- Light: about 3 ms a frame at 1080p on an Intel UHD (up to about 8 ms at Grid 512 and full Range), no gauge mark. On the web TV rotation (v85).
 
 ### New Source: Voronoi Dive, TV v82 (`library/sources/voronoi_dive/`, `stock_defaults/sources/voronoi_dive.json`, `web/shaders/voronoi_dive.frag`, `web/presets/web-dive-*.lsd`)
 - **New: Voronoi Dive,** an endless zoom into Voronoi cells: inside every cell are more cells, forever. Each generation brings its own shape (round, taxicab diamonds, chessboard squares, stars, bare cracks, weighted cells), in turn (**Rule** Cycle), at random, or fixed to **Shape** and **Weight**.
