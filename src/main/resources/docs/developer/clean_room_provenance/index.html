@@ -1647,7 +1647,7 @@ commercial release.</p>
 </tr>
 <tr>
 <td>Escape Time source (<code>escape_time</code>)</td>
-<td>Textbook mathematics: the quadratic and power iteration z^p + c (Julia, Mandelbrot), the Burning Ship variant (absolute value before squaring, Michelitsch and Rossler), Newton's method on z^3 - 1 with a complex relaxation factor, the smooth escape-count formula and orbit traps (Hart)</td>
+<td>Textbook mathematics: the quadratic and power iteration z^p + c (Julia, Mandelbrot), the Burning Ship variant (absolute value before squaring, Michelitsch and Rossler), the Tricorn (conjugate before squaring) and hybrid iterations that change the fold (absolute value, conjugate, swapping x and y) from step to step or by quadrant (added 2026-12-03 from the same definitions, no source read), Newton's method on z^3 - 1 with a complex relaxation factor, the smooth escape-count formula and orbit traps (Hart)</td>
 <td>Derived by the assistant from the definitions and tuned by rendering (headless GL, 2026-10-14); no Shadertoy, Fragmentarium or other shader source read or recalled</td>
 <td><code>library/sources/escape_time/escape_time.fs</code>, <code>.planning/heavy-sources-notes/escape_time.md</code></td>
 <td>n/a</td>
@@ -1881,6 +1881,13 @@ commercial release.</p>
 <td>The 17 plane symmetry groups (crystallographic notation p1 ... p6m; Fedorov 1891, Pólya 1924), fundamental-domain folds on oblique, rectangular, centred, square and hexagonal lattices</td>
 <td>Written from the group definitions (textbook geometry); no third-party shader code read</td>
 <td><code>src/main/resources/default_filters/wallpaper.fs</code>, commit <code>d55df27</code></td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Gasket FX (<code>gasket</code>)</td>
+<td>Circle inversion; reflection groups of the hyperbolic plane (the (2,P,Q) triangle in the Poincaré disk); folding into a fundamental domain until no mirror applies; Möbius maps of the disk</td>
+<td>Idea from a one-paragraph text pitch the owner pasted (plane folds plus circle inversion on texture coordinates), no code; written from the textbook geometry; no third-party shader code read</td>
+<td><code>src/main/resources/default_filters/gasket.fs</code></td>
 <td>n/a</td>
 </tr>
 </tbody>

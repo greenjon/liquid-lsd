@@ -214,7 +214,14 @@
   "FractalType": {
    "baseValue": 0.0,
    "baseMin": 0.0,
-   "baseMax": 3.0,
+   "baseMax": 4.0,
+   "randomizeBase": true,
+   "modulators": []
+  },
+  "Rule": {
+   "baseValue": 0.0,
+   "baseMin": 0.0,
+   "baseMax": 6.0,
    "randomizeBase": true,
    "modulators": []
   },

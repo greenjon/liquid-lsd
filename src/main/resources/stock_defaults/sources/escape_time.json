@@ -206,9 +206,15 @@
       ]
     },
     "FractalType": {
+      "note": "The dice pick any family; Hybrid rolls one of its rules too. The dice stay on Julia sets, which morph.",
       "randomizeBase": true,
       "baseMin": 0,
-      "baseMax": 3
+      "baseMax": 4
+    },
+    "Rule": {
+      "randomizeBase": true,
+      "baseMin": 0,
+      "baseMax": 6
     },
     "ColorMode": {
       "randomizeBase": true,

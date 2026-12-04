@@ -1318,6 +1318,28 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#new-fx-gasket-tv-v85-default_filtersgasketfs-stock_defaultsfiltersgasketjson-webshadersfxgasketfs-webfxchainsweb-gasketlsdfxchain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New FX: Gasket, TV v85 (default_filters/gasket.fs, stock_defaults/filters/gasket.json, web/shaders/fx/gasket.fs, web/fxchains/web-gasket.lsdfxchain)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#escape-time-tricorn-hybrid-and-a-juliamandelbrot-switch-librarysourcesescape_time-stock_defaultssourcesescape_timejson-webshadersescape_timefrag-renderingsourcedocregistrykt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Escape Time: Tricorn, Hybrid and a Julia/Mandelbrot Switch (library/sources/escape_time/, stock_defaults/sources/escape_time.json, web/shaders/escape_time.frag, rendering/SourceDocRegistry.kt)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#new-source-kuramoto-field-tv-v84-librarysourceskuramoto-stock_defaultssourceskuramotojson-webshaderskuramotofrag" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8358,6 +8380,28 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#new-fx-gasket-tv-v85-default_filtersgasketfs-stock_defaultsfiltersgasketjson-webshadersfxgasketfs-webfxchainsweb-gasketlsdfxchain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New FX: Gasket, TV v85 (default_filters/gasket.fs, stock_defaults/filters/gasket.json, web/shaders/fx/gasket.fs, web/fxchains/web-gasket.lsdfxchain)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#escape-time-tricorn-hybrid-and-a-juliamandelbrot-switch-librarysourcesescape_time-stock_defaultssourcesescape_timejson-webshadersescape_timefrag-renderingsourcedocregistrykt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Escape Time: Tricorn, Hybrid and a Julia/Mandelbrot Switch (library/sources/escape_time/, stock_defaults/sources/escape_time.json, web/shaders/escape_time.frag, rendering/SourceDocRegistry.kt)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#new-source-kuramoto-field-tv-v84-librarysourceskuramoto-stock_defaultssourceskuramotojson-webshaderskuramotofrag" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -15349,6 +15393,23 @@
   <h1>Release Notes</h1>
 
 <h2 id="unreleased">[Unreleased]</h2>
+<h3 id="new-fx-gasket-tv-v85-default_filtersgasketfs-stock_defaultsfiltersgasketjson-webshadersfxgasketfs-webfxchainsweb-gasketlsdfxchain">New FX: Gasket, TV v85 (<code>default_filters/gasket.fs</code>, <code>stock_defaults/filters/gasket.json</code>, <code>web/shaders/fx/gasket.fs</code>, <code>web/fxchains/web-gasket.lsdfxchain</code>)</h3>
+<ul>
+<li><strong>New: Gasket,</strong> an effect that folds the picture through mirrors and a mirroring circle again and again, packing it into a disk of tiles that shrink without end toward the rim (a Poincaré-disk tiling). Any source becomes circles within circles.</li>
+<li><strong>Tile Sides</strong> and <strong>Tiles Per Vertex</strong> pick the tiling, 3 to 8 each; a pair that can't tile the disk raises Tiles Per Vertex. <strong>Bend</strong> pushes the circle off its exact place, so the tiling pinches or crowds into overlapping shards; <strong>Twist</strong> turns the plane at every fold for a shattered, spiralling look.</li>
+<li><strong>Drift</strong> glides through the tiling, <strong>Spin Speed</strong> turns it, <strong>Zoom</strong> frames the disk. The stock setting sways Drift over 64 beats, breathes Bend in and out of the exact tiling over four bars, puts Zoom on the Metaknob and punches it in on the kick.</li>
+<li><strong>Source X / Y / Size</strong> choose which part of the picture fills a tile. Tiles too small to see fade to the picture's average colour, so the rim doesn't shimmer; <strong>Depth Shade</strong> darkens deeper rings.</li>
+<li>Light: a short fold loop and six texture reads per pixel. On the web TV rotation as the <strong>gasket</strong> chain (v85).</li>
+</ul>
+<h3 id="escape-time-tricorn-hybrid-and-a-juliamandelbrot-switch-librarysourcesescape_time-stock_defaultssourcesescape_timejson-webshadersescape_timefrag-renderingsourcedocregistrykt">Escape Time: Tricorn, Hybrid and a Julia/Mandelbrot Switch (<code>library/sources/escape_time/</code>, <code>stock_defaults/sources/escape_time.json</code>, <code>web/shaders/escape_time.frag</code>, <code>rendering/SourceDocRegistry.kt</code>)</h3>
+<ul>
+<li><strong>New: two fractal families.</strong> <strong>Tricorn</strong> mirrors the point before each step and gives three-fold, spiky sets. <strong>Hybrid</strong> changes the fold from step to step (or with the quadrant the point is in), which gives hard-edged, architectural, "glitched" shapes unlike the round Julia bulbs.</li>
+<li><strong>New: Hybrid Rule</strong> picks how Hybrid mixes the folds: Ship + Tricorn, Ship + Plain, Tricorn + Plain, Ship + Swap (each alternates the two every step), Three-Way, Split (Ship on the left half, Tricorn on the right) and Glitch (cuts the picture along the axes on purpose). The dice roll the rule along with the family.</li>
+<li><strong>New: Set</strong> switches any family but Newton between its <strong>Julia</strong> set (morphs as the constant moves, the default) and its <strong>Mandelbrot</strong> set (holds still; pan and zoom it). Each Mandelbrot set is framed whole at Zoom 50%.</li>
+<li><strong>Changed: Fractal Type now reads Classic, Burning Ship, Newton, Tricorn, Hybrid.</strong> The old Mandelbrot type is Classic with Set on Mandelbrot. A saved preset that used it now shows the Tricorn; set Fractal Type to Classic and Set to Mandelbrot to get it back. No bundled preset used it. The dice stay on Julia sets, so they no longer land on the still Mandelbrot.</li>
+<li>Hybrid sets shimmer more than Classic in their speckled bands while they morph; Color Mode 1 or 3, or a lower Color Cycle, calms them. Cost: Julia sets as before (under 1 ms at 1080p on the RTX A2000), Mandelbrot sets 1.5 to 4 ms.</li>
+<li>Web TV: the shader is synced and the stock Escape Time look can roll the new families once the TV is next published; no channel features Hybrid yet.</li>
+</ul>
 <h3 id="new-source-kuramoto-field-tv-v84-librarysourceskuramoto-stock_defaultssourceskuramotojson-webshaderskuramotofrag">New Source: Kuramoto Field, TV v84 (<code>library/sources/kuramoto/</code>, <code>stock_defaults/sources/kuramoto.json</code>, <code>web/shaders/kuramoto.frag</code>)</h3>
 <ul>
 <li><strong>New: Kuramoto Field,</strong> a grid of coupled oscillators. Every cell has a phase that turns at its own speed and pulls towards its neighbours' phases (the Kuramoto model). <strong>Coupling</strong> sweeps the picture from shimmering static through travelling waves to big rotating spirals; <strong>Spread</strong> makes faster patches that send out rings; <strong>Noise</strong> keeps new spirals forming.</li>

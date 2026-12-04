@@ -779,10 +779,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#metaballs-metaballs" class="md-nav__link">
+  <a href="#kuramoto-field-kuramoto" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Metaballs (metaballs)
+        Kuramoto Field (kuramoto)
       
     </span>
   </a>
@@ -790,10 +790,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#kuramoto-field-kuramoto" class="md-nav__link">
+  <a href="#metaballs-metaballs" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Kuramoto Field (kuramoto)
+        Metaballs (metaballs)
       
     </span>
   </a>
@@ -997,6 +997,17 @@
     <span class="md-ellipsis">
       
         Wallpaper
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gasket" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gasket
       
     </span>
   </a>
@@ -2341,10 +2352,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#metaballs-metaballs" class="md-nav__link">
+  <a href="#kuramoto-field-kuramoto" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Metaballs (metaballs)
+        Kuramoto Field (kuramoto)
       
     </span>
   </a>
@@ -2352,10 +2363,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#kuramoto-field-kuramoto" class="md-nav__link">
+  <a href="#metaballs-metaballs" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Kuramoto Field (kuramoto)
+        Metaballs (metaballs)
       
     </span>
   </a>
@@ -2559,6 +2570,17 @@
     <span class="md-ellipsis">
       
         Wallpaper
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gasket" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gasket
       
     </span>
   </a>
@@ -2860,8 +2882,17 @@
 <h3 id="escape-time-escape_time">Escape Time (<code>escape_time</code>)</h3>
 <p>High-iteration 2D escape-time fractals with smooth colouring and orbit traps.</p>
 <ul>
-<li><strong>Fractal Type</strong>: 0 = Julia set, 1 = Burning Ship Julia, 2 = relaxed Newton on z^3 - 1 (one colour family per root), 3 = Mandelbrot.</li>
-<li><strong>Julia Radius, Julia Angle, Morph Speed</strong>: Position of the Julia constant and how fast it orbits the origin, which morphs the set. In Newton they set the relaxation of the step. Mandelbrot ignores them.</li>
+<li><strong>Fractal Type</strong>: the family.<ul>
+<li><strong>Classic</strong>: the familiar z^p + c.</li>
+<li><strong>Burning Ship</strong>: folds z into one quadrant before each step, which gives sharp, ship-like edges.</li>
+<li><strong>Newton</strong>: relaxed Newton on z^3 - 1, one colour family per root.</li>
+<li><strong>Tricorn</strong>: mirrors z before each step; three-fold and spiky.</li>
+<li><strong>Hybrid</strong>: mixes those folds from step to step (see Hybrid Rule) for hard-edged, architectural, "glitched" shapes.</li>
+</ul>
+</li>
+<li><strong>Set</strong>: <strong>Julia</strong> draws one set for the constant c and morphs as c moves. <strong>Mandelbrot</strong> draws the map of every c at once; it holds still, so pan and zoom it with Center and Zoom. Newton ignores it.</li>
+<li><strong>Hybrid Rule</strong> (Hybrid only): <strong>Ship + Tricorn</strong>, <strong>Ship + Plain</strong>, <strong>Tricorn + Plain</strong> and <strong>Ship + Swap</strong> alternate the two every step (Swap trades x and y). <strong>Three-Way</strong> runs Ship, Tricorn and Swap in turn. <strong>Split</strong> uses Ship on the left half and Tricorn on the right. <strong>Glitch</strong> swaps in two quadrants and folds in the other two, so the picture breaks along the axes. The dice roll the rule as well as the family.</li>
+<li><strong>Julia Radius, Julia Angle, Morph Speed</strong>: Position of the Julia constant and how fast it orbits the origin, which morphs the set. In Newton they set the relaxation of the step. The Mandelbrot set ignores them.</li>
 <li><strong>Power</strong>: Exponent of the iteration (2 to 6); fractional values show a seam.</li>
 <li><strong>Turbulence</strong>: Ripples the edges of the set without moving it, from a slight wobble to torn, smeared edges. The stock default ripples on the hi-hats (a snare shake is there, off). Newton ignores it.</li>
 <li><strong>Detail</strong>: Iteration cap (48 to 400). Above 0.75 it also turns on 2x2 antialiasing, which costs four times as much.</li>
@@ -2961,13 +2992,6 @@
 <li><strong>Speed, Grid</strong>: Generations per second; Breathe or a fixed 128, 256 or 512 grid.</li>
 <li><strong>Palette</strong>: Random (a new palette on every mutation, sometimes with black, which shows the layer below) or one of four fixed palettes; Hue Offset, Saturation, Brightness and Quality (crisp cells or smoothed) as in Cyclic CA.</li>
 </ul>
-<h3 id="metaballs-metaballs">Metaballs (<code>metaballs</code>)</h3>
-<p>Four to twelve balls on Lissajous orbits merge into one field.</p>
-<ul>
-<li><strong>Balls, Ball Size, Size Variance</strong>: How many, how big, and how different in size.</li>
-<li><strong>Style</strong>: Shaded blobs, iso-line contours, neon outlines or a gooey two-tone.</li>
-<li><strong>Orbit Speed, Orbit Spread, Merge, Softness</strong>: Motion and how readily the balls fuse.</li>
-</ul>
 <h3 id="kuramoto-field-kuramoto">Kuramoto Field (<code>kuramoto</code>)</h3>
 <p>A grid of coupled oscillators (the Kuramoto model). Every cell holds a phase, shown as a colour, that turns at its own natural speed and pulls towards its neighbours' phases. Weak pulling leaves shimmering static; stronger pulling grows travelling waves and then big rotating spirals, each turning around a core where all the colours meet. The colours turn with <strong>Drive</strong>, which the stock default drives once a bar from the beat clock, and <strong>Entrain</strong> pulls the whole field into step with it: the stock default turns Entrain up on the drop, so the frame snaps into one pulsing colour.</p>
 <ul>
@@ -2981,6 +3005,13 @@
 <li><strong>Speed, Grid</strong>: Simulated time per second; a 128, 256 or 512 cell grid (finer grids make smaller waves).</li>
 <li><strong>View</strong>: <em>Phase</em> colours by phase; <em>Pulse</em> flashes each cell as its phase passes zero, like fireflies, tinted by its natural speed; <em>Defects</em> darkens where neighbours disagree (spiral cores and packed waves; black shows the layer below); <em>Contours</em> draws lines along the wave fronts.</li>
 <li><strong>Bands, Palette, Hue Offset, Saturation, Brightness</strong>: How many times the palette repeats around one turn, four palettes, and the usual colour controls.</li>
+</ul>
+<h3 id="metaballs-metaballs">Metaballs (<code>metaballs</code>)</h3>
+<p>Four to twelve balls on Lissajous orbits merge into one field.</p>
+<ul>
+<li><strong>Balls, Ball Size, Size Variance</strong>: How many, how big, and how different in size.</li>
+<li><strong>Style</strong>: Shaded blobs, iso-line contours, neon outlines or a gooey two-tone.</li>
+<li><strong>Orbit Speed, Orbit Spread, Merge, Softness</strong>: Motion and how readily the balls fuse.</li>
 </ul>
 <h3 id="superformula-superformula">Superformula (<code>superformula</code>)</h3>
 <p>One organic shape from the Gielis superformula (circle, polygon, star, flower, starfish, pinched blob), drawn as nested copies that grow out of the centre, each a little behind in time, so every change ripples outward. Light enough for integrated graphics.</p>
@@ -3186,6 +3217,22 @@
 <li><strong>Cell Shape</strong> — Leans the slanted cells (<em>p1</em>, <em>p2</em>) or stretches the rectangular ones (<em>pm</em> to <em>cmm</em>). Square and hexagonal groups ignore it.</li>
 </ul>
 <p>The <strong>wallpaper</strong> factory chain runs it on its own, rolling a new group each time it loads.</p>
+<hr />
+<h2 id="gasket">Gasket</h2>
+<p><strong>Gasket</strong> folds the picture through mirrors and a mirroring circle, over and over, until it fills a disk with tiles that shrink without end toward the rim: a Poincaré-disk tiling. Where Kaleidoscope folds the picture around one centre and Wallpaper repeats it on a flat grid, Gasket packs it into circles within circles. The <strong>Hyperbolic Tiling</strong> source draws the same kind of tiling as coloured tiles; Gasket fills it with whatever comes before it in the chain.</p>
+<ul>
+<li><strong>Tile Sides / Tiles Per Vertex</strong> — The tiling: tiles with 3 to 8 sides, 3 to 8 of them meeting at each corner. Only pairs that curve enough tile the disk; for the others Tiles Per Vertex is raised to the nearest one that does (3 sides needs at least 7, 4 sides at least 5, 5 or 6 sides at least 4). Each roll picks a new pair.</li>
+<li><strong>Bend</strong> — At 50% the tiling is exact. Higher pushes the mirroring circle out: the tiles pinch and fewer copies fill the frame, until near 100% only a few bulging ones are left. Lower pulls it in and the tiles crowd toward the centre, overlapping. The stock setting breathes in and out of the exact tiling over four bars.</li>
+<li><strong>Twist</strong> — Turns the plane a little at every fold, so the tiling breaks into spiralling shards.</li>
+<li><strong>Depth</strong> — How many times a point may be folded, 4 to 32. Lower leaves the outer rings plain.</li>
+<li><strong>Zoom</strong> — Frames the disk; at 50% it fills the screen height. The Metaknob drives it, and the kick punches it in.</li>
+<li><strong>Drift</strong> — Slides the view through the tiling: tiles flow out of one side of the rim and in at the other. The stock setting glides there and back over 64 beats.</li>
+<li><strong>Rotation / Spin Speed</strong> — Turns the disk, or keeps it turning.</li>
+<li><strong>Center X / Y</strong> — Moves the disk on the screen.</li>
+<li><strong>Source X / Y</strong> and <strong>Source Size</strong> — Which part of the picture fills a tile, and how much of it. Move them across the picture to find different patterns in the same source.</li>
+<li><strong>Depth Shade</strong> — Darkens each deeper ring of tiles.</li>
+</ul>
+<p>Outside the disk the picture is mirrored in the rim. Tiles too small to see near the rim fade to the picture's average colour instead of shimmering. The <strong>gasket</strong> factory chain runs it on its own, rolling a new tiling each time it loads.</p>
 <hr />
 <h2 id="loading-your-own-isf-shaders">Loading Your Own ISF Shaders</h2>
 <p>Liquid LSD uses the standard <strong>Interactive Shader Format (ISF v2.0)</strong> for custom generators, effects, and transitions. Any ISF shader from <a href="https://editor.isf.video">editor.isf.video</a> or similar sources will load directly into the app.</p>

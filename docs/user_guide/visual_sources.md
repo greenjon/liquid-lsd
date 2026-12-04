@@ -201,8 +201,15 @@ A fly-through of an Apollonian-style sphere gasket: space is tiled into cells an
 
 High-iteration 2D escape-time fractals with smooth colouring and orbit traps.
 
-- **Fractal Type**: 0 = Julia set, 1 = Burning Ship Julia, 2 = relaxed Newton on z^3 - 1 (one colour family per root), 3 = Mandelbrot.
-- **Julia Radius, Julia Angle, Morph Speed**: Position of the Julia constant and how fast it orbits the origin, which morphs the set. In Newton they set the relaxation of the step. Mandelbrot ignores them.
+- **Fractal Type**: the family.
+    - **Classic**: the familiar z^p + c.
+    - **Burning Ship**: folds z into one quadrant before each step, which gives sharp, ship-like edges.
+    - **Newton**: relaxed Newton on z^3 - 1, one colour family per root.
+    - **Tricorn**: mirrors z before each step; three-fold and spiky.
+    - **Hybrid**: mixes those folds from step to step (see Hybrid Rule) for hard-edged, architectural, "glitched" shapes.
+- **Set**: **Julia** draws one set for the constant c and morphs as c moves. **Mandelbrot** draws the map of every c at once; it holds still, so pan and zoom it with Center and Zoom. Newton ignores it.
+- **Hybrid Rule** (Hybrid only): **Ship + Tricorn**, **Ship + Plain**, **Tricorn + Plain** and **Ship + Swap** alternate the two every step (Swap trades x and y). **Three-Way** runs Ship, Tricorn and Swap in turn. **Split** uses Ship on the left half and Tricorn on the right. **Glitch** swaps in two quadrants and folds in the other two, so the picture breaks along the axes. The dice roll the rule as well as the family.
+- **Julia Radius, Julia Angle, Morph Speed**: Position of the Julia constant and how fast it orbits the origin, which morphs the set. In Newton they set the relaxation of the step. The Mandelbrot set ignores them.
 - **Power**: Exponent of the iteration (2 to 6); fractional values show a seam.
 - **Turbulence**: Ripples the edges of the set without moving it, from a slight wobble to torn, smeared edges. The stock default ripples on the hi-hats (a snare shake is there, off). Newton ignores it.
 - **Detail**: Iteration cap (48 to 400). Above 0.75 it also turns on 2x2 antialiasing, which costs four times as much.
@@ -313,13 +320,6 @@ A cyclic cellular automaton whose rule keeps changing. On every **Mutate** trigg
 - **Speed, Grid**: Generations per second; Breathe or a fixed 128, 256 or 512 grid.
 - **Palette**: Random (a new palette on every mutation, sometimes with black, which shows the layer below) or one of four fixed palettes; Hue Offset, Saturation, Brightness and Quality (crisp cells or smoothed) as in Cyclic CA.
 
-### Metaballs (`metaballs`)
-
-Four to twelve balls on Lissajous orbits merge into one field.
-
-- **Balls, Ball Size, Size Variance**: How many, how big, and how different in size.
-- **Style**: Shaded blobs, iso-line contours, neon outlines or a gooey two-tone.
-- **Orbit Speed, Orbit Spread, Merge, Softness**: Motion and how readily the balls fuse.
 ### Kuramoto Field (`kuramoto`)
 
 A grid of coupled oscillators (the Kuramoto model). Every cell holds a phase, shown as a colour, that turns at its own natural speed and pulls towards its neighbours' phases. Weak pulling leaves shimmering static; stronger pulling grows travelling waves and then big rotating spirals, each turning around a core where all the colours meet. The colours turn with **Drive**, which the stock default drives once a bar from the beat clock, and **Entrain** pulls the whole field into step with it: the stock default turns Entrain up on the drop, so the frame snaps into one pulsing colour.
@@ -335,6 +335,13 @@ A grid of coupled oscillators (the Kuramoto model). Every cell holds a phase, sh
 - **View**: *Phase* colours by phase; *Pulse* flashes each cell as its phase passes zero, like fireflies, tinted by its natural speed; *Defects* darkens where neighbours disagree (spiral cores and packed waves; black shows the layer below); *Contours* draws lines along the wave fronts.
 - **Bands, Palette, Hue Offset, Saturation, Brightness**: How many times the palette repeats around one turn, four palettes, and the usual colour controls.
 
+### Metaballs (`metaballs`)
+
+Four to twelve balls on Lissajous orbits merge into one field.
+
+- **Balls, Ball Size, Size Variance**: How many, how big, and how different in size.
+- **Style**: Shaded blobs, iso-line contours, neon outlines or a gooey two-tone.
+- **Orbit Speed, Orbit Spread, Merge, Softness**: Motion and how readily the balls fuse.
 
 ### Superformula (`superformula`)
 

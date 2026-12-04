@@ -12,7 +12,9 @@ precision highp float;
     ],
     "LSD_PHASES": {"MorphPhase": ["MorphSpeed"]},
     "INPUTS": [
-        { "NAME": "FractalType", "LABEL": "Fractal Type", "TYPE": "float", "DEFAULT": 0.0, "MIN": 0.0, "MAX": 3.0, "STEP": 1 },
+        { "NAME": "FractalType", "LABEL": "Fractal Type", "TYPE": "float", "DEFAULT": 0.0, "MIN": 0.0, "MAX": 4.0, "STEP": 1, "LABELS": ["Classic", "Burning Ship", "Newton", "Tricorn", "Hybrid"] },
+        { "NAME": "Plane", "LABEL": "Set", "TYPE": "float", "DEFAULT": 0.0, "MIN": 0.0, "MAX": 1.0, "STEP": 1, "LABELS": ["Julia", "Mandelbrot"] },
+        { "NAME": "Rule", "LABEL": "Hybrid Rule", "TYPE": "float", "DEFAULT": 0.0, "MIN": 0.0, "MAX": 6.0, "STEP": 1, "LABELS": ["Ship + Tricorn", "Ship + Plain", "Tricorn + Plain", "Ship + Swap", "Three-Way", "Split", "Glitch"] },
         { "NAME": "JuliaRadius", "LABEL": "Julia Radius", "TYPE": "float", "DEFAULT": 0.65, "MIN": 0.0, "MAX": 1.0 },
         { "NAME": "JuliaAngle", "LABEL": "Julia Angle", "TYPE": "float", "DEFAULT": 0.1, "MIN": -1.0, "MAX": 1.0 },
         { "NAME": "Power", "LABEL": "Power", "TYPE": "float", "DEFAULT": 0.0, "MIN": 0.0, "MAX": 1.0 },
@@ -68,9 +70,22 @@ vec2 cpow(vec2 z, float p) {
     return pow(r, p) * vec2(cos(a), sin(a));
 }
 
+// Hybrid: which fold runs before the power changes from step to step, or with the quadrant z is in.
+// Folds: abs (Burning Ship), conjugate (Tricorn), swap (x <-> y, the conjugate turned 90 degrees).
+vec2 hybridFold(vec2 z, int i, int rule) {
+    int odd = i - 2 * (i / 2);
+    if (rule == 0) return odd == 0 ? abs(z) : vec2(z.x, -z.y);
+    if (rule == 1) return odd == 0 ? abs(z) : z;
+    if (rule == 2) return odd == 0 ? vec2(z.x, -z.y) : z;
+    if (rule == 3) return odd == 0 ? abs(z) : z.yx;
+    if (rule == 4) { int m = i - 3 * (i / 3); return m == 0 ? abs(z) : (m == 1 ? vec2(z.x, -z.y) : z.yx); }
+    if (rule == 5) return z.x < 0.0 ? abs(z) : vec2(z.x, -z.y);
+    return z.x * z.y < 0.0 ? z.yx : abs(z);
+}
+
 // Returns (smooth iteration count, ring trap, cross trap, kind). kind: -1 = never escaped,
 // 0..2 = Newton root index, 3 = escaped.
-vec4 iterate(vec2 p, int type, int maxIt, vec2 c, float pw, float turb, float turbPhase, out vec2 zOut) {
+vec4 iterate(vec2 p, int type, bool mandel, int rule, int maxIt, vec2 c, float pw, float turb, float turbPhase, out vec2 zOut) {
     vec2 z;
     vec2 k = p;
     float trapRing = 1.0e5;
@@ -104,12 +119,14 @@ vec4 iterate(vec2 p, int type, int maxIt, vec2 c, float pw, float turb, float tu
         return vec4(float(maxIt), trapRing, trapCross, -1.0);
     }
 
-    if (type == 3) { z = vec2(0.0); }
+    if (mandel) { z = vec2(0.0); }
     else { z = p; k = c; }
 
     for (int i = 0; i < MAX_IT; i++) {
         if (i >= maxIt) break;
         if (type == 1) z = abs(z);
+        else if (type == 3) z.y = -z.y;
+        else if (type == 4) z = hybridFold(z, i, rule);
         z = cpow(z, pw) + k;
         // Turbulence: a bounded ripple, each axis pushed by a sine of the other (|push| <= turb), so the
         // edges roughen while the set stays where it is. The ripple drifts with the morph clock.
@@ -170,6 +187,7 @@ vec4 blackToAlpha(vec3 c) {
 
 void main() {
     int type = int(FractalType + 0.5);
+    bool mandel = Plane > 0.5 && type != 2;
     int maxIt = int(mix(48.0, float(MAX_IT), Detail));
     int aa = Detail > 0.75 ? 2 : 1;
 
@@ -179,9 +197,12 @@ void main() {
 
     float aspect = RENDERSIZE.x / RENDERSIZE.y;
     float cr = cos(Rotation_), sr = sin(Rotation_);
-    float halfH = 1.5 / Zoom_;
-    vec2 center = vec2(CenterX, CenterY) * 1.5 / Zoom_;
-    if (type == 3) center += vec2(-0.5, 0.0);
+    // Frame each Mandelbrot set whole at Zoom 50%: the folded ones are larger than the classic one and
+    // not centred on 0.
+    float frame = mandel && type != 0 ? 1.3 : 1.0;
+    float halfH = 1.5 * frame / Zoom_;
+    vec2 center = vec2(CenterX, CenterY) * halfH;
+    if (mandel) center += type == 0 ? vec2(-0.5, 0.0) : (type == 1 ? vec2(-0.3, -0.5) : vec2(0.0));
 
     vec3 col = vec3(0.0);
     for (int sy = 0; sy < 2; sy++) {
@@ -191,7 +212,7 @@ void main() {
             vec2 uv = (isf_FragNormCoord + off / RENDERSIZE.xy - 0.5) * vec2(aspect, 1.0) * 2.0 * halfH;
             uv = vec2(cr * uv.x - sr * uv.y, sr * uv.x + cr * uv.y) + center;
             vec2 zEnd;
-            vec4 s = iterate(uv, type, maxIt, c, pw, Turbulence_, MorphPhase, zEnd);
+            vec4 s = iterate(uv, type, mandel, int(Rule + 0.5), maxIt, c, pw, Turbulence_, MorphPhase, zEnd);
             col += shade(s, zEnd, maxIt);
         }
     }

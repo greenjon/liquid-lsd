@@ -1541,6 +1541,14 @@
 <td style="text-align: left;">Lattice tiling in all 17 wallpaper groups: each pixel is folded into the group's fundamental domain (mirrors, glides, 2/3/4/6-fold turns) and samples a window of the input with mirror-wrap.</td>
 </tr>
 <tr>
+<td style="text-align: left;"><strong>Gasket</strong></td>
+<td style="text-align: left;"><code>default_filters/gasket.fs</code></td>
+<td style="text-align: left;">Liquid LSD Engine (Cleanroom)</td>
+<td style="text-align: left;">MIT</td>
+<td style="text-align: left;">Approved</td>
+<td style="text-align: left;">Poincaré-disk tiling of the input: dihedral mirror folds and repeated inversion in a circle orthogonal to the rim (the (2,P,Q) reflection triangle), with Bend and Twist to break the tiling, a disk Möbius drift and a footprint fade near the rim.</td>
+</tr>
+<tr>
 <td style="text-align: left;"><strong>Radial Blur</strong></td>
 <td style="text-align: left;"><code>default_filters/radial_blur.fs</code></td>
 <td style="text-align: left;">Liquid LSD Engine (Cleanroom)</td>
@@ -1842,7 +1850,7 @@
 <td style="text-align: left;">Liquid LSD Engine (Cleanroom)</td>
 <td style="text-align: left;">MIT</td>
 <td style="text-align: left;">Approved</td>
-<td style="text-align: left;">2D escape-time fractals (Julia, Burning Ship Julia, relaxed Newton on z^3 - 1, Mandelbrot) from the defining iterations, with smooth escape-count and orbit-trap colouring; no third-party shader code. GPU-heavy (<code>LSD_COST</code> 3).</td>
+<td style="text-align: left;">2D escape-time fractals (Classic, Burning Ship, Tricorn and hybrid fold mixes as Julia or Mandelbrot sets; relaxed Newton on z^3 - 1) from the defining iterations, with smooth escape-count and orbit-trap colouring; no third-party shader code. GPU-heavy (<code>LSD_COST</code> 3).</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Nebula Volume</strong></td>

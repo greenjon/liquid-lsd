@@ -7,6 +7,14 @@
 - **Source X / Y / Size** choose which part of the picture fills a tile. Tiles too small to see fade to the picture's average colour, so the rim doesn't shimmer; **Depth Shade** darkens deeper rings.
 - Light: a short fold loop and six texture reads per pixel. On the web TV rotation as the **gasket** chain (v85).
 
+### Escape Time: Tricorn, Hybrid and a Julia/Mandelbrot Switch (`library/sources/escape_time/`, `stock_defaults/sources/escape_time.json`, `web/shaders/escape_time.frag`, `rendering/SourceDocRegistry.kt`)
+- **New: two fractal families.** **Tricorn** mirrors the point before each step and gives three-fold, spiky sets. **Hybrid** changes the fold from step to step (or with the quadrant the point is in), which gives hard-edged, architectural, "glitched" shapes unlike the round Julia bulbs.
+- **New: Hybrid Rule** picks how Hybrid mixes the folds: Ship + Tricorn, Ship + Plain, Tricorn + Plain, Ship + Swap (each alternates the two every step), Three-Way, Split (Ship on the left half, Tricorn on the right) and Glitch (cuts the picture along the axes on purpose). The dice roll the rule along with the family.
+- **New: Set** switches any family but Newton between its **Julia** set (morphs as the constant moves, the default) and its **Mandelbrot** set (holds still; pan and zoom it). Each Mandelbrot set is framed whole at Zoom 50%.
+- **Changed: Fractal Type now reads Classic, Burning Ship, Newton, Tricorn, Hybrid.** The old Mandelbrot type is Classic with Set on Mandelbrot. A saved preset that used it now shows the Tricorn; set Fractal Type to Classic and Set to Mandelbrot to get it back. No bundled preset used it. The dice stay on Julia sets, so they no longer land on the still Mandelbrot.
+- Hybrid sets shimmer more than Classic in their speckled bands while they morph; Color Mode 1 or 3, or a lower Color Cycle, calms them. Cost: Julia sets as before (under 1 ms at 1080p on the RTX A2000), Mandelbrot sets 1.5 to 4 ms.
+- Web TV: the shader is synced and the stock Escape Time look can roll the new families once the TV is next published; no channel features Hybrid yet.
+
 ### New Source: Kuramoto Field, TV v84 (`library/sources/kuramoto/`, `stock_defaults/sources/kuramoto.json`, `web/shaders/kuramoto.frag`)
 - **New: Kuramoto Field,** a grid of coupled oscillators. Every cell has a phase that turns at its own speed and pulls towards its neighbours' phases (the Kuramoto model). **Coupling** sweeps the picture from shimmering static through travelling waves to big rotating spirals; **Spread** makes faster patches that send out rings; **Noise** keeps new spirals forming.
 - **Range** couples cells up to 8 apart for broad blobs and rings; with **Twist** (a lag in the pull) the waves travel, and high Twist breaks them into turbulence, or with Range into patches of order beside patches of chaos.
