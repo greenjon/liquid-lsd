@@ -121,9 +121,10 @@
       ]
     },
     "States": {
+      "note": "Rolls stay at 8 states or fewer: with the default Moore neighbourhood and a threshold of 2 (Threshold above about 0.31), 10 or more states freeze as static noise (CPU model of the rule, 2026-12-08).",
       "randomizeBase": true,
       "baseMin": 0,
-      "baseMax": 0.4
+      "baseMax": 0.26
     },
     "PaletteMode": {
       "randomizeBase": true,

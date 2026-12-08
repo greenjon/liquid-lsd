@@ -132,7 +132,7 @@
   "States": {
    "baseValue": 0.1,
    "baseMin": 0.0,
-   "baseMax": 0.4,
+   "baseMax": 0.26,
    "randomizeBase": true,
    "modulators": []
   },

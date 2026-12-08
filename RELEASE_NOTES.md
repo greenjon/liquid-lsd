@@ -1,5 +1,8 @@
 ## [Unreleased]
 
+### Cyclic CA: No More Frozen-Noise Rolls (`stock_defaults/sources/cyclic_ca.json`, `web/presets/stock-cyclic_ca.lsd`)
+- The die now rolls Cyclic CA's States between 3 and 8 instead of 3 to 11. With the default neighbourhood and a Threshold above about 0.31, 10 or more states never organise and stay as coloured static; a model of the rule showed the cut-off, and roll 8 of a scripted run was exactly that. States can still be turned higher by hand.
+
 ### Developer: Verification Hooks Built In (`tour/TourProbes.kt`, `tour/TestHooks.kt`, `tour/Ui.kt`, `docs/developer/tour_renderer.md`)
 - The scripted in-app checks no longer patch a throwaway copy of the code: their tour actions (state dumps, macro and MIDI setup, a fake Twister) and log switches are part of the app, off unless a tour or an `LSD_*` environment variable turns them on. New: `LSD_TOUR_CLIP` logs every label shortened with an ellipsis, for "nothing cut off" checks. No change for users.
 
