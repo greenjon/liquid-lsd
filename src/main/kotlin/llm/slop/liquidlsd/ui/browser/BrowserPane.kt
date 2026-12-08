@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.ui.browser
 
+import llm.slop.liquidlsd.tour.Ui
 import llm.slop.liquidlsd.ui.SmoothScroll
 import llm.slop.liquidlsd.ui.ImGuiFileBrowser
 import llm.slop.liquidlsd.ui.ToastOverlay
@@ -140,7 +141,7 @@ object BrowserPane {
     /** First item of a row menu while bound: "Apply to <target>" above a separator, ahead of the Library's own load items. */
     internal fun applyMenuItem(target: ApplyTarget?, asset: AssetItem) {
         if (target == null || !target.accepts(asset)) return
-        if (ImGui.menuItem("Apply to ${hostedLabel ?: "target"}")) DockActions.tap(target, asset)
+        if (Ui.menuItem("Apply to ${hostedLabel ?: "target"}")) DockActions.tap(target, asset)
         ImGui.separator()
     }
 
@@ -329,7 +330,7 @@ object BrowserPane {
                         else -> "Your playlists. Pick one to list its items in order; right-click one for queue and file actions.\nRight-click here for New Folder; drag a playlist onto a folder to move it."
                     }
                 )
-            } else if (ImGui.selectable("$label##node", node.scope == current)) {
+            } else if (Ui.selectable("$label##node", node.scope == current)) {
                 select(kind, node.scope)
             }
             if (node.scope == BrowseScope.Recent) itemTooltip("The last ${BrowseRecents.LIMIT} items you loaded or applied, newest first.")
@@ -422,13 +423,13 @@ object BrowserPane {
         }
         if (!ImGui.beginPopupContextItem("folder_node_menu")) return
         pushOpenDropdownFont()
-        if (ImGui.menuItem("New Folder...")) FolderPopups.requestNewFolder(place)
+        if (Ui.menuItem("New Folder...")) FolderPopups.requestNewFolder(place)
         if (place.folder.isNotEmpty()) {
-            if (ImGui.menuItem("Rename Folder...")) FolderPopups.requestRenameFolder(place)
-            if (ImGui.menuItem("Delete Folder...")) FolderPopups.requestDeleteFolder(place)
+            if (Ui.menuItem("Rename Folder...")) FolderPopups.requestRenameFolder(place)
+            if (Ui.menuItem("Delete Folder...")) FolderPopups.requestDeleteFolder(place)
         }
         place.root?.let { root ->
-            if (ImGui.menuItem("Reveal in File Manager")) {
+            if (Ui.menuItem("Reveal in File Manager")) {
                 val dir = LibraryFolders.dirOf(root, place.folder)
                 try { java.awt.Desktop.getDesktop().open(dir) } catch (e: Exception) { ToastOverlay.show("Could not open ${dir.name}") }
             }
@@ -489,8 +490,8 @@ object BrowserPane {
         }
         if (!ImGui.beginPopupContextItem("tag_node_menu")) return
         pushOpenDropdownFont()
-        if (ImGui.menuItem("Rename Tag...")) TagPopups.requestRename(kind, tag)
-        if (ImGui.menuItem("Delete Tag...")) TagPopups.requestDelete(kind, tag)
+        if (Ui.menuItem("Rename Tag...")) TagPopups.requestRename(kind, tag)
+        if (Ui.menuItem("Delete Tag...")) TagPopups.requestDelete(kind, tag)
         itemTooltip("Removes the tag from every item that has it. The items stay.")
         popOpenDropdownFont()
         ImGui.endPopup()
@@ -514,10 +515,10 @@ object BrowserPane {
         val rows = savedRowsFor(kind, entry, assets)
         if (rows.isEmpty()) return
         val n = if (rows.size == 1) "" else " (${rows.size})"
-        if (ImGui.menuItem("Add Tag$n...")) TagPopups.requestAdd(kind, rows)
+        if (Ui.menuItem("Add Tag$n...")) TagPopups.requestAdd(kind, rows)
         val present = rows.flatMap { LibraryTags.read(it) }.map(LibraryTags::normalize).distinct().sorted()
-        if (present.isNotEmpty() && ImGui.beginMenu("Remove Tag$n")) {
-            for (t in present) if (ImGui.menuItem(t)) LibraryTags.remove(rows, t, mixer.fxChains)
+        if (present.isNotEmpty() && Ui.beginMenu("Remove Tag$n")) {
+            for (t in present) if (Ui.menuItem(t)) LibraryTags.remove(rows, t, mixer.fxChains)
             ImGui.endMenu()
         }
     }
@@ -528,15 +529,15 @@ object BrowserPane {
         val rows = savedRowsFor(kind, entry, assets).filter { LibraryFolders.sectionOf(kind, it) == entry.section }
         if (rows.isEmpty()) return
         val label = if (rows.size == 1) "Move to" else "Move ${rows.size} to"
-        if (!ImGui.beginMenu(label)) return
+        if (!Ui.beginMenu(label)) return
         val folders = listOf("") + LibraryFolders.dirsUnder(root)
         for (f in folders) {
             val here = rows.all { it.absoluteFile.parentFile == LibraryFolders.dirOf(root, f).absoluteFile }
             val name = if (f.isEmpty()) "${BrowseCatalog.sectionLabel(kind, entry.section)} (top level)" else "    ".repeat(f.count { it == '/' }) + f.substringAfterLast('/')
-            if (ImGui.menuItem("$name##move_$f", "", false, !here)) FolderPopups.moveFiles(rows, FolderPopups.Place(kind, entry.section, f), mixer)
+            if (Ui.menuItem("$name##move_$f", "", false, !here)) FolderPopups.moveFiles(rows, FolderPopups.Place(kind, entry.section, f), mixer)
         }
         ImGui.separator()
-        if (ImGui.menuItem("New Folder...")) FolderPopups.requestNewFolder(FolderPopups.Place(kind, entry.section, entry.folder))
+        if (Ui.menuItem("New Folder...")) FolderPopups.requestNewFolder(FolderPopups.Place(kind, entry.section, entry.folder))
         ImGui.endMenu()
     }
 
@@ -571,19 +572,19 @@ object BrowserPane {
                 val ab = QueueDrop.Queue.AB
                 val bg = QueueDrop.Queue.BG
                 val state = session.parametersState
-                if (ImGui.menuItem("Play now in A/B Queue (and replace queue)")) QueueOps.edit(ab, state) { session.playQueueManager.playPlaylistNow(file, mixer) }
-                if (ImGui.menuItem("Insert into A/B Queue after current")) QueueOps.edit(ab, state) { session.playQueueManager.insertPlaylistAfterCurrent(file) }
-                if (ImGui.menuItem("Add to the bottom of A/B Queue")) QueueOps.edit(ab, state) { session.playQueueManager.appendPlaylistToQueue(file) }
+                if (Ui.menuItem("Play now in A/B Queue (and replace queue)")) QueueOps.edit(ab, state) { session.playQueueManager.playPlaylistNow(file, mixer) }
+                if (Ui.menuItem("Insert into A/B Queue after current")) QueueOps.edit(ab, state) { session.playQueueManager.insertPlaylistAfterCurrent(file) }
+                if (Ui.menuItem("Add to the bottom of A/B Queue")) QueueOps.edit(ab, state) { session.playQueueManager.appendPlaylistToQueue(file) }
                 ImGui.separator()
-                if (ImGui.menuItem("Play now in BG Queue (and replace queue)")) QueueOps.edit(bg, state) { BgQueueManager.playPlaylistNow(file, mixer) }
-                if (ImGui.menuItem("Insert into BG Queue after current")) QueueOps.edit(bg, state) { BgQueueManager.insertPlaylistAfterCurrent(file) }
-                if (ImGui.menuItem("Add to the bottom of BG Queue")) QueueOps.edit(bg, state) { BgQueueManager.appendPlaylistToQueue(file) }
+                if (Ui.menuItem("Play now in BG Queue (and replace queue)")) QueueOps.edit(bg, state) { BgQueueManager.playPlaylistNow(file, mixer) }
+                if (Ui.menuItem("Insert into BG Queue after current")) QueueOps.edit(bg, state) { BgQueueManager.insertPlaylistAfterCurrent(file) }
+                if (Ui.menuItem("Add to the bottom of BG Queue")) QueueOps.edit(bg, state) { BgQueueManager.appendPlaylistToQueue(file) }
             }
             BrowseKind.FX -> {
-                if (ImGui.menuItem("Add All to A/B FX Queue")) QueueOps.edit(QueueDrop.Queue.FX_AB, session.parametersState) { FXQueueManager.appendToQueue(file) }
-                if (ImGui.menuItem("Add All to BG FX Queue")) QueueOps.edit(QueueDrop.Queue.FX_BG, session.parametersState) { FXBgQueueManager.appendToQueue(file) }
+                if (Ui.menuItem("Add All to A/B FX Queue")) QueueOps.edit(QueueDrop.Queue.FX_AB, session.parametersState) { FXQueueManager.appendToQueue(file) }
+                if (Ui.menuItem("Add All to BG FX Queue")) QueueOps.edit(QueueDrop.Queue.FX_BG, session.parametersState) { FXBgQueueManager.appendToQueue(file) }
             }
-            BrowseKind.TRANS -> if (ImGui.menuItem("Add Playlist to Transition Queue")) {
+            BrowseKind.TRANS -> if (Ui.menuItem("Add Playlist to Transition Queue")) {
                 QueueOps.edit(QueueDrop.Queue.TRANS, session.parametersState) { TransitionQueueManager.appendToQueue(file) }
             }
         }
@@ -594,15 +595,15 @@ object BrowserPane {
             BrowseKind.TRANS -> AssetType.TRANSITION_PLAYLIST
         }
         val asset = AssetItem(path = file.absolutePath, name = file.nameWithoutExtension, type = assetType)
-        if (ImGui.menuItem("Rename...")) BrowserPopupHandler.openRename(asset)
-        if (ImGui.menuItem("Clone")) {
+        if (Ui.menuItem("Rename...")) BrowserPopupHandler.openRename(asset)
+        if (Ui.menuItem("Clone")) {
             FileSystemManager.cloneFile(file.absolutePath).onSuccess { newPath ->
                 scopes[kind] = BrowseScope.Playlist(File(newPath).absolutePath)
                 setSelectedPlaylistFile(kind, File(newPath))
             }
         }
-        if (ImGui.menuItem("Delete...")) BrowserPopupHandler.openDeleteConfirmation(listOf(asset))
-        if (ImGui.menuItem("Reveal in File Manager")) BrowserPopupHandler.revealInFileManager(file)
+        if (Ui.menuItem("Delete...")) BrowserPopupHandler.openDeleteConfirmation(listOf(asset))
+        if (Ui.menuItem("Reveal in File Manager")) BrowserPopupHandler.revealInFileManager(file)
         popOpenDropdownFont()
         ImGui.endPopup()
     }
@@ -705,11 +706,11 @@ object BrowserPane {
                     // FX stock rows already carry a Favorites item in their own menu.
                     if (entry != null && entry.section != BrowseSection.LIVE && !(kind == BrowseKind.FX && entry.section == BrowseSection.STOCK)) {
                         val fav = BrowseFavorites.isFavorite(kind, entry.key)
-                        if (ImGui.menuItem(if (fav) "★ Remove from Favorites" else "☆ Add to Favorites")) {
+                        if (Ui.menuItem(if (fav) "★ Remove from Favorites" else "☆ Add to Favorites")) {
                             BrowseFavorites.toggle(kind, entry.key)
                         }
                     }
-                    if (playlistRows != null && ImGui.menuItem("Remove from playlist")) removeFromPlaylist(kind, playlistRows, assets)
+                    if (playlistRows != null && Ui.menuItem("Remove from playlist")) removeFromPlaylist(kind, playlistRows, assets)
                     if (entry != null && DockActions.canManageList(target)) {
                         tagMenu(mixer, kind, entry, assets)
                         if (playlistRows == null) moveToMenu(mixer, kind, entry, assets)
@@ -805,7 +806,7 @@ object BrowserPane {
             ImGui.textDisabled("New blank preset on:")
             ImGui.separator()
             for ((label, deck) in listOf("Deck A" to mixer.deckA, "Deck B" to mixer.deckB, "Deck BG" to mixer.deckBG, "Deck PV" to mixer.deckPV)) {
-                if (ImGui.menuItem(label)) {
+                if (Ui.menuItem(label)) {
                     UIManager.newPresetSafely(mixer, deck)
                     parametersState.activeTopTab = label
                 }
@@ -823,7 +824,7 @@ object BrowserPane {
         pushOpenDropdownPadding()
         if (ImGui.beginPopup("browser_more_popup")) {
             pushOpenDropdownFont()
-            if (ImGui.menuItem("Restore Factory Presets")) FileSystemManager.restoreFactoryPresets()
+            if (Ui.menuItem("Restore Factory Presets")) FileSystemManager.restoreFactoryPresets()
             SourceExtensions.all.forEach { it.drawBrowserMoreMenu() }
             popOpenDropdownFont()
             ImGui.endPopup()
@@ -859,7 +860,7 @@ object BrowserPane {
         val unique = missing.mapNotNull { (_, token) -> catalog.candidatesFor(token).singleOrNull()?.let { lostFile(kind, token) to File(it.key) } }.toMap()
         if (unique.isNotEmpty()) {
             ImGui.sameLine()
-            if (ImGui.smallButton("Find all##missing_find_all")) {
+            if (Ui.smallButton("Find all##missing_find_all")) {
                 LibraryRefs.relocate(unique, mixer.fxChains)
                 ToastOverlay.show("Found ${unique.size} of ${missing.size} missing item${if (missing.size == 1) "" else "s"}")
             }
@@ -870,7 +871,7 @@ object BrowserPane {
             ImGui.textDisabled(token.replace('\\', '/').substringAfterLast('/'))
             itemTooltip(token)
             ImGui.sameLine()
-            if (ImGui.smallButton("Find")) ImGui.openPopup("missing_find")
+            if (Ui.smallButton("Find")) ImGui.openPopup("missing_find")
             itemTooltip("Files of the same name elsewhere in the library.")
             if (ImGui.beginPopup("missing_find")) {
                 pushOpenDropdownFont()
@@ -878,13 +879,13 @@ object BrowserPane {
                 if (candidates.isEmpty()) ImGui.textDisabled("No file of that name in the library")
                 for (c in candidates) {
                     val label = listOf(BrowseCatalog.sectionLabel(kind, c.section), c.folder).filter { it.isNotEmpty() }.joinToString(" / ") + " / " + c.asset.name
-                    if (ImGui.menuItem(label)) LibraryRefs.relocate(mapOf(lostFile(kind, token) to File(c.key)), mixer.fxChains)
+                    if (Ui.menuItem(label)) LibraryRefs.relocate(mapOf(lostFile(kind, token) to File(c.key)), mixer.fxChains)
                 }
                 popOpenDropdownFont()
                 ImGui.endPopup()
             }
             ImGui.sameLine()
-            if (ImGui.smallButton("Locate...")) {
+            if (Ui.smallButton("Locate...")) {
                 locating = kind to token
                 val start = lostFile(kind, token).parentFile?.takeIf { it.isDirectory } ?: File(".").canonicalFile
                 val ext = token.substringAfterLast('.', "").takeIf { it.isNotEmpty() && '/' !in it }
@@ -892,7 +893,7 @@ object BrowserPane {
             }
             itemTooltip("Pick the file this item should play.")
             ImGui.sameLine()
-            if (ImGui.smallButton("Remove")) rows.edit.remove(listOf(index))
+            if (Ui.smallButton("Remove")) rows.edit.remove(listOf(index))
             itemTooltip("Take this item out of the playlist.")
             ImGui.popID()
         }

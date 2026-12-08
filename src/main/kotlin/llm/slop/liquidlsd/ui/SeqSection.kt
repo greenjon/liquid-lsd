@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.ui
 
+import llm.slop.liquidlsd.tour.Ui
 import imgui.ImGui
 import imgui.flag.ImGuiCol
 import imgui.flag.ImGuiInputTextFlags
@@ -305,7 +306,7 @@ object SeqSection {
         ImGui.pushItemWidth(80f * FONT_SCALE)
         if (ImGui.beginCombo("##seq_fill_$id", "Fill...")) {
             for (shape in SeqPatterns.Shape.entries) {
-                if (ImGui.selectable(shape.label)) edit(SeqPatterns.shape(steps, stepCount, bipolar, shape))
+                if (Ui.selectable(shape.label)) edit(SeqPatterns.shape(steps, stepCount, bipolar, shape))
             }
             ImGui.endCombo()
         }
@@ -350,7 +351,7 @@ object SeqSection {
         val snapLabel = SNAP_LABELS.firstOrNull { abs(it.second - snapStep) < 1e-4f }?.first ?: "Custom"
         if (ImGui.beginCombo("##seq_snap_$id", "Snap: $snapLabel")) {
             for ((label, v) in SNAP_LABELS) {
-                if (ImGui.selectable(label, abs(v - snapStep) < 1e-4f)) snapStep = v
+                if (Ui.selectable(label, abs(v - snapStep) < 1e-4f)) snapStep = v
             }
             ImGui.endCombo()
         }

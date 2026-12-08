@@ -1,5 +1,8 @@
 ## [Unreleased]
 
+### Developer: Verification Hooks Built In (`tour/TourProbes.kt`, `tour/TestHooks.kt`, `tour/Ui.kt`, `docs/developer/tour_renderer.md`)
+- The scripted in-app checks no longer patch a throwaway copy of the code: their tour actions (state dumps, macro and MIDI setup, a fake Twister) and log switches are part of the app, off unless a tour or an `LSD_*` environment variable turns them on. New: `LSD_TOUR_CLIP` logs every label shortened with an ellipsis, for "nothing cut off" checks. No change for users.
+
 ### New FX: Gasket, TV v85 (`default_filters/gasket.fs`, `stock_defaults/filters/gasket.json`, `web/shaders/fx/gasket.fs`, `web/fxchains/web-gasket.lsdfxchain`)
 - **New: Gasket,** an effect that folds the picture through mirrors and a mirroring circle again and again, packing it into a disk of tiles that shrink without end toward the rim (a Poincaré-disk tiling). Any source becomes circles within circles.
 - **Tile Sides** and **Tiles Per Vertex** pick the tiling, 3 to 8 each; a pair that can't tile the disk raises Tiles Per Vertex. **Bend** pushes the circle off its exact place, so the tiling pinches or crowds into overlapping shards; **Twist** turns the plane at every fold for a shattered, spiralling look.

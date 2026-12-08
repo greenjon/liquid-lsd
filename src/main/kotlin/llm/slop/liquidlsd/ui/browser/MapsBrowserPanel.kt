@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.ui.browser
 
+import llm.slop.liquidlsd.tour.Ui
 import llm.slop.liquidlsd.ui.ButtonChrome
 import imgui.ImGui
 import llm.slop.liquidlsd.SessionContext
@@ -84,7 +85,7 @@ object MapsBrowserPanel {
         if (ImGui.beginPopup("maps_save_bank_menu")) {
             pushOpenDropdownFont()
             for (t in targets) {
-                if (ImGui.menuItem(t.label)) requestSave(t)
+                if (Ui.menuItem(t.label)) requestSave(t)
             }
             popOpenDropdownFont()
             ImGui.endPopup()
@@ -112,10 +113,10 @@ object MapsBrowserPanel {
                     pushOpenDropdownFont()
                     ImGui.textDisabled("Apply to:")
                     for (t in targets) {
-                        if (ImGui.menuItem(t.label)) apply(file, t, mixer)
+                        if (Ui.menuItem(t.label)) apply(file, t, mixer)
                     }
                     ImGui.separator()
-                    if (ImGui.menuItem("Delete")) {
+                    if (Ui.menuItem("Delete")) {
                         if (file.delete()) { if (selectedBank == file) selectedBank = null; bankFiles(force = true) }
                         else ToastOverlay.show("Could not delete ${file.name}")
                     }
@@ -187,15 +188,15 @@ object MapsBrowserPanel {
                 pushOpenDropdownPadding()
                 if (ImGui.beginPopupContextItem("maps_page_ctx_$i")) {
                     pushOpenDropdownFont()
-                    if (ImGui.menuItem(if (hidden) "Show in tab strip" else "Hide from tab strip")) {
+                    if (Ui.menuItem(if (hidden) "Show in tab strip" else "Hide from tab strip")) {
                         if (theme.setPerformPageHidden(page.id, !hidden)) AppPreferencesStore.savePreferences()
                         else ToastOverlay.show("At least one page must stay in the tab strip")
                     }
                     val src = store.sourceOf(page.id)
-                    if (src == PerfPageStore.Source.BUILT_IN && ImGui.menuItem("Copy to user file")) {
+                    if (src == PerfPageStore.Source.BUILT_IN && Ui.menuItem("Copy to user file")) {
                         ToastOverlay.show(store.copyBuiltInToUser(page.id) ?: "Copied to library/perform_pages/${page.id}.json")
                     }
-                    if (src != PerfPageStore.Source.BUILT_IN && ImGui.menuItem("Delete user file")) {
+                    if (src != PerfPageStore.Source.BUILT_IN && Ui.menuItem("Delete user file")) {
                         ToastOverlay.show(if (store.deleteUser(page.id)) "Deleted user page ${page.id}" else "Could not delete ${page.id}")
                     }
                     popOpenDropdownFont()

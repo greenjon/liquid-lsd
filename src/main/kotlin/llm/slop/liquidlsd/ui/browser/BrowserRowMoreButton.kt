@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.ui.browser
 
+import llm.slop.liquidlsd.tour.Ui
 import imgui.ImGui
 import imgui.flag.ImGuiCol
 import imgui.flag.ImGuiStyleVar
@@ -52,7 +53,7 @@ object BrowserRowMoreButton {
         ImGui.pushStyleVar(ImGuiStyleVar.FramePadding, 0f, 0f)
 
         // An invisible-looking button keeps the hit area on every row; only the dots (and the hover outline) show.
-        val clicked = ImGui.button("##row_more_$idSuffix", btnWidth, rowH)
+        val clicked = Ui.button("##row_more_$idSuffix", btnWidth, rowH)
         val isBtnHovered = ImGui.isItemHovered()
 
         val isVisible = isRowHovered || isBtnHovered || isSelected || isPopupOpen

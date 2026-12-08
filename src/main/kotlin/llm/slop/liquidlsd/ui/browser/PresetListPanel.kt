@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.ui.browser
 
+import llm.slop.liquidlsd.tour.Ui
 import llm.slop.liquidlsd.ui.SmoothScroll
 import llm.slop.liquidlsd.ui.TangoPalette
 import llm.slop.liquidlsd.rendering.ExternalVideoSource
@@ -296,7 +297,7 @@ object PresetListPanel {
                             Triple("Load to Deck BG", mixer.deckBG, "Deck BG"), Triple("Preview on Deck PV", mixer.deckPV, "Deck PV")
                         )
                         for ((label, deck, deckLabel) in decks) {
-                            if (ImGui.menuItem(label)) {
+                            if (Ui.menuItem(label)) {
                                 UIManager.changeVisualSourceSafely(mixer, deck, deckLabel, source, parametersState)
                                 BrowseRecents.note(asset)
                             }
@@ -314,7 +315,7 @@ object PresetListPanel {
 
                     if (count == 1) {
                         for ((label, deckIndex) in listOf("Load to Deck A" to 1, "Load to Deck B" to 2, "Load to Deck BG" to 3, "Preview on Deck PV" to 4)) {
-                            if (ImGui.menuItem(label)) {
+                            if (Ui.menuItem(label)) {
                                 BrowserDeckButtons.loadPresetToDeck(session, mixer, File(asset.path), deckIndex)
                                 BrowseRecents.note(asset)
                             }
@@ -322,11 +323,11 @@ object PresetListPanel {
                         ImGui.separator()
                     }
                     val abLabel = if (count > 1) "Add $count Presets to A/B Queue" else "Add to A/B Queue"
-                    if (ImGui.menuItem(abLabel)) {
+                    if (Ui.menuItem(abLabel)) {
                         QueueOps.append(QueueDrop.Queue.AB, targets.map { File(it.path) }, parametersState)
                     }
                     val bgLabel = if (count > 1) "Add $count Presets to BG Queue" else "Add to BG Queue"
-                    if (ImGui.menuItem(bgLabel)) {
+                    if (Ui.menuItem(bgLabel)) {
                         QueueOps.append(QueueDrop.Queue.BG, targets.map { File(it.path) }, parametersState)
                     }
                     PlaylistMenu.draw(BrowseKind.SRC, targets.map { it.path })
@@ -334,15 +335,15 @@ object PresetListPanel {
                     if (count == 1) {
                         if (asset.type == AssetType.PRESET) {
                             // Same words as the FX and Transition menus; the preset modal also edits tags.
-                            if (ImGui.menuItem("Rename...")) {
+                            if (Ui.menuItem("Rename...")) {
                                 BrowserPopupHandler.openRenamePresetModal(asset)
                             }
-                            if (ImGui.menuItem("Clone...")) {
+                            if (Ui.menuItem("Clone...")) {
                                 BrowserPopupHandler.openDuplicatePresetModal(asset)
                             }
                         } else {
-                            if (ImGui.menuItem("Rename...")) BrowserPopupHandler.openRename(asset)
-                            if (ImGui.menuItem("Clone")) {
+                            if (Ui.menuItem("Rename...")) BrowserPopupHandler.openRename(asset)
+                            if (Ui.menuItem("Clone")) {
                                 FileSystemManager.cloneFile(asset.path).onSuccess {
                                     LibraryPanel.refreshAssets()
                                 }
@@ -350,12 +351,12 @@ object PresetListPanel {
                         }
                     }
                     val delLabel = if (count > 1) "Delete $count Presets..." else "Delete..."
-                    if (ImGui.menuItem(delLabel)) {
+                    if (Ui.menuItem(delLabel)) {
                         BrowserPopupHandler.openDeleteConfirmation(targets)
                     }
                     if (count == 1) {
                         ImGui.separator()
-                        if (ImGui.menuItem("Reveal in File Manager")) BrowserPopupHandler.revealInFileManager(File(asset.path))
+                        if (Ui.menuItem("Reveal in File Manager")) BrowserPopupHandler.revealInFileManager(File(asset.path))
                     }
                 }
                 popOpenDropdownFont()
@@ -394,7 +395,7 @@ object PresetListPanel {
         if (maxW <= 0f) return ""
         var end = text.length
         while (end > 1 && ImGui.calcTextSize(text.substring(0, end) + "...").x > maxW) end--
-        return text.substring(0, end).trimEnd() + "..."
+        return (text.substring(0, end).trimEnd() + "...").also { llm.slop.liquidlsd.tour.TestHooks.logElided(text, it) }
     }
 
     /** Prefix of a [PAYLOAD_STOCK_SOURCE] that names a live external stream rather than a stock generator id. */

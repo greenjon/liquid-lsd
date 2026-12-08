@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.ui
 
+import llm.slop.liquidlsd.tour.Ui
 import imgui.ImGui
 import imgui.flag.ImGuiCol
 import imgui.flag.ImGuiCond
@@ -80,7 +81,7 @@ const val DROPDOWN_ROW_HEIGHT = 26f
  */
 fun selectableRow(label: String, isSelected: Boolean, sizeX: Float = 0f, flags: Int = 0): Boolean {
     if (isSelected) ImGui.pushStyleColor(ImGuiCol.Text, 1f, 1f, 1f, 1f)
-    val clicked = ImGui.selectable(label, isSelected, flags or ImGuiSelectableFlags.SpanAllColumns, sizeX, DROPDOWN_ROW_HEIGHT)
+    val clicked = Ui.selectable(label, isSelected, flags or ImGuiSelectableFlags.SpanAllColumns, sizeX, DROPDOWN_ROW_HEIGHT)
     if (isSelected) ImGui.popStyleColor()
     return clicked
 }

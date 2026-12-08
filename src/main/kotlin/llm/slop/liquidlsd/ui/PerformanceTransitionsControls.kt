@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.ui
 
+import llm.slop.liquidlsd.tour.Ui
 import llm.slop.liquidlsd.macro.MacroEngine
 import llm.slop.liquidlsd.midi.MidiLearnTarget
 import imgui.ImGui
@@ -95,8 +96,8 @@ internal object PerformanceTransitionsControls {
             pushOpenDropdownFont()
             ImGui.textDisabled("Transition")
             ImGui.separator()
-            if (ImGui.menuItem("Save As...")) TransitionSave.requestSaveCurrent(session, mixer)
-            if (ImGui.menuItem("Browse Transitions")) parametersState.selectTransition()
+            if (Ui.menuItem("Save As...")) TransitionSave.requestSaveCurrent(session, mixer)
+            if (Ui.menuItem("Browse Transitions")) parametersState.selectTransition()
             TransitionSave.drawDefaultMenuItems(mixer)
             popOpenDropdownFont()
             ImGui.endPopup()
@@ -222,36 +223,36 @@ internal object PerformanceTransitionsControls {
             pushOpenDropdownFont()
             ImGui.textDisabled("Transition Queue Prev (<)")
             ImGui.separator()
-            if (ImGui.menuItem("Trigger Previous")) {
+            if (Ui.menuItem("Trigger Previous")) {
                 TransitionQueueManager.advancePrevious(mixer)
             }
             ImGui.separator()
             if (isMidiLearnTransQPrev) {
-                if (ImGui.menuItem("${Icons.ALERT} Cancel MIDI Learn")) {
+                if (Ui.menuItem("${Icons.ALERT} Cancel MIDI Learn")) {
                     session.parametersState.midiLearnTarget = null
                 }
             } else {
-                if (ImGui.menuItem("${Icons.SETTINGS} MIDI Learn (Transition Queue Prev)")) {
+                if (Ui.menuItem("${Icons.SETTINGS} MIDI Learn (Transition Queue Prev)")) {
                     session.parametersState.startMidiLearn(MidiLearnTarget.GlobalAction(transQPrevKey))
                 }
             }
             if (transQPrevMidiMapping != null) {
-                if (ImGui.menuItem("${Icons.TRASH} Clear MIDI Mapping")) {
+                if (Ui.menuItem("${Icons.TRASH} Clear MIDI Mapping")) {
                     session.midiMappingManager.removeMapping(transQPrevKey)
                     session.midiMappingManager.saveActiveProfile()
                 }
             }
             if (isOscLearnTransQPrev) {
-                if (ImGui.menuItem("${Icons.ALERT} Cancel OSC Learn")) {
+                if (Ui.menuItem("${Icons.ALERT} Cancel OSC Learn")) {
                     OscLearnState.cancelLearn()
                 }
             } else {
-                if (ImGui.menuItem("${Icons.ACTIVITY} OSC Learn (Transition Queue Prev)")) {
+                if (Ui.menuItem("${Icons.ACTIVITY} OSC Learn (Transition Queue Prev)")) {
                     OscLearnState.startLearn(transQPrevOscKey, 0f, 1f, "Transition Queue Prev")
                 }
             }
             val transQPrevOscAddress = OscMappingManager.getAddressForParameter(transQPrevOscKey)
-            if (ImGui.menuItem("${Icons.TRASH} Clear OSC Mapping", null, false, transQPrevOscAddress != null)) {
+            if (Ui.menuItem("${Icons.TRASH} Clear OSC Mapping", null, false, transQPrevOscAddress != null)) {
                 OscMappingManager.removeMapping(transQPrevOscAddress!!)
                 OscMappingManager.saveActiveProfile()
             }
@@ -292,36 +293,36 @@ internal object PerformanceTransitionsControls {
             pushOpenDropdownFont()
             ImGui.textDisabled("Transition Queue Next (>)")
             ImGui.separator()
-            if (ImGui.menuItem("Trigger Next")) {
+            if (Ui.menuItem("Trigger Next")) {
                 TransitionQueueManager.advanceNext(mixer)
             }
             ImGui.separator()
             if (isMidiLearnTransQNext) {
-                if (ImGui.menuItem("${Icons.ALERT} Cancel MIDI Learn")) {
+                if (Ui.menuItem("${Icons.ALERT} Cancel MIDI Learn")) {
                     session.parametersState.midiLearnTarget = null
                 }
             } else {
-                if (ImGui.menuItem("${Icons.SETTINGS} MIDI Learn (Transition Queue Next)")) {
+                if (Ui.menuItem("${Icons.SETTINGS} MIDI Learn (Transition Queue Next)")) {
                     session.parametersState.startMidiLearn(MidiLearnTarget.GlobalAction(transQNextKey))
                 }
             }
             if (transQNextMidiMapping != null) {
-                if (ImGui.menuItem("${Icons.TRASH} Clear MIDI Mapping")) {
+                if (Ui.menuItem("${Icons.TRASH} Clear MIDI Mapping")) {
                     session.midiMappingManager.removeMapping(transQNextKey)
                     session.midiMappingManager.saveActiveProfile()
                 }
             }
             if (isOscLearnTransQNext) {
-                if (ImGui.menuItem("${Icons.ALERT} Cancel OSC Learn")) {
+                if (Ui.menuItem("${Icons.ALERT} Cancel OSC Learn")) {
                     OscLearnState.cancelLearn()
                 }
             } else {
-                if (ImGui.menuItem("${Icons.ACTIVITY} OSC Learn (Transition Queue Next)")) {
+                if (Ui.menuItem("${Icons.ACTIVITY} OSC Learn (Transition Queue Next)")) {
                     OscLearnState.startLearn(transQNextOscKey, 0f, 1f, "Transition Queue Next")
                 }
             }
             val transQNextOscAddress = OscMappingManager.getAddressForParameter(transQNextOscKey)
-            if (ImGui.menuItem("${Icons.TRASH} Clear OSC Mapping", null, false, transQNextOscAddress != null)) {
+            if (Ui.menuItem("${Icons.TRASH} Clear OSC Mapping", null, false, transQNextOscAddress != null)) {
                 OscMappingManager.removeMapping(transQNextOscAddress!!)
                 OscMappingManager.saveActiveProfile()
             }
@@ -393,22 +394,22 @@ internal object PerformanceTransitionsControls {
             pushOpenDropdownFont()
             ImGui.textDisabled("Snap Deck A")
             ImGui.separator()
-            if (ImGui.menuItem("Snap Crossfader to Deck A")) {
+            if (Ui.menuItem("Snap Crossfader to Deck A")) {
                 mixer.onCrossfadeManualTakeover()
                 mixer.crossfade.set(-1.0f)
             }
             ImGui.separator()
             if (isMidiLearnSnapA) {
-                if (ImGui.menuItem("${Icons.ALERT} Cancel MIDI Learn")) {
+                if (Ui.menuItem("${Icons.ALERT} Cancel MIDI Learn")) {
                     session.parametersState.midiLearnTarget = null
                 }
             } else {
-                if (ImGui.menuItem("${Icons.SETTINGS} MIDI Learn (Snap Deck A)")) {
+                if (Ui.menuItem("${Icons.SETTINGS} MIDI Learn (Snap Deck A)")) {
                     session.parametersState.startMidiLearn(MidiLearnTarget.GlobalAction(snapAKey))
                 }
             }
             if (snapAMapping != null) {
-                if (ImGui.menuItem("${Icons.TRASH} Clear MIDI Mapping")) {
+                if (Ui.menuItem("${Icons.TRASH} Clear MIDI Mapping")) {
                     session.midiMappingManager.removeMapping(snapAKey)
                     session.midiMappingManager.saveActiveProfile()
                 }
@@ -463,22 +464,22 @@ internal object PerformanceTransitionsControls {
             pushOpenDropdownFont()
             ImGui.textDisabled("Snap Deck B")
             ImGui.separator()
-            if (ImGui.menuItem("Snap Crossfader to Deck B")) {
+            if (Ui.menuItem("Snap Crossfader to Deck B")) {
                 mixer.onCrossfadeManualTakeover()
                 mixer.crossfade.set(1.0f)
             }
             ImGui.separator()
             if (isMidiLearnSnapB) {
-                if (ImGui.menuItem("${Icons.ALERT} Cancel MIDI Learn")) {
+                if (Ui.menuItem("${Icons.ALERT} Cancel MIDI Learn")) {
                     session.parametersState.midiLearnTarget = null
                 }
             } else {
-                if (ImGui.menuItem("${Icons.SETTINGS} MIDI Learn (Snap Deck B)")) {
+                if (Ui.menuItem("${Icons.SETTINGS} MIDI Learn (Snap Deck B)")) {
                     session.parametersState.startMidiLearn(MidiLearnTarget.GlobalAction(snapBKey))
                 }
             }
             if (snapBMapping != null) {
-                if (ImGui.menuItem("${Icons.TRASH} Clear MIDI Mapping")) {
+                if (Ui.menuItem("${Icons.TRASH} Clear MIDI Mapping")) {
                     session.midiMappingManager.removeMapping(snapBKey)
                     session.midiMappingManager.saveActiveProfile()
                 }
@@ -537,7 +538,7 @@ internal object PerformanceTransitionsControls {
             pushOpenDropdownFont()
             ImGui.textDisabled("Crossfader Auto-Fade")
             ImGui.separator()
-            if (ImGui.menuItem(if (mixer.isAutoFading) "Stop Auto-Fade" else "Start Auto-Fade")) {
+            if (Ui.menuItem(if (mixer.isAutoFading) "Stop Auto-Fade" else "Start Auto-Fade")) {
                 if (mixer.isAutoFading) {
                     mixer.onCrossfadeManualTakeover()
                 } else {
@@ -549,16 +550,16 @@ internal object PerformanceTransitionsControls {
             }
             ImGui.separator()
             if (isMidiLearnAutoFade) {
-                if (ImGui.menuItem("${Icons.ALERT} Cancel MIDI Learn")) {
+                if (Ui.menuItem("${Icons.ALERT} Cancel MIDI Learn")) {
                     session.parametersState.midiLearnTarget = null
                 }
             } else {
-                if (ImGui.menuItem("${Icons.SETTINGS} MIDI Learn (Auto-Fade)")) {
+                if (Ui.menuItem("${Icons.SETTINGS} MIDI Learn (Auto-Fade)")) {
                     session.parametersState.startMidiLearn(MidiLearnTarget.GlobalAction(autoFadeKey))
                 }
             }
             if (autoFadeMapping != null) {
-                if (ImGui.menuItem("${Icons.TRASH} Clear MIDI Mapping")) {
+                if (Ui.menuItem("${Icons.TRASH} Clear MIDI Mapping")) {
                     session.midiMappingManager.removeMapping(autoFadeKey)
                     session.midiMappingManager.saveActiveProfile()
                 }
@@ -632,17 +633,17 @@ internal object PerformanceTransitionsControls {
             ImGui.textDisabled("Auto-Fade Duration ($speedStr)")
             ImGui.separator()
             listOf(0.5f, 1.0f, 2.0f, 4.0f, 8.0f).forEach { s ->
-                if (ImGui.menuItem("${s}s", "", kotlin.math.abs(mixer.xfadeSpeed.baseValue - s) < 0.05f)) {
+                if (Ui.menuItem("${s}s", "", kotlin.math.abs(mixer.xfadeSpeed.baseValue - s) < 0.05f)) {
                     mixer.xfadeSpeed.baseValue = s
                 }
             }
             ImGui.separator()
             if (isMidiLearnSpeed) {
-                if (ImGui.menuItem("${Icons.ALERT} Cancel MIDI Learn")) {
+                if (Ui.menuItem("${Icons.ALERT} Cancel MIDI Learn")) {
                     session.parametersState.midiLearnTarget = null
                 }
             } else {
-                if (ImGui.menuItem("${Icons.SETTINGS} MIDI Learn (Fade Speed)")) {
+                if (Ui.menuItem("${Icons.SETTINGS} MIDI Learn (Fade Speed)")) {
                     session.parametersState.startMidiLearn(
                         MidiLearnTarget.BaseValueSlider(
                             paramKey = xfadeSpeedParamKey,
@@ -655,23 +656,23 @@ internal object PerformanceTransitionsControls {
                 }
             }
             if (speedMidiMapping != null) {
-                if (ImGui.menuItem("${Icons.TRASH} Clear MIDI Mapping")) {
+                if (Ui.menuItem("${Icons.TRASH} Clear MIDI Mapping")) {
                     session.midiMappingManager.removeMapping(xfadeSpeedParamKey)
                     session.midiMappingManager.saveActiveProfile()
                 }
             }
             if (isOscLearnSpeed) {
-                if (ImGui.menuItem("${Icons.ALERT} Cancel OSC Learn")) {
+                if (Ui.menuItem("${Icons.ALERT} Cancel OSC Learn")) {
                     OscLearnState.cancelLearn()
                 }
             } else {
-                if (ImGui.menuItem("${Icons.ACTIVITY} OSC Learn (Fade Speed)")) {
+                if (Ui.menuItem("${Icons.ACTIVITY} OSC Learn (Fade Speed)")) {
                     OscLearnState.startLearn(xfadeSpeedParamKey, 0.1f, 15.0f, "Fade Speed")
                 }
             }
             val oscAddress = OscMappingManager.getAddressForParameter(xfadeSpeedParamKey)
             if (oscAddress != null) {
-                if (ImGui.menuItem("${Icons.TRASH} Clear OSC Mapping ($oscAddress)")) {
+                if (Ui.menuItem("${Icons.TRASH} Clear OSC Mapping ($oscAddress)")) {
                     OscMappingManager.removeMapping(oscAddress)
                     OscMappingManager.saveActiveProfile()
                 }

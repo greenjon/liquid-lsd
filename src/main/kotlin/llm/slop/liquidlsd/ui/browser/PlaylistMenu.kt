@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.ui.browser
 
+import llm.slop.liquidlsd.tour.Ui
 import imgui.ImGui
 import llm.slop.liquidlsd.ui.ToastOverlay
 import java.io.File
@@ -27,10 +28,10 @@ object PlaylistMenu {
         lastFrame = frame
         val n = if (count > 1) "$count " else ""
         val selected = selectedFiles.getOrPut(kind) { PlaylistTargets.selected(kind) }
-        if (selected != null && ImGui.menuItem("Add ${n}to '${selected.nameWithoutExtension}'")) add(kind, selected, paths)
+        if (selected != null && Ui.menuItem("Add ${n}to '${selected.nameWithoutExtension}'")) add(kind, selected, paths)
         val root = LibraryFolders.rootOf(kind, BrowseSection.PLAYLISTS) ?: return
         val ext = LibraryFolders.extensionOf(kind, BrowseSection.PLAYLISTS) ?: return
-        if (ImGui.beginMenu("Add ${n}to Playlist")) {
+        if (Ui.beginMenu("Add ${n}to Playlist")) {
             drawLevel(kind, root, root, ext, paths, selected)
             ImGui.endMenu()
         }
@@ -40,17 +41,17 @@ object PlaylistMenu {
     private fun drawLevel(kind: BrowseKind, root: File, dir: File, ext: String, paths: List<String>, selected: File?) {
         val level = levels.getOrPut("$ext|${dir.path}") { PlaylistTargets.level(dir, ext) }
         for (file in level.playlists) {
-            if (ImGui.menuItem("${file.nameWithoutExtension}##${file.path}", null, file.absoluteFile == selected?.absoluteFile)) add(kind, file, paths)
+            if (Ui.menuItem("${file.nameWithoutExtension}##${file.path}", null, file.absoluteFile == selected?.absoluteFile)) add(kind, file, paths)
         }
         for (folder in level.folders) {
-            if (ImGui.beginMenu("${folder.name}##${folder.path}")) {
+            if (Ui.beginMenu("${folder.name}##${folder.path}")) {
                 drawLevel(kind, root, folder, ext, paths, selected)
                 ImGui.endMenu()
             }
         }
         if (level.isEmpty) ImGui.textDisabled("(no playlists)")
         ImGui.separator()
-        if (ImGui.menuItem(if (dir == root) "New Playlist...##newPl" else "New Playlist Here...##newPl")) {
+        if (Ui.menuItem(if (dir == root) "New Playlist...##newPl" else "New Playlist Here...##newPl")) {
             BrowserPopupHandler.openNewPlaylist(kind, dir, paths)
         }
     }

@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.ui.browser
 
+import llm.slop.liquidlsd.tour.Ui
 import llm.slop.liquidlsd.ui.SmoothScroll
 import imgui.ImGui
 import imgui.flag.ImGuiKey
@@ -166,12 +167,12 @@ object TransitionBrowserPanel {
         val n = "${selected.size} Transitions"
         ImGui.textDisabled("$n Selected")
         ImGui.separator()
-        if (ImGui.menuItem("Add $n to Transition Queue")) QueueOps.append(QueueDrop.Queue.TRANS, selected.map { fileFor(it) }, session.parametersState)
+        if (Ui.menuItem("Add $n to Transition Queue")) QueueOps.append(QueueDrop.Queue.TRANS, selected.map { fileFor(it) }, session.parametersState)
         PlaylistMenu.draw(BrowseKind.TRANS, selected.map { fileFor(it).path })
         val saved = selected.filter { it.type == AssetType.TRANSITION_PRESET }
         if (saved.isNotEmpty()) {
             ImGui.separator()
-            if (ImGui.menuItem(if (saved.size > 1) "Delete ${saved.size} Saved Transitions..." else "Delete 1 Saved Transition...")) {
+            if (Ui.menuItem(if (saved.size > 1) "Delete ${saved.size} Saved Transitions..." else "Delete 1 Saved Transition...")) {
                 BrowserPopupHandler.openDeleteConfirmation(saved)
             }
         }
@@ -199,27 +200,27 @@ object TransitionBrowserPanel {
     }
 
     private fun drawContextMenu(session: SessionContext, mixer: Mixer, asset: AssetItem) {
-        if (ImGui.menuItem("Apply to Mixer")) {
+        if (Ui.menuItem("Apply to Mixer")) {
             applyToMixer(session, mixer, asset)
             BrowseRecents.note(asset)
         }
         ImGui.separator()
-        if (ImGui.menuItem("Add to Transition Queue")) {
+        if (Ui.menuItem("Add to Transition Queue")) {
             QueueOps.append(QueueDrop.Queue.TRANS, listOf(fileFor(asset)), session.parametersState)
         }
         PlaylistMenu.draw(BrowseKind.TRANS, listOf(fileFor(asset).path))
 
         if (asset.type == AssetType.TRANSITION_PRESET) {
             ImGui.separator()
-            if (ImGui.menuItem("Rename...")) BrowserPopupHandler.openRename(asset)
-            if (ImGui.menuItem("Clone")) {
+            if (Ui.menuItem("Rename...")) BrowserPopupHandler.openRename(asset)
+            if (Ui.menuItem("Clone")) {
                 FileSystemManager.cloneFile(asset.path).onSuccess {
                     LibraryPanel.refreshAssets()
                 }
             }
-            if (ImGui.menuItem("Delete...")) BrowserPopupHandler.openDeleteConfirmation(listOf(asset))
+            if (Ui.menuItem("Delete...")) BrowserPopupHandler.openDeleteConfirmation(listOf(asset))
             ImGui.separator()
-            if (ImGui.menuItem("Reveal in File Manager")) BrowserPopupHandler.revealInFileManager(File(asset.path))
+            if (Ui.menuItem("Reveal in File Manager")) BrowserPopupHandler.revealInFileManager(File(asset.path))
         }
     }
 }

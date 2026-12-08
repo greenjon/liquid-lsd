@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.ui.browser
 
+import llm.slop.liquidlsd.tour.Ui
 import llm.slop.liquidlsd.ui.SmoothScroll
 import llm.slop.liquidlsd.rendering.liveDeck
 import imgui.ImGui
@@ -63,13 +64,13 @@ object FXBrowserPanel {
             ImGui.textDisabled("Save single FX slot from:")
             ImGui.separator()
             for ((chainLabel, chain) in chains) {
-                if (ImGui.beginMenu(chainLabel)) {
+                if (Ui.beginMenu(chainLabel)) {
                     for (i in 0 until llm.slop.liquidlsd.rendering.FxChain.SLOT_COUNT) {
                         val slotNum = i + 1
                         val fx = chain.slots[i]
                         val hasFx = fx != null && fx.id.isNotEmpty()
                         val label = if (fx != null && fx.id.isNotEmpty()) "Slot $slotNum: ${fx.displayName}" else "Slot $slotNum: Empty"
-                        if (ImGui.menuItem(label, "", false, hasFx) && fx != null) {
+                        if (Ui.menuItem(label, "", false, hasFx) && fx != null) {
                             llm.slop.liquidlsd.ui.FxChainHeader.openSaveSlotAsModal(session, chain, i)
                         }
                     }
@@ -80,7 +81,7 @@ object FXBrowserPanel {
             ImGui.textDisabled("Save 3-slot chain from:")
             ImGui.separator()
             for ((chainLabel, chain) in chains) {
-                if (ImGui.menuItem(chainLabel)) {
+                if (Ui.menuItem(chainLabel)) {
                     llm.slop.liquidlsd.ui.FxChainHeader.openSaveAsModal(session, chain)
                 }
             }
@@ -223,11 +224,11 @@ object FXBrowserPanel {
             return
         }
         val n = if (saved.size > 1) "${saved.size} FX" else "1 FX"
-        if (ImGui.menuItem("Add $n to A/B FX Queue")) QueueOps.append(QueueDrop.Queue.FX_AB, saved.map { File(it.path) }, session.parametersState)
-        if (ImGui.menuItem("Add $n to BG FX Queue")) QueueOps.append(QueueDrop.Queue.FX_BG, saved.map { File(it.path) }, session.parametersState)
+        if (Ui.menuItem("Add $n to A/B FX Queue")) QueueOps.append(QueueDrop.Queue.FX_AB, saved.map { File(it.path) }, session.parametersState)
+        if (Ui.menuItem("Add $n to BG FX Queue")) QueueOps.append(QueueDrop.Queue.FX_BG, saved.map { File(it.path) }, session.parametersState)
         PlaylistMenu.draw(BrowseKind.FX, saved.map { it.path })
         ImGui.separator()
-        if (ImGui.menuItem("Delete $n...")) BrowserPopupHandler.openDeleteConfirmation(saved)
+        if (Ui.menuItem("Delete $n...")) BrowserPopupHandler.openDeleteConfirmation(saved)
     }
 
     /** A single FX that found no vacant slot, waiting for the user to pick the slot to overwrite. */
@@ -287,7 +288,7 @@ object FXBrowserPanel {
             if (deck != null && asset != null) {
                 for (s in 0 until llm.slop.liquidlsd.rendering.FxChain.SLOT_COUNT) {
                     val fx = deck.fxSlots[s]
-                    if (ImGui.menuItem("Slot ${s + 1}: ${fx?.displayName ?: "Empty"}")) loadSingle(session, asset, deck.fxChain, s)
+                    if (Ui.menuItem("Slot ${s + 1}: ${fx?.displayName ?: "Empty"}")) loadSingle(session, asset, deck.fxChain, s)
                 }
             }
             popOpenDropdownFont()
@@ -306,7 +307,7 @@ object FXBrowserPanel {
         when (asset.type) {
             AssetType.FX_STOCK -> {
                 val id = asset.path.removePrefix(STOCK_PATH_PREFIX)
-                if (ImGui.menuItem(if (FxShortlist.isFavorite(id)) "★ Remove from Favorites" else "☆ Add to Favorites")) {
+                if (Ui.menuItem(if (FxShortlist.isFavorite(id)) "★ Remove from Favorites" else "☆ Add to Favorites")) {
                     FxShortlist.toggle(id)
                 }
                 ImGui.separator()
@@ -319,7 +320,7 @@ object FXBrowserPanel {
             }
             AssetType.FX_CHAIN -> {
                 for ((chainLabel, chain) in chains) {
-                    if (ImGui.menuItem("Load to $chainLabel")) {
+                    if (Ui.menuItem("Load to $chainLabel")) {
                         FxOps.loadChain(session, file, chain, undoable = true)
                         BrowseRecents.note(asset)
                     }
@@ -334,9 +335,9 @@ object FXBrowserPanel {
     /** "Load to <chain>" submenus, one item per slot. */
     private fun drawSlotMenus(chains: List<Pair<String, FxChain>>, load: (FxChain, Int) -> Unit) {
         for ((chainLabel, chain) in chains) {
-            if (ImGui.beginMenu("Load to $chainLabel")) {
+            if (Ui.beginMenu("Load to $chainLabel")) {
                 for (s in 0 until FxChain.SLOT_COUNT) {
-                    if (ImGui.menuItem("Slot ${s + 1}")) load(chain, s)
+                    if (Ui.menuItem("Slot ${s + 1}")) load(chain, s)
                 }
                 ImGui.endMenu()
             }
@@ -345,20 +346,20 @@ object FXBrowserPanel {
 
     /** The queue, playlist and file items every saved FX file shares (same words as the Sources and Transitions menus). */
     private fun drawSavedItems(session: SessionContext, asset: AssetItem, file: File) {
-        if (ImGui.menuItem("Add to A/B FX Queue")) {
+        if (Ui.menuItem("Add to A/B FX Queue")) {
             QueueOps.append(QueueDrop.Queue.FX_AB, listOf(file), session.parametersState)
         }
-        if (ImGui.menuItem("Add to BG FX Queue")) {
+        if (Ui.menuItem("Add to BG FX Queue")) {
             QueueOps.append(QueueDrop.Queue.FX_BG, listOf(file), session.parametersState)
         }
         PlaylistMenu.draw(BrowseKind.FX, listOf(asset.path))
         ImGui.separator()
-        if (ImGui.menuItem("Rename...")) BrowserPopupHandler.openRename(asset)
-        if (ImGui.menuItem("Clone")) {
+        if (Ui.menuItem("Rename...")) BrowserPopupHandler.openRename(asset)
+        if (Ui.menuItem("Clone")) {
             FileSystemManager.cloneFile(asset.path)
         }
-        if (ImGui.menuItem("Delete...")) BrowserPopupHandler.openDeleteConfirmation(listOf(asset))
+        if (Ui.menuItem("Delete...")) BrowserPopupHandler.openDeleteConfirmation(listOf(asset))
         ImGui.separator()
-        if (ImGui.menuItem("Reveal in File Manager")) BrowserPopupHandler.revealInFileManager(file)
+        if (Ui.menuItem("Reveal in File Manager")) BrowserPopupHandler.revealInFileManager(file)
     }
 }

@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.ui
 
+import llm.slop.liquidlsd.tour.Ui
 import llm.slop.liquidlsd.midi.MidiLearnTarget
 import imgui.ImGui
 import imgui.type.ImInt
@@ -216,11 +217,11 @@ object BeatDivisionSlider {
             if (targetPath != null) {
                 val propLabel = label.substringBefore("##").ifBlank { llm.slop.liquidlsd.parameters.ModulatorPropertyAccessor.formatPropertyLabel(propertyName!!) }
                 if (isOscLearningThis) {
-                    if (ImGui.menuItem("${Icons.ALERT} Cancel OSC Learn")) {
+                    if (Ui.menuItem("${Icons.ALERT} Cancel OSC Learn")) {
                         llm.slop.liquidlsd.osc.OscLearnState.cancelLearn()
                     }
                 } else {
-                    if (ImGui.menuItem(if (macroInfo != null) "${Icons.ACTIVITY} OSC Learn (locked by ${macroInfo.badgeLabel})" else "${Icons.ACTIVITY} OSC Learn ($propLabel)", "", false, macroInfo == null)) {
+                    if (Ui.menuItem(if (macroInfo != null) "${Icons.ACTIVITY} OSC Learn (locked by ${macroInfo.badgeLabel})" else "${Icons.ACTIVITY} OSC Learn ($propLabel)", "", false, macroInfo == null)) {
                         llm.slop.liquidlsd.osc.OscLearnState.startLearn(
                             parameterPath = targetPath,
                             minVal = bindMinVal,
@@ -230,17 +231,17 @@ object BeatDivisionSlider {
                     }
                 }
                 val oscAddress = llm.slop.liquidlsd.osc.OscMappingManager.getAddressForParameter(targetPath)
-                if (ImGui.menuItem("${Icons.TRASH} Clear OSC Mapping", null, false, oscAddress != null)) {
+                if (Ui.menuItem("${Icons.TRASH} Clear OSC Mapping", null, false, oscAddress != null)) {
                     llm.slop.liquidlsd.osc.OscMappingManager.removeMapping(oscAddress!!)
                     llm.slop.liquidlsd.osc.OscMappingManager.saveActiveProfile()
                 }
 
                 if (isMidiLearningThis) {
-                    if (ImGui.menuItem("${Icons.ALERT} Cancel MIDI Learn")) {
+                    if (Ui.menuItem("${Icons.ALERT} Cancel MIDI Learn")) {
                         session.parametersState.midiLearnTarget = null
                     }
                 } else {
-                    if (ImGui.menuItem(if (macroInfo != null) "${Icons.SETTINGS} MIDI Learn (locked by ${macroInfo.badgeLabel})" else "${Icons.SETTINGS} MIDI Learn ($propLabel)", "", false, macroInfo == null)) {
+                    if (Ui.menuItem(if (macroInfo != null) "${Icons.SETTINGS} MIDI Learn (locked by ${macroInfo.badgeLabel})" else "${Icons.SETTINGS} MIDI Learn ($propLabel)", "", false, macroInfo == null)) {
                         session.parametersState.startMidiLearn(
                             MidiLearnTarget.ModulatorProperty(
                                 fullPath = targetPath,
@@ -252,7 +253,7 @@ object BeatDivisionSlider {
                     }
                 }
                 val hasMidiMap = session.midiMappingManager.hasMapping(targetPath)
-                if (ImGui.menuItem("${Icons.TRASH} Clear MIDI Mapping", null, false, hasMidiMap)) {
+                if (Ui.menuItem("${Icons.TRASH} Clear MIDI Mapping", null, false, hasMidiMap)) {
                     session.midiMappingManager.removeMapping(targetPath)
                     session.midiMappingManager.saveActiveProfile()
                 }

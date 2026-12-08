@@ -20,6 +20,7 @@ object ToastOverlay {
 
     /** Thread-safe. */
     fun show(text: String, durationMs: Long = 5000L) {
+        llm.slop.liquidlsd.tour.TestHooks.logToast(text)
         current.set(Toast(text, llm.slop.liquidlsd.utils.TimeSource.getEpochMillis() + durationMs))
     }
 

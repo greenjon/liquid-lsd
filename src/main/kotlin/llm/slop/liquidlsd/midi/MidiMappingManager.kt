@@ -131,7 +131,11 @@ object MidiMappingManager {
     }
 
     /** Runs connected controllers that match a controller profile (e.g. Midi Fighter Twister). */
-    val controllers = ControllerManager(commands)
+    val controllers = if (llm.slop.liquidlsd.tour.TestHooks.fakeTwister) ControllerManager(
+        commands,
+        connectedDevices = { if (llm.slop.liquidlsd.tour.TestHooks.fakeTwisterPlugged) listOf(llm.slop.liquidlsd.tour.TestHooks.FAKE_TWISTER_NAME) else emptyList() },
+        openSink = { _, _ -> llm.slop.liquidlsd.tour.TestHooks.fakeTwisterSink }
+    ) else ControllerManager(commands)
 
     init {
         if (!midiDir.exists()) midiDir.mkdirs()

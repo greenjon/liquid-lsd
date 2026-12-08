@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.ui.rack
 
+import llm.slop.liquidlsd.tour.Ui
 import llm.slop.liquidlsd.ui.TangoPalette
 import llm.slop.liquidlsd.ui.ButtonChrome
 import imgui.ImGui
@@ -36,7 +37,7 @@ object RackUnit {
         val isExpanded = level != ParametersState.DisclosureLevel.COLLAPSED
         val label = "EDIT"
         llm.slop.liquidlsd.ui.PerformanceColors.pushActiveToggleStyle(isExpanded)
-        if (ImGui.smallButton("$label##rack_chevron_$idSuffix")) {
+        if (Ui.smallButton("$label##rack_chevron_$idSuffix")) {
             if (isExpanded) {
                 parametersState.setDisclosure(moduleId, ParametersState.DisclosureLevel.COLLAPSED)
             } else {

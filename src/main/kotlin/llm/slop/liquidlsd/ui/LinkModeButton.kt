@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.ui
 
+import llm.slop.liquidlsd.tour.Ui
 import imgui.ImDrawList
 import imgui.ImGui
 import imgui.flag.ImGuiCol
@@ -72,23 +73,23 @@ object LinkModeButton {
             onCycle = onCycleMode,
             onToggleInvert = onToggleInvert,
             drawContextMenu = {
-                if (ImGui.menuItem("Full Range (0%–100%)", "", isLinked && mode == MacroLinkMode.FULL)) {
+                if (Ui.menuItem("Full Range (0%–100%)", "", isLinked && mode == MacroLinkMode.FULL)) {
                     onSelectMode(MacroLinkMode.FULL)
                 }
-                if (ImGui.menuItem("First Half (0%–50%)", "", isLinked && mode == MacroLinkMode.FIRST_HALF)) {
+                if (Ui.menuItem("First Half (0%–50%)", "", isLinked && mode == MacroLinkMode.FIRST_HALF)) {
                     onSelectMode(MacroLinkMode.FIRST_HALF)
                 }
-                if (ImGui.menuItem("Second Half (50%–100%)", "", isLinked && mode == MacroLinkMode.SECOND_HALF)) {
+                if (Ui.menuItem("Second Half (50%–100%)", "", isLinked && mode == MacroLinkMode.SECOND_HALF)) {
                     onSelectMode(MacroLinkMode.SECOND_HALF)
                 }
-                if (ImGui.menuItem("Triangle Peak (0%–100%–0%)", "", isLinked && mode == MacroLinkMode.TRIANGLE)) {
+                if (Ui.menuItem("Triangle Peak (0%–100%–0%)", "", isLinked && mode == MacroLinkMode.TRIANGLE)) {
                     onSelectMode(MacroLinkMode.TRIANGLE)
                 }
-                if (ImGui.menuItem("Bipolar (Center-0)", "", isLinked && mode == MacroLinkMode.BIPOLAR)) {
+                if (Ui.menuItem("Bipolar (Center-0)", "", isLinked && mode == MacroLinkMode.BIPOLAR)) {
                     onSelectMode(MacroLinkMode.BIPOLAR)
                 }
                 ImGui.separator()
-                if (ImGui.menuItem("Invert Direction", "", inverted)) {
+                if (Ui.menuItem("Invert Direction", "", inverted)) {
                     onToggleInvert()
                 }
             }
@@ -134,27 +135,27 @@ object LinkModeButton {
             onCycle = onCycleMode,
             onToggleInvert = onToggleInvert,
             drawContextMenu = {
-                if (ImGui.menuItem("Remove Target", "", false)) {
+                if (Ui.menuItem("Remove Target", "", false)) {
                     onSelectMode(null)
                 }
                 ImGui.separator()
-                if (ImGui.menuItem("Full Range (0%–100%)", "", mode == MetaLinkMode.FULL)) {
+                if (Ui.menuItem("Full Range (0%–100%)", "", mode == MetaLinkMode.FULL)) {
                     onSelectMode(MetaLinkMode.FULL)
                 }
-                if (ImGui.menuItem("First Half (0%–50%)", "", mode == MetaLinkMode.FIRST_HALF)) {
+                if (Ui.menuItem("First Half (0%–50%)", "", mode == MetaLinkMode.FIRST_HALF)) {
                     onSelectMode(MetaLinkMode.FIRST_HALF)
                 }
-                if (ImGui.menuItem("Second Half (50%–100%)", "", mode == MetaLinkMode.SECOND_HALF)) {
+                if (Ui.menuItem("Second Half (50%–100%)", "", mode == MetaLinkMode.SECOND_HALF)) {
                     onSelectMode(MetaLinkMode.SECOND_HALF)
                 }
-                if (ImGui.menuItem("Triangle Peak (0%–100%–0%)", "", mode == MetaLinkMode.TRIANGLE)) {
+                if (Ui.menuItem("Triangle Peak (0%–100%–0%)", "", mode == MetaLinkMode.TRIANGLE)) {
                     onSelectMode(MetaLinkMode.TRIANGLE)
                 }
-                if (ImGui.menuItem("Bipolar (Center-0)", "", mode == MetaLinkMode.BIPOLAR)) {
+                if (Ui.menuItem("Bipolar (Center-0)", "", mode == MetaLinkMode.BIPOLAR)) {
                     onSelectMode(MetaLinkMode.BIPOLAR)
                 }
                 ImGui.separator()
-                if (ImGui.menuItem("Invert Direction", "", inverted)) {
+                if (Ui.menuItem("Invert Direction", "", inverted)) {
                     onToggleInvert()
                 }
             }
@@ -321,7 +322,7 @@ object LinkModeButton {
                 ImGui.pushStyleColor(ImGuiCol.Text, TangoPalette.ZONE_INVERT_IDLE.u32())
             }
 
-            if (ImGui.button("±##inv_$id", invBtnW, height)) {
+            if (Ui.button("±##inv_$id", invBtnW, height)) {
                 onToggleInvert()
             }
 

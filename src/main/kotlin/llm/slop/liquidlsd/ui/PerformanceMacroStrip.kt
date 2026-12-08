@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.ui
 
+import llm.slop.liquidlsd.tour.Ui
 import llm.slop.liquidlsd.rendering.isf.ParamLabels
 import imgui.ImGui
 import imgui.type.ImString
@@ -220,14 +221,14 @@ internal object PerformanceMacroStrip {
             for (input in fx.header.INPUTS) {
                 if (!input.TYPE.equals("float", ignoreCase = true) || input.NAME in linked || fx.parameters[input.NAME] == null) continue
                 any = true
-                if (ImGui.menuItem(ParamLabels.of(fx.header, input.NAME))) {
+                if (Ui.menuItem(ParamLabels.of(fx.header, input.NAME))) {
                     metaSel[control.id] = fx.metaBindings.size
                     metaEdit(state, bankId, mixer, fx).run(null) { it.setParamLink(input.NAME, MetaLinkMode.FULL) }
                 }
             }
             if (null !in linked) {
                 any = true
-                if (ImGui.menuItem("Dry/Wet")) {
+                if (Ui.menuItem("Dry/Wet")) {
                     metaSel[control.id] = fx.metaBindings.size
                     metaEdit(state, bankId, mixer, fx).run(null) { it.metaBindings.add(FxMetaBinding.DRY_WET_SAFETY_NET) }
                 }
@@ -300,13 +301,13 @@ internal object PerformanceMacroStrip {
         pushOpenDropdownPadding()
         if (ImGui.beginPopup(MENU_POPUP)) {
             pushOpenDropdownFont()
-            if (ImGui.menuItem("Rename")) renameRequested = true
+            if (Ui.menuItem("Rename")) renameRequested = true
             ImGui.separator()
-            if (ImGui.menuItem("Export Macro Bank...")) {
+            if (Ui.menuItem("Export Macro Bank...")) {
                 browserBankId = bankId
                 bankBrowser.open(ImGuiFileBrowser.Mode.SAVE, bankDir.also { it.mkdirs() }, "$bankId.knobpreset.json", listOf(".json"))
             }
-            if (ImGui.menuItem("Import Macro Bank...")) {
+            if (Ui.menuItem("Import Macro Bank...")) {
                 browserBankId = bankId
                 browserDeckLabel = when (bankId) {
                     MacroEngine.DECK_A -> "Deck A"

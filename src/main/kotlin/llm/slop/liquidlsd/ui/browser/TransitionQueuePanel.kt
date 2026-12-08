@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.ui.browser
 
+import llm.slop.liquidlsd.tour.Ui
 import llm.slop.liquidlsd.ui.SmoothScroll
 import llm.slop.liquidlsd.ui.TangoPalette
 import llm.slop.liquidlsd.ui.ButtonChrome
@@ -155,11 +156,11 @@ object TransitionQueuePanel {
                 pushOpenDropdownPadding()
                 if (ImGui.beginPopup(popupId)) {
                     pushOpenDropdownFont()
-                    if (ImGui.menuItem("Apply to Mixer")) {
+                    if (Ui.menuItem("Apply to Mixer")) {
                         TransitionQueueManager.jumpToIndex(index, mixer)
                     }
                     ImGui.separator()
-                    if (ImGui.menuItem("Remove from queue")) {
+                    if (Ui.menuItem("Remove from queue")) {
                         removeFromQueueIndex = index
                     }
                     popOpenDropdownFont()

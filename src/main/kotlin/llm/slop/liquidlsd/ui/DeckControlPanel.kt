@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.ui
 
+import llm.slop.liquidlsd.tour.Ui
 import imgui.ImGui
 import imgui.flag.ImGuiCol
 import imgui.flag.ImGuiStyleVar
@@ -142,7 +143,7 @@ class DeckControlPanel(
                 for ((mode, verb) in listOf(0 to "Move", 1 to "Copy", 2 to "Swap")) {
                     if (mode > 0) ImGui.separator()
                     for (scope in listOf(DeckScope.SOURCE, DeckScope.FX, DeckScope.BOTH)) {
-                        if (ImGui.menuItem("$verb ${scope.label}")) {
+                        if (Ui.menuItem("$verb ${scope.label}")) {
                             onUtilityAction(mode, scope, fromDeck, deck)
                         }
                     }

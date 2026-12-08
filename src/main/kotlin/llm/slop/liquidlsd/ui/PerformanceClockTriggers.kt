@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.ui
 
+import llm.slop.liquidlsd.tour.Ui
 import imgui.ImGui
 import llm.slop.liquidlsd.SessionContext
 import llm.slop.liquidlsd.midi.MidiControlMapping
@@ -256,24 +257,24 @@ internal object PerformanceClockTriggers {
             pushOpenDropdownFont()
             ImGui.textDisabled(t.title)
             ImGui.separator()
-            if (ImGui.menuItem("Trigger")) t.fire(session, mixer)
+            if (Ui.menuItem("Trigger")) t.fire(session, mixer)
             ImGui.separator()
             if (isMidiLearn) {
-                if (ImGui.menuItem("${Icons.ALERT} Cancel MIDI Learn")) state.midiLearnTarget = null
-            } else if (ImGui.menuItem("${Icons.SETTINGS} MIDI Learn (${t.title})")) {
+                if (Ui.menuItem("${Icons.ALERT} Cancel MIDI Learn")) state.midiLearnTarget = null
+            } else if (Ui.menuItem("${Icons.SETTINGS} MIDI Learn (${t.title})")) {
                 state.startMidiLearn(MidiLearnTarget.BaseValueSlider(paramKey = key, label = t.title, param = t.param(mixer), min = 0f, max = 1f))
             }
-            if (mapping != null && ImGui.menuItem("${Icons.TRASH} Clear MIDI Mapping")) {
+            if (mapping != null && Ui.menuItem("${Icons.TRASH} Clear MIDI Mapping")) {
                 session.midiMappingManager.removeMapping(key)
                 session.midiMappingManager.saveActiveProfile()
             }
             if (isOscLearn) {
-                if (ImGui.menuItem("${Icons.ALERT} Cancel OSC Learn")) OscLearnState.cancelLearn()
-            } else if (ImGui.menuItem("${Icons.ACTIVITY} OSC Learn (${t.title})")) {
+                if (Ui.menuItem("${Icons.ALERT} Cancel OSC Learn")) OscLearnState.cancelLearn()
+            } else if (Ui.menuItem("${Icons.ACTIVITY} OSC Learn (${t.title})")) {
                 OscLearnState.startLearn(key, 0f, 1f, t.title)
             }
             val oscAddress = OscMappingManager.getAddressForParameter(key)
-            if (ImGui.menuItem("${Icons.TRASH} Clear OSC Mapping", null, false, oscAddress != null)) {
+            if (Ui.menuItem("${Icons.TRASH} Clear OSC Mapping", null, false, oscAddress != null)) {
                 OscMappingManager.removeMapping(oscAddress!!)
                 OscMappingManager.saveActiveProfile()
             }

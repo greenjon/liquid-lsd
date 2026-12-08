@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.ui
 
+import llm.slop.liquidlsd.tour.Ui
 import imgui.ImGui
 import imgui.flag.ImGuiCol
 import imgui.flag.ImGuiStyleVar
@@ -512,15 +513,15 @@ object FxChainHeader {
             ImGui.separator()
 
             if (chain.isFocused()) {
-                if (ImGui.menuItem("Exit Focus Mode")) {
+                if (Ui.menuItem("Exit Focus Mode")) {
                     FxMacroSync.focusSlot(bankId, mixer, null)
                 }
             } else {
-                if (ImGui.beginMenu("Focus Slot...")) {
+                if (Ui.beginMenu("Focus Slot...")) {
                     for (i in 0 until FxChain.SLOT_COUNT) {
                         val slot = chain.slots.getOrNull(i)
                         val label = "Slot ${i + 1}" + (slot?.displayName?.let { " ($it)" } ?: " (empty)")
-                        if (ImGui.menuItem(label)) {
+                        if (Ui.menuItem(label)) {
                             FxMacroSync.focusSlot(bankId, mixer, i)
                         }
                     }
@@ -530,28 +531,28 @@ object FxChainHeader {
             // Chain view: this chain's slots as rows of their own, under the deck's source row (Master: Transitions).
             val chainTag = (FxMacroSync.chainBankIdOf(bankId) ?: bankId).let { id -> PerfRows.DECK_TAGS.firstOrNull { PerfRows.chainBankFor(it) == id } ?: PerfRows.PAIR_MASTER }
             val inChainView = session.parametersState.chainView != null && session.parametersState.focusedPair == chainTag
-            if (ImGui.menuItem(if (inChainView) "Leave Chain View" else "Chain View")) session.parametersState.toggleChainView(chainTag)
+            if (Ui.menuItem(if (inChainView) "Leave Chain View" else "Chain View")) session.parametersState.toggleChainView(chainTag)
             itemTooltip(CHAIN_VIEW_DESC)
             ImGui.separator()
 
-            if (ImGui.menuItem("Save As...")) {
+            if (Ui.menuItem("Save As...")) {
                 openSaveAsModal(session, chain)
             }
             val canRevert = chain.isDirty() && chain.baselineDto != null
-            if (ImGui.menuItem("Revert to Saved", "", false, canRevert)) {
+            if (Ui.menuItem("Revert to Saved", "", false, canRevert)) {
                 FxOps.revertChain(chain, undoable = true)
             }
-            if (ImGui.menuItem("Clear All Slots")) {
+            if (Ui.menuItem("Clear All Slots")) {
                 FxOps.clearChain(chain, undoable = true)
             }
             itemTooltip("Empties every slot and starts a new Untitled chain.")
             ImGui.separator()
 
-            if (ImGui.menuItem("Copy Chain")) {
+            if (Ui.menuItem("Copy Chain")) {
                 ClipboardManager.copyFxChain(chain.toFxChainDto())
             }
             val canPaste = ClipboardManager.fxChainClipboard != null
-            if (ImGui.menuItem("Paste Chain", "", false, canPaste)) {
+            if (Ui.menuItem("Paste Chain", "", false, canPaste)) {
                 ClipboardManager.fxChainClipboard?.let { FxOps.applyChain(chain, it, undoable = true) }
             }
             popOpenDropdownFont()

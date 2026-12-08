@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.ui
 
+import llm.slop.liquidlsd.tour.Ui
 import llm.slop.liquidlsd.midi.MidiLearnTarget
 import imgui.ImGui
 import java.io.File
@@ -279,7 +280,7 @@ object MidiPreferencesPanel {
         if (ImGui.beginCombo("Use profile##choice_$key", current?.name.orEmpty())) {
             for (candidate in candidates) {
                 val profile = candidate.profile
-                if (ImGui.selectable(profile.name, profile.id == current?.id)) {
+                if (Ui.selectable(profile.name, profile.id == current?.id)) {
                     theme.controllerProfileChoices = theme.controllerProfileChoices + (key to profile.id)
                     AppPreferencesStore.savePreferences()
                     session.midiMappingManager.controllers.reset()

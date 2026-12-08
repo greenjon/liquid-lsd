@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.ui
 
+import llm.slop.liquidlsd.tour.Ui
 import imgui.ImGui
 import imgui.flag.ImGuiCol
 import imgui.flag.ImGuiCond
@@ -88,7 +89,7 @@ object SavePresetModal {
         if (ImGui.beginCombo("##savePresetFolder", labelOf(current))) {
             for (folder in listOf("") + llm.slop.liquidlsd.ui.browser.LibraryFolders.dirsUnder(root)) {
                 val dir = llm.slop.liquidlsd.ui.browser.LibraryFolders.dirOf(root, folder)
-                if (ImGui.selectable(labelOf(dir), dir.absoluteFile == current.absoluteFile)) {
+                if (Ui.selectable(labelOf(dir), dir.absoluteFile == current.absoluteFile)) {
                     targetDirectory = dir
                     showOverwriteWarning = false
                 }

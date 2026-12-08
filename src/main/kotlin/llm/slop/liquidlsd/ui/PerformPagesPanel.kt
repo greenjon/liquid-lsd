@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.ui
 
+import llm.slop.liquidlsd.tour.Ui
 import imgui.ImGui
 import imgui.type.ImBoolean
 import imgui.type.ImInt
@@ -139,7 +140,7 @@ object PerformPagesPanel {
             val preview = rowLabel(placement.row)
             if (ImGui.beginCombo("Row ${i + 1}##row$i", preview)) {
                 for ((idx, id) in catalogIds.withIndex()) {
-                    if (ImGui.selectable(rowLabel(id), idx == current.get())) {
+                    if (Ui.selectable(rowLabel(id), idx == current.get())) {
                         save(store, page.copy(rows = page.rows.toMutableList().also { it[i] = RowPlacement(id) }))
                     }
                 }

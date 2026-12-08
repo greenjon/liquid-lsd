@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.ui
 
+import llm.slop.liquidlsd.tour.Ui
 import llm.slop.liquidlsd.rendering.isf.ParamLabels
 import imgui.ImGui
 import imgui.type.ImBoolean
@@ -60,7 +61,7 @@ object FXChainMacroStrip {
         val bankId = MacroEngine.canonicalIdForDeckLabel(chainPrefix)
         val collapsed = chainPrefix in state.fxMacroCollapsed
         session.uiTheme.withFont(UITheme.FontLevel.BODY) {
-            if (ImGui.smallButton("${if (collapsed) Icons.CHEVRON_DOWN else Icons.CHEVRON_UP}##fx_macro_collapse_$chainPrefix")) {
+            if (Ui.smallButton("${if (collapsed) Icons.CHEVRON_DOWN else Icons.CHEVRON_UP}##fx_macro_collapse_$chainPrefix")) {
                 if (collapsed) state.fxMacroCollapsed.remove(chainPrefix) else state.fxMacroCollapsed.add(chainPrefix)
             }
         }
@@ -74,7 +75,7 @@ object FXChainMacroStrip {
             chain.areAllSlotsUnlinked() -> "Link all"
             else -> "Link all (${chain.linkedSlotCount()}/${chain.filledSlotCount()})"
         }
-        if (ImGui.smallButton("$linkLabel##fx_chain_link_$chainPrefix")) {
+        if (Ui.smallButton("$linkLabel##fx_chain_link_$chainPrefix")) {
             chain.toggleAllSlotsLinked()
             resyncMacroKnobs(chainPrefix, chain)
         }
@@ -126,16 +127,16 @@ object FXChainMacroStrip {
         }
         if (pages > 1) {
             ImGui.sameLine()
-            if (ImGui.smallButton("◀##fx_page_prev_$bankId")) FxMacroSync.stepParamPage(bankId, mixer, -1)
+            if (Ui.smallButton("◀##fx_page_prev_$bankId")) FxMacroSync.stepParamPage(bankId, mixer, -1)
             itemTooltip("Previous page of this effect's parameters for knobs 2-4.")
             ImGui.sameLine()
             ImGui.textDisabled("P${chain.focusParamPage + 1}/$pages")
             ImGui.sameLine()
-            if (ImGui.smallButton("▶##fx_page_next_$bankId")) FxMacroSync.stepParamPage(bankId, mixer, 1)
+            if (Ui.smallButton("▶##fx_page_next_$bankId")) FxMacroSync.stepParamPage(bankId, mixer, 1)
             itemTooltip("Next page of this effect's parameters for knobs 2-4.")
         }
         ImGui.sameLine()
-        if (ImGui.smallButton("${Icons.X} Group Mode##fx_unfocus_$bankId")) FxMacroSync.focusSlot(bankId, mixer, null)
+        if (Ui.smallButton("${Icons.X} Group Mode##fx_unfocus_$bankId")) FxMacroSync.focusSlot(bankId, mixer, null)
         itemTooltip("Leave focus: knob 1 goes back to the Super Knob and knobs 2-4 to the slot Metaknobs.")
     }
 
@@ -174,7 +175,7 @@ object FXChainMacroStrip {
                 grid.labelColW, grid.mixer, grid.gridStartX, row++,
                 grid.getCvColumns, grid.getColumnOffset, grid.getCvColor, onPushUndo,
                 extraMenuItems = {
-                    if (ImGui.menuItem(if (isFocused) "Exit Focus Mode" else "Focus This Slot")) {
+                    if (Ui.menuItem(if (isFocused) "Exit Focus Mode" else "Focus This Slot")) {
                         FxMacroSync.focusSlot(bankId, grid.mixer, if (isFocused) null else i)
                     }
                     drawDefaultMenuItems(fx) { change -> FxMetaEdit.apply(state, chainPrefix, chain, fx, change = change) }
@@ -197,18 +198,18 @@ object FXChainMacroStrip {
     }
 
     private fun truncateLabel(name: String, maxChars: Int = 16): String =
-        if (name.length <= maxChars) name else name.take(maxChars - 1).trimEnd() + "…"
+        if (name.length <= maxChars) name else (name.take(maxChars - 1).trimEnd() + "…").also { llm.slop.liquidlsd.tour.TestHooks.logElided(name, it) }
 
     /** Save / remove the effect's own default (Metaknob targets, knob order, parameters and modulators, keyed by shader content). */
     private fun drawDefaultMenuItems(fx: llm.slop.liquidlsd.rendering.isf.ISFFilter, edit: ((llm.slop.liquidlsd.rendering.isf.ISFFilter) -> Unit) -> Unit) {
         if (fx.contentHash == null) return
         ImGui.separator()
-        if (ImGui.menuItem("Save as Default for ${fx.displayName}")) {
+        if (Ui.menuItem("Save as Default for ${fx.displayName}")) {
             ISFAutoBindEngine.saveFilterDefault(fx)
         }
         itemTooltip("New copies of ${fx.displayName} start with this slot's Metaknob targets, knob order, parameter values and modulators (MIDI mappings are not saved).\nSlots already in chains keep their own.")
         if (ISFAutoBindEngine.hasFilterDefault(fx)) {
-            if (ImGui.menuItem("Remove Saved Default for ${fx.displayName}")) {
+            if (Ui.menuItem("Remove Saved Default for ${fx.displayName}")) {
                 ISFAutoBindEngine.deleteFilterDefault(fx)
                 val defaultDto = ISFAutoBindEngine.resolveDefault(fx)
                 edit { f ->

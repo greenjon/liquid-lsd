@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.ui
 
+import llm.slop.liquidlsd.tour.Ui
 import llm.slop.liquidlsd.rendering.isf.ParamLabels
 import imgui.ImGui
 import llm.slop.liquidlsd.rendering.Deck
@@ -425,10 +426,10 @@ object ParametersTabs {
             pushOpenDropdownPadding()
             if (ImGui.beginPopup("MixerTransKebabPopup")) {
                 pushOpenDropdownFont()
-                if (ImGui.menuItem("Save Transition As...")) {
+                if (Ui.menuItem("Save Transition As...")) {
                     TransitionSave.requestSaveCurrent(session, mixer)
                 }
-                if (ImGui.menuItem("Reset Transition")) {
+                if (Ui.menuItem("Reset Transition")) {
                     llm.slop.liquidlsd.presets.TransitionOps.setStock("linear_crossfade")
                     onPushUndo()
                 }
@@ -550,7 +551,7 @@ object ParametersTabs {
             if (fx.isMissingTarget(binding)) itemTooltip("${fx.displayName} has no parameter by this name (renamed, or the target came from another effect), so this target drives nothing. Remove it or add the right parameter.")
             FxMetaBindingEditor.drawFull(fx, binding, width, edit)
         }
-        if (ImGui.smallButton("Add Target##metaadd_$id")) ImGui.openPopup("metaadd_pop_$id")
+        if (Ui.smallButton("Add Target##metaadd_$id")) ImGui.openPopup("metaadd_pop_$id")
         pushOpenDropdownPadding()
         if (ImGui.beginPopup("metaadd_pop_$id")) {
             pushOpenDropdownFont()
@@ -559,11 +560,11 @@ object ParametersTabs {
             for (input in fx.header.INPUTS) {
                 if (!input.TYPE.equals("float", ignoreCase = true) || input.NAME in linked || fx.parameters[input.NAME] == null) continue
                 any = true
-                if (ImGui.menuItem(ParamLabels.of(fx.header, input.NAME))) edit.run(null) { it.setParamLink(input.NAME, MetaLinkMode.FULL) }
+                if (Ui.menuItem(ParamLabels.of(fx.header, input.NAME))) edit.run(null) { it.setParamLink(input.NAME, MetaLinkMode.FULL) }
             }
             if (null !in linked) {
                 any = true
-                if (ImGui.menuItem("Dry/Wet")) edit.run(null) { it.metaBindings.add(llm.slop.liquidlsd.rendering.isf.FxMetaBinding.DRY_WET_SAFETY_NET) }
+                if (Ui.menuItem("Dry/Wet")) edit.run(null) { it.metaBindings.add(llm.slop.liquidlsd.rendering.isf.FxMetaBinding.DRY_WET_SAFETY_NET) }
             }
             if (!any) ImGui.textDisabled("Every parameter is already a target")
             popOpenDropdownFont()
@@ -593,13 +594,13 @@ object ParametersTabs {
                 itemTooltip("The Metaknob drives this parameter, so its knob does nothing while that target is enabled.")
             }
             ImGui.sameLine(0f, 12f)
-            if (ImGui.smallButton("${Icons.CHEVRON_UP}##kup_${id}_$name")) edit.run(null) { FxMetaEdit.moveKnob(it, i, -1) }
+            if (Ui.smallButton("${Icons.CHEVRON_UP}##kup_${id}_$name")) edit.run(null) { FxMetaEdit.moveKnob(it, i, -1) }
             itemTooltip("Move up")
             ImGui.sameLine()
-            if (ImGui.smallButton("${Icons.CHEVRON_DOWN}##kdn_${id}_$name")) edit.run(null) { FxMetaEdit.moveKnob(it, i, 1) }
+            if (Ui.smallButton("${Icons.CHEVRON_DOWN}##kdn_${id}_$name")) edit.run(null) { FxMetaEdit.moveKnob(it, i, 1) }
             itemTooltip("Move down")
             ImGui.sameLine()
-            if (ImGui.smallButton("${Icons.X}##khide_${id}_$name")) edit.run(null) { FxMetaEdit.hideKnob(it, name) }
+            if (Ui.smallButton("${Icons.X}##khide_${id}_$name")) edit.run(null) { FxMetaEdit.hideKnob(it, name) }
             itemTooltip("Take off the knobs")
         }
         val hidden = FxMetaEdit.hiddenKnobs(fx)
@@ -608,12 +609,12 @@ object ParametersTabs {
             for (name in hidden) {
                 ImGui.text(label(name))
                 ImGui.sameLine(0f, 12f)
-                if (ImGui.smallButton("Show##kshow_${id}_$name")) edit.run(null) { FxMetaEdit.showKnob(it, name) }
+                if (Ui.smallButton("Show##kshow_${id}_$name")) edit.run(null) { FxMetaEdit.showKnob(it, name) }
                 itemTooltip("Put this parameter back on the knobs, at the end of the order")
             }
         }
         if (fx.knobLayout != null) {
-            if (ImGui.smallButton("Reset order##kreset_$id")) edit.run(null) { FxMetaEdit.resetKnobs(it) }
+            if (Ui.smallButton("Reset order##kreset_$id")) edit.run(null) { FxMetaEdit.resetKnobs(it) }
             itemTooltip("Back to the shader's own knob order, with hidden parameters shown again")
         }
         ImGui.treePop()
@@ -646,6 +647,7 @@ object ParametersTabs {
         if (ImGui.calcTextSize(title).x > titleMaxW) {
             while (title.length > 1 && ImGui.calcTextSize("$title…").x > titleMaxW) title = title.dropLast(1)
             title = title.trimEnd() + "…"
+            llm.slop.liquidlsd.tour.TestHooks.logElided(fullTitle, title)
         }
         ImGui.textDisabled(title.replace("%", "%%"))
         if (title != fullTitle) itemTooltip(fullTitle)
@@ -698,7 +700,7 @@ object ParametersTabs {
             val isCollapsed = expandedSlot != i
 
             session.uiTheme.withFont(UITheme.FontLevel.BODY) {
-                if (ImGui.smallButton("${if (isCollapsed) Icons.CHEVRON_DOWN else Icons.CHEVRON_UP}##fx${slotNum}_collapse_$chainPrefix")) {
+                if (Ui.smallButton("${if (isCollapsed) Icons.CHEVRON_DOWN else Icons.CHEVRON_UP}##fx${slotNum}_collapse_$chainPrefix")) {
                     state.fxExpandedSlot[chainPrefix] = if (isCollapsed) i else ParametersState.NO_SLOT_EXPANDED
                 }
             }
@@ -734,17 +736,17 @@ object ParametersTabs {
             if (ImGui.beginPopup("FXSlotKebabPopup_${slotNum}_$chainPrefix")) {
                 pushOpenDropdownFont()
                 val hasFx = chain.slots[i] != null
-                if (ImGui.menuItem("Save Slot Preset As...", "", false, hasFx)) FxChainHeader.openSaveSlotAsModal(session, chain, i)
-                if (ImGui.menuItem("Copy Slot", "", false, hasFx)) {
+                if (Ui.menuItem("Save Slot Preset As...", "", false, hasFx)) FxChainHeader.openSaveSlotAsModal(session, chain, i)
+                if (Ui.menuItem("Copy Slot", "", false, hasFx)) {
                     chain.toFxSlotDto(i)?.let { llm.slop.liquidlsd.models.ClipboardManager.copyFxSlot(it) }
                 }
                 val canPasteSlot = llm.slop.liquidlsd.models.ClipboardManager.fxSlotClipboard != null
-                if (ImGui.menuItem("Paste Slot", "", false, canPasteSlot)) {
+                if (Ui.menuItem("Paste Slot", "", false, canPasteSlot)) {
                     llm.slop.liquidlsd.models.ClipboardManager.fxSlotClipboard?.let {
                         llm.slop.liquidlsd.presets.FxOps.applySlot(chain, i, it, undoable = true)
                     }
                 }
-                if (ImGui.menuItem("Clear Slot", "", false, hasFx)) {
+                if (Ui.menuItem("Clear Slot", "", false, hasFx)) {
                     llm.slop.liquidlsd.presets.FxOps.clearSlot(chain, i, undoable = true)
                 }
                 popOpenDropdownFont()
@@ -771,7 +773,7 @@ object ParametersTabs {
                         // A shortcut to add or remove this parameter as a target; its zone, curve and range are edited in Metaknob targets above.
                         extraMenuItems = if (fx.header.INPUTS.any { it.NAME == name && it.TYPE.equals("float", ignoreCase = true) }) { {
                             ImGui.separator()
-                            if (ImGui.menuItem("Metaknob Target", "", existingBinding != null)) {
+                            if (Ui.menuItem("Metaknob Target", "", existingBinding != null)) {
                                 FxMetaEdit.apply(state, chainPrefix, chain, fx) { it.setParamLink(name, if (existingBinding == null) MetaLinkMode.FULL else null) }
                             }
                             itemTooltip(if (existingBinding == null) "Let ${fx.displayName}'s Metaknob drive this parameter." else "Stop the Metaknob driving this parameter.")

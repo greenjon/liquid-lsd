@@ -68,7 +68,7 @@ class UIManager(
     private val parametersState: ParametersState = session.parametersState
 
     private val popupManager: PopupManager = PopupManager(
-        onTriggerExit = { org.lwjgl.glfw.GLFW.glfwSetWindowShouldClose(windowHandle, true) },
+        onTriggerExit = { if (llm.slop.liquidlsd.tour.TestHooks.monkey) println("TOUR_EXIT_REQUEST") else org.lwjgl.glfw.GLFW.glfwSetWindowShouldClose(windowHandle, true) },
         onSaveDeck = { name, deck, isDeckA -> currentMixer?.let { deckPresetController.saveDeckPreset(it, name, deck, isDeckA) } }
     )
 

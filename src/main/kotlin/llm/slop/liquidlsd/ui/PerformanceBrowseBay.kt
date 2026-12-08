@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.ui
 
+import llm.slop.liquidlsd.tour.Ui
 import llm.slop.liquidlsd.presets.DeckSlot
 
 import llm.slop.liquidlsd.presets.DeckOps
@@ -147,10 +148,10 @@ internal class PerformanceBrowseBay(private val ctx: PerformanceUiContext) {
         pushOpenDropdownPadding()
         if (ImGui.beginPopup("browse_gen_save_menu_$deckLabel")) {
             pushOpenDropdownFont()
-            if (ImGui.menuItem("Save")) {
+            if (Ui.menuItem("Save")) {
                 ctx.deckPresetController?.handleSaveDeck(mixer, deck, isDeckA, isSaveAs = false)
             }
-            if (ImGui.menuItem("Save As...")) {
+            if (Ui.menuItem("Save As...")) {
                 ctx.deckPresetController?.handleSaveDeck(mixer, deck, isDeckA, isSaveAs = true)
             }
             popOpenDropdownFont()

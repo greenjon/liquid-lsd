@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.ui
 
+import llm.slop.liquidlsd.tour.Ui
 import llm.slop.liquidlsd.rendering.isf.ParamLabels
 import imgui.ImGui
 import imgui.flag.ImGuiTreeNodeFlags
@@ -64,7 +65,7 @@ object StructuredEditorPanel {
         }
         editor.addTabLabel()?.let { label ->
             ImGui.sameLine()
-            if (ImGui.button(label)) editor.addEditorTab()?.let { selected[deckLabel] = it }
+            if (Ui.button(label)) editor.addEditorTab()?.let { selected[deckLabel] = it }
             itemTooltip("Add the next hidden transform and show its page.")
         }
         drawKeepStar(deckLabel, mixer, h, source)
@@ -87,7 +88,7 @@ object StructuredEditorPanel {
                 ImGui.setNextWindowSizeConstraints(0f, 0f, Float.MAX_VALUE, ImGui.getTextLineHeightWithSpacing() * POPUP_ITEMS)
                 if (ImGui.beginCombo("##choice_$name", labels[cur])) {
                     for (i in labels.indices.sortedBy { labels[it].lowercase() }) {
-                        if (ImGui.selectable(labels[i], i == cur) && i != cur && !locked) { onPushUndo(); p.baseValue = i.toFloat() }
+                        if (Ui.selectable(labels[i], i == cur) && i != cur && !locked) { onPushUndo(); p.baseValue = i.toFloat() }
                     }
                     ImGui.endCombo()
                 }

@@ -159,16 +159,17 @@ fun main(args: Array<String>) {
 
     val cliArgs = llm.slop.liquidlsd.cli.CliArgs.parse(args)
     // Tour renders must not read or write user preferences (determinism, no side effects): flag before UITheme initialises.
-    if (cliArgs.tourMode) AppPreferencesStore.persistenceDisabled = true
+    if (cliArgs.tourMode && !llm.slop.liquidlsd.tour.TestHooks.tourPersists) AppPreferencesStore.persistenceDisabled = true
     llm.slop.liquidlsd.ui.FxLinkDefaults.install()
     val tour: llm.slop.liquidlsd.tour.TourRunner? = if (cliArgs.tourMode) {
-        UITheme.startupBehavior = UITheme.StartupBehavior.EMPTY
-        UITheme.midiEnabled = false
+        llm.slop.liquidlsd.tour.TestHooks.tourActive = true
+        UITheme.startupBehavior = llm.slop.liquidlsd.tour.TestHooks.tourStartup?.let { UITheme.StartupBehavior.valueOf(it) } ?: UITheme.StartupBehavior.EMPTY
+        UITheme.midiEnabled = llm.slop.liquidlsd.tour.TestHooks.fakeTwister // the fake device only: no real port opens
         UITheme.audioEngineEnabled = false
         UITheme.maxFps = cliArgs.tourOptions.fps
         UITheme.flameBudgetMs = 0f
         UITheme.lockCursorOnKnobDrag = false
-        UITheme.manualLoadDirtyBehavior = UITheme.ManualLoadDirtyBehavior.DISCARD // a dirty-deck prompt would block the scripted UI
+        if (!llm.slop.liquidlsd.tour.TestHooks.tourKeepsPrompts) UITheme.manualLoadDirtyBehavior = UITheme.ManualLoadDirtyBehavior.DISCARD // a dirty-deck prompt would block the scripted UI
         UITheme.checkUpdatesOnStartup = false
         UITheme.randomizationEnabled = false // scripts turn it on with their `randomization` step, so existing videos keep their layout
         val script = llm.slop.liquidlsd.tour.TourScript.parse(java.io.File(cliArgs.tourScript!!).readText())
@@ -207,11 +208,11 @@ fun main(args: Array<String>) {
 
 
 
-    llm.slop.liquidlsd.control.ControllerProfileStore.default.preferredIdFor = { llm.slop.liquidlsd.ui.UITheme.controllerProfileChoices[it] }
+    llm.slop.liquidlsd.control.ControllerProfileStore.default.preferredIdFor = { llm.slop.liquidlsd.tour.TestHooks.fakeTwisterProfile ?: llm.slop.liquidlsd.ui.UITheme.controllerProfileChoices[it] }
 
     // Wire midi/ to the UI preference switch and controller-profile logging (midi/ must not import ui/ or control/).
     llm.slop.liquidlsd.midi.MidiEngine.install(
-        enabled = { llm.slop.liquidlsd.ui.UITheme.midiEnabled },
+        enabled = { !llm.slop.liquidlsd.tour.TestHooks.fakeTwister && llm.slop.liquidlsd.ui.UITheme.midiEnabled },
         onDeviceOpened = { deviceName ->
             val profile = llm.slop.liquidlsd.control.ControllerProfileStore.matchFor(deviceName ?: return@install)
             if (profile != null) logger.info { "Controller profile '${profile.id}' matches MIDI device: $deviceName" }
@@ -221,7 +222,7 @@ fun main(args: Array<String>) {
     llm.slop.liquidlsd.midi.MidiMappingManager.profileLearner = llm.slop.liquidlsd.control.ControllerProfileLearner()
 
     // Load active MIDI mapping profile
-    if (llm.slop.liquidlsd.ui.UITheme.midiEnabled) {
+    if (!llm.slop.liquidlsd.tour.TestHooks.fakeTwister && llm.slop.liquidlsd.ui.UITheme.midiEnabled) {
         llm.slop.liquidlsd.midi.MidiMappingManager.loadProfile(llm.slop.liquidlsd.ui.UITheme.activeMidiProfile)
     }
 
@@ -256,8 +257,8 @@ fun main(args: Array<String>) {
     glfwWindowHint(GLFW_DECORATED, if (isFrameless) GLFW_FALSE else GLFW_TRUE)
 
     // Create window
-    val initialWinW = if (tour != null) 1920 else cliArgs.windowWidth ?: 1920
-    val initialWinH = if (tour != null) 1080 else cliArgs.windowHeight ?: 1080
+    val initialWinW = if (tour != null) (llm.slop.liquidlsd.tour.TestHooks.tourWidth ?: 1920) else cliArgs.windowWidth ?: 1920
+    val initialWinH = if (tour != null) (llm.slop.liquidlsd.tour.TestHooks.tourHeight ?: 1080) else cliArgs.windowHeight ?: 1080
     if (cliArgs.tourHidden) glfwWindowHint(GLFW_VISIBLE, GLFW_FALSE)
     val window = glfwCreateWindow(initialWinW, initialWinH, "Liquid LSD - Libre Shader Decks", 0, 0)
     if (window == 0L) {
@@ -585,6 +586,7 @@ fun main(args: Array<String>) {
 
             // Update all global CV signals
             CVRegistry.updateAll()
+            llm.slop.liquidlsd.tour.TestHooks.afterCvUpdate()
 
             // 0. Update MIDI mappings
             if (llm.slop.liquidlsd.ui.UITheme.midiEnabled) {
@@ -767,7 +769,7 @@ fun main(args: Array<String>) {
     llm.slop.liquidlsd.export.RealtimeRecorder.stopRecording(waitForFinish = true) // a long set takes a while to mux; the file must be complete
     llm.slop.liquidlsd.rendering.TextureStreamerManager.shutdown()
     llm.slop.liquidlsd.rendering.ExternalVideoDiscovery.stopPolling()
-    if (tour == null) SessionSerializer.saveSession(mixer)
+    if (tour == null || llm.slop.liquidlsd.tour.TestHooks.tourPersists) SessionSerializer.saveSession(mixer)
     // Leave controller native mode while the MIDI ports are still up (waits for the SysEx to go out);
     // the controller-native-leave shutdown hook then does nothing.
     llm.slop.liquidlsd.midi.MidiMappingManager.controllers.shutdown()

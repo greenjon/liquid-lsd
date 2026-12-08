@@ -661,10 +661,11 @@ object UITheme {
             ImGui.popStyleColor()
         }
 
-    fun tooltip(text: String) = withFont(FontLevel.TOOLTIP) { ImGui.textUnformatted(text) }
+    fun tooltip(text: String) = withFont(FontLevel.TOOLTIP) { llm.slop.liquidlsd.tour.TestHooks.logTooltip(text); ImGui.textUnformatted(text) }
 
     fun tooltipColored(r: Float, g: Float, b: Float, a: Float, text: String) =
         withFont(FontLevel.TOOLTIP) {
+            llm.slop.liquidlsd.tour.TestHooks.logTooltip(text)
             ImGui.pushStyleColor(ImGuiCol.Text, r, g, b, a)
             ImGui.textUnformatted(text)
             ImGui.popStyleColor()

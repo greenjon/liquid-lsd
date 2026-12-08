@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.ui
 
+import llm.slop.liquidlsd.tour.Ui
 import llm.slop.liquidlsd.midi.ParameterCellId
 import llm.slop.liquidlsd.midi.MidiLearnTarget
 import imgui.ImDrawList
@@ -247,11 +248,11 @@ object ParametersRenderer {
             if (session.uiTheme.randomizationEnabled) {
                 if (param.isRandomizeDisabled) {
                     ImGui.pushStyleColor(imgui.flag.ImGuiCol.Text, TangoPalette.TEXT_DIM.u32())
-                    ImGui.menuItem("Randomize row (Disabled)")
+                    Ui.menuItem("Randomize row (Disabled)")
                     ImGui.popStyleColor()
                     itemTooltip(llm.slop.liquidlsd.rendering.Mixer.FORBIDDEN_RANDOMIZE_TOOLTIP)
                 } else {
-                    if (ImGui.menuItem("Randomize row")) {
+                    if (Ui.menuItem("Randomize row")) {
                         onPushUndo()
                         val randomized = param.modulators.map { it.randomizeActiveValues(seqBipolar = param.minClamp < 0f) }
                         param.modulators.clear()
@@ -261,11 +262,11 @@ object ParametersRenderer {
                 }
                 ImGui.separator()
             }
-            if (ImGui.menuItem("Copy Row Modulations")) {
+            if (Ui.menuItem("Copy Row Modulations")) {
                 ClipboardManager.rowClipboard = RowClipboardData(paramKey, param.toDto())
             }
             val hasRowClip = ClipboardManager.rowClipboard != null
-            if (ImGui.menuItem("Paste Row Modulations", null, false, hasRowClip)) {
+            if (Ui.menuItem("Paste Row Modulations", null, false, hasRowClip)) {
                 onPushUndo()
                 ClipboardManager.rowClipboard?.let { ClipboardManager.applyRowClipboard(param, it, mixer) }
             }
@@ -273,7 +274,7 @@ object ParametersRenderer {
             if (param.modulators.isNotEmpty()) {
                 val allBypassed = param.modulators.all { it.bypassed }
                 val muteItemLabel = if (allBypassed) "Unmute all modulators" else "Mute all modulators"
-                if (ImGui.menuItem(muteItemLabel)) {
+                if (Ui.menuItem(muteItemLabel)) {
                     onPushUndo()
                     val targetBypassed = !allBypassed
                     val updated = param.modulators.map { it.copy(bypassed = targetBypassed) }
@@ -282,7 +283,7 @@ object ParametersRenderer {
                     if (!targetBypassed && paramKey == "Mixer/crossfade") mixer.onCrossfadeCvUnmuted()
                 }
             }
-            if (ImGui.menuItem("Reset Parameter to Default")) {
+            if (Ui.menuItem("Reset Parameter to Default")) {
                 // The plain undo step only holds modulators, and a reset also drops the value and its randomize range.
                 val base = param.baseValue; val lo = param.baseMin; val hi = param.baseMax; val rand = param.randomizeBase
                 ParametersUndo.pushUndoState(state, mixer) {
@@ -290,26 +291,26 @@ object ParametersRenderer {
                 }
                 param.reset()
             }
-            if (ImGui.menuItem("Clear all CVs")) {
+            if (Ui.menuItem("Clear all CVs")) {
                 onPushUndo()
                 param.modulators.clear()
             }
             val hasMidiMap = session.midiMappingManager.hasMapping(paramKey)
-            if (ImGui.menuItem("Clear MIDI Mapping", null, false, hasMidiMap)) {
+            if (Ui.menuItem("Clear MIDI Mapping", null, false, hasMidiMap)) {
                 session.midiMappingManager.removeMapping(paramKey)
                 session.midiMappingManager.saveActiveProfile()
             }
             if (OscLearnState.isTargetLearning(paramKey)) {
-                if (ImGui.menuItem("${Icons.ALERT} Cancel OSC Learn")) {
+                if (Ui.menuItem("${Icons.ALERT} Cancel OSC Learn")) {
                     OscLearnState.cancelLearn()
                 }
             } else {
-                if (ImGui.menuItem(if (macroInfo != null) "${Icons.ACTIVITY} OSC Learn (locked by ${macroInfo.badgeLabel})" else "${Icons.ACTIVITY} OSC Learn", "", false, macroInfo == null)) {
+                if (Ui.menuItem(if (macroInfo != null) "${Icons.ACTIVITY} OSC Learn (locked by ${macroInfo.badgeLabel})" else "${Icons.ACTIVITY} OSC Learn", "", false, macroInfo == null)) {
                     OscLearnState.startLearn(paramKey, param.minClamp, param.maxClamp, label)
                 }
             }
             val oscAddress = OscMappingManager.getAddressForParameter(paramKey)
-            if (ImGui.menuItem("${Icons.TRASH} Clear OSC Mapping", null, false, oscAddress != null)) {
+            if (Ui.menuItem("${Icons.TRASH} Clear OSC Mapping", null, false, oscAddress != null)) {
                 OscMappingManager.removeMapping(oscAddress!!)
                 OscMappingManager.saveActiveProfile()
             }
@@ -318,7 +319,7 @@ object ParametersRenderer {
             val deckLabelForNote = paramKey.split("/").firstOrNull() ?: ""
             val existingNote = NotesManager.getParamNote(deckLabelForNote, paramKey)
             val noteLabel = if (existingNote.isNotEmpty()) "${Icons.NOTE} Edit Parameter Note..." else "${Icons.NOTE} Add Parameter Note..."
-            if (ImGui.menuItem(noteLabel)) {
+            if (Ui.menuItem(noteLabel)) {
                 NoteEditorModal.request(NoteContext.Param(deckLabelForNote, paramKey, label))
             }
             if (extraMenuItems != null) {
@@ -597,11 +598,11 @@ object ParametersRenderer {
         if (ImGui.beginPopupContextItem("midi_cell_menu_$paramKey")) {
             pushOpenDropdownFont()
             if (midiMods.isNotEmpty()) {
-                if (ImGui.menuItem("Clear MIDI Modulator")) {
+                if (Ui.menuItem("Clear MIDI Modulator")) {
                     onPushUndo()
                     param.modulators.removeAll(midiMods)
                 }
-                if (ImGui.menuItem(if (isMidiBypassed) "Unmute MIDI Modulator" else "Mute MIDI Modulator")) {
+                if (Ui.menuItem(if (isMidiBypassed) "Unmute MIDI Modulator" else "Mute MIDI Modulator")) {
                     onPushUndo()
                     val updated = param.modulators.map {
                         if (it.sourceId.startsWith("midi_cc_") || it.sourceId.startsWith("midi_note_")) it.copy(bypassed = !it.bypassed) else it
@@ -752,21 +753,21 @@ object ParametersRenderer {
         pushOpenDropdownPadding()
         if (ImGui.beginPopupContextItem("cell_menu_$paramKey-$cvId")) {
             pushOpenDropdownFont()
-            if (ImGui.menuItem("Copy Cell Modulators")) {
+            if (Ui.menuItem("Copy Cell Modulators")) {
                 ClipboardManager.cellClipboard = CellClipboardData(paramKey, cvId, activeMods.map { it.toDto() })
             }
             val hasCellClip = ClipboardManager.cellClipboard != null
-            if (ImGui.menuItem("Paste Modulator(s)", null, false, hasCellClip)) {
+            if (Ui.menuItem("Paste Modulator(s)", null, false, hasCellClip)) {
                 onPushUndo()
                 ClipboardManager.cellClipboard?.let { ClipboardManager.applyCellClipboard(param, cvId, it) }
                 if (paramKey == "Mixer/crossfade") mixer.onCrossfadeCvUnmuted()
             }
             if (activeMods.isNotEmpty()) {
-                if (ImGui.menuItem("Clear Modulator(s)")) {
+                if (Ui.menuItem("Clear Modulator(s)")) {
                     onPushUndo()
                     param.modulators.removeAll(activeMods)
                 }
-                if (ImGui.menuItem(if (isBypassed) "Unmute Modulator(s)" else "Mute Modulator(s)")) {
+                if (Ui.menuItem(if (isBypassed) "Unmute Modulator(s)" else "Mute Modulator(s)")) {
                     onPushUndo()
                     val nextBypassed = !isBypassed
                     val updated = param.modulators.map { mod ->

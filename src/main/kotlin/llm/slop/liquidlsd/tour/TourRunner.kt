@@ -66,6 +66,7 @@ class TourRunner(
     val isDone get() = frame >= totalFrames
 
     private val steps = script.steps.sortedBy { it.t }
+    private val probes = TourProbes({ mixer }, { parametersState }, ::fxChain)
     private var nextStep = 0
 
     private var curX = 960f
@@ -274,11 +275,30 @@ class TourRunner(
                     name == "tab" -> imgui.flag.ImGuiKey.Tab
                     name == "space" -> imgui.flag.ImGuiKey.Space
                     name == "backspace" -> imgui.flag.ImGuiKey.Backspace
+                    name == "delete" -> imgui.flag.ImGuiKey.Delete
+                    name == "up" -> imgui.flag.ImGuiKey.UpArrow
+                    name == "down" -> imgui.flag.ImGuiKey.DownArrow
+                    name == "left" -> imgui.flag.ImGuiKey.LeftArrow
+                    name == "right" -> imgui.flag.ImGuiKey.RightArrow
+                    name == "home" -> imgui.flag.ImGuiKey.Home
+                    name == "end" -> imgui.flag.ImGuiKey.End
                     name.length == 1 && name[0] in 'a'..'z' -> imgui.flag.ImGuiKey.A + (name[0] - 'a')
                     else -> null
                 }
                 if (key == null) warnTour("Tour t=${step.t}: key wants [ctrl+][shift+] enter, escape, tab, space, backspace or a letter")
                 else pressKey(key, ctrl = "ctrl" in parts.dropLast(1), shift = "shift" in parts.dropLast(1))
+            }
+            // chars: types `target` without the Enter that `type` adds.
+            "chars" -> for (c in step.target.orEmpty()) { inputQueue.add { it.addInputCharacter(c.code) }; repeat(TYPE_GAP_FRAMES) { inputQueue.add { } } }
+            // mod: holds (value 1, default) or releases (0) ctrl, shift or alt, for modifier-clicks and drags.
+            "mod" -> {
+                val down = (step.value ?: 1f) >= 0.5f
+                val (m, k) = when (step.target) {
+                    "ctrl" -> imgui.flag.ImGuiKey.ImGuiMod_Ctrl to imgui.flag.ImGuiKey.LeftCtrl
+                    "shift" -> imgui.flag.ImGuiKey.ImGuiMod_Shift to imgui.flag.ImGuiKey.LeftShift
+                    else -> imgui.flag.ImGuiKey.ImGuiMod_Alt to imgui.flag.ImGuiKey.LeftAlt
+                }
+                inputQueue.add { it.addKeyEvent(m, down); it.addKeyEvent(k, down) }
             }
             "scroll" -> { val v = step.value ?: 1f; inputQueue.add { it.addMouseWheelEvent(0f, v) } }
             "click" -> {
@@ -421,7 +441,7 @@ class TourRunner(
             }
             "pipe", "pipe_add", "pipe_focus", "pipe_params", "pipe_controls", "pipe_tag", "pipe_minimap" ->
                 diagram.handle(step, t)?.let { warnTour("Tour t=${step.t}: $it") }
-            else -> warnTour("Tour: unknown action '${step.action}'")
+            else -> if (!probes.run(step)) warnTour("Tour: unknown action '${step.action}'")
         }
     }
 
@@ -652,6 +672,7 @@ class TourRunner(
         }
         check(fbW == frameW && fbH == frameH) { "Tour: framebuffer size changed mid-render (${frameW}x$frameH -> ${fbW}x$fbH)" }
         maxBass = maxOf(maxBass, llm.slop.liquidlsd.cv.CVRegistry.get("audio_bass"))
+        TestHooks.tourFrameCv(frame / fps.toDouble())
         llm.slop.liquidlsd.audio.AudioEngine.copyAudioTextureData(fftProbe, waveProbe)
         for (v in fftProbe) if (v > maxFft) maxFft = v
         val r0 = System.nanoTime()

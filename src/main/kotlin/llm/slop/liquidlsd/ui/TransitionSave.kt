@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.ui
 
+import llm.slop.liquidlsd.tour.Ui
 import imgui.ImGui
 import llm.slop.liquidlsd.SessionContext
 import llm.slop.liquidlsd.models.FXSlotDto
@@ -48,13 +49,13 @@ object TransitionSave {
         val trans = mixer.transitionFilter ?: return
         if (trans.contentHash == null) return
         ImGui.separator()
-        if (ImGui.menuItem("Save as Default for ${trans.displayName}")) {
+        if (Ui.menuItem("Save as Default for ${trans.displayName}")) {
             ISFAutoBindEngine.saveFilterDefault(trans)
             TransitionOps.invalidateDefault()
         }
         itemTooltip("Picking ${trans.displayName} from now on starts with these parameter values and modulators (MIDI mappings are not saved).\nSaved .lsdtrans presets keep their own.")
         if (ISFAutoBindEngine.hasFilterDefault(trans)) {
-            if (ImGui.menuItem("Remove Saved Default for ${trans.displayName}")) {
+            if (Ui.menuItem("Remove Saved Default for ${trans.displayName}")) {
                 ISFAutoBindEngine.deleteFilterDefault(trans)
                 TransitionOps.invalidateDefault()
                 TransitionOps.setStock(trans.id, undoable = true)

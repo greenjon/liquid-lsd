@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.ui
 
+import llm.slop.liquidlsd.tour.Ui
 import llm.slop.liquidlsd.midi.MidiLearnTarget
 import imgui.ImGui
 import imgui.flag.ImGuiCol
@@ -239,16 +240,16 @@ internal object PerformanceClockControls {
             ImGui.textDisabled("Tap Tempo")
             ImGui.separator()
             if (isMidiLearnTap) {
-                if (ImGui.menuItem("${Icons.ALERT} Cancel MIDI Learn")) {
+                if (Ui.menuItem("${Icons.ALERT} Cancel MIDI Learn")) {
                     session.parametersState.midiLearnTarget = null
                 }
             } else {
-                if (ImGui.menuItem("${Icons.SETTINGS} MIDI Learn (Tap Tempo)")) {
+                if (Ui.menuItem("${Icons.SETTINGS} MIDI Learn (Tap Tempo)")) {
                     session.parametersState.startMidiLearn(MidiLearnTarget.GlobalAction(tapKey))
                 }
             }
             if (tapMapping != null) {
-                if (ImGui.menuItem("${Icons.TRASH} Clear MIDI Mapping")) {
+                if (Ui.menuItem("${Icons.TRASH} Clear MIDI Mapping")) {
                     session.midiMappingManager.removeMapping(tapKey)
                     session.midiMappingManager.saveActiveProfile()
                 }

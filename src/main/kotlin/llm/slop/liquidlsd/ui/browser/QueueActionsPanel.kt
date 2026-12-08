@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.ui.browser
 
+import llm.slop.liquidlsd.tour.Ui
 import llm.slop.liquidlsd.ui.SmoothScroll
 import llm.slop.liquidlsd.ui.TangoPalette
 import llm.slop.liquidlsd.ui.ButtonChrome
@@ -197,31 +198,31 @@ object QueueActionsPanel {
                 }
 
                 if (count == 1) {
-                    if (ImGui.menuItem("Load to Deck A")) {
+                    if (Ui.menuItem("Load to Deck A")) {
                         BrowserDeckButtons.loadPresetToDeck(session, mixer, file, 1)
                     }
-                    if (ImGui.menuItem("Load to Deck B")) {
+                    if (Ui.menuItem("Load to Deck B")) {
                         BrowserDeckButtons.loadPresetToDeck(session, mixer, file, 2)
                     }
-                    if (ImGui.menuItem("Load to Deck BG")) {
+                    if (Ui.menuItem("Load to Deck BG")) {
                         BrowserDeckButtons.loadPresetToDeck(session, mixer, file, 3)
                     }
-                    if (ImGui.menuItem("Preview on Deck PV")) {
+                    if (Ui.menuItem("Preview on Deck PV")) {
                         BrowserDeckButtons.loadPresetToDeck(session, mixer, file, 4)
                     }
                     ImGui.separator()
                 }
                 val bgLabel = if (count > 1) "Add $count Presets to BG Queue" else "Add to BG Queue"
-                if (ImGui.menuItem(bgLabel)) {
+                if (Ui.menuItem(bgLabel)) {
                     QueueOps.append(QueueDrop.Queue.BG, targetIndices.mapNotNull { session.playQueueManager.queue.getOrNull(it) }, session.parametersState)
                 }
                 ImGui.separator()
                 val remLabel = if (count > 1) "Remove $count presets from queue" else "Remove from queue"
-                if (ImGui.menuItem(remLabel)) {
+                if (Ui.menuItem(remLabel)) {
                     removeIndices = targetIndices
                 }
                 val delLabel = if (count > 1) "Delete $count presets from library..." else "Delete preset from library..."
-                if (ImGui.menuItem(delLabel)) {
+                if (Ui.menuItem(delLabel)) {
                     val targets = targetIndices.mapNotNull { idx ->
                         session.playQueueManager.queue.getOrNull(idx)?.let { f ->
                             AssetItem(path = f.absolutePath, name = f.nameWithoutExtension, type = AssetType.PRESET)

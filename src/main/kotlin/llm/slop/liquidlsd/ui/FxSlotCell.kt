@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.ui
 
+import llm.slop.liquidlsd.tour.Ui
 import imgui.ImGui
 import imgui.flag.ImGuiCol
 import imgui.flag.ImGuiMouseButton
@@ -372,38 +373,38 @@ object FxSlotCell {
         val isFocused = chain.focusedSlot == slotIndex
         ImGui.textDisabled("$chainLabel FX — Slot $slotNum" + (if (isFocused) " (Focused)" else ""))
         ImGui.separator()
-        if (ImGui.menuItem(if (isFocused) "Exit Focus Mode" else "Focus Mode (Edit Parameters)")) {
+        if (Ui.menuItem(if (isFocused) "Exit Focus Mode" else "Focus Mode (Edit Parameters)")) {
             FxMacroSync.focusSlot(bankId, mixer, if (isFocused) null else slotIndex)
         }
         ImGui.separator()
-        if (ImGui.menuItem("Previous in Shortlist")) FxOps.stepSlot(chain, slotIndex, -1)
-        if (ImGui.menuItem("Next in Shortlist")) FxOps.stepSlot(chain, slotIndex, 1)
-        if (ImGui.menuItem("Replace...")) {
+        if (Ui.menuItem("Previous in Shortlist")) FxOps.stepSlot(chain, slotIndex, -1)
+        if (Ui.menuItem("Next in Shortlist")) FxOps.stepSlot(chain, slotIndex, 1)
+        if (Ui.menuItem("Replace...")) {
             onOpenBrowse(slotIndex)
         }
-        if (ImGui.menuItem("Save as FX Preset...", "", false, fx != null)) FxChainHeader.openSaveSlotAsModal(session, chain, slotIndex)
+        if (Ui.menuItem("Save as FX Preset...", "", false, fx != null)) FxChainHeader.openSaveSlotAsModal(session, chain, slotIndex)
         ImGui.separator()
-        if (ImGui.menuItem("Copy Slot", "", false, fx != null)) {
+        if (Ui.menuItem("Copy Slot", "", false, fx != null)) {
             chain.toFxSlotDto(slotIndex)?.let { ClipboardManager.copyFxSlot(it) }
         }
-        if (ImGui.menuItem("Paste Slot", "", false, ClipboardManager.fxSlotClipboard != null)) {
+        if (Ui.menuItem("Paste Slot", "", false, ClipboardManager.fxSlotClipboard != null)) {
             ClipboardManager.fxSlotClipboard?.let { FxOps.applySlot(chain, slotIndex, it, undoable = true) }
         }
-        if (ImGui.menuItem("Reset Parameters", "", false, fx != null)) {
+        if (Ui.menuItem("Reset Parameters", "", false, fx != null)) {
             FxOps.resetSlot(chain, slotIndex, undoable = true)
         }
-        if (ImGui.menuItem("Clear Slot", "", false, fx != null)) {
+        if (Ui.menuItem("Clear Slot", "", false, fx != null)) {
             FxOps.clearSlot(chain, slotIndex, undoable = true)
         }
         if (fx != null) {
             ImGui.separator()
             val starred = FxShortlist.isFavorite(fx.id)
-            if (ImGui.menuItem(if (starred) "★ Remove from FX Shortlist" else "☆ Add to FX Shortlist")) {
+            if (Ui.menuItem(if (starred) "★ Remove from FX Shortlist" else "☆ Add to FX Shortlist")) {
                 FxShortlist.toggle(fx.id)
             }
         }
         ImGui.separator()
-        if (ImGui.menuItem("Open in Edit")) onEditInDeepEdit()
+        if (Ui.menuItem("Open in Edit")) onEditInDeepEdit()
         popOpenDropdownFont()
         ImGui.endPopup()
         popOpenDropdownPadding()

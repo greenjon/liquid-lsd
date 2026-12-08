@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.ui.browser
 
+import llm.slop.liquidlsd.tour.Ui
 import llm.slop.liquidlsd.ui.SmoothScroll
 import llm.slop.liquidlsd.ui.TangoPalette
 import llm.slop.liquidlsd.ui.ButtonChrome
@@ -150,11 +151,11 @@ object FXQueueActionsPanel {
                 pushOpenDropdownPadding()
                 if (ImGui.beginPopup(popupId)) {
                     pushOpenDropdownFont()
-                    if (ImGui.menuItem("Apply to Active Deck (A/B)")) {
+                    if (Ui.menuItem("Apply to Active Deck (A/B)")) {
                         FXQueueManager.jumpToIndex(index, session, mixer)
                     }
                     ImGui.separator()
-                    if (ImGui.menuItem("Remove from queue")) {
+                    if (Ui.menuItem("Remove from queue")) {
                         removeFromQueueIndex = index
                     }
                     popOpenDropdownFont()

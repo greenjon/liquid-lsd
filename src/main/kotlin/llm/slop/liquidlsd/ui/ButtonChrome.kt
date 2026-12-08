@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.ui
 
+import llm.slop.liquidlsd.tour.Ui
 import imgui.ImGui
 
 /**
@@ -86,9 +87,9 @@ object ButtonChrome {
     }
 
     /** Drop-in for `ImGui.button`: the same button plus the bevel. Prefer this for every opaque button. */
-    fun button(label: String): Boolean = ImGui.button(label).also { afterItem(); noteTour(label) }
+    fun button(label: String): Boolean = Ui.button(label).also { afterItem(); noteTour(label) }
 
-    fun button(label: String, width: Float, height: Float): Boolean = ImGui.button(label, width, height).also { afterItem(); noteTour(label) }
+    fun button(label: String, width: Float, height: Float): Boolean = Ui.button(label, width, height).also { afterItem(); noteTour(label) }
 
     /**
      * Tour keys: `btn_<visible label>` (the part before `##`; the last one drawn wins when labels repeat) and, for a label
@@ -101,7 +102,7 @@ object ButtonChrome {
         if (id.isNotEmpty()) llm.slop.liquidlsd.tour.WidgetRegistry.noteLastItem("btnid_$id")
     }
 
-    /** Bevel the last submitted item (call right after an `ImGui.button(...)` that isn't [button]). Uses its active state for the inset look. */
+    /** Bevel the last submitted item (call right after an `Ui.button(...)` that isn't [button]). Uses its active state for the inset look. */
     fun afterItem() {
         val min = ImGui.getItemRectMin()
         val max = ImGui.getItemRectMax()

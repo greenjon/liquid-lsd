@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.ui.browser
 
+import llm.slop.liquidlsd.tour.Ui
 import imgui.ImGui
 import imgui.flag.ImGuiWindowFlags
 import imgui.type.ImString
@@ -88,7 +89,7 @@ object TagPopups {
             for ((i, t) in existing.withIndex()) {
                 val w = ImGui.calcTextSize(t).x + ImGui.getStyle().framePaddingX * 2
                 if (i > 0 && ImGui.getItemRectMaxX() + ImGui.getStyle().itemSpacingX + w < maxX) ImGui.sameLine()
-                if (ImGui.smallButton("$t##tag_$i")) {
+                if (Ui.smallButton("$t##tag_$i")) {
                     val typed = LibraryTags.parse(buffer.get())
                     if (t !in typed) buffer.set((typed + t).joinToString(", "))
                 }

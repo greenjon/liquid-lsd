@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.ui
 
+import llm.slop.liquidlsd.tour.Ui
 import imgui.ImGui
 import imgui.flag.ImGuiCol
 import llm.slop.liquidlsd.rendering.Mixer
@@ -46,33 +47,33 @@ class MenuBar(
                     drawPerformanceTabStrip(session, mixer)
                     ImGui.sameLine(0f, 10f)
 
-                    if (ImGui.beginMenu("File")) {
-                        if (ImGui.beginMenu("New Preset")) {
-                            if (ImGui.menuItem("To Deck A")) {
+                    if (Ui.beginMenu("File")) {
+                        if (Ui.beginMenu("New Preset")) {
+                            if (Ui.menuItem("To Deck A")) {
                                 UIManager.newPresetSafely(mixer, mixer.deckA)
                             }
-                            if (ImGui.menuItem("To Deck B")) {
+                            if (Ui.menuItem("To Deck B")) {
                                 UIManager.newPresetSafely(mixer, mixer.deckB)
                             }
-                            if (ImGui.menuItem("To Deck Background")) {
+                            if (Ui.menuItem("To Deck Background")) {
                                 UIManager.newPresetSafely(mixer, mixer.deckBG)
                             }
-                            if (ImGui.menuItem("To Deck Preview")) {
+                            if (Ui.menuItem("To Deck Preview")) {
                                 UIManager.newPresetSafely(mixer, mixer.deckPV)
                             }
                             ImGui.endMenu()
                         }
-                        if (ImGui.menuItem("Restore Factory Presets...")) {
+                        if (Ui.menuItem("Restore Factory Presets...")) {
                             popupManager.pendingOpenRestoreDefaultsPopup = true
                         }
                         itemTooltip("Restore missing factory presets and playlists from the app bundle.\nExisting custom presets will not be overwritten.")
                         ImGui.separator()
-                        if (ImGui.menuItem("Preferences...", "Ctrl+P", PreferencesPanel.isOpen)) {
+                        if (Ui.menuItem("Preferences...", "Ctrl+P", PreferencesPanel.isOpen)) {
                             onOpenPreferences()
                         }
                         itemTooltip("Configure interface scaling, JACK preferences, startup behavior, and MIDI profiles.")
                         ImGui.separator()
-                        if (ImGui.menuItem("Exit")) {
+                        if (Ui.menuItem("Exit")) {
                             logger.info { "Exit clicked" }
                             onTriggerExitFlow()
                         }
@@ -80,22 +81,22 @@ class MenuBar(
                     }
 
                     // ── View Menu ─────────────────────────────────────────────────────────
-                    if (ImGui.beginMenu("View")) {
-                        if (ImGui.menuItem("Close Preferences", "Esc", false, PreferencesPanel.isOpen)) {
+                    if (Ui.beginMenu("View")) {
+                        if (Ui.menuItem("Close Preferences", "Esc", false, PreferencesPanel.isOpen)) {
                             PreferencesPanel.close()
                         }
-                        if (ImGui.menuItem("Close Edit", "Esc", false, session.parametersState.anyRackModuleExpanded())) {
+                        if (Ui.menuItem("Close Edit", "Esc", false, session.parametersState.anyRackModuleExpanded())) {
                             session.parametersState.collapseAllRackModules()
                         }
                         ImGui.separator()
-                        if (ImGui.beginMenu("Library")) {
+                        if (Ui.beginMenu("Library")) {
                             // Picking a size always lands on the Library: leave Edit view first (it hides the Library).
-                            if (ImGui.menuItem("Full", "", session.uiTheme.libraryMode == UITheme.LibraryMode.FULL)) {
+                            if (Ui.menuItem("Full", "", session.uiTheme.libraryMode == UITheme.LibraryMode.FULL)) {
                                 LibraryPanel.show(session)
                                 session.uiTheme.libraryMode = UITheme.LibraryMode.FULL
                                 AppPreferencesStore.savePreferences()
                             }
-                            if (ImGui.menuItem("Half", "", session.uiTheme.libraryMode == UITheme.LibraryMode.HALF && !LibraryPanel.isEditView(session))) {
+                            if (Ui.menuItem("Half", "", session.uiTheme.libraryMode == UITheme.LibraryMode.HALF && !LibraryPanel.isEditView(session))) {
                                 LibraryPanel.show(session)
                                 session.uiTheme.libraryMode = UITheme.LibraryMode.HALF
                                 AppPreferencesStore.savePreferences()
@@ -112,21 +113,21 @@ class MenuBar(
                     val isBroadcasting = broadcastState == llm.slop.liquidlsd.broadcast.BroadcastEngine.ConnectionState.CONNECTED ||
                         broadcastState == llm.slop.liquidlsd.broadcast.BroadcastEngine.ConnectionState.CONNECTING
 
-                    if (ImGui.beginMenu("Output")) {
-                        if (ImGui.menuItem("Secondary Output Window", "", isOutOpen)) {
+                    if (Ui.beginMenu("Output")) {
+                        if (Ui.menuItem("Secondary Output Window", "", isOutOpen)) {
                             onToggleOutputWindow()
                         }
                         itemTooltip("Toggle secondary / external video output window (e.g. for projector or OBS window capture).")
 
-                        if (ImGui.beginMenu("Output Monitor")) {
+                        if (Ui.beginMenu("Output Monitor")) {
                             val chosen = session.uiTheme.outputMonitorName
                             val monitors = OutputMonitors.list()
                             var picked: String? = null
-                            if (ImGui.menuItem("Automatic", "", chosen.isBlank())) picked = ""
+                            if (Ui.menuItem("Automatic", "", chosen.isBlank())) picked = ""
                             itemTooltip("Use the first monitor that is not the system's primary one.")
                             for (m in monitors) {
                                 val label = "${m.name}  (${m.width}x${m.height})"
-                                if (ImGui.menuItem(label, "", chosen == m.name)) picked = m.name
+                                if (Ui.menuItem(label, "", chosen == m.name)) picked = m.name
                             }
                             itemTooltip("Which screen the secondary output window fills. If the video lands on the wrong screen, pick the projector here.")
                             if (picked != null && picked != chosen) {
@@ -141,9 +142,9 @@ class MenuBar(
                         }
 
                         if (!isRec && llm.slop.liquidlsd.export.RealtimeRecorder.isFinishing) {
-                            ImGui.menuItem("Saving last recording...", "", false, false)
+                            Ui.menuItem("Saving last recording...", "", false, false)
                             itemTooltip("The last recording is still being written (the audio takes a while for a long set). Record is back when it's done.", allowWhenDisabled = true)
-                        } else if (ImGui.menuItem("Record Output (REC)", "Ctrl+R", isRec)) {
+                        } else if (Ui.menuItem("Record Output (REC)", "Ctrl+R", isRec)) {
                             if (isRec) {
                                 llm.slop.liquidlsd.export.RealtimeRecorder.stopRecording()
                             } else {
@@ -163,7 +164,7 @@ class MenuBar(
                         itemTooltip("Toggle live master output recording.")
 
                         if (llm.slop.liquidlsd.broadcast.BroadcastPreferences.isConfigured) {
-                            if (ImGui.menuItem("Web Broadcast", "", isBroadcasting)) {
+                            if (Ui.menuItem("Web Broadcast", "", isBroadcasting)) {
                                 if (isBroadcasting) {
                                     llm.slop.liquidlsd.broadcast.BroadcastEngine.stopBroadcast()
                                 } else {
@@ -174,7 +175,7 @@ class MenuBar(
                         }
 
                         ImGui.separator()
-                        if (ImGui.menuItem("Render Video (Offline)...")) {
+                        if (Ui.menuItem("Render Video (Offline)...")) {
                             VideoExportModal.open()
                         }
                         itemTooltip("Render high-quality offline video with precise per-frame timing.")
@@ -317,24 +318,24 @@ class MenuBar(
                         itemTooltip("Update available\nCurrent: ${updateResult.currentVersion}\nLatest: ${updateResult.latestRelease.tagName}\nClick for details.")
                     }
 
-                    if (ImGui.beginMenu("Help")) {
-                        if (ImGui.menuItem("Documentation")) {
+                    if (Ui.beginMenu("Help")) {
+                        if (Ui.menuItem("Documentation")) {
                             DocManager.openDocumentation()
                         }
-                        if (ImGui.menuItem("Check for Updates...")) {
+                        if (Ui.menuItem("Check for Updates...")) {
                             AboutModal.open()
                             llm.slop.liquidlsd.update.UpdateChecker.checkForUpdatesAsync(isManualCheck = true)
                         }
                         itemTooltip("Check GitHub releases for the latest version of Liquid LSD.")
                         ImGui.separator()
                         val tooltipsEnabled = session.uiTheme.tooltipsEnabled
-                        if (ImGui.menuItem("Show Tooltips", "", tooltipsEnabled)) {
+                        if (Ui.menuItem("Show Tooltips", "", tooltipsEnabled)) {
                             session.uiTheme.tooltipsEnabled = !tooltipsEnabled
                             AppPreferencesStore.savePreferences()
                         }
                         itemTooltip("Toggle visibility of helpful on-hover tooltips across the application.")
                         ImGui.separator()
-                        if (ImGui.menuItem("About Liquid LSD")) {
+                        if (Ui.menuItem("About Liquid LSD")) {
                             AboutModal.open()
                         }
                         itemTooltip("View version details, check for updates, and visit GitHub.")

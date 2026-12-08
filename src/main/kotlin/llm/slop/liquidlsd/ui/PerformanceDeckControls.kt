@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.ui
 
+import llm.slop.liquidlsd.tour.Ui
 import llm.slop.liquidlsd.midi.MidiLearnTarget
 import imgui.ImGui
 import imgui.flag.ImGuiCol
@@ -217,36 +218,36 @@ internal class PerformanceDeckControls(private val ctx: PerformanceUiContext) {
             pushOpenDropdownFont()
             ImGui.textDisabled("$oscName ($glyph)")
             ImGui.separator()
-            if (ImGui.menuItem(triggerLabel)) {
+            if (Ui.menuItem(triggerLabel)) {
                 trigger()
             }
             ImGui.separator()
             if (isMidiLearn) {
-                if (ImGui.menuItem("${Icons.ALERT} Cancel MIDI Learn")) {
+                if (Ui.menuItem("${Icons.ALERT} Cancel MIDI Learn")) {
                     session.parametersState.midiLearnTarget = null
                 }
             } else {
-                if (ImGui.menuItem("${Icons.SETTINGS} MIDI Learn ($menuName)")) {
+                if (Ui.menuItem("${Icons.SETTINGS} MIDI Learn ($menuName)")) {
                     session.parametersState.startMidiLearn(MidiLearnTarget.GlobalAction(key))
                 }
             }
             if (midiMapping != null) {
-                if (ImGui.menuItem("${Icons.TRASH} Clear MIDI Mapping")) {
+                if (Ui.menuItem("${Icons.TRASH} Clear MIDI Mapping")) {
                     session.midiMappingManager.removeMapping(key)
                     session.midiMappingManager.saveActiveProfile()
                 }
             }
             if (isOscLearn) {
-                if (ImGui.menuItem("${Icons.ALERT} Cancel OSC Learn")) {
+                if (Ui.menuItem("${Icons.ALERT} Cancel OSC Learn")) {
                     OscLearnState.cancelLearn()
                 }
             } else {
-                if (ImGui.menuItem("${Icons.ACTIVITY} OSC Learn ($menuName)")) {
+                if (Ui.menuItem("${Icons.ACTIVITY} OSC Learn ($menuName)")) {
                     OscLearnState.startLearn(oscKey, 0f, 1f, oscName)
                 }
             }
             val oscAddress = OscMappingManager.getAddressForParameter(oscKey)
-            if (ImGui.menuItem("${Icons.TRASH} Clear OSC Mapping", null, false, oscAddress != null)) {
+            if (Ui.menuItem("${Icons.TRASH} Clear OSC Mapping", null, false, oscAddress != null)) {
                 OscMappingManager.removeMapping(oscAddress!!)
                 OscMappingManager.saveActiveProfile()
             }
@@ -351,21 +352,21 @@ internal class PerformanceDeckControls(private val ctx: PerformanceUiContext) {
             pushOpenDropdownPadding()
             if (ImGui.beginPopupContextItem(str.badgeCtxId)) {
                 pushOpenDropdownFont()
-                if (ImGui.menuItem("Browse...")) {
+                if (Ui.menuItem("Browse...")) {
                     parametersState.selectGen(canonicalBankId, deckLabel)
                 }
-                if (!isExternalVideo && ImGui.menuItem("Save As...")) {
+                if (!isExternalVideo && Ui.menuItem("Save As...")) {
                     ctx.deckPresetController?.handleSaveDeck(mixer, deck, isDeckA, isSaveAs = true)
                 }
                 if (!deck.isEmpty && !isExternalVideo) {
                     ImGui.separator()
-                    if (ImGui.menuItem("Save as Default for ${deck.source.displayName}")) {
+                    if (Ui.menuItem("Save as Default for ${deck.source.displayName}")) {
                         GeneratorDefaults.saveDefault(deck, canonicalBankId)
                     }
-                    if (ImGui.menuItem("Apply Default Now")) {
+                    if (Ui.menuItem("Apply Default Now")) {
                         DeckSlot.of(deck, mixer)?.let { DeckOps.request(it, DeckChange.Source(deck.source, force = true)) }
                     }
-                    if (hasUserDef && ImGui.menuItem("Reset to Factory Default")) {
+                    if (hasUserDef && Ui.menuItem("Reset to Factory Default")) {
                         GeneratorDefaults.deleteDefault(sourceId)
                         DeckSlot.of(deck, mixer)?.let { DeckOps.request(it, DeckChange.Source(deck.source, force = true)) }
                     }
@@ -574,7 +575,7 @@ internal class PerformanceDeckControls(private val ctx: PerformanceUiContext) {
         itemTooltip("Next-target strategy: ${controller.strategy.name.lowercase()}.\n${STRATEGY_HELP[controller.strategy]}\nClick to change; the die and the Rand morph use it.")
         if (ImGui.beginPopup("##strategy_pop_$tag")) {
             for (st in SamplerStrategy.entries) {
-                if (ImGui.selectable("${STRATEGY_LETTER[st]}  ${st.name.lowercase().replaceFirstChar { it.uppercase() }}", st == controller.strategy)) controller.strategy = st
+                if (Ui.selectable("${STRATEGY_LETTER[st]}  ${st.name.lowercase().replaceFirstChar { it.uppercase() }}", st == controller.strategy)) controller.strategy = st
                 itemTooltip(STRATEGY_HELP.getValue(st))
             }
             ImGui.endPopup()

@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.ui
 
+import llm.slop.liquidlsd.tour.Ui
 import imgui.ImGui
 import imgui.flag.ImGuiCol
 import imgui.flag.ImGuiMouseCursor
@@ -113,17 +114,17 @@ internal object PerformanceMasterControls {
             pushOpenDropdownFont()
             ImGui.textDisabled("Master Mix Levels")
             ImGui.separator()
-            if (ImGui.menuItem("Inspect in Edit")) openLevelsEdit(parametersState, ctx)
+            if (Ui.menuItem("Inspect in Edit")) openLevelsEdit(parametersState, ctx)
             ImGui.separator()
-            if (ImGui.menuItem("Reset Deck Levels to 100%")) {
+            if (Ui.menuItem("Reset Deck Levels to 100%")) {
                 mixer.setLevelByUser("Mixer/levelA", 1.0f)
                 mixer.setLevelByUser("Mixer/levelB", 1.0f)
                 mixer.setLevelByUser("Mixer/levelBG", 1.0f)
             }
-            if (ImGui.menuItem("Reset Master Level to 100%")) {
+            if (Ui.menuItem("Reset Master Level to 100%")) {
                 mixer.setLevelByUser("Mixer/masterLevel", 1.0f)
             }
-            if (ImGui.menuItem("Reset All (Deck & Master Levels) to 100%")) {
+            if (Ui.menuItem("Reset All (Deck & Master Levels) to 100%")) {
                 mixer.setLevelByUser("Mixer/levelA", 1.0f)
                 mixer.setLevelByUser("Mixer/levelB", 1.0f)
                 mixer.setLevelByUser("Mixer/levelBG", 1.0f)
@@ -159,18 +160,18 @@ internal object PerformanceMasterControls {
             pushOpenDropdownFont()
             ImGui.textDisabled("Reset Levels")
             ImGui.separator()
-            if (ImGui.menuItem("Reset All to 100%")) {
+            if (Ui.menuItem("Reset All to 100%")) {
                 mixer.setLevelByUser("Mixer/levelA", 1.0f)
                 mixer.setLevelByUser("Mixer/levelB", 1.0f)
                 mixer.setLevelByUser("Mixer/levelBG", 1.0f)
                 mixer.setLevelByUser("Mixer/masterLevel", 1.0f)
             }
-            if (ImGui.menuItem("Reset Deck Levels Only")) {
+            if (Ui.menuItem("Reset Deck Levels Only")) {
                 mixer.setLevelByUser("Mixer/levelA", 1.0f)
                 mixer.setLevelByUser("Mixer/levelB", 1.0f)
                 mixer.setLevelByUser("Mixer/levelBG", 1.0f)
             }
-            if (ImGui.menuItem("Reset Master Level Only")) {
+            if (Ui.menuItem("Reset Master Level Only")) {
                 mixer.setLevelByUser("Mixer/masterLevel", 1.0f)
             }
             popOpenDropdownFont()

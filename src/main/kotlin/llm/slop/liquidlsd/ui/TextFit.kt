@@ -7,7 +7,8 @@ internal object TextFit {
     const val ELLIPSIS = "…"
 
     /** Shortens [text] with an ellipsis until it fits [maxW] in the *current* font. */
-    fun ellipsize(text: String, maxW: Float): String = ellipsize(text, maxW) { ImGui.calcTextSize(it).x }
+    fun ellipsize(text: String, maxW: Float): String =
+        ellipsize(text, maxW) { ImGui.calcTextSize(it).x }.also { if (it != text) llm.slop.liquidlsd.tour.TestHooks.logElided(text, it) }
 
     /** [ellipsize] with an explicit text measurer -- unit-testable without an ImGui context. */
     fun ellipsize(text: String, maxW: Float, measure: (String) -> Float): String {

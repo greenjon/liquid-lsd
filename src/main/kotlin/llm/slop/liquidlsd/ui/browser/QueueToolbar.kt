@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.ui.browser
 
+import llm.slop.liquidlsd.tour.Ui
 import imgui.ImGui
 import imgui.flag.ImGuiCol
 import llm.slop.liquidlsd.SessionContext
@@ -69,8 +70,8 @@ object QueueToolbar {
             pushOpenDropdownPadding()
             if (ImGui.beginPopup(popupId)) {
                 pushOpenDropdownFont()
-                if (ImGui.menuItem("Export as playlist...")) exportRequested = true
-                if (ImGui.menuItem("Clear queue")) s.onClear()
+                if (Ui.menuItem("Export as playlist...")) exportRequested = true
+                if (Ui.menuItem("Clear queue")) s.onClear()
                 popOpenDropdownFont()
                 ImGui.endPopup()
             }

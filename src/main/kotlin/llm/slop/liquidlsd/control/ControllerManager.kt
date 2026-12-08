@@ -33,7 +33,8 @@ class ControllerManager(
     private var lastScanMs = 0L
     private var hasScanned = false
     private var shutdownHookInstalled = false
-    private val lightBuffer = arrayOfNulls<KnobLight>(KnobCommands.KNOB_COUNT)
+    /** The 16 knob lights last sent; public read-only for scripted checks (tour `audit_state`). */
+    val lightBuffer = arrayOfNulls<KnobLight>(KnobCommands.KNOB_COUNT)
 
     /** Handles [event] via its device's profile; false if the device has no profile or the profile ignores the input. */
     /** True while a controller with a profile and an output (lights) is connected, as of the last [updateFeedback]. */
