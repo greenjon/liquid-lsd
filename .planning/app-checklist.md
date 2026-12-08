@@ -464,7 +464,7 @@ auto 2026-11-06, headless Firefox, local web/ (TV v26, same version as live): ui
 
 - [ ] Walkthrough videos re-rendered where `scripts/tour_staleness.py` says (much of the UI they show changed).
 - [ ] Website deployed (last item).
-- [ ] MIDI phase 5 slice 1 (separate agent): Controller Profiles section, copy / delete / reload, validation problems, "Learned mappings" retitle.
+- [ ] **Moved to v1.1 (2026-12-08).** MIDI phase 5 slice 1 (separate agent): Controller Profiles section, copy / delete / reload, validation problems, "Learned mappings" retitle.
 
 ---
 
