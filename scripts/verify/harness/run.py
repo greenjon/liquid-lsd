@@ -119,5 +119,5 @@ for n in names:
     if n in skip: print('skip (passed on this build)',n,flush=True); continue
     if not on_mains() and '--battery' not in flags: print('on battery: stopping before',n); break
     r=run(n); tot[0]+=r.ok; tot[1]+=r.bad
-    with open(f'{RES}/{MOD}.jsonl','a') as f: f.write(json.dumps(dict(case=n,built=BUILT,when=time.strftime('%Y-%m-%d %H:%M'),secs=r.secs,ok=r.ok,fail=r.bad,lines=r.lines,warn=r.warn[:5],clips=r.clips))+'\n')
+    with open(f'{RES}/{MOD}.jsonl','a') as f: f.write(json.dumps(dict(case=n,built=BUILT,when=time.strftime('%Y-%m-%d %H:%M'),secs=r.secs,ok=r.ok,fail=r.bad,lines=r.lines,warn=r.warn[:5],clips=r.clips,extra=getattr(r,'extra',None)))+'\n')
 print('TOTAL pass',tot[0],'fail',tot[1])
