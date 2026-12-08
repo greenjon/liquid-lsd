@@ -1203,6 +1203,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#verification-hooks-tourtourprobeskt-tourtesthookskt-touruikt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification hooks (tour/TourProbes.kt, tour/TestHooks.kt, tour/Ui.kt)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#pipeline-diagram-tourpipelinediagramkt" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1481,6 +1492,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#verification-hooks-tourtourprobeskt-tourtesthookskt-touruikt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification hooks (tour/TourProbes.kt, tour/TestHooks.kt, tour/Ui.kt)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#pipeline-diagram-tourpipelinediagramkt" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1716,6 +1738,14 @@ Captions: <code>caption</code> on any step becomes a cue lasting until the next 
 </table>
 <p><code>set_param</code>, <code>fx_param</code>, <code>trans_param</code>, <code>crossfade</code> and <code>meta_knob</code> take <code>durationSec</code> to ease from the current value. <code>fx_param</code> warns when the slot's Metaknob owns the parameter (its value would be overwritten); turn <code>meta_knob</code> instead. A <code>chapter</code> step's <code>minimap</code> shows the pipeline mini-map at the chapter start with those nodes lit; every chapter of every video has one, so a clip watched on its own still shows where it sits in the pipeline.</p>
 <p>Unknown targets print <code>TOUR_WARN</code> and are skipped; treat any warning as a script bug.</p>
+<h2 id="verification-hooks-tourtourprobeskt-tourtesthookskt-touruikt">Verification hooks (<code>tour/TourProbes.kt</code>, <code>tour/TestHooks.kt</code>, <code>tour/Ui.kt</code>)</h2>
+<p>Scripted in-app checks (<code>scripts/verify/harness/</code>) use the tour renderer too, with extra actions and environment switches that a walkthrough video never uses. They were throwaway patches until 2026-12-08; now every checkout is a test build.</p>
+<ul>
+<li><strong>Probe actions</strong> (<code>TourProbes</code>): <code>audit_state</code> (one <code>TOUR_STATE &lt;target&gt;</code> line: decks, chains, dirty flags, queues, page, pair/chain view, BPM, Super Knob links, GPU buffers, Twister bank and 16 knob lights), <code>audit_param</code> / <code>audit_mods</code> / <code>audit_chain</code> / <code>audit_dump</code> / <code>audit_keys</code> / <code>audit_rects</code> (parameter, modulators, chain JSON baseline and current, Metaknob targets and learn states, visible widget keys, their rectangles), <code>audit_list</code> / <code>audit_set</code> / <code>audit_read</code> (a parameter set's ranges; drive one through a macro knob and read it back), <code>macro_bind</code> / <code>macro_unbind</code> / <code>macro_set</code>, <code>midi_map</code> / <code>midi_map_range</code>, <code>midi</code> (<code>target</code> = <code>ch:cc:value</code> into MidiEngine's queue, as from <code>param</code> or the fake Twister), <code>fake_plug</code> (value 0 unplugs the fake Twister), <code>super_mode</code>, <code>audio_response</code>, <code>off_air</code>.</li>
+<li><strong>Input actions</strong> added to <code>TourRunner</code>: <code>chars</code> (types without Enter), <code>mod</code> (hold/release ctrl, shift or alt), and keys <code>delete</code>, <code>up</code>, <code>down</code>, <code>left</code>, <code>right</code>, <code>home</code>, <code>end</code>.</li>
+<li><strong>Environment</strong> (<code>TestHooks</code>; all off unless set): <code>LSD_TOUR_W</code>/<code>LSD_TOUR_H</code> window size, <code>LSD_TOUR_PROMPTS</code> keep the unsaved-changes prompt, <code>LSD_TOUR_PERSIST</code> read/write preferences and session (restart pairs), <code>LSD_TOUR_STARTUP</code> startup behaviour, <code>LSD_TOUR_TIPS</code> log tooltips (<code>TOUR_TIP</code>), <code>LSD_TOUR_CLIP</code> log labels shortened to fit (<code>TOUR_CLIP full -&gt; shown</code>), <code>LSD_TOUR_CV</code> audio signals per frame, <code>LSD_LIVE_PROBE</code> audio signals twice a second in a real-time run, <code>LSD_FAKE_TWISTER</code> (+ <code>LSD_FAKE_TWISTER_PROFILE</code>) a fake Twister whose output is logged (<code>TOUR_MIDI_OUT</code>), <code>LSD_MONKEY</code> File &gt; Exit only logs. Toasts are logged (<code>TOUR_TOAST</code>) in any tour.</li>
+<li><strong>Label keys</strong> (<code>tour/Ui.kt</code>): UI code calls <code>Ui.button</code>, <code>Ui.menuItem</code>, <code>Ui.beginMenu</code>, <code>Ui.selectable</code>, <code>Ui.smallButton</code> instead of the ImGui ones; in tour mode each records its rectangle as <code>b:</code>, <code>m:</code> or <code>s:</code> + its label (before <code>##</code>, ASCII only), so a check can click a menu item by name (<code>m:Save As...</code>). Use them for any new labelled widget.</li>
+</ul>
 <h2 id="pipeline-diagram-tourpipelinediagramkt">Pipeline diagram (<code>tour/PipelineDiagram.kt</code>)</h2>
 <p>A live schematic drawn on the foreground draw list, under the cursor and caption, in a 1920x1080 design space. Nodes: decks <code>A</code>, <code>B</code>, <code>BG</code>, <code>PV</code>; FX slots <code>A.fx1</code> .. <code>PV.fx3</code> and <code>master.fx1</code> .. <code>master.fx3</code>; <code>trans</code>, <code>behind</code> (the A/B mix over BG) and <code>out</code>. Each box shows the real texture at that point: deck source (<code>cleanFBO</code>), each FX slot's output (<code>rendering/FxSlotTaps</code>: a 384x216 copy per rendered slot, made only while the diagram is up; an empty or bypassed slot shows its input), the transition (<code>blendFBO</code>), the composite (<code>masterCompositeFBO</code>) and the output (<code>masterFBO</code>), over a checkerboard so transparency shows. A camera (screen = p * s + o) eases between the overview, a focused node and the mini-map. <code>move</code> targets: <code>pipe:&lt;node&gt;</code>, <code>pipe:A.fx</code> / <code>pipe:master</code> (a chain), <code>pipe:param:&lt;NAME&gt;</code>, <code>pipe:control:&lt;0-4&gt;</code>; they resolve where the camera is heading, so move after a focus has settled. The intro using it is the first chapter of <code>tours/overview.json</code> (<code>pipeline</code>); plan and storyboard in <code>.planning/pipeline-intro-plan.md</code> (removed; in git at 4fa7646).</p>
 <h2 id="widget-keys-tourwidgetregistrykt">Widget keys (<code>tour/WidgetRegistry.kt</code>)</h2>

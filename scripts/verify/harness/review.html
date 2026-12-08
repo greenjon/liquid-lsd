@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Liquid LSD review pack</title>
+<style>
+body{font:15px/1.45 system-ui,sans-serif;margin:0;background:#1b1b1f;color:#e6e6e6}
+header{position:sticky;top:0;background:#26262c;padding:.6em 1em;display:flex;gap:1em;align-items:center;z-index:2;border-bottom:1px solid #3a3a42}
+header b{font-size:1.05em}#prog{color:#9ad}main{max-width:1200px;margin:auto;padding:1em}
+.item{background:#232329;border:1px solid #34343c;border-radius:8px;margin:0 0 1.2em;padding:1em}
+.item.ok{border-color:#3d7a4a}.item.bad{border-color:#a8473f}
+h2{font-size:1.05em;margin:0 0 .3em}.sec{color:#8a8a96;font-size:.85em}.ask{margin:.4em 0 .8em;white-space:pre-wrap}
+.media{display:flex;flex-wrap:wrap;gap:.6em}.media video,.media img{max-width:100%;border-radius:4px;background:#000}
+.media figure{margin:0;flex:1 1 360px}.media figcaption{font-size:.8em;color:#9a9aa6}
+.bar{display:flex;gap:.5em;margin-top:.8em;align-items:flex-start}
+button{font:inherit;padding:.35em .9em;border-radius:5px;border:1px solid #555;background:#2f2f36;color:#eee;cursor:pointer}
+button.on.ok{background:#2f6b3c;border-color:#4a9}button.on.bad{background:#8b3a33;border-color:#c66}
+textarea{flex:1;min-height:2.2em;font:inherit;background:#1b1b1f;color:#eee;border:1px solid #444;border-radius:5px;padding:.3em}
+@media (prefers-color-scheme:light){body{background:#f4f4f6;color:#1b1b1f}header{background:#e8e8ee;border-color:#ccc}.item{background:#fff;border-color:#d6d6dc}button{background:#f0f0f3;color:#1b1b1f;border-color:#bbb}textarea{background:#fff;color:#1b1b1f;border-color:#bbb}}
+</style></head><body>
+<header><b>Review pack</b><span id="prog"></span><span style="flex:1"></span>
+<label>Show <select id="filter"><option value="all">all</option><option value="todo">not judged</option><option value="bad">Not OK</option></select></label>
+<button id="export">Export verdicts</button></header>
+<main id="list">Loading manifest.json…</main>
+<script>
+// Opened from the folder that holds manifest.json (python3 -m http.server there). Verdicts are kept in localStorage
+// per pack and exported as verdicts.json for scripts/verify/harness to write back into the checklist.
+const KEY='lsd-review:'+location.pathname;
+let M,V=JSON.parse(localStorage.getItem(KEY)||'{}');
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(V));prog()};
+const prog=()=>{const n=M.items.length,d=M.items.filter(i=>V[i.id]?.v).length,b=M.items.filter(i=>V[i.id]?.v==='bad').length;document.getElementById('prog').textContent=`${d}/${n} judged, ${b} not OK`};
+function media(m){if(/\.(mp4|webm)$/.test(m.src))return `<figure><video src="${m.src}" controls preload="metadata" ${m.loop?'loop':''}></video><figcaption>${m.caption||''}</figcaption></figure>`;
+ return `<figure><a href="${m.src}" target="_blank"><img src="${m.src}" loading="lazy"></a><figcaption>${m.caption||''}</figcaption></figure>`}
+function render(){const f=document.getElementById('filter').value,L=document.getElementById('list');L.innerHTML='';
+ for(const it of M.items){const v=V[it.id]||{};if(f==='todo'&&v.v)continue;if(f==='bad'&&v.v!=='bad')continue;
+  const d=document.createElement('section');d.className='item '+(v.v||'');d.innerHTML=`<div class="sec">${it.section||''} · ${it.id}</div><h2>${it.title}</h2><div class="ask">${it.ask||''}</div><div class="media">${(it.media||[]).map(media).join('')}</div>
+  <div class="bar"><button class="ok ${v.v==='ok'?'on':''}">OK</button><button class="bad ${v.v==='bad'?'on':''}">Not OK</button><textarea placeholder="What you saw (optional for OK)">${v.note||''}</textarea></div>`;
+  d.querySelector('button.ok').onclick=()=>{V[it.id]={...v,v:v.v==='ok'?'':'ok'};save();render()};
+  d.querySelector('button.bad').onclick=()=>{V[it.id]={...v,v:v.v==='bad'?'':'bad'};save();render()};
+  d.querySelector('textarea').onchange=e=>{V[it.id]={...(V[it.id]||{}),note:e.target.value};save()};
+  L.appendChild(d)}prog()}
+document.getElementById('filter').onchange=render;
+document.getElementById('export').onclick=()=>{const out={pack:M.pack,built:M.built,exported:new Date().toISOString(),verdicts:M.items.map(i=>({id:i.id,checklist:i.checklist,...(V[i.id]||{})}))};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:'application/json'}));a.download='verdicts.json';a.click()};
+fetch('manifest.json').then(r=>r.json()).then(j=>{M=j;document.title='Review: '+(M.pack||'');render()}).catch(e=>document.getElementById('list').textContent='No manifest.json here: '+e);
+</script></body></html>
