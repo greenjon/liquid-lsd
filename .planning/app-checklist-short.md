@@ -157,7 +157,7 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 
 - [ ] Preferences > Audio Hardware (reworked 2026-10-28): **Left for you:** the readout, Input Trim, the amber line.
 - [ ] Breakdowns and drops (2026-10-28, auto gain against a long-term level frozen in breakdowns):
-- [ ] Section modulators (2026-10-28): **Left for you:** how it looks.
+- [ ] Section modulators (2026-10-28): **Left for you:** the BREAK_MAX decision, judge the clips.
 - [ ] Modulation tour (2026-11-04): _(no auto notes)_
 - [ ] Audio slots (2026-10-28): **Left for you:** same band + range, reload.
 - [ ] Audio Invert (2026-10-28): **Left for you:** Section mode, the look, save/reload, copy/paste.
@@ -173,7 +173,7 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 
 - [ ] Randomization is on by default since 2026-11-06 (an old settings file turns it on once; turning it off afterwards sticks).
 - [ ] Mechanics, on any source (KIFS is a good one): **Left for you:** stepped values in a Rand sweep, the range slider.
-- [ ] Second pass (2026-10-27, from your first look):
+- [ ] Second pass (2026-10-27, from your first look): **Left for you:** judge the sheets.
 - [ ] Batch 1: apollonian, aurora_ribbons, celestial_engine, chladni_cymatics, cyclic_ca, domain_warp_fluid, dynamic_spiral, escape_time, fluid_ink, girih_stars.
 - [ ] Batch 2: glitch_blocks, gyroid_hyperspace, halftone_matrix, hyperbolic_tiling, hyper_slice, icosa_h3, isometric_voxels, kali_set, kifs, lenia.
 - [ ] Batch 3: mandelbox, mandelbulb, metaballs, nebula_volume, pseudo_kleinian, quasicrystal, reaction_diffusion, thin_film, tunnel_scenes, video_feedback, voronoi_cells, wave_ripples.
