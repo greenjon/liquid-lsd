@@ -337,6 +337,9 @@ class SessionStateTest {
         val mixer = io.mockk.mockk<Mixer>(relaxed = true)
         val tempSessionFile = File(PresetManager.LIBRARY_ROOT, "last_session.json")
         val backupContent = if (tempSessionFile.exists()) tempSessionFile.readText() else null
+        // The relaxed mock mixer makes the restore throw after the banks load, so loadSession keeps the file as
+        // last_session.json.unreadable-<time> in the real library; remove those copies again.
+        val unreadableBefore = tempSessionFile.parentFile.list()?.filter { it.startsWith("last_session.json.unreadable") }?.toSet() ?: emptySet()
 
         try {
             val dummyParam = ParameterDto(0.5f, 0f, 1f, false, emptyList())
@@ -383,6 +386,7 @@ class SessionStateTest {
             } else {
                 tempSessionFile.delete()
             }
+            tempSessionFile.parentFile.listFiles { f -> f.name.startsWith("last_session.json.unreadable") && f.name !in unreadableBefore }?.forEach { it.delete() }
         }
     }
 }
