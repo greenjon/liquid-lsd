@@ -34,6 +34,8 @@ Every item goes in one of five buckets:
   - w7 `w7_tips`: tooltip sweep, 619 widgets in 21 views; table in `results/tooltips_*.tsv`.
   - Web: `tests/web/audit_items.spec.ts` (made-up ?tape=, MENU pages, ? page V/O, chat joins only on C, AUDIO ONLY) all pass.
   - Pack `all` = every pack in one page with a Section filter: `cd tests/web/.cache/harness/review/all && python3 -m http.server 8765`, open http://localhost:8765/review.html, Export verdicts, then `scripts/verify/harness/apply_verdicts.py verdicts.json`.
+- w9 `w9_items` (2026-12-09): default chain linking (AUTO reads Linked, UNLINKED unlinked), middle-click (Super Knob unchanged, focused knob back to default), focus on/off keeps values: all pass, ticked. New tour actions `mclick`, `mark`.
+- Pack `all` rebuilt with reels, fxsheets and responses: 210 items.
 - Next: the A waves by section (§1-§9c items with no auto notes), CI loopback for Spout/Syphon.
 
 ## Phase 0: harness (prerequisite, ~half a day)
