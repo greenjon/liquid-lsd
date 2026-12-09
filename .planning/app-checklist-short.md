@@ -129,7 +129,7 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 
 ## 9. Modulators and step sequencer (13)
 
-- [ ] One LFO per parameter (2026-11-29): _(no auto notes)_
+- [ ] One LFO per parameter (2026-11-29): **Left for you:** the scope following only it, mute/unmute giving the same motion, picking AM/PM/Add and back to Off, the LFO 2 MIDI Learn names.
 - [ ] Sequencer is on by default (an old settings file turns it on once).
 - [ ] Bar editor: paint (5% snap, Shift free), scroll to nudge, double-click to type, right/middle-click resets; playing step outlined; 16 per row. **Left for you:** scroll, double-click, Shift.
 - [ ] Toolbar: Randomize, Invert, Shift < >, Copy/Paste between sequencers, Fill..., Euclid... **Left for you:** what they do, Euclid's Rotate, keyboard.
