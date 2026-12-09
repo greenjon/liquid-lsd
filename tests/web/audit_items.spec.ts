@@ -136,3 +136,14 @@ test('checklist 16e: during a live show VIDEO and MOTION still switch, and the c
   expect(seen.stillLive).toBe(true);
   expect(tv.errors).toEqual([]);
 });
+test('checklist 16: Space holds the scene with no tape in, and lets go again', async ({ page, context }) => {
+  only('chromium'); test.setTimeout(60_000);
+  await sealOff(context);
+  const tv = await openTV(page); await tv.on(); await page.waitForTimeout(3000);
+  const h0 = await tv.lsd('LSD.autopilotState.hold');
+  await page.keyboard.press('Space'); await page.waitForTimeout(500); const h1 = await tv.lsd('LSD.autopilotState.hold');
+  await page.keyboard.press('Space'); await page.waitForTimeout(500); const h2 = await tv.lsd('LSD.autopilotState.hold');
+  note('space_hold', { h0, h1, h2 });
+  expect([h0, h1, h2]).toEqual([false, true, false]);
+  expect(tv.errors).toEqual([]);
+});
