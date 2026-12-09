@@ -45,12 +45,17 @@ internal class TourProbes(
                 if (q == null) println("TOUR_WARN no param ${step.param}")
                 else MidiMappingManager.addMapping(step.param!!, step.unit!!.toInt(), 0, minVal = q.minClamp, maxVal = q.maxClamp)
             }
-            // midi: target "channel:cc:value", device name in `param` (default the fake Twister).
+            // midi: target "channel:cc:value" (CC), "note:channel:note:velocity" (velocity 0 = off) or
+            // "bend:channel:0..16383"; device name in `param` (default the fake Twister). Sent as a real
+            // ShortMessage through the device receiver, so parsing and the CV tables are exercised too.
             "midi" -> {
-                val (ch, cc, v) = step.target!!.split(":").map { it.toInt() }
-                llm.slop.liquidlsd.midi.MidiEngine.enqueueEvent(
-                    llm.slop.liquidlsd.midi.MidiEvent(ch, llm.slop.liquidlsd.midi.MidiMessageType.CC, cc, v, v / 127f, deviceId = step.param ?: TestHooks.FAKE_TWISTER_NAME)
-                )
+                val parts = step.target!!.split(":")
+                val msg = when (parts[0]) {
+                    "note" -> javax.sound.midi.ShortMessage(javax.sound.midi.ShortMessage.NOTE_ON, parts[1].toInt(), parts[2].toInt(), parts[3].toInt())
+                    "bend" -> parts[2].toInt().let { javax.sound.midi.ShortMessage(javax.sound.midi.ShortMessage.PITCH_BEND, parts[1].toInt(), it and 127, it shr 7) }
+                    else -> javax.sound.midi.ShortMessage(javax.sound.midi.ShortMessage.CONTROL_CHANGE, parts[0].toInt(), parts[1].toInt(), parts[2].toInt())
+                }
+                llm.slop.liquidlsd.midi.MidiEngine.MidiInputReceiver(step.param ?: TestHooks.FAKE_TWISTER_NAME).send(msg, -1)
             }
 
             // Dumps

@@ -270,7 +270,8 @@ object MidiEngine {
         }
     }
 
-    private class MidiInputReceiver(private val deviceId: String) : Receiver {
+    /** Parses a device's messages into [MidiEvent]s and the CC/note/bend tables. Internal: tour MIDI goes through it too. */
+    internal class MidiInputReceiver(private val deviceId: String) : Receiver {
         override fun send(message: MidiMessage?, timeStamp: Long) {
             if (message !is ShortMessage) return
             val channel = message.channel.coerceIn(0, 15)
