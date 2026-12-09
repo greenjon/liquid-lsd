@@ -42,7 +42,7 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 
 ## 3. Perform rows, Transitions row and Clock row (9)
 
-- [ ] Button chrome / bevel looks fine on every button type. _(no auto notes)_
+- [ ] Button chrome / bevel looks fine on every button type. **Left for you:** judge the bevels there.
 - [ ] Knob captions carry whole readable names ("TRACKING JITTER"), "..." only when too narrow.
 - [ ] Bar & Downbeat (2026-10-23, Preferences > Tempo & Sync): _(no auto notes)_
 - [ ] Clock QUEUE block: `A/B | A/B FX | BG | BG FX | TRN` captions over ◀ ▶ pairs; play/pause on A/B, BG and TRN toggles auto-advance (lit while running); faint group tints show which go together. **Left for you:** the lit state, BG and TRN.
@@ -61,7 +61,7 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 - [ ] Set Deck Zoom, pick another source:
 - [ ] Linux, NVIDIA: run the app for an hour on your normal desktop; memory in a system monitor should stop climbing, and the frame rate should be the same as before.
 - [ ] External video deck: Save greyed with a tooltip. _(no auto notes)_
-- [ ] Chladni Cymatics rebuilt (2026-11-15): _(no auto notes)_
+- [ ] Chladni Cymatics rebuilt (2026-11-15): **Left for you:** the clip in the review pack `all` (tests/web/.cache/harness/review/all; plan › Progress), Source reels.
 - [ ] Preferences > Shader Locations: _(no auto notes)_
 - [ ] A shader that reads `iMouse` doesn't follow the cursor. _(no auto notes)_
 - [ ] On a packaged install over an older version:
@@ -87,8 +87,8 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 - [ ] Eject leaves the deck's FX chain untouched; Clear with FX refreshes the FX row's knobs. **Left for you:** Clear with FX refreshing the knobs.
 - [ ] Replace the focused effect with one that has fewer parameters: _(no auto notes)_
 - [ ] FX queue arrow tooltips name the deck, say A and B share one position, and that a single effect replaces the whole chain.
-- [ ] Wallpaper FX (2026-12-01, new `wallpaper`, chain *wallpaper*): _(no auto notes)_
-- [ ] Gasket FX (2026-12-03, new `gasket`, chain *gasket*): _(no auto notes)_
+- [ ] Wallpaper FX (2026-12-01, new `wallpaper`, chain *wallpaper*): **Left for you:** seams and looks in the review pack `all` (tests/web/.cache/harness/review/all; plan › Progress), Effect sheets.
+- [ ] Gasket FX (2026-12-03, new `gasket`, chain *gasket*): **Left for you:** looks and the rim shimmer in the review pack `all` (tests/web/.cache/harness/review/all; plan › Progress), Effect sheets.
 
 ## 6b. Factory presets and chains from the web TV (2026-11-12) (4)
 
@@ -112,7 +112,7 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 - [ ] Rate / speed / decay parameters respond exponentially on focus knobs 2-4; turning focus on doesn't change a value. _(no auto notes)_
 - [ ] A Metaknob with several targets starts where they're closest to their defaults when a slot loads or resets. _(no auto notes)_
 - [ ] Save an FX slot and a chain, reload:
-- [ ] ISF auto-bind: load a few filters; Super Knob and Metaknob do something sensible.
+- [ ] ISF auto-bind: load a few filters; Super Knob and Metaknob do something sensible. **Left for you:** 'sensible?' in the review pack `all` (tests/web/.cache/harness/review/all; plan › Progress), Metaknob sweep.
 - [ ] *Remove Saved Default for (effect)* and *Save as Default* explain what they do. _(no auto notes)_
 
 ## 8. Macros, learn and locks (19)
@@ -162,12 +162,12 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 - [ ] Audio slots (2026-10-28): **Left for you:** same band + range, reload.
 - [ ] Audio Invert (2026-10-28): **Left for you:** Section mode, the look, save/reload, copy/paste.
 - [ ] Stock section responses (2026-10-28): _(no auto notes)_
-- [ ] Effect drop hits (2026-10-28): _(no auto notes)_
+- [ ] Effect drop hits (2026-10-28): **Left for you:** the clips in the review pack `all` (tests/web/.cache/harness/review/all; plan › Progress), Effect responses.
 - [ ] Audio Response slider (2026-10-27, replaces Reactivity; 0-200%, saved): **Left for you:** BPM unaffected, which the offline feed can't measure.
 - [ ] Fractal Flame recipe (2026-10-27): _(no auto notes)_
-- [ ] FX responses, batch 1 (2026-10-27: _(no auto notes)_
-- [ ] FX responses, batch 2 (2026-10-27: _(no auto notes)_
-- [ ] Transition responses (2026-10-27: **Left for you:** with music, the fades.
+- [ ] FX responses, batch 1 (2026-10-27: **Left for you:** judge them in the review pack `all` (tests/web/.cache/harness/review/all; plan › Progress), Effect responses.
+- [ ] FX responses, batch 2 (2026-10-27: **Left for you:** judge them in the review pack `all` (tests/web/.cache/harness/review/all; plan › Progress), Effect responses.
+- [ ] Transition responses (2026-10-27: **Left for you:** the clips in the review pack `all` (tests/web/.cache/harness/review/all; plan › Progress), Transition responses.
 
 ## 9c. Random by default (2026-10-27) (8)
 
@@ -177,8 +177,8 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 - [ ] Batch 1: apollonian, aurora_ribbons, celestial_engine, chladni_cymatics, cyclic_ca, domain_warp_fluid, dynamic_spiral, escape_time, fluid_ink, girih_stars.
 - [ ] Batch 2: glitch_blocks, gyroid_hyperspace, halftone_matrix, hyperbolic_tiling, hyper_slice, icosa_h3, isometric_voxels, kali_set, kifs, lenia.
 - [ ] Batch 3: mandelbox, mandelbulb, metaballs, nebula_volume, pseudo_kleinian, quasicrystal, reaction_diffusion, thin_film, tunnel_scenes, video_feedback, voronoi_cells, wave_ripples.
-- [ ] Effects (2026-10-27):
-- [ ] Transitions (2026-10-27): **Left for you:** the rolls mid-fade.
+- [ ] Effects (2026-10-27): **Left for you:** the sheets in the review pack `all` (tests/web/.cache/harness/review/all; plan › Progress), Effect rolls.
+- [ ] Transitions (2026-10-27): **Left for you:** the sheets in the review pack `all` (tests/web/.cache/harness/review/all; plan › Progress), Transition rolls.
 
 ## 10. Mixer, output and app (3)
 
@@ -197,16 +197,16 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 ## 13. Generators (13)
 
 - [ ] Speeds never jump (2026-10-23): **Left for you:** LFO/audio on a speed, the FX rates.
-- [ ] Mutant Automaton (2026-11-29, new source `cyclic_mutant`), load it with music:
-- [ ] Kuramoto Field (2026-12-03, new source `kuramoto`), load it with music:
-- [ ] Superformula (2026-12-01, new source `superformula`), load it with music:
-- [ ] Superformula 3D (2026-12-01, new source `superformula_3d`, heavy), load it with music on the RTX A2000:
-- [ ] Voronoi Cells Shape + Weight (2026-12-03, TV v81; the stepped Metric switch is gone), load it with music:
-- [ ] Voronoi Dive (2026-12-03, new source `voronoi_dive`, TV v82), load it with music: _(no auto notes)_
-- [ ] Escape Time Turbulence + Power to z⁶ (2026-12-03, TV v83): _(no auto notes)_
-- [ ] Escape Time Tricorn + Hybrid + Set (2026-12-03, Fractal Type is now Classic / Burning Ship / Newton / Tricorn / Hybrid, and the old Mandelbrot type is Classic with Set = Mandelbrot):
+- [ ] Mutant Automaton (2026-11-29, new source `cyclic_mutant`), load it with music: **Left for you:** the clip in the review pack `all` (tests/web/.cache/harness/review/all; plan › Progress), Source reels.
+- [ ] Kuramoto Field (2026-12-03, new source `kuramoto`), load it with music: **Left for you:** the clip in the review pack `all` (tests/web/.cache/harness/review/all; plan › Progress), Source reels.
+- [ ] Superformula (2026-12-01, new source `superformula`), load it with music: **Left for you:** the clip in the review pack `all` (tests/web/.cache/harness/review/all; plan › Progress), Source reels.
+- [ ] Superformula 3D (2026-12-01, new source `superformula_3d`, heavy), load it with music on the RTX A2000: **Left for you:** fin edges, looks in the review pack `all` (tests/web/.cache/harness/review/all; plan › Progress), Source reels (frame time on the A2000 not measured: tour renders are offline).
+- [ ] Voronoi Cells Shape + Weight (2026-12-03, TV v81; the stepped Metric switch is gone), load it with music: **Left for you:** the clips in the review pack `all` (tests/web/.cache/harness/review/all; plan › Progress), Source reels.
+- [ ] Voronoi Dive (2026-12-03, new source `voronoi_dive`, TV v82), load it with music: **Left for you:** the clip in the review pack `all` (tests/web/.cache/harness/review/all; plan › Progress), Source reels.
+- [ ] Escape Time Turbulence + Power to z⁶ (2026-12-03, TV v83): **Left for you:** the clip in the review pack `all` (tests/web/.cache/harness/review/all; plan › Progress), Source reels.
+- [ ] Escape Time Tricorn + Hybrid + Set (2026-12-03, Fractal Type is now Classic / Burning Ship / Newton / Tricorn / Hybrid, and the old Mandelbrot type is Classic with Set = Mandelbrot): **Left for you:** the clips in the review pack `all` (tests/web/.cache/harness/review/all; plan › Progress), Source reels.
 - [ ] Frame time on the integrated GPU is acceptable (notes in `.planning/light-sources-notes`).
-- [ ] Spectrogram and Scope (2026-11-01), with music playing: _(no auto notes)_
+- [ ] Spectrogram and Scope (2026-11-01), with music playing: **Left for you:** the clips in the review pack `all` (tests/web/.cache/harness/review/all; plan › Progress), Source reels.
 - [ ] Spectrogram full axis (2026-11-01, desktop + web TV v9 CH 128): _(no auto notes)_
 - [ ] Third-party audio visualizers (2026-11-01): _(no auto notes)_
 
@@ -226,10 +226,10 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 
 ## 15. Light theme (take notes, do not guess; you decide the fixes) (4)
 
-- [ ] Switch to Light. Walk every view (Perform, Edit, Library, pair views, bound lists).
+- [ ] Switch to Light. Walk every view (Perform, Edit, Library, pair views, bound lists). **Left for you:** the review pack `all` (tests/web/.cache/harness/review/all; plan › Progress), Views.
 - [ ] New since the last pass: _(no auto notes)_
 - [ ] The breathing bound-slot pill behind the Library / Edit header name: _(no auto notes)_
-- [ ] Note unreadable text, invisible borders, hover/press overlays. _(no auto notes)_
+- [ ] Note unreadable text, invisible borders, hover/press overlays. **Left for you:** the review pack `all` (tests/web/.cache/harness/review/all; plan › Progress), Views.
 
 ## 16. Web client (if you test it) (33)
 
