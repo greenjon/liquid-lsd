@@ -1,5 +1,8 @@
 ## [Unreleased]
 
+### Fix: MIDI and OSC Presses on Queue and Tap Buttons Were Lost (`rendering/Mixer.kt`)
+- A MIDI or OSC control learned onto a queue button (A/B, BG, Transition, A/B FX, BG FX queue Next/Prev) or Tap did nothing: the press arrived at the start of the frame and was cleared before it was read. Each press now steps once. Clicking the buttons and controller profiles (Twister) always worked.
+
 ### Cyclic CA: No More Frozen-Noise Rolls (`stock_defaults/sources/cyclic_ca.json`, `web/presets/stock-cyclic_ca.lsd`)
 - The die now rolls Cyclic CA's States between 3 and 8 instead of 3 to 11. With the default neighbourhood and a Threshold above about 0.31, 10 or more states never organise and stay as coloured static; a model of the rule showed the cut-off, and roll 8 of a scripted run was exactly that. States can still be turned higher by hand.
 

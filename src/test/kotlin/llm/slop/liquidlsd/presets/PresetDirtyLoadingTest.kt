@@ -310,4 +310,26 @@ class PresetDirtyLoadingTest {
         assertEquals(0, transDelta, "pollTransQueueAdvance must return 0 after syncQueueTriggerPrevValues on session load")
         assertEquals(0f, mixer.transQueueNext.baseValue, "baseValue should be reset to 0f after polling")
     }
+
+    /** A MIDI/OSC press writes baseValue before the frame's evaluate(); the next poll must still see it, once. */
+    @Test
+    fun testQueueTriggerPressSetBeforeEvaluateStillSteps() {
+        val mixer = mockk<Mixer>(relaxed = true)
+        val next = ModulatableParameter(0.0f, minClamp = 0f, maxClamp = 1f)
+        val prev = ModulatableParameter(0.0f, minClamp = 0f, maxClamp = 1f)
+        every { mixer.fxQueueNext } returns next
+        every { mixer.fxQueuePrev } returns prev
+        every { mixer.pollFxQueueAdvance() } answers { callOriginal() }
+        next.evaluate(); prev.evaluate()
+        assertEquals(0, mixer.pollFxQueueAdvance())
+
+        next.baseValue = 1f // MIDI CC 127 on a mapped "A/B FX Queue Next", not evaluated yet
+        assertEquals(1, mixer.pollFxQueueAdvance(), "a press set before evaluate() steps the queue")
+        assertEquals(0f, next.baseValue, "the poll clears the press")
+        next.evaluate()
+        assertEquals(0, mixer.pollFxQueueAdvance(), "one press steps once")
+
+        prev.baseValue = 1f
+        assertEquals(-1, mixer.pollFxQueueAdvance(), "Prev works the same way")
+    }
 }

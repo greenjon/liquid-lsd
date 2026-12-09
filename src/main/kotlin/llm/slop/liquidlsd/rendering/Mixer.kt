@@ -317,6 +317,13 @@ class Mixer(
         )
 
         fun isRandomizerParameter(paramKey: String): Boolean = paramKey in RANDOMIZER_PARAM_KEYS
+
+        /**
+         * A trigger parameter's level for the rising-edge polls below. MIDI and OSC set [ModulatableParameter.baseValue]
+         * in [llm.slop.liquidlsd.ui.UIManager.processInput], before this frame's [update] has evaluated it, and the poll
+         * then clears the base; reading only `value` (last frame's) lost every press that arrived that way.
+         */
+        internal fun triggerLevel(p: ModulatableParameter) = maxOf(p.value, p.baseValue)
     }
 
     private var prevQueuePrevVal = 0.0f
@@ -519,8 +526,8 @@ class Mixer(
      * Returns +1 if queueNext was triggered, -1 if queuePrev was triggered, or 0.
      */
     fun pollQueueAdvance(): Int {
-        val nextVal = queueNext.value
-        val prevVal = queuePrev.value
+        val nextVal = triggerLevel(queueNext)
+        val prevVal = triggerLevel(queuePrev)
 
         var delta = 0
         if (prevQueueNextVal < 0.5f && nextVal >= 0.5f) {
@@ -544,8 +551,8 @@ class Mixer(
      * Returns +1 if bgQueueNext was triggered, -1 if bgQueuePrev was triggered, or 0.
      */
     fun pollBgQueueAdvance(): Int {
-        val nextVal = bgQueueNext.value
-        val prevVal = bgQueuePrev.value
+        val nextVal = triggerLevel(bgQueueNext)
+        val prevVal = triggerLevel(bgQueuePrev)
 
         var delta = 0
         if (prevBgQueueNextVal < 0.5f && nextVal >= 0.5f) {
@@ -569,8 +576,8 @@ class Mixer(
      * Returns +1 if transQueueNext was triggered, -1 if transQueuePrev was triggered, or 0.
      */
     fun pollTransQueueAdvance(): Int {
-        val nextVal = transQueueNext.value
-        val prevVal = transQueuePrev.value
+        val nextVal = triggerLevel(transQueueNext)
+        val prevVal = triggerLevel(transQueuePrev)
 
         var delta = 0
         if (prevTransQueueNextVal < 0.5f && nextVal >= 0.5f) {
@@ -591,8 +598,8 @@ class Mixer(
 
     /** Rising-edge poll of the A/B FX queue pair: +1 next, -1 prev, 0 none. */
     fun pollFxQueueAdvance(): Int {
-        val nextVal = fxQueueNext.value
-        val prevVal = fxQueuePrev.value
+        val nextVal = triggerLevel(fxQueueNext)
+        val prevVal = triggerLevel(fxQueuePrev)
         var delta = 0
         if (prevFxQueueNextVal < 0.5f && nextVal >= 0.5f) delta += 1
         if (prevFxQueuePrevVal < 0.5f && prevVal >= 0.5f) delta -= 1
@@ -605,8 +612,8 @@ class Mixer(
 
     /** Rising-edge poll of the BG FX queue pair: +1 next, -1 prev, 0 none. */
     fun pollFxBgQueueAdvance(): Int {
-        val nextVal = fxBgQueueNext.value
-        val prevVal = fxBgQueuePrev.value
+        val nextVal = triggerLevel(fxBgQueueNext)
+        val prevVal = triggerLevel(fxBgQueuePrev)
         var delta = 0
         if (prevFxBgQueueNextVal < 0.5f && nextVal >= 0.5f) delta += 1
         if (prevFxBgQueuePrevVal < 0.5f && prevVal >= 0.5f) delta -= 1
@@ -622,7 +629,7 @@ class Mixer(
      * Returns true if triggered.
      */
     fun pollTapTempo(): Boolean {
-        val nextVal = tapTempo.value
+        val nextVal = triggerLevel(tapTempo)
         val triggered = prevTapTempoVal < 0.5f && nextVal >= 0.5f
         prevTapTempoVal = nextVal
         if (tapTempo.baseValue != 0f) tapTempo.baseValue = 0f
