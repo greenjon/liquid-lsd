@@ -665,8 +665,9 @@ object MidiMappingManager {
             return GlobalMidiDeltas.NONE
         }
 
-        // Check for MIDI learn auto-timeout (15 seconds)
-        if (parametersState.midiLearnTarget != null && System.currentTimeMillis() - parametersState.midiLearnStartTimeMs > 15000L) {
+        // MIDI learn auto-timeout (15 seconds), on the same clock the UI stamps the start with: under
+        // simulated time (tour, offline render) the wall clock would cancel every learn on the next frame.
+        if (parametersState.midiLearnTarget != null && llm.slop.liquidlsd.utils.TimeSource.getEpochMillis() - parametersState.midiLearnStartTimeMs > 15000L) {
             parametersState.midiLearnTarget = null
         }
 

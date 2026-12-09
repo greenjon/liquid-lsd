@@ -1,5 +1,8 @@
 ## [Unreleased]
 
+### Fix: MIDI Learn Cancelled Itself During an Offline Render (`midi/MidiMappingManager.kt`)
+- While Render Video Offline was running, a MIDI Learn was cancelled on the next frame, before any control could be moved: its 15-second timeout compared the render's simulated clock with the wall clock. Both sides now use the same clock.
+
 ### Fix: MIDI and OSC Presses on Queue and Tap Buttons Were Lost (`rendering/Mixer.kt`)
 - A MIDI or OSC control learned onto a queue button (A/B, BG, Transition, A/B FX, BG FX queue Next/Prev) or Tap did nothing: the press arrived at the start of the frame and was cleared before it was read. Each press now steps once. Clicking the buttons and controller profiles (Twister) always worked.
 

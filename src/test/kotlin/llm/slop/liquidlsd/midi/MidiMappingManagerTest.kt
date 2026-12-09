@@ -258,4 +258,28 @@ class MidiMappingManagerTest {
             io.mockk.unmockkAll()
         }
     }
+
+    @Test
+    fun learnSurvivesSimulatedTime() {
+        // The learn start is stamped from TimeSource; the timeout check must use the same clock, or under
+        // simulated time (tour, offline render) every learn is cancelled before the control moves.
+        val mixer = io.mockk.mockk<llm.slop.liquidlsd.rendering.Mixer>(relaxed = true)
+        val state = llm.slop.liquidlsd.ui.ParametersState()
+        MidiMappingManager.loadProfile("learn_simulated_time_test")
+        try {
+            llm.slop.liquidlsd.utils.TimeSource.setSimulatedTime(5.0)
+            state.midiLearnTarget = MidiLearnTarget.BaseValueSlider(paramKey = "Mixer/fxQueueNext", label = "A/B FX Queue Next", min = 0f, max = 1f)
+            MidiEngine.enqueueEvent(MidiEvent(channel = 5, type = MidiMessageType.CC, index = 103, rawValue = 127, normalizedValue = 1f))
+            MidiMappingManager.processGlobalMidiEvents(midiEnabled = true, parametersState = state, mixer = mixer, onTapTempo = {})
+            val m = assertNotNull(MidiMappingManager.getMappingForParameter("Mixer/fxQueueNext"))
+            assertEquals(103, m.cc)
+            assertEquals(5, m.channel)
+        } finally {
+            llm.slop.liquidlsd.utils.TimeSource.clearSimulatedTime()
+            MidiMappingManager.clearAllMappings()
+            MidiMappingManager.deleteProfile("learn_simulated_time_test")
+            MidiMappingManager.loadProfile("default")
+            io.mockk.unmockkAll()
+        }
+    }
 }
