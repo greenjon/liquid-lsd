@@ -82,7 +82,7 @@ internal class TourProbes(
                 for (ds in DeckSlot.entries) ds.deck(mx).fxChain.slots.forEachIndexed { i, f ->
                     if (f != null) out.append("|${ds.name}.fx$i=${f.displayName} meta=${f.metaKnob.baseValue} targets=${f.metaBindings.map { b -> b.targetParamName + ":" + b.minVal + ":" + b.maxVal + ":" + b.invert + ":" + b.enabled }}")
                 }
-                out.append("|macro=${llm.slop.liquidlsd.macro.MacroLearnState.isLearning()} osc=${llm.slop.liquidlsd.osc.OscLearnState.isLearning()}")
+                out.append("|macro=${llm.slop.liquidlsd.macro.MacroLearnState.isLearning()} osc=${llm.slop.liquidlsd.osc.OscLearnState.isLearning()} midi=${parametersState()?.midiLearnTarget != null}")
                 println(out)
             }
             // audit_list / audit_set / audit_read: a parameter set of `deck` (A..PV, or TRANS), or FX `slot` of its chain.

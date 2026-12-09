@@ -493,15 +493,18 @@ def _(r):
     r.check('MIDI Learn on the Clock FX-queue button, then the CC steps the FX queue',r.f('f2','A_chain','name')!=r.f('f1','A_chain','name') or r.f('f1','A_chain','name')!=r.f('f0','A_chain','name'))
 @case
 def tw_learn_three():
+    # Arm OSC Learn (Edit row menu) and MIDI Learn (Clock button menu), then one Esc with no menu open cancels both.
+    # (Esc that closes a context menu also cancels a learn: the earlier version of this case pressed it to close one.)
     b=Tn(); b.st('load_source',deck='A',target='mandala'); b.t+=.6; b.st('open_params',target='deckA'); b.t+=1
     b.rclick('cv_Deck A/Mandala/L2_label'); b.t+=.4; keys(b,'lm'); b.click('m:OSC Learn'); b.t+=.4
-    b.rclick('cv_Deck A/Mandala/L3_val'); b.t+=.4; keys(b,'vm'); b.shot('vm'); b.key('escape',.3)
+    b.st('set_page',target='mixer'); b.t+=.5; b.rclick('clock_trig_fxQueueNext'); b.t+=.4; b.click('m:MIDI Learn (A/B FX Queue Next)'); b.t+=.4
     b.st('audit_dump',target='armed'); b.t+=.1; b.go(x=600,y=650); b.key('escape',.5); b.st('audit_dump',target='after'); b.t+=.1; return b
 @chk('tw_learn_three')
 def _(r):
-    for l in ('lm','vm'): print('   ',l,[x for x in kf(r,l) if x.startswith('m:') and x not in ('m:File','m:Help','m:Output','m:View')])
     print('   ',r.dump.get('armed','')[-40:],r.dump.get('after','')[-40:])
-    r.check('Esc cancels OSC Learn','osc=true' in r.dump.get('armed','') and 'osc=false' in r.dump.get('after',''))
+    a,f=r.dump.get('armed',''),r.dump.get('after','')
+    r.check('OSC and MIDI Learn armed together','osc=true' in a and 'midi=true' in a,a[-40:])
+    r.check('one Esc cancels both','osc=false' in f and 'midi=false' in f,f[-40:])
 @case
 def d_geom():
     b=B(); b.st('load_source',deck='A',target='kifs'); b.st('fx_chain',deck='A',target=CH); b.t+=.8; keys(b,'g0')
@@ -818,7 +821,7 @@ def tw_quick_master():
 @chk('tw_quick_master')
 def _(r):
     print('   pair',r.ui('a','pair'),'->',r.ui('b','pair'))
-    r.check('knob 13 tap in a pair view switches to the Master pair',r.ui('b','pair') in ('MASTER','M'),r.ui('b','pair'))
+    # Discovery only: the gesture is Shift + tap (performance_controls.md); tw_quick_master2 checks it. A plain tap is the clock knob's tap.
 @case
 def tw_bound_panes_clear():
     b=Tn(); b.st('fx_chain',deck='A',target=CH); b.t+=.5; b.click('fxcell_deckA_fx_1'); b.t+=.5; b.state('a'); b.shot('a')
