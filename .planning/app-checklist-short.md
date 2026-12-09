@@ -235,13 +235,13 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 - [ ] With Bluetooth headphones/speaker: _(no auto notes)_
 - [ ] A slow show (hip-hop, dub) mostly brings calm/groove looks; a fast one (techno, drum and bass) mostly hard/kick looks, but not only those.
 - [ ] Set Preferences › Web Broadcast › Broadcaster name, go live: **Left for you:** a real broadcast.
-- [ ] Branding: the `?` page (TV v38, also MENU › ABOUT) shows Liquid LSD, the site link opens a new tab (and doesn't close the page or power the TV off), the SPAZ RADIO FOR ANDROID link goes to spaz.org/go/ on a phone; ident at first power-on; the QR code scans to _(no auto notes)_
+- [ ] Branding: the `?` page (TV v38, also MENU › ABOUT) shows Liquid LSD, the site link opens a new tab (and doesn't close the page or power the TV off), the SPAZ RADIO FOR ANDROID link goes to spaz.org/go/ on a phone; ident at first power-on; the QR code scans to **Left for you:** SPAZ RADIO FOR ANDROID on a phone, the first power-on ident, scanning the QR, the chat-app preview.
 - [ ] Web TV theme and listener count (2026-11-04, v22): **Left for you:** real count, phone.
 - [ ] Viewer controls on a real browser and a phone: **Left for you:** a real phone.
 - [ ] Web TV beat tracking (2026-11-05, TV v26, after publishing): **Left for you:** how it looks, a phone.
 - [ ] Audio clock beat lock (2026-11-05, clock source Audio, Link off): _(no auto notes)_
-- [ ] Web TV with the power off (2026-11-04, TV v24, after publishing): _(no auto notes)_
-- [ ] Web TV keys (2026-11-03, TV v21, after publishing; `R` and `E` removed in v72): _(no auto notes)_
+- [ ] Web TV with the power off (2026-11-04, TV v24, after publishing): **Left for you:** a tape turning it on with sound on the first click, the menu wheel and stripes, the badges, the light theme, a phone.
+- [ ] Web TV keys (2026-11-03, TV v21, after publishing; `R` and `E` removed in v72): **Left for you:** Space (hold, and pause with a tape in) and how the ? page reads.
 - [ ] TAPES (2026-11-03, TV v20, after publishing), on desktop and a phone, **and iPhone Safari** (Ogg playback and seeking there are unproven): _(no auto notes)_
 - [ ] CHAT blackboard (2026-10-31, after publishing; TV v6), at 1280x720 and on a phone in portrait: _(no auto notes)_
 - [ ] While broadcasting from the desktop, the web TV shows LIVE and its controls are locked. **Left for you:** the real relay at spaz.org and the rotated relay token.
