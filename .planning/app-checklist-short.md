@@ -2,7 +2,7 @@
 
 Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Details and history are in the full file.
 
-228 open items.
+227 open items.
 
 ## 1. Library and browser (14)
 
@@ -87,7 +87,7 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 - [ ] A fresh install (empty `library/`) opens playing: **Left for you:** the mix, frame rate, the toasts.
 - [ ] Re-render the Library and FX chains tours (their steps now point at `bass-mandala`, `groove-mandala`, `mandala-lace`, `hyperspace`, `cyberpunk`). _(no auto notes)_
 
-## 7. Super Knob and Metaknobs (12)
+## 7. Super Knob and Metaknobs (11)
 
 - [ ] A linked slot's knob 2-4 moves its Metaknob (not dead); in Focus Mode a linked slot's knob 1 works.
 - [ ] Preferences: **Super Knob response** Relative (default): **Left for you:** amber link button and its tooltip.
@@ -98,7 +98,6 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 - [ ] A Metaknob on Dry/Wet owns it: **Left for you:** macro/MIDI/OSC writes suspended.
 - [ ] Focus from Edit's SUPER KNOB & METAKNOBS block focuses the chain everywhere; the block shows knobs 2-4, page arrows and Group Mode. _(no auto notes)_
 - [ ] Rate / speed / decay parameters respond exponentially on focus knobs 2-4; turning focus on doesn't change a value. **Left for you:** the exponential feel on knobs 2-4, ⟲ and the Twister tap.
-- [ ] A Metaknob with several targets starts where they're closest to their defaults when a slot loads or resets. _(no auto notes)_
 - [ ] Save an FX slot and a chain, reload:
 - [ ] ISF auto-bind: load a few filters; Super Knob and Metaknob do something sensible. **Left for you:** 'sensible?' in the review pack `all` (tests/web/.cache/harness/review/all; plan › Progress), Metaknob sweep.
 
