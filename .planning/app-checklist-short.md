@@ -2,7 +2,7 @@
 
 Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Details and history are in the full file.
 
-235 open items.
+233 open items.
 
 ## 1. Library and browser (16)
 
@@ -64,15 +64,13 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 - [ ] Preferences > Shader Locations: _(no auto notes)_
 - [ ] On a packaged install over an older version:
 
-## 5. Off-air decks (2026-10-22) (8)
+## 5. Off-air decks (2026-10-22) (6)
 
 - [ ] Crossfade fully to A: **Left for you:** no hitch on the way back.
-- [ ] A deck at level 0, and the master at 0: _(no auto notes)_
-- [ ] PV renders at half size and still looks fine in its monitor; send PV out over Spout/Syphon/PipeWire and it goes to full size and full rate. _(no auto notes)_
+- [ ] PV renders at half size and still looks fine in its monitor; send PV out over Spout/Syphon/PipeWire and it goes to full size and full rate. **Left for you:** PV's monitor looks fine at half size; a real Spout/Syphon/PipeWire reader gets full size.
 - [ ] Linux, PipeWire video (rewritten 2026-11-07):
 - [ ] Windows, Spout (rewritten 2026-11-08, never run): _(no auto notes)_
 - [ ] macOS (Intel and Apple Silicon), Syphon (rewritten 2026-11-08, never run):
-- [ ] Preferences > General **Off-air decks at half frame rate** off: _(no auto notes)_
 - [ ] A simulation (Reaction Diffusion, Lenia) cued off-air runs at half speed, then normal speed on air. _(no auto notes)_
 
 ## 6. FX chains (2026-10-22 review) (7)

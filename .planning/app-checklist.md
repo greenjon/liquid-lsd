@@ -123,12 +123,15 @@ Library tabs are now Sources, FX, Transitions, Queues, Macros.
 
 - [ ] Crossfade fully to A: B's monitor runs at half rate; frame time drops with two heavy sources. Fade back: no hitch.
   auto: B's monitor changed on 60 of 120 frames with the fader on A, and every frame at centre and on B. Frame time, Nebula on A and Apollonian on B: 31-34 ms on A, 35-42 ms at centre, 39 ms on A with half rate off, with another run going. Left for you: no hitch on the way back.
-- [ ] A deck at level 0, and the master at 0: half rate. BG at level 0: half rate.
+- [x] A deck at level 0, and the master at 0: half rate. BG at level 0: half rate.
+  auto 2026-12-09 (DeckRenderBudgetTest, 7 tests; the frame loop in Main.kt renders a deck only when shouldRender says so): over 100 frames a deck at level 0 renders 50, the faded-out deck 50, the on-air deck 100; master at 0 puts all four at 50, two per frame; BG at level 0 renders 50. Nothing left.
 - [ ] PV renders at half size and still looks fine in its monitor; send PV out over Spout/Syphon/PipeWire and it goes to full size and full rate.
+  auto 2026-12-09 (DeckRenderBudgetTest): PV renders 960x540 for a 1920x1080 output, 1920x1080 and every frame once PV is shared. Left for you: PV's monitor looks fine at half size; a real Spout/Syphon/PipeWire reader gets full size.
 - [ ] Linux, PipeWire video (rewritten 2026-11-07): turn on Master in Preferences > Video & Display > Live Video Sharing and read it in OBS (try Video Capture Device (PipeWire) and Screen Capture) or `gst-launch-1.0 pipewiresrc target-object=LiquidLSD-MASTER ! videoconvert ! autovideosink`; and load a camera or another app's stream from External video. auto: both directions verified with GStreamer in a private PipeWire (RGB, YUY2 and GRAY8 in), picture upright; the laptop's webcam (YUY2) shows live on a deck (one-off test with permission, 2026-11-07). OBS untested.
 - [ ] Windows, Spout (rewritten 2026-11-08, never run): share Master and read it in Resolume / OBS's Spout plugin, right way up; load another app's Spout sender from External video. If it crashes, the vtable slots in `SpoutApi` are the suspect.
 - [ ] macOS (Intel and Apple Silicon), Syphon (rewritten 2026-11-08, never run): share Master and read it in Syphon Simple Client / Resolume; load another app's Syphon server from External video. Also on macOS: leave the app open 30 minutes with a Syphon client connected and check Activity Monitor: memory should stay flat (autorelease pools added 2026-11-08).
-- [ ] Preferences > General **Off-air decks at half frame rate** off: everything renders every frame.
+- [x] Preferences > General **Off-air decks at half frame rate** off: everything renders every frame.
+  auto 2026-12-09 (DeckRenderBudgetTest): with the preference off every deck renders all 100 frames, even with the master at 0; the checkbox writes UITheme.offAirHalfRate. Nothing left.
 - [ ] A simulation (Reaction Diffusion, Lenia) cued off-air runs at half speed, then normal speed on air. Decide whether that's acceptable.
 
 ## 6. FX chains (2026-10-22 review)
