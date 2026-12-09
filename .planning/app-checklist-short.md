@@ -77,7 +77,7 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 
 - [ ] `FX ON` (lit = on) instead of BYPASS; its state survives a restart.
 - [ ] No chain shows the unsaved `•` at launch. **Left for you:** a Metaknob target change.
-- [ ] Slot name tooltip shows the shortlist position (`★ 3/8`, `Blur 4/12`); stepping off a category's end lands in favorites. _(no auto notes)_
+- [ ] Slot name tooltip shows the shortlist position (`★ 3/8`, `Blur 4/12`); stepping off a category's end lands in favorites. **Left for you:** keep that, or walk only effects whose first category matches (a one-line change in FxShortlist.stepList, so every effect sits in one list and the numbers always add up)?
 - [ ] Eject leaves the deck's FX chain untouched; Clear with FX refreshes the FX row's knobs. **Left for you:** Clear with FX refreshing the knobs.
 - [ ] FX queue arrow tooltips name the deck, say A and B share one position, and that a single effect replaces the whole chain.
 - [ ] Wallpaper FX (2026-12-01, new `wallpaper`, chain *wallpaper*): **Left for you:** seams and looks in the review pack `all` (tests/web/.cache/harness/review/all; plan › Progress), Effect sheets.
