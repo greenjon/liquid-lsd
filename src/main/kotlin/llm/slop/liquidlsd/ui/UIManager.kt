@@ -285,14 +285,14 @@ class UIManager(
             )
         }
 
-        val cvDelta = if (session.playQueueManager.isAutoVJEnabled) mixer.pollQueueAdvance() else { mixer.pollQueueAdvance(); 0 }
+        val cvDelta = mixer.pollQueueAdvance(cvDrives = session.playQueueManager.isAutoVJEnabled)
         if (mixer.pollTapTempo()) {
             session.tapTempoController.tap()
         }
         val totalDelta = midiCcDelta + cvDelta
         session.playQueueManager.advanceBy(totalDelta.coerceIn(-MAX_QUEUE_STEPS_PER_FRAME, MAX_QUEUE_STEPS_PER_FRAME), mixer)
 
-        val bgCvDelta = if (session.bgQueueManager.isAutoBGEnabled) mixer.pollBgQueueAdvance() else { mixer.pollBgQueueAdvance(); 0 }
+        val bgCvDelta = mixer.pollBgQueueAdvance(cvDrives = session.bgQueueManager.isAutoBGEnabled)
         val totalBgDelta = bgMidiCcDelta + bgCvDelta
         session.bgQueueManager.advanceBy(totalBgDelta.coerceIn(-MAX_QUEUE_STEPS_PER_FRAME, MAX_QUEUE_STEPS_PER_FRAME), mixer)
 

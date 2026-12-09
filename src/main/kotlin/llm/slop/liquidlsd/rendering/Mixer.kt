@@ -524,16 +524,18 @@ class Mixer(
     /**
      * Evaluates if either A/B queue parameter crossed the 0.5 threshold since the last frame.
      * Returns +1 if queueNext was triggered, -1 if queuePrev was triggered, or 0.
+     * [cvDrives] is Auto-VJ: off, modulation on the parameters is ignored and only presses step the queue.
      */
-    fun pollQueueAdvance(): Int {
+    fun pollQueueAdvance(cvDrives: Boolean = true): Int {
         val nextVal = triggerLevel(queueNext)
         val prevVal = triggerLevel(queuePrev)
 
+        // With [cvDrives] off (Auto off) only a press counts: MIDI, OSC or the UI writing the base, not modulation.
         var delta = 0
-        if (prevQueueNextVal < 0.5f && nextVal >= 0.5f) {
+        if (prevQueueNextVal < 0.5f && nextVal >= 0.5f && (cvDrives || queueNext.baseValue >= 0.5f)) {
             delta += 1
         }
-        if (prevQueuePrevVal < 0.5f && prevVal >= 0.5f) {
+        if (prevQueuePrevVal < 0.5f && prevVal >= 0.5f && (cvDrives || queuePrev.baseValue >= 0.5f)) {
             delta -= 1
         }
 
@@ -549,16 +551,18 @@ class Mixer(
     /**
      * Evaluates if either BG queue parameter crossed the 0.5 threshold since the last frame.
      * Returns +1 if bgQueueNext was triggered, -1 if bgQueuePrev was triggered, or 0.
+     * [cvDrives] is Auto BG: off, modulation on the parameters is ignored and only presses step the queue.
      */
-    fun pollBgQueueAdvance(): Int {
+    fun pollBgQueueAdvance(cvDrives: Boolean = true): Int {
         val nextVal = triggerLevel(bgQueueNext)
         val prevVal = triggerLevel(bgQueuePrev)
 
+        // With [cvDrives] off (Auto off) only a press counts: MIDI, OSC or the UI writing the base, not modulation.
         var delta = 0
-        if (prevBgQueueNextVal < 0.5f && nextVal >= 0.5f) {
+        if (prevBgQueueNextVal < 0.5f && nextVal >= 0.5f && (cvDrives || bgQueueNext.baseValue >= 0.5f)) {
             delta += 1
         }
-        if (prevBgQueuePrevVal < 0.5f && prevVal >= 0.5f) {
+        if (prevBgQueuePrevVal < 0.5f && prevVal >= 0.5f && (cvDrives || bgQueuePrev.baseValue >= 0.5f)) {
             delta -= 1
         }
 

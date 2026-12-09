@@ -1,5 +1,8 @@
 ## [Unreleased]
 
+### Fix: MIDI and OSC on the A/B and BG Queue Arrows Needed Auto On (`rendering/Mixer.kt`)
+- A MIDI control learned on the Clock row's A/B or BG Queue ◀ ▶, or an OSC address learned on those arrows (Clock or deck row), only stepped the queue while Auto-VJ / Auto BG was running. A press now steps it either way; with Auto off, only modulation on those arrows is ignored, as before.
+
 ### Fix: MIDI Learn Cancelled Itself During an Offline Render (`midi/MidiMappingManager.kt`)
 - While Render Video Offline was running, a MIDI Learn was cancelled on the next frame, before any control could be moved: its 15-second timeout compared the render's simulated clock with the wall clock. Both sides now use the same clock.
 

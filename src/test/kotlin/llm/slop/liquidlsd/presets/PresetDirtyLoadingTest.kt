@@ -332,4 +332,35 @@ class PresetDirtyLoadingTest {
         prev.baseValue = 1f
         assertEquals(-1, mixer.pollFxQueueAdvance(), "Prev works the same way")
     }
+
+    /** With Auto-VJ / Auto BG off, modulation must not step the A/B or BG queue, but a MIDI/OSC press (the base) still does. */
+    @Test
+    fun testQueuePressStepsWithAutoOffButModulationDoesNot() {
+        val mixer = mockk<Mixer>(relaxed = true)
+        val next = ModulatableParameter(0.0f, minClamp = 0f, maxClamp = 1f)
+        val prev = ModulatableParameter(0.0f, minClamp = 0f, maxClamp = 1f)
+        every { mixer.queueNext } returns next
+        every { mixer.queuePrev } returns prev
+        every { mixer.bgQueueNext } returns next
+        every { mixer.bgQueuePrev } returns prev
+        every { mixer.pollQueueAdvance(any()) } answers { callOriginal() }
+        every { mixer.pollBgQueueAdvance(any()) } answers { callOriginal() }
+        next.evaluate(); prev.evaluate()
+        assertEquals(0, mixer.pollQueueAdvance(cvDrives = false))
+
+        next.baseValue = 1f // MIDI CC 127 learned on the Clock row's A/B Queue Next, Auto-VJ off
+        assertEquals(1, mixer.pollQueueAdvance(cvDrives = false), "a press steps the queue with Auto-VJ off")
+        next.evaluate()
+        assertEquals(0, mixer.pollQueueAdvance(cvDrives = false), "one press steps once")
+
+        // A rising level with no press (modulation sets value, not the base) is ignored while Auto is off.
+        val noPress = ModulatableParameter(0.0f, minClamp = 0f, maxClamp = 1f)
+        every { mixer.bgQueueNext } returns noPress
+        noPress.evaluate(); assertEquals(0, mixer.pollBgQueueAdvance(cvDrives = false))
+        noPress.value = 1f
+        assertEquals(0, mixer.pollBgQueueAdvance(cvDrives = false), "modulation alone does not step with Auto BG off")
+        noPress.value = 0f; mixer.pollBgQueueAdvance(cvDrives = true)
+        noPress.value = 1f
+        assertEquals(1, mixer.pollBgQueueAdvance(cvDrives = true), "with Auto on it does")
+    }
 }
