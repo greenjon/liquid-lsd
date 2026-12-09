@@ -1,5 +1,8 @@
 ## [Unreleased]
 
+### Fix: Restore Factory Presets Said Nothing (`ui/PopupManager.kt`, `ui/browser/BrowserPane.kt`)
+- Restore Factory Presets (File menu, or the Sources list's ⋮) worked silently: its result message was never shown. A message now says what it put back, counting FX chains, transition presets and playlists as well as presets, or that nothing was missing. The dialog and the menu tooltip now name all of those kinds.
+
 ### Fix: MIDI and OSC on the A/B and BG Queue Arrows Needed Auto On (`rendering/Mixer.kt`)
 - A MIDI control learned on the Clock row's A/B or BG Queue ◀ ▶, or an OSC address learned on those arrows (Clock or deck row), only stepped the queue while Auto-VJ / Auto BG was running. A press now steps it either way; with Auto off, only modulation on those arrows is ignored, as before.
 

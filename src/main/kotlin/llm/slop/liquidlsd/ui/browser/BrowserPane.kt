@@ -824,7 +824,7 @@ object BrowserPane {
         pushOpenDropdownPadding()
         if (ImGui.beginPopup("browser_more_popup")) {
             pushOpenDropdownFont()
-            if (Ui.menuItem("Restore Factory Presets")) FileSystemManager.restoreFactoryPresets()
+            if (Ui.menuItem("Restore Factory Presets")) llm.slop.liquidlsd.ui.ToastOverlay.show(llm.slop.liquidlsd.ui.restoreSummary(FileSystemManager.restoreFactoryPresets()))
             SourceExtensions.all.forEach { it.drawBrowserMoreMenu() }
             popOpenDropdownFont()
             ImGui.endPopup()

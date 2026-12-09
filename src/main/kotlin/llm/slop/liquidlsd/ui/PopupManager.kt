@@ -187,7 +187,6 @@ class PopupManager(
     }
 
     var pendingOpenRestoreDefaultsPopup = false
-    var lastRestoreMessage: String? = null
 
     fun drawRestoreDefaultsPopup() {
         if (pendingOpenRestoreDefaultsPopup) {
@@ -196,7 +195,7 @@ class PopupManager(
         }
 
         if (ImGui.beginPopupModal("Restore Factory Presets?##restore_defaults", ImGuiWindowFlags.AlwaysAutoResize)) {
-            ImGui.textWrapped("This will restore any missing factory presets and playlists from the application bundle into your library.")
+            ImGui.textWrapped("This will restore any missing factory presets, FX chains, transition presets and playlists from the application bundle into your library.")
             ImGui.spacing()
             ImGui.textDisabled("Note: Your custom presets and modifications will not be overwritten.")
             ImGui.spacing()
@@ -204,8 +203,7 @@ class PopupManager(
             ImGui.spacing()
 
             if (ButtonChrome.button("Restore Defaults", 130f, 0f)) {
-                val res = FileSystemManager.restoreFactoryPresets()
-                lastRestoreMessage = "Restored ${res.presetsExtracted} preset(s) and ${res.playlistsExtracted} playlist(s)."
+                ToastOverlay.show(restoreSummary(FileSystemManager.restoreFactoryPresets()))
                 ImGui.closeCurrentPopup()
             }
             ImGui.sameLine()
@@ -215,4 +213,14 @@ class PopupManager(
             ImGui.endPopup()
         }
     }
+}
+
+/** What Restore put back, every kind it restores, or that nothing was missing. */
+internal fun restoreSummary(res: FileSystemManager.LibrarySeedResult): String {
+    val parts = listOf(
+        res.presetsExtracted to "preset", res.playlistsExtracted to "playlist", res.fxChainsExtracted to "FX chain",
+        res.transitionsExtracted to "transition preset", res.transitionPlaylistsExtracted to "transition playlist",
+    ).filter { it.first > 0 }.map { (n, what) -> "$n $what${if (n == 1) "" else "s"}" }
+    return if (parts.isEmpty()) "Nothing to restore: every factory item is in your library."
+    else "Restored ${parts.joinToString(", ")}."
 }
