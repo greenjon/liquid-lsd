@@ -6,7 +6,7 @@ LONG_P='library/presets/superformula-ambient.lsd'
 LONG_C='library/fx_chains/feedback, probably too much of it.lsdfxchain'
 VIEWS=[]
 def views(b):
-    def v(l): b.t+=.7; b.st('audit_keys',target=l); b.t+=.05; b.shot(l,.2); VIEWS.append(l)
+    def v(l): b.t+=.7; b.st('audit_keys',target=l); b.st('audit_rects',target=l); b.t+=.05; b.shot(l,.2); VIEWS.append(l)
     b.st('close_focus'); b.st('set_page',target='ab'); v('perf_ab')
     b.st('set_page',target='bgpv'); v('perf_bgpv')
     b.st('set_page',target='mixer'); v('perf_mixer')

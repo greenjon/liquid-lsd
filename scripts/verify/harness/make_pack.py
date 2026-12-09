@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """make_pack.py <pack>: builds a review pack in tests/web/.cache/harness/review/<pack>/ (manifest.json + media + review.html).
-Packs: rolls (one contact sheet per source from wave 2), music (frame strip + a clip with sound around each drop, wave 3).
+Packs: rolls (one contact sheet per source from wave 2), music (frame strip + a clip with sound around each drop, wave 3),
+fxrolls (per effect and per transition, wave 4), views (every view dark | light per size, low-contrast widgets ringed; run contrast_views.py first).
 Serve with: cd tests/web/.cache/harness/review/<pack> && python3 -m http.server 8765, then open http://localhost:8765/review.html"""
 import json,os,shutil,subprocess,sys
 from PIL import Image, ImageDraw
@@ -35,5 +36,48 @@ elif pack=='music':
         items.append(dict(id=cid,checklist='Section modulators / Stock section responses / Downbeat',section='Real music',title=cid.replace('_',' '),
             ask=f"Mandala with its stock responses on a real track. The clip runs from 12 s before the bass returns to 12 s after. Does the drop hit land on the beat the bass comes back on (late? early?), is the breakdown look (receding) right, and is the hit big enough but not ugly? Numbers: {json.dumps(ex)}",
             media=[dict(src=f'{cid}.mp4',caption='12 s of breakdown, then the drop, with sound')]))
+elif pack=='fxrolls':
+    for n,d in sorted(last('w4_fxrolls').items()):
+        kind,name=n.split('_',1); sd=f'{W}/out/c_{n}_shots'
+        tiles=(['off'] if kind=='fx' else [])+[f'r{i}' for i in range(9)]
+        tiles=[t for t in tiles if os.path.exists(f'{sd}/{t}.png')]
+        if not tiles: continue
+        cols=5 if kind=='fx' else 3; rows=(len(tiles)+cols-1)//cols
+        s=Image.new('RGB',(428*cols,248*rows),(40,40,40))
+        for i,t in enumerate(tiles):
+            x,y=(i%cols)*428,(i//cols)*248; s.paste(Image.open(f'{sd}/{t}.png').convert('RGB').resize((426,240)),(x,y))
+            lab={'off':'effect off','r0':'effect, defaults' if kind=='fx' else 'mid-fade, defaults'}.get(t,f'roll {t[1:]}')
+            ImageDraw.Draw(s).text((x+6,y+4),lab,fill=(255,255,0))
+        s.save(f'{D}/{n}.jpg',quality=85)
+        fails=[l.split(':',1)[1].strip() for l in d['lines'] if 'FAIL' in l]; notes=[l.split(':',1)[1].strip() for l in d['lines'] if 'NOTE' in l and 'differs by' not in l and 'no very dim' not in l]
+        if kind=='fx':
+            ask=('Mandala on Deck A with only this effect in slot 1. First tile: effect off; second: effect at its defaults; then 8 deck-die rolls '
+                 '(the die rolls the source and the effect together). Is the effect visible and pretty at its defaults? Do the rolls stay in a good range '
+                 '(no mush, no blackout, not too timid)?')
+        else:
+            ask=('Mandala (A) into Voronoi Cells (B), crossfader parked mid-fade. First tile: the transition at its defaults; then 8 transition-die rolls. '
+                 'Does each roll look like a good mid-fade (not a blackout or a hard cut, not just a plain crossfade)?')
+        items.append(dict(id=n,checklist='§9c Random by default (effects / transitions)',section='Effect rolls' if kind=='fx' else 'Transition rolls',
+            title=name.replace('_',' '),ask=ask+(' Automatic flags: '+'; '.join(fails+notes) if fails or notes else ''),media=[dict(src=f'{n}.jpg',caption=f'{name}: rolls')]))
+elif pack=='views':
+    boxes=json.load(open(f'{RES}/contrast_views.json')) if os.path.exists(f'{RES}/contrast_views.json') else {}
+    for size in ('1920','1280'):
+        dd=f'{W}/out/c_v_{size}_dark_shots'
+        if not os.path.isdir(dd): continue
+        for f in sorted(os.listdir(dd)):
+            view=f[:-4]; pair=[]
+            for theme in ('dark','light'):
+                pth=f'{W}/out/c_v_{size}_{theme}_shots/{f}'
+                if not os.path.exists(pth): continue
+                im=Image.open(pth).convert('RGB'); dr=ImageDraw.Draw(im)
+                for x0,y0,x1,y1,r,k in boxes.get(f'v_{size}_{theme}/{view}',[]): dr.ellipse((x0-6,y0-6,x1+6,y1+6),outline=(255,0,255),width=3)
+                pair.append(im)
+            if len(pair)<2: continue
+            w,h=pair[0].size; s=Image.new('RGB',(w*2+8,h),(40,40,40)); s.paste(pair[0],(0,0)); s.paste(pair[1],(w+8,0))
+            s.resize(((w*2+8)*2//3,h*2//3)).save(f'{D}/{size}_{view}.jpg',quality=85)
+            nb=[len(boxes.get(f'v_{size}_{t}/{view}',[])) for t in ('dark','light')]
+            items.append(dict(id=f'{size}_{view}',checklist='§15 Light theme / layout at each size',section=f'Views {size}',title=view.replace('_',' '),
+                ask=f'Left dark, right light, at {size}. Magenta rings: widgets whose text/icon contrast estimate is under 3:1 ({nb[0]} dark, {nb[1]} light). Light theme readable? Anything clipped, overlapping or ugly? Note which rings matter.',
+                media=[dict(src=f'{size}_{view}.jpg',caption=f'{view} at {size}: dark | light')]))
 json.dump(dict(pack=pack,built=built,items=items),open(f'{D}/manifest.json','w'),indent=1)
 print(D,len(items),'items')
