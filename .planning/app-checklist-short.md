@@ -47,7 +47,7 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 - [ ] Bar & Downbeat (2026-10-23, Preferences > Tempo & Sync): _(no auto notes)_
 - [ ] Clock QUEUE block: `A/B | A/B FX | BG | BG FX | TRN` captions over ◀ ▶ pairs; play/pause on A/B, BG and TRN toggles auto-advance (lit while running); faint group tints show which go together. **Left for you:** the lit state, BG and TRN.
 - [ ] Clock RAND block at the right edge (randomization on): **Left for you:** Ctrl+Z after a Clock RAND press.
-- [ ] Every Clock button is also on MST > CTRL; right-click Learn MIDI/OSC works from both.
+- [ ] Every Clock button is also on MST > CTRL; right-click Learn MIDI/OSC works from both. **Left for you:** MIDI Learn from MST > CTRL's MIDI column.
 - [ ] Narrow the window: a block that doesn't fit is left out, nothing overlaps.
 - [ ] FX slot rows (2026-10-27, Chain view part 1): **Left for you:** the die, focusing a slot on the FX row, Twister shades.
 - [ ] Chain view on the Twister (2026-10-27): _(no auto notes)_
