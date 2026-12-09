@@ -2,7 +2,7 @@
 
 Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Details and history are in the full file.
 
-245 open items.
+244 open items.
 
 ## 1. Library and browser (16)
 
@@ -295,27 +295,26 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 - [ ] Mic: press A and, before answering the browser's prompt, turn the TV off (once more: _(no auto notes)_
 - [ ] Mac Safari, live radio, dial low: _(no auto notes)_
 - [ ] iPhone (side feed running): _(no auto notes)_
-- [ ] A `?tape=` link with a made-up id: _(no auto notes)_
-- [ ] Chat: close the board, reload: _(no auto notes)_
+- [ ] A `?tape=` link with a made-up id: **Left for you:** the retry timing with radio.spaz.org unreachable.
+- [ ] Chat: close the board, reload: **Left for you:** names/lines filling in, the 300-line trim in a busy room.
 - [ ] Spaz Radio app (once it embeds TV v71): _(no auto notes)_
-- [ ] MENU › TV › RESET help reads right. _(no auto notes)_
+- [ ] MENU › TV › RESET help reads right. **Left for you:** the wording.
 - [ ] VPS: after redeploying `server/server.js` + `state.js` (`pm2 restart lsd-relay`), a live broadcast reaches viewers and `/health` shows the viewer count. _(no auto notes)_
 
-## 16e. Web TV picture modes (2026-11-28, TV v72) (6)
+## 16e. Web TV picture modes (2026-11-28, TV v72) (5)
 
 - [ ] The cabinet: VIDEO (three-way) and MOTION (two-way) slide switches where FX and ROLL were. _(no auto notes)_
 - [ ] AUDIO ONLY (`V`): black screen with the station, show (or tape) and next show; chat, tapes, SCHED, EQ and volume all work; CH, HOLD, TIME, REACT and MOTION grey out and say why. _(no auto notes)_
 - [ ] COLLAGE + SLIDES (`O`): _(no auto notes)_
 - [ ] FULL VIDEO + SLIDES: stills of the scenes, cut on the bar when the scene changes, 2-beat fade. _(no auto notes)_
 - [ ] During a live desktop broadcast: _(no auto notes)_
-- [ ] MENU: SOUND has no REACT; the new PICTURE page (VIDEO, MOTION, REDUCED MOTION, BIG GPU SCENES); TV has SPAZ LOGOS. _(no auto notes)_
 
 ## 16f. Audit fixes (2026-12-02, TV v80) (5)
 
 - [ ] Modulation editor, ENDS roll space with both rows rolling: _(no auto notes)_
 - [ ] Copy a row whose LFO has Min above Max, paste it on another parameter: _(no auto notes)_
 - [ ] LFO 2 Modulation Mode reads "AM (Amount)". _(no auto notes)_
-- [ ] Web TV: open `?motion=slides`, press O, reload: _(no auto notes)_
+- [ ] Web TV: open `?motion=slides`, press O, reload: **Left for you:** fullscreen during a SLIDES fade.
 - [ ] Web TV collage with SLIDES HOLD on when a live show starts: _(no auto notes)_
 
 ## 17. Before release (3)

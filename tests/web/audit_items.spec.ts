@@ -1,0 +1,65 @@
+// Checklist items from the 2026-11-26 (v71), 2026-11-28 (v72) and 2026-12-02 (v80) web TV audits that a headless browser can see.
+import { test, expect } from '@playwright/test';
+import { sealOff, openTV, note } from './tv';
+const only = (n: string) => test.skip(test.info().project.name !== n);
+/** Every message the OSD shows, in order. */
+async function watchMessages(page: any) {
+  await page.evaluate(() => { const w = window as any; w.__msgs = []; const el = document.getElementById('osd-msg')!;
+    new MutationObserver(() => { const t = el.textContent?.trim(); if (t && w.__msgs.at(-1) !== t) w.__msgs.push(t); }).observe(el, { childList: true, characterData: true, subtree: true, attributes: true }); });
+}
+test('checklist 16d: a ?tape= link with a made-up id says SHOW NOT FOUND, then the radio', async ({ page, context }) => {
+  only('chromium'); test.setTimeout(90_000);
+  await sealOff(context);
+  await context.route(/\.(ogg|mp3|m4a|opus)(\?|$)/, (r) => new URL(r.request().url()).hostname === '127.0.0.1' && !/tape/.test(r.request().url()) ? r.continue() : r.fulfill({ status: 404, body: 'nope' }));
+  const tv = await openTV(page, 'tape=no_such_show_zz_1999-01-01');
+  await watchMessages(page);
+  await tv.on(); await page.waitForTimeout(8000);
+  const msgs = await page.evaluate(() => (window as any).__msgs);
+  const tape = await tv.lsd('LSD.viewerState.tapes?.current ?? null');
+  note('tape_bad_id', { msgs, tape });
+  expect(tape).toBeNull();
+  expect(msgs.join(' | ')).toMatch(/NOT FOUND/);
+});
+test('checklist 16e/16d: MENU pages: SOUND has no REACT; PICTURE has VIDEO, MOTION, REDUCED MOTION, BIG GPU SCENES; TV has SPAZ LOGOS and RESET', async ({ page, context }) => {
+  only('chromium');
+  await sealOff(context);
+  const tv = await openTV(page); await tv.on();
+  await page.keyboard.press('m'); await page.waitForTimeout(300);
+  const pages: Record<string, string[]> = {};
+  for (const tab of ['SOUND', 'EQ', 'PICTURE', 'TV']) {
+    await page.locator('#tv-menu .menu-title').getByText(tab, { exact: true }).click(); await page.waitForTimeout(250);
+    pages[tab] = await page.locator('#tv-menu .menu-label').allInnerTexts();
+  }
+  note('menu_pages', pages);
+  const find = (k: string) => pages[k] ?? [];
+  expect(find('SOUND').join(' ')).not.toMatch(/REACT/);
+  for (const l of ['VIDEO', 'MOTION', 'REDUCED MOTION', 'BIG GPU SCENES']) expect(find('PICTURE')).toContain(l);
+  expect(find('TV')).toContain('SPAZ LOGOS');
+  expect(find('TV')).toContain('RESET');
+  expect(tv.errors).toEqual([]);
+});
+test('checklist 16e: the ? page lists V and O', async ({ page, context }) => {
+  only('chromium');
+  await sealOff(context);
+  const tv = await openTV(page); await tv.on();
+  await page.keyboard.press('?'); await page.waitForTimeout(400);
+  const text = await page.evaluate(() => { const p = [...document.querySelectorAll('section,div,aside')].find((e) => (e as HTMLElement).id && /keys/i.test((e as HTMLElement).id) && !(e as HTMLElement).hidden); return (p as HTMLElement)?.innerText ?? ''; });
+  note('keys_page', text.slice(0, 2000));
+  expect(text).toMatch(/(^|\s)V(\s|$)/m);
+  expect(text).toMatch(/(^|\s)O(\s|$)/m);
+});
+test('checklist 16d: chat closed, reload: not in the room until C', async ({ page, context }) => {
+  only('chromium'); test.setTimeout(60_000);
+  let sockets = 0;
+  await sealOff(context, { chat: () => { sockets++; } });
+  const tv = await openTV(page); await tv.on(); await page.waitForTimeout(3000);
+  await page.evaluate(() => localStorage.setItem('lsd.chat.open', '0'));
+  await page.reload(); await page.waitForFunction(() => (window as any).LSD, null, { timeout: 30000 });
+  sockets = 0;
+  await page.click('#tv-screen-area', { position: { x: 50, y: 50 } }); await page.waitForTimeout(4000);
+  const before = sockets;
+  await page.keyboard.press('c'); await page.waitForTimeout(3000);
+  note('chat_join', { beforeC: before, afterC: sockets });
+  expect(before).toBe(0);
+  expect(sockets).toBeGreaterThan(0);
+});

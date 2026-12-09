@@ -445,9 +445,12 @@ auto 2026-12-08 (TV v85 working tree): ui_check 230/230, tape_check 85/85 (3 che
 - [ ] Mac Safari, live radio, dial low: no loud burst at power-on; EQ still greys out once the TV notices Safari bypasses it. Put a tape in and eject, mic on/off right after power-on: no radio bleeds into the picture.
 - [ ] iPhone (side feed running): the `mutants watching` count is one lower than before, never below 1. Fullscreen works on iPad/older Safari.
 - [ ] A `?tape=` link with a made-up id: SHOW NOT FOUND, then the radio. With radio.spaz.org unreachable for a bit, the schedule and TAPES list recover once it's back; retries come every 10 s for a minute, then slow down to about once a minute.
+  auto 2026-12-09 (audit_items.spec): a made-up id shows SHOW NOT FOUND and the TV stays on the radio (no tape loaded). Left for you: the retry timing with radio.spaz.org unreachable.
 - [ ] Chat: close the board, reload: you don't show up in the room until you press C / CHAT, then lines and names fill in. In a busy room past 300 lines the oldest drop off the top without flicker.
+  auto 2026-12-09 (audit_items.spec): board closed, reload, power on: no chat connection for 4 s; C opens one. Left for you: names/lines filling in, the 300-line trim in a busy room.
 - [ ] Spaz Radio app (once it embeds TV v71): several background/foreground cycles; frame rate and heat stay at one loop's level.
 - [ ] MENU › TV › RESET help reads right.
+  auto 2026-12-09: the help lists exactly what RESET does in web/ui.js (sync, EQ, theme, autoplay, logos, reduced motion, big GPU scenes, TIME/REACT when not live; leaves VIDEO, MOTION, INFO, chat, tape). Only difference: in ?kiosk it leaves theme and autoplay alone, which the help doesn't say. Left for you: the wording.
 - [ ] VPS: after redeploying `server/server.js` + `state.js` (`pm2 restart lsd-relay`), a live broadcast reaches viewers and `/health` shows the viewer count. If viewers are refused, Apache isn't passing `X-Forwarded-For`: raise `LSD_MAX_PER_IP`.
 
 ## 16e. Web TV picture modes (2026-11-28, TV v72)
@@ -457,7 +460,8 @@ auto 2026-12-08 (TV v85 working tree): ui_check 230/230, tape_check 85/85 (3 che
 - [ ] COLLAGE + SLIDES (`O`): a still collage, a new one on the bar every TIME (8 bars ≈ 16 s), old one fading over 2 beats; HOLD keeps it, CH brings the next, TIME works. Pleasant, or too static/too busy?
 - [ ] FULL VIDEO + SLIDES: stills of the scenes, cut on the bar when the scene changes, 2-beat fade. Feedback scenes (Lenia, Reaction Diffusion) look built up, not blank. HOLD / CH / TIME / REACT behave. Laptop fan and heat compared with animated. Then try it as the slow-device fallback in place of the collage (not switched yet: your call).
 - [ ] During a live desktop broadcast: VIDEO and MOTION still work; the collage quietly stays the collage; full slides take a still every TIME on the bar.
-- [ ] MENU: SOUND has no REACT; the new PICTURE page (VIDEO, MOTION, REDUCED MOTION, BIG GPU SCENES); TV has SPAZ LOGOS. The `?` page lists `V` and `O`.
+- [x] MENU: SOUND has no REACT; the new PICTURE page (VIDEO, MOTION, REDUCED MOTION, BIG GPU SCENES); TV has SPAZ LOGOS. The `?` page lists `V` and `O`.
+  auto 2026-12-09 (audit_items.spec): SOUND = AUDIO INPUT, SYNC, TAP SYNC; PICTURE = VIDEO, MOTION, REDUCED MOTION, BIG GPU SCENES; TV = FULLSCREEN, THEME, AUTOPLAY, SPAZ LOGOS, RESET, ABOUT; the ? page lists V (VIDEO: OFF / COLLAGE / FULL) and O (MOTION: ANIMATED / SLIDES). Nothing left.
 
 ## 16f. Audit fixes (2026-12-02, TV v80)
 
@@ -465,6 +469,7 @@ auto 2026-12-08 (TV v85 working tree): ui_check 230/230, tape_check 85/85 (3 che
 - [ ] Copy a row whose LFO has Min above Max, paste it on another parameter: the pasted range is the same, not flat.
 - [ ] LFO 2 Modulation Mode reads "AM (Amount)".
 - [ ] Web TV: open `?motion=slides`, press O, reload: stays ANIMATED. Full video SLIDES, toggle fullscreen during the fade: the still is sharp at the new size.
+  auto 2026-12-08 (modes.spec): after O the address drops motion= and the saved pick is animated, so a reload stays ANIMATED. Left for you: fullscreen during a SLIDES fade.
 - [ ] Web TV collage with SLIDES HOLD on when a live show starts: it stays held.
 
 ## 17. Before release
