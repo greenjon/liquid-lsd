@@ -117,7 +117,7 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 
 ## 8. Macros, learn and locks (19)
 
-- [ ] Arm macro Learn, OSC Learn and MIDI Learn at once; Esc cancels all three. **Left for you:** all three at once, a real control.
+- [ ] Arm macro Learn, OSC Learn and MIDI Learn at once; Esc cancels all three. **Left for you:** with macro Learn armed too; whether the menu-Esc cancel bothers you.
 - [ ] A MIDI/OSC mapping made before a knob binding is suspended while the knob drives the target, flagged in both tables. **Left for you:** the caption in the MIDI table (it is further down Preferences than the script scrolled), and OSC.
 - [ ] OSC from your own surface (TouchOSC or similar) moves the mapped control; a sender that uses doubles now works too (fixed 2026-11-08). **Left for you:** a real phone or tablet over Wi-Fi.
 - [ ] Save As / Rename / New Playlist with a name like `AC/DC` or `CON`: **Left for you:** a look at the message in the light theme.

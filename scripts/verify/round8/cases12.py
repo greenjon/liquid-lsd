@@ -493,11 +493,11 @@ def _(r):
     r.check('MIDI Learn on the Clock FX-queue button, then the CC steps the FX queue',r.f('f2','A_chain','name')!=r.f('f1','A_chain','name') or r.f('f1','A_chain','name')!=r.f('f0','A_chain','name'))
 @case
 def tw_learn_three():
-    # Arm OSC Learn (Edit row menu) and MIDI Learn (Clock button menu), then one Esc with no menu open cancels both.
+    # Arm OSC Learn (L2's row menu) and MIDI Learn (L3's MIDI tab, Learn MIDI Modulator), then one Esc with no menu open cancels both.
     # (Esc that closes a context menu also cancels a learn: the earlier version of this case pressed it to close one.)
     b=Tn(); b.st('load_source',deck='A',target='mandala'); b.t+=.6; b.st('open_params',target='deckA'); b.t+=1
     b.rclick('cv_Deck A/Mandala/L2_label'); b.t+=.4; keys(b,'lm'); b.click('m:OSC Learn'); b.t+=.4
-    b.st('set_page',target='mixer'); b.t+=.5; b.rclick('clock_trig_fxQueueNext'); b.t+=.4; b.click('m:MIDI Learn (A/B FX Queue Next)'); b.t+=.4
+    b.click('cv_Deck A/Mandala/L3_midi'); b.t+=.4; b.click('btn_Learn MIDI Modulator'); b.t+=.4; b.shot('armed')
     b.st('audit_dump',target='armed'); b.t+=.1; b.go(x=600,y=650); b.key('escape',.5); b.st('audit_dump',target='after'); b.t+=.1; return b
 @chk('tw_learn_three')
 def _(r):
