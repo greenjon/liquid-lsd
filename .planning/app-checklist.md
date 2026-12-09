@@ -467,13 +467,15 @@ auto 2026-12-08 (TV v85 working tree): ui_check 230/230, tape_check 85/85 (3 che
 - [ ] Recording: start one, then quit. The app closes cleanly; the MP4 and the session are saved. If a mux fails (e.g. ffmpeg missing an audio codec), the toast names the kept `.wav`.
 - [ ] PipeWire output on, change the output size with a reader (OBS) connected, then turn it off: no crash, no torn frames. A source that switches black-and-white to colour shows colour (needs a camera that renegotiates).
 - [ ] Playlists: Add to Playlist from the row menu on all three tabs (toast, list updates at once); New Playlist... with rows selected creates, selects and fills it, a blocked folder shows an error toast; drop rows onto a tree playlist, reorder/remove in open Sources and FX playlists, quick repeated edits stick.
-- [ ] Save a preset, rename one: each shows in the Sources list at once and stays.
+- [x] Save a preset, rename one: each shows in the Sources list at once and stays.
+  auto 2026-12-09 (w12 save_rename_list): Save As from Deck A's menu as tt_saved_now: the row is in the Sources list at once and still there 3 s later; Rename to tt_renamed_now: the file is renamed, the new row shows at once and stays, the old one is gone. Nothing left.
 - [ ] Run past 60 s: `last_session.json` updated, no hitch; quit and restart restores it. Starring, recents and a key rebinding survive a restart.
   auto 2026-12-09 (w10 sess_1/sess_2): quitting writes last_session.json with the decks; a restart with Previous session brings back Deck A, Deck B and B's chain. The 60 s autosave doesn't run in tour mode (Main.kt skips it), so: Left for you: no hitch at the minute mark, starring, recents and a key rebinding across a restart.
 - [ ] FX list with 3 selected: press one, move off, release, click elsewhere: the selection stays. FX/Transitions row tooltips unchanged. A stock chain loads clean; editing a Metaknob link makes it dirty.
 - [ ] Hover Audio Response, Input Trim, System Volume, Master BPM, Rate Limit and Seq Length/Phase/Step Hold/Offset: the explanation shows under the name in both the label and track tooltips.
   auto 2026-12-09 (w7 tooltip sweep): Audio Response, Input Trim and System Volume show their tooltips (texts in results/tooltips_tips_prefs_AUDIO_ENGINE.tsv). Left for you: Master BPM, Rate Limit and the Seq tooltips' wording.
 - [ ] MST > CTRL and LEVELS: hover row labels, descriptions and the new names show. BG Queue / BG FX Queue Export and Clear tooltips say "BG Queue" / "BG FX Queue".
+  auto 2026-12-09 (code): BG Queue: "Export: save the current BG Queue sequence as a new playlist." / "Clear: empty the BG Queue."; BG FX Queue: "Export: save the BG FX Queue as a new FX playlist." / "Clear: empty the BG FX Queue." Left for you: hovering the MST > CTRL and LEVELS row labels.
 - [ ] Light theme: FX slot cell backgrounds (filled and empty) and the Queues pane column shading look as before; macro/Metaknob-driven row labels still cyan (dark) / teal (light).
 - [ ] Spot-check the new OSC/MIDI preferences, Video Export and Go Live tooltips (Go Live in both states).
 - [ ] Mac: Preferences says "Not supported on macOS yet"; Caps Lock does nothing.

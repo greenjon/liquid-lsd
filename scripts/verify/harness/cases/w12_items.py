@@ -24,3 +24,24 @@ def chk_tip(r):
     r.check('the first favorite reached is the first starred (Kaleidoscope, ★ 1/3)',first_fav is not None and pos[first_fav].startswith('★ 1/3'),pos)
 CASES['fx_shortlist_tip']=fx_shortlist_tip; CHECKS['fx_shortlist_tip']=chk_tip
 SETUP['fx_shortlist_tip']=lambda L: json.dump(FAVS,open(L+'/fx_shortlist.json','w'))
+
+# ---- §16c: a saved and a renamed preset show in the Sources list at once and stay
+def keys(b,l): b.t+=.1; b.st('audit_keys',target=l); b.t+=.05; return b
+def kf(r,l):
+    import os
+    p=os.path.join(os.path.dirname(r.lib),'..','out',f'keys_c_{r.n}_{l}.txt')
+    return open(p).read().split('\n') if os.path.exists(p) else []
+def save_rename_list():
+    b=B(); b.st('load_source',deck='A',target='mandala'); b.t+=1.2
+    b.click('perf_src_more_A'); b.t+=.4; b.click('m:Save As...'); b.t+=.6; b.typ('tt_saved_now'); b.t+=1
+    b.search('tt_saved'); b.t+=.4; keys(b,'k1'); b.t+=3; keys(b,'k1b')
+    b.rclick('browser_row_src_tt_saved_now'); b.t+=.3; b.click('m:Rename...'); b.t+=.4; b.key('ctrl+a',.1); b.typ('tt_renamed_now'); b.t+=1
+    b.search('tt_'); b.t+=.4; keys(b,'k2'); b.t+=3; keys(b,'k2b'); b.state('s'); return b
+def chk_save(r):
+    row=lambda n: f'browser_row_src_{n}'
+    k={l:kf(r,l) for l in ('k1','k1b','k2','k2b')}
+    print('    tt rows',{l:[x for x in v if 'browser_row_src_tt_' in x] for l,v in k.items()})
+    r.check('it shows in the Sources list at once and stays',row('tt_saved_now') in k['k1'] and row('tt_saved_now') in k['k1b'])
+    r.check('renamed on disk',r.exists('presets/tt_renamed_now.lsd') and not r.exists('presets/tt_saved_now.lsd'))
+    r.check('the new name shows at once and stays, the old one is gone',row('tt_renamed_now') in k['k2'] and row('tt_renamed_now') in k['k2b'] and row('tt_saved_now') not in k['k2b'])
+CASES['save_rename_list']=save_rename_list; CHECKS['save_rename_list']=chk_save

@@ -2,7 +2,7 @@
 
 Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Details and history are in the full file.
 
-232 open items.
+231 open items.
 
 ## 1. Library and browser (16)
 
@@ -266,16 +266,15 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 - [ ] Twister: Ctrl-C the app in native mode, the Twister leaves native mode and goes dark; unplug it while playing, the picture doesn't freeze; plug it back in, it comes back. **Left for you:** Ctrl-C, hardware.
 - [ ] Tooltips: hover the new ones (System Volume, Master BPM and presets, Library tabs, MIDI mapping columns, Broadcast buttons) and a few converted knob/slider tooltips (what / gestures / MIDI layout). **Left for you:** Broadcast buttons and the MIDI mapping columns (not in the swept views), wording.
 
-## 16c. Audit fixes (2026-11-15) (11)
+## 16c. Audit fixes (2026-11-15) (10)
 
 - [ ] Recording: start one, then quit. _(no auto notes)_
 - [ ] PipeWire output on, change the output size with a reader (OBS) connected, then turn it off: _(no auto notes)_
 - [ ] Playlists: Add to Playlist from the row menu on all three tabs (toast, list updates at once); New Playlist... _(no auto notes)_
-- [ ] Save a preset, rename one: _(no auto notes)_
 - [ ] Run past 60 s: `last_session.json` updated, no hitch; quit and restart restores it. **Left for you:** no hitch at the minute mark, starring, recents and a key rebinding across a restart.
 - [ ] FX list with 3 selected: _(no auto notes)_
 - [ ] Hover Audio Response, Input Trim, System Volume, Master BPM, Rate Limit and Seq Length/Phase/Step Hold/Offset: **Left for you:** Master BPM, Rate Limit and the Seq tooltips' wording.
-- [ ] MST > CTRL and LEVELS: _(no auto notes)_
+- [ ] MST > CTRL and LEVELS: **Left for you:** hovering the MST > CTRL and LEVELS row labels.
 - [ ] Light theme: FX slot cell backgrounds (filled and empty) and the Queues pane column shading look as before; macro/Metaknob-driven row labels still cyan (dark) / teal (light). _(no auto notes)_
 - [ ] Spot-check the new OSC/MIDI preferences, Video Export and Go Live tooltips (Go Live in both states). _(no auto notes)_
 - [ ] Mac: Preferences says "Not supported on macOS yet"; Caps Lock does nothing. _(no auto notes)_
