@@ -2,11 +2,10 @@
 
 Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Details and history are in the full file.
 
-229 open items.
+228 open items.
 
-## 1. Library and browser (15)
+## 1. Library and browser (14)
 
-- [ ] (2026-11-14) Add to Playlist submenu on Sources, FX and Transitions: _(no auto notes)_
 - [ ] Rename a saved FX single, an FX chain and a transition that are in a playlist and a queue: **Left for you:** the garden thumbnail.
 - [ ] Save As (deck, FX slot, chain, transition): **Left for you:** FX slot, the dropdown on chain and transition.
 - [ ] Missing items: move a preset in the file manager, open a playlist that has it: **Left for you:** Find, Locate.
@@ -149,7 +148,7 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 - [ ] Modulation tour (2026-11-04): _(no auto notes)_
 - [ ] Audio slots (2026-10-28): **Left for you:** same band + range, reload.
 - [ ] Audio Invert (2026-10-28): **Left for you:** Section mode, the look, save/reload, copy/paste.
-- [ ] Stock section responses (2026-10-28): _(no auto notes)_
+- [ ] Stock section responses (2026-10-28): **Left for you:** whether those are meant, plus the by-eye judging (the reels pack has every source across a real drop).
 - [ ] Effect drop hits (2026-10-28): **Left for you:** the clips in the review pack `all` (tests/web/.cache/harness/review/all; plan › Progress), Effect responses.
 - [ ] Audio Response slider (2026-10-27, replaces Reactivity; 0-200%, saved): **Left for you:** BPM unaffected, which the offline feed can't measure.
 - [ ] Fractal Flame recipe (2026-10-27): _(no auto notes)_
