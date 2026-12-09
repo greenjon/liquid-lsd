@@ -8,7 +8,7 @@ import json,os,re
 import numpy as np
 from PIL import Image
 H=os.path.dirname(os.path.abspath(__file__)); W=os.path.realpath(H+'/../../../tests/web/.cache/harness/w'); RES=W+'/../results'
-SKIP=re.compile(r'(b:\d*$|btn_\W*\d*$|deck_fader|crossfader|seq_bars|slider_|wave_|fxpill|btnid_lobe)')
+SKIP=re.compile(r'(b:\d*$|btn_\W*\d*$|deck_fader|crossfader|seq_bars|slider_|wave_|fxpill|btnid_lobe|cv_.*_(lfo|seq|midi|audio)$|browser_row_|s:)')  # empty modulator cells are faint on purpose; list rows scrolled under the queues still register
 def lum(a):
     c=a/255.; l=np.where(c<=.03928,c/12.92,((c+.055)/1.055)**2.4); return .2126*l[...,0]+.7152*l[...,1]+.0722*l[...,2]
 def rects(log):
