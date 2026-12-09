@@ -163,7 +163,8 @@ Library tabs are now Sources, FX, Transitions, Queues, Macros.
 
 The web TV's 124 `web-*` presets and 35 `web-*` chains now ship as the desktop's factory content, without the `web-` prefix; the 16 old stock chains and 7 dev presets are gone. First delete `library/presets/web/` and `library/fx_chains/web/` (stale partial copies), then Library > Sources > ⋮ > Restore Factory Presets.
 
-- [ ] Restore adds the presets (`bass-mandala`, `ambient-crystal`...) and chains (`warmth`, `mercury`...); nothing of yours is overwritten.
+- [x] Restore adds the presets (`bass-mandala`, `ambient-crystal`...) and chains (`warmth`, `mercury`...); nothing of yours is overwritten.
+  auto 2026-12-09 (w12 restore_factory, at e729918): with ambient-crystal.lsd and warmth.lsdfxchain deleted and bass-mandala.lsd edited, File > Restore Factory Presets... > Restore Defaults brings both back and leaves the edited preset alone. Fixed on the way (e729918): the result message was never shown; now a toast says "Restored 1 preset, 1 FX chain." (also from the Sources ⋮). Nothing left.
 - [ ] A handful of presets look right at desktop resolution, and move with the music the way they do on the TV (try `kick`, `bar`, `ambient` in the search).
 - [ ] A fresh install (empty `library/`) opens playing: presets `groove-mandala` on A (on air), `tunnel-synthwave` on B, `ambient-tides` on BG, `julia-groove` on PV; chains `warmth` on Master, `mercury` A, `chrome` B, `hyperspace` BG, `prism` PV. The mix isn't a mess, frame rate holds, and the four load toasts aren't annoying.
   auto 2026-11-14: the four presets load on A/B/BG/PV and the five chains are clean. Left for you: the mix, frame rate, the toasts.

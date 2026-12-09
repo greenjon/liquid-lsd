@@ -1,7 +1,7 @@
 """Wave 12 (2026-12-09): single checklist items (§6).
 - fx_shortlist_tip: the slot name's tooltip shows the shortlist position; Ctrl + wheel over the name walks the
   effect's category and off its end into the favorites (the stepping rule itself is FxShortlistTest)."""
-import json,re
+import json,re,os
 from dsl import B
 CASES={}; CHECKS={}; SETUP={}; ENVS={}
 FAVS=['kaleidoscope','bloom','invert']
@@ -45,3 +45,20 @@ def chk_save(r):
     r.check('renamed on disk',r.exists('presets/tt_renamed_now.lsd') and not r.exists('presets/tt_saved_now.lsd'))
     r.check('the new name shows at once and stays, the old one is gone',row('tt_renamed_now') in k['k2'] and row('tt_renamed_now') in k['k2b'] and row('tt_saved_now') not in k['k2b'])
 CASES['save_rename_list']=save_rename_list; CHECKS['save_rename_list']=chk_save
+
+# ---- §6b: File > Restore Factory Presets adds what is missing and overwrites nothing
+def restore_setup(L):
+    import os,json
+    os.remove(L+'/presets/ambient-crystal.lsd'); os.remove(L+'/fx_chains/warmth.lsdfxchain')
+    p=L+'/presets/bass-mandala.lsd'; d=json.load(open(p)); d['tt_user_edit']=1; json.dump(d,open(p,'w'))
+def restore_factory():
+    b=B(); b.t+=.5; b.click('m:File'); b.t+=.4; b.click('m:Restore Factory Presets...'); b.t+=.6; keys(b,'dlg'); b.shot('dlg')
+    b.click('btn_Restore Defaults'); b.t+=1.5; b.shot('after'); return b
+def chk_restore(r):
+    print('    dialog buttons',[x for x in kf(r,'dlg') if 'Restore' in x or 'Cancel' in x])
+    r.check('a deleted factory preset and chain come back',r.exists('presets/ambient-crystal.lsd') and r.exists('fx_chains/warmth.lsdfxchain'))
+    r.check('your edited copy of a factory preset is not overwritten','tt_user_edit' in open(r.lib+'/presets/bass-mandala.lsd').read())
+    toast=[l.split('TOUR_TOAST ',1)[1].strip() for l in open(os.path.join(os.path.dirname(r.lib),'..','out',f'c_{r.n}.log'),errors='replace') if 'TOUR_TOAST ' in l]
+    print('    toasts',toast)
+    r.check('a message says what came back, chains included',any(t.startswith('Restored') and '1 preset' in t and '1 FX chain' in t for t in toast),toast)
+CASES['restore_factory']=restore_factory; CHECKS['restore_factory']=chk_restore; SETUP['restore_factory']=restore_setup

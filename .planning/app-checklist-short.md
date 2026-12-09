@@ -2,7 +2,7 @@
 
 Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Details and history are in the full file.
 
-230 open items.
+229 open items.
 
 ## 1. Library and browser (15)
 
@@ -82,9 +82,8 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 - [ ] Wallpaper FX (2026-12-01, new `wallpaper`, chain *wallpaper*): **Left for you:** seams and looks in the review pack `all` (tests/web/.cache/harness/review/all; plan › Progress), Effect sheets.
 - [ ] Gasket FX (2026-12-03, new `gasket`, chain *gasket*): **Left for you:** looks and the rim shimmer in the review pack `all` (tests/web/.cache/harness/review/all; plan › Progress), Effect sheets.
 
-## 6b. Factory presets and chains from the web TV (2026-11-12) (4)
+## 6b. Factory presets and chains from the web TV (2026-11-12) (3)
 
-- [ ] Restore adds the presets (`bass-mandala`, `ambient-crystal`...) and chains (`warmth`, `mercury`...); nothing of yours is overwritten. _(no auto notes)_
 - [ ] A handful of presets look right at desktop resolution, and move with the music the way they do on the TV (try `kick`, `bar`, `ambient` in the search). _(no auto notes)_
 - [ ] A fresh install (empty `library/`) opens playing: **Left for you:** the mix, frame rate, the toasts.
 - [ ] Re-render the Library and FX chains tours (their steps now point at `bass-mandala`, `groove-mandala`, `mandala-lace`, `hyperspace`, `cyberpunk`). _(no auto notes)_

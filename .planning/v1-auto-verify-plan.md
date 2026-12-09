@@ -41,6 +41,7 @@ Every item goes in one of five buckets:
 - w12 `w12_items` fx_shortlist_tip (4/4): tooltip position and Ctrl+wheel into favorites work; finding: multi-category effects switch the walk's category (question in the checklist).
 - w12 save_rename_list (3/3): saved and renamed presets show in Sources at once and stay. Unit tests added: ClockKnobFeedTest beats per bar 2..8.
 - w13 `w13_lfo` lfo_one (2/2): one LFO per parameter on the stock sources, no Modulator 1/2 headers. Aside: Mutant Automaton shows as "Cyclic mutant" in the app.
+- w12 restore_factory (3/3): Restore adds deleted factory items, overwrites nothing. Bug found and fixed (e729918): its result message was never shown; now a toast (RestoreSummaryTest). Code-checked: Video Export close while waiting.
 - Web: `audit_items.spec.ts` + SLIDES HOLD across a live start (16f, ticked) and VIDEO/MOTION during live (16e, partly).
 - Pack `all` rebuilt with reels, fxsheets and responses: 210 items.
 - Next: the A waves by section (§1-§9c items with no auto notes), CI loopback for Spout/Syphon.
