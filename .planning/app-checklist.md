@@ -71,7 +71,8 @@ Library tabs are now Sources, FX, Transitions, Queues, Macros.
   auto 2026-12-08 (wave 1): every main view (3 perform pages, 5 pair views, 4 Edit modules, 5 Library tabs, 8 Preferences pages, output view) at 1280x720 and 1920x1080, dark and light, with the longest preset and chain names loaded: the rail reads MST OUT A B BG PV whole in all four. Only names in lists and FX slots are shortened with an ellipsis (20 at 1280, 2 at 1920), none of them labels. Screenshots in `tests/web/.cache/harness/w/out/c_v_*_shots/`.
 - [ ] Edit FX tab: one slot open at a time (the first filled slot opens first), collapsed slots show Dry/Wet, the SUPER KNOB & METAKNOBS block folds on its own chevron.
 - [ ] Edit shows readable names ("Cell scale", the shader's LABEL); Properties is never empty when you open a deck or switch tabs; CTRL/TRANS labels in sentence case; the transition selector fits its name; Max isn't cut off in the binding editors.
-- [ ] Library loads, queues and macro changes are not undoable (as designed); nothing odd happens.
+- [x] Library loads, queues and macro changes are not undoable (as designed); nothing odd happens.
+  auto 2026-12-09 (w10 undo_*): the item predates undo for loads and queues; checked against presets_and_library.md instead. A Library double-click loads a preset onto the inactive deck and Ctrl+Z puts that deck back; Q adds to the A/B queue and Ctrl+Z takes it off; a Library transition double-click is not undone (as documented); a Perform knob turn is skipped by Ctrl+Z, which undoes the load before it and leaves the knob. Nothing odd. Nothing left.
 - [ ] Edit gear exits (Esc, gear, menu Close Edit, Ctrl+F) keep each row's sub-tab and selected cell. The Edit module survives a restart.
   auto 2026-11-15 (round 8): Esc out and back keeps L2 selected on its LFO tab. Left for you: the other exits, a restart.
 
@@ -141,7 +142,8 @@ Library tabs are now Sources, FX, Transitions, Queues, Macros.
 - [ ] Feedback / trail effects don't flash an old frame when a slot comes back from bypass, 0% wet or FX off.
 - [ ] Eject leaves the deck's FX chain untouched; Clear with FX refreshes the FX row's knobs.
   auto: Eject keeps the chain. Left for you: Clear with FX refreshing the knobs.
-- [ ] Replace the focused effect with one that has fewer parameters: the focus page follows, knobs 2-4 not blank.
+- [x] Replace the focused effect with one that has fewer parameters: the focus page follows, knobs 2-4 not blank.
+  auto 2026-12-09 (w10 tw_fx_fewer): Gradient map focused, Shift + tap to its second page, then Bloom put in the slot: the row shows Bloom's first page, the same knobs as Bloom focused fresh (Metaknob + its 2 other parameters). Nothing left.
 - [ ] FX queue arrow tooltips name the deck, say A and B share one position, and that a single effect replaces the whole chain.
   auto 2026-11-15 (round 8): they said "applied to whichever of Deck A/B the crossfader favours" but not the shared position; both added 2026-11-15 (untested).
 - [ ] Wallpaper FX (2026-12-01, new `wallpaper`, chain *wallpaper*): step Group through all 17 on a busy source. Each should tile cleanly with no seams or flicker; the slanted cells (p1, p2) and the glide groups (pg, pgg) look plainer by nature. Move Source X/Y/Size: the pattern changes a lot. Is the hex groups' default window too small (sparse dots on some sources)? Scale on the Metaknob, the kick punch, the sideways drift. Only checked on a CPU copy of the fold and by compiling the web shader, not seen on a GPU.
@@ -176,14 +178,16 @@ The web TV's 124 `web-*` presets and 35 `web-*` chains now ship as the desktop's
 - [ ] A Metaknob on Dry/Wet owns it: the focus header's Wet slider moves the Metaknob; macro/MIDI/OSC writes are suspended.
   auto 2026-11-15 (round 8): dragging the Wet slider of such a slot moves its Metaknob (0 to 0.14). Left for you: macro/MIDI/OSC writes suspended.
 - [ ] Focus from Edit's SUPER KNOB & METAKNOBS block focuses the chain everywhere; the block shows knobs 2-4, page arrows and Group Mode.
-- [ ] Tap on the Super Knob's switch does nothing; Shift + tap is Chain Link.
+- [x] Tap on the Super Knob's switch does nothing; Shift + tap is Chain Link.
+  auto 2026-12-09 (w10 tw_super_tap, simulated Twister through the device receiver): a tap on Deck A's Super Knob changes no link, value, FX ON or slot; Shift + tap unlinks all three slots, a second one links them again. Nothing left.
 - [ ] Rate / speed / decay parameters respond exponentially on focus knobs 2-4; turning focus on doesn't change a value. ⟲ and the Twister tap land on the default.
   auto 2026-12-09 (w9 fx_focus_same): Radial Blur focused and unfocused: no chain value changes. Left for you: the exponential feel on knobs 2-4, ⟲ and the Twister tap.
 - [ ] A Metaknob with several targets starts where they're closest to their defaults when a slot loads or resets.
 - [ ] Save an FX slot and a chain, reload: targets, zones and knob order restored. Knob layout right on Perform and in the pair view. auto (round 5): added a target, inverted one, saved the chain, loaded another, reloaded: targets, ranges and invert are the same. Knob order and the Perform layout are yours.
 - [ ] ISF auto-bind: load a few filters; Super Knob and Metaknob do something sensible. auto (round 5): ten filters loaded one by one each got at least one Metaknob target. "Sensible" is yours.
   auto 2026-12-09 (w8): every effect at Metaknob 0/50/100 %; each Metaknob changes the picture. Left for you: 'sensible?' in the review pack `all` (tests/web/.cache/harness/review/all; plan › Progress), Metaknob sweep.
-- [ ] *Remove Saved Default for (effect)* and *Save as Default* explain what they do.
+- [x] *Remove Saved Default for (effect)* and *Save as Default* explain what they do.
+  auto 2026-12-09 (code): both FX slot menu items have tooltips: Save as Default "New copies of X start with this slot's Metaknob targets, knob order, parameter values and modulators (MIDI mappings are not saved). Slots already in chains keep their own."; Remove "New copies of X go back to the built-in Metaknob targets. This slot is reset to them too; other slots keep their own." The transition menu has matching ones. Nothing left.
 
 ## 8. Macros, learn and locks
 
@@ -458,6 +462,7 @@ auto 2026-12-08 (TV v85 working tree): ui_check 230/230, tape_check 85/85 (3 che
 - [ ] Playlists: Add to Playlist from the row menu on all three tabs (toast, list updates at once); New Playlist... with rows selected creates, selects and fills it, a blocked folder shows an error toast; drop rows onto a tree playlist, reorder/remove in open Sources and FX playlists, quick repeated edits stick.
 - [ ] Save a preset, rename one: each shows in the Sources list at once and stays.
 - [ ] Run past 60 s: `last_session.json` updated, no hitch; quit and restart restores it. Starring, recents and a key rebinding survive a restart.
+  auto 2026-12-09 (w10 sess_1/sess_2): quitting writes last_session.json with the decks; a restart with Previous session brings back Deck A, Deck B and B's chain. The 60 s autosave doesn't run in tour mode (Main.kt skips it), so: Left for you: no hitch at the minute mark, starring, recents and a key rebinding across a restart.
 - [ ] FX list with 3 selected: press one, move off, release, click elsewhere: the selection stays. FX/Transitions row tooltips unchanged. A stock chain loads clean; editing a Metaknob link makes it dirty.
 - [ ] Hover Audio Response, Input Trim, System Volume, Master BPM, Rate Limit and Seq Length/Phase/Step Hold/Offset: the explanation shows under the name in both the label and track tooltips.
   auto 2026-12-09 (w7 tooltip sweep): Audio Response, Input Trim and System Volume show their tooltips (texts in results/tooltips_tips_prefs_AUDIO_ENGINE.tsv). Left for you: Master BPM, Rate Limit and the Seq tooltips' wording.
@@ -494,7 +499,8 @@ auto 2026-12-08 (TV v85 working tree): ui_check 230/230, tape_check 85/85 (3 che
 
 - [ ] Modulation editor, ENDS roll space with both rows rolling: right-click each row's "to" caption; each menu names its own bound ("Min roll high" / "Max roll high") and MIDI Learn moves only that bound.
 - [ ] Copy a row whose LFO has Min above Max, paste it on another parameter: the pasted range is the same, not flat.
-- [ ] LFO 2 Modulation Mode reads "AM (Amount)".
+- [x] LFO 2 Modulation Mode reads "AM (Amount)".
+  auto 2026-12-09 (code): the combo lists "Off", "AM (Amount)", "PM (Phase)", "ADD (Additive)" (Lfo2Section.modeLabels). Nothing left.
 - [ ] Web TV: open `?motion=slides`, press O, reload: stays ANIMATED. Full video SLIDES, toggle fullscreen during the fade: the still is sharp at the new size.
   auto 2026-12-08 (modes.spec): after O the address drops motion= and the saved pick is animated, so a reload stays ANIMATED. Left for you: fullscreen during a SLIDES fade.
 - [ ] Web TV collage with SLIDES HOLD on when a live show starts: it stays held.

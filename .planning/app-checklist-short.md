@@ -2,7 +2,7 @@
 
 Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Details and history are in the full file.
 
-242 open items.
+237 open items.
 
 ## 1. Library and browser (16)
 
@@ -23,7 +23,7 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 - [ ] Unsaved-changes prompt: **Left for you:** the Preferences tooltip.
 - [ ] Closing Video Export while it waits on the unsaved-changes prompt does NOT start the export. _(no auto notes)_
 
-## 2. Slots bound in place, pair view and Edit (14)
+## 2. Slots bound in place, pair view and Edit (13)
 
 - [ ] With the rows on the current page, click a source name, a chain name, an FX slot and the transition name: **Left for you:** outline, tab line and border colour.
 - [ ] Breathing (2026-10-28): _(no auto notes)_
@@ -37,7 +37,6 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 - [ ] Edit side rail reads `MST OUT A B BG PV`, nothing clipped. **Left for you:** labels and gears.
 - [ ] Edit FX tab: one slot open at a time (the first filled slot opens first), collapsed slots show Dry/Wet, the SUPER KNOB & METAKNOBS block folds on its own chevron. _(no auto notes)_
 - [ ] Edit shows readable names ("Cell scale", the shader's LABEL); Properties is never empty when you open a deck or switch tabs; CTRL/TRANS labels in sentence case; the transition selector fits its name; Max isn't cut off in the binding editors. _(no auto notes)_
-- [ ] Library loads, queues and macro changes are not undoable (as designed); nothing odd happens. _(no auto notes)_
 - [ ] Edit gear exits (Esc, gear, menu Close Edit, Ctrl+F) keep each row's sub-tab and selected cell. **Left for you:** the other exits, a restart.
 
 ## 3. Perform rows, Transitions row and Clock row (9)
@@ -77,14 +76,13 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 - [ ] Preferences > General **Off-air decks at half frame rate** off: _(no auto notes)_
 - [ ] A simulation (Reaction Diffusion, Lenia) cued off-air runs at half speed, then normal speed on air. _(no auto notes)_
 
-## 6. FX chains (2026-10-22 review) (9)
+## 6. FX chains (2026-10-22 review) (8)
 
 - [ ] `FX ON` (lit = on) instead of BYPASS; its state survives a restart.
 - [ ] No chain shows the unsaved `•` at launch. **Left for you:** a Metaknob target change.
 - [ ] Slot name tooltip shows the shortlist position (`★ 3/8`, `Blur 4/12`); stepping off a category's end lands in favorites. _(no auto notes)_
 - [ ] Feedback / trail effects don't flash an old frame when a slot comes back from bypass, 0% wet or FX off. _(no auto notes)_
 - [ ] Eject leaves the deck's FX chain untouched; Clear with FX refreshes the FX row's knobs. **Left for you:** Clear with FX refreshing the knobs.
-- [ ] Replace the focused effect with one that has fewer parameters: _(no auto notes)_
 - [ ] FX queue arrow tooltips name the deck, say A and B share one position, and that a single effect replaces the whole chain.
 - [ ] Wallpaper FX (2026-12-01, new `wallpaper`, chain *wallpaper*): **Left for you:** seams and looks in the review pack `all` (tests/web/.cache/harness/review/all; plan › Progress), Effect sheets.
 - [ ] Gasket FX (2026-12-03, new `gasket`, chain *gasket*): **Left for you:** looks and the rim shimmer in the review pack `all` (tests/web/.cache/harness/review/all; plan › Progress), Effect sheets.
@@ -96,7 +94,7 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 - [ ] A fresh install (empty `library/`) opens playing: **Left for you:** the mix, frame rate, the toasts.
 - [ ] Re-render the Library and FX chains tours (their steps now point at `bass-mandala`, `groove-mandala`, `mandala-lace`, `hyperspace`, `cyberpunk`). _(no auto notes)_
 
-## 7. Super Knob and Metaknobs (14)
+## 7. Super Knob and Metaknobs (12)
 
 - [ ] A linked slot's knob 2-4 moves its Metaknob (not dead); in Focus Mode a linked slot's knob 1 works.
 - [ ] Preferences: **Super Knob response** Relative (default): **Left for you:** amber link button and its tooltip.
@@ -106,12 +104,10 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 - [ ] A target naming a missing parameter shows `(missing)` and drives nothing.
 - [ ] A Metaknob on Dry/Wet owns it: **Left for you:** macro/MIDI/OSC writes suspended.
 - [ ] Focus from Edit's SUPER KNOB & METAKNOBS block focuses the chain everywhere; the block shows knobs 2-4, page arrows and Group Mode. _(no auto notes)_
-- [ ] Tap on the Super Knob's switch does nothing; Shift + tap is Chain Link. _(no auto notes)_
 - [ ] Rate / speed / decay parameters respond exponentially on focus knobs 2-4; turning focus on doesn't change a value. **Left for you:** the exponential feel on knobs 2-4, ⟲ and the Twister tap.
 - [ ] A Metaknob with several targets starts where they're closest to their defaults when a slot loads or resets. _(no auto notes)_
 - [ ] Save an FX slot and a chain, reload:
 - [ ] ISF auto-bind: load a few filters; Super Knob and Metaknob do something sensible. **Left for you:** 'sensible?' in the review pack `all` (tests/web/.cache/harness/review/all; plan › Progress), Metaknob sweep.
-- [ ] *Remove Saved Default for (effect)* and *Save as Default* explain what they do. _(no auto notes)_
 
 ## 8. Macros, learn and locks (19)
 
@@ -280,7 +276,7 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 - [ ] PipeWire output on, change the output size with a reader (OBS) connected, then turn it off: _(no auto notes)_
 - [ ] Playlists: Add to Playlist from the row menu on all three tabs (toast, list updates at once); New Playlist... _(no auto notes)_
 - [ ] Save a preset, rename one: _(no auto notes)_
-- [ ] Run past 60 s: `last_session.json` updated, no hitch; quit and restart restores it. _(no auto notes)_
+- [ ] Run past 60 s: `last_session.json` updated, no hitch; quit and restart restores it. **Left for you:** no hitch at the minute mark, starring, recents and a key rebinding across a restart.
 - [ ] FX list with 3 selected: _(no auto notes)_
 - [ ] Hover Audio Response, Input Trim, System Volume, Master BPM, Rate Limit and Seq Length/Phase/Step Hold/Offset: **Left for you:** Master BPM, Rate Limit and the Seq tooltips' wording.
 - [ ] MST > CTRL and LEVELS: _(no auto notes)_
@@ -307,11 +303,10 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 - [ ] FULL VIDEO + SLIDES: stills of the scenes, cut on the bar when the scene changes, 2-beat fade. _(no auto notes)_
 - [ ] During a live desktop broadcast: _(no auto notes)_
 
-## 16f. Audit fixes (2026-12-02, TV v80) (5)
+## 16f. Audit fixes (2026-12-02, TV v80) (4)
 
 - [ ] Modulation editor, ENDS roll space with both rows rolling: _(no auto notes)_
 - [ ] Copy a row whose LFO has Min above Max, paste it on another parameter: _(no auto notes)_
-- [ ] LFO 2 Modulation Mode reads "AM (Amount)". _(no auto notes)_
 - [ ] Web TV: open `?motion=slides`, press O, reload: **Left for you:** fullscreen during a SLIDES fade.
 - [ ] Web TV collage with SLIDES HOLD on when a live show starts: _(no auto notes)_
 
