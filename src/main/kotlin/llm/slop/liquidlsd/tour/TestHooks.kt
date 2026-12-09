@@ -58,6 +58,9 @@ object TestHooks {
         println("TOUR_TIP " + text.replace("\n", " \\n "))
     }
 
+    /** Forget the last tooltip, so the next one logs even with the same text (a sweep's `mark` between hovers). */
+    fun resetTooltipLog() { lastTip = "" }
+
     private val elided = HashSet<String>()
 
     /** Called where a label is shortened to fit: [full] was drawn as [shown]. */

@@ -63,3 +63,30 @@ test('checklist 16d: chat closed, reload: not in the room until C', async ({ pag
   expect(before).toBe(0);
   expect(sockets).toBeGreaterThan(0);
 });
+test('checklist 16e: AUDIO ONLY (V): radio card, picture controls dimmed and say why, chat/tapes/schedule still open', async ({ page, context }) => {
+  only('chromium'); test.setTimeout(60_000);
+  await sealOff(context);
+  const tv = await openTV(page); await tv.on(); await watchMessages(page);
+  const offNow = () => page.evaluate(() => document.getElementById('motionSwitch')?.getAttribute('aria-disabled') === 'true');
+  for (let i = 0; i < 4 && !(await offNow()); i++) { await page.keyboard.press('v'); await page.waitForTimeout(400); }
+  expect(await offNow()).toBe(true);
+  await page.waitForTimeout(8000);   // past the power-on ident
+  const dims = await page.evaluate(() => Object.fromEntries(['holdBtn', 'timeDial', 'reactDial', 'chUp', 'chDown', 'motionSwitch'].map((id) => [id, document.getElementById(id)?.getAttribute('aria-disabled')])));
+  const card = await page.evaluate(() => { const c = document.getElementById('radio-card')!; const r = c.getBoundingClientRect(); return { shown: r.width > 0 && r.height > 0 && getComputedStyle(c).visibility !== 'hidden' && getComputedStyle(c).opacity !== '0', text: c.textContent?.replace(/\s+/g, ' ').trim(), rect: [r.x, r.y, r.width, r.height] }; });
+  await page.screenshot({ path: 'tests/web/out/audio_only.png' });
+  for (const k of ['h', 'n', 'j', 'o']) { await page.keyboard.press(k); await page.waitForTimeout(300); }
+  const msgs = await page.evaluate(() => (window as any).__msgs);
+  const pages: Record<string, boolean> = {};
+  for (const [k, id] of [['s', 'scheduleBtn'], ['t', 'tapesBtn'], ['m', 'menuBtn']] as const) {
+    await page.keyboard.press(k); await page.waitForTimeout(400);
+    pages[k] = await page.evaluate((i) => document.getElementById(i)!.classList.contains('down'), id);
+    await page.keyboard.press('Escape'); await page.waitForTimeout(300);
+  }
+  note('audio_only', { dims, card, msgs, pages });
+  for (const v of Object.values(dims)) expect(v).toBe('true');
+  expect(card.shown).toBe(true);
+  expect(card.text).toMatch(/SPAZ RADIO/);
+  expect(msgs.join(' | ')).toMatch(/AUDIO ONLY/);
+  expect(Object.values(pages).every(Boolean)).toBe(true);
+  expect(tv.errors).toEqual([]);
+});
