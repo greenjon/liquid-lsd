@@ -42,4 +42,14 @@ class ClockKnobFeedTest {
         beats = 1.01; assertEquals(1f, feed.light().ringBrightness)
         beats = 1.6; assertEquals(ClockKnobFeed.REST_RING_BRIGHTNESS, feed.light().ringBrightness)
     }
+
+    @Test
+    fun theOrangeDownbeatFollowsBeatsPerBar() {
+        for (bpb in 2..8) {
+            val f = ClockKnobFeed({ beats }, { bpm }, { 40f }, { 200f }, {}, beatsPerBar = { bpb })
+            val colour = { b: Double -> beats = b; f.light().let { floatArrayOf(it.r, it.g, it.b) } }
+            assertContentEquals(TangoPalette.ORANGE.normal, colour(bpb * 3 + 0.01), "beat 1 of the bar at $bpb beats per bar")
+            for (k in 1 until bpb) assertContentEquals(TangoPalette.PLUM.light, colour(bpb * 3 + k + 0.01), "beat ${k + 1} of $bpb")
+        }
+    }
 }

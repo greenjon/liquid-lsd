@@ -43,7 +43,7 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 
 - [ ] Button chrome / bevel looks fine on every button type. **Left for you:** judge the bevels there.
 - [ ] Knob captions carry whole readable names ("TRACKING JITTER"), "..." only when too narrow.
-- [ ] Bar & Downbeat (2026-10-23, Preferences > Tempo & Sync): _(no auto notes)_
+- [ ] Bar & Downbeat (2026-10-23, Preferences > Tempo & Sync): **Left for you:** Downbeat Auto on real music per genre, the first-TAP rule, the LFO jump.
 - [ ] Clock QUEUE block: `A/B | A/B FX | BG | BG FX | TRN` captions over ◀ ▶ pairs; play/pause on A/B, BG and TRN toggles auto-advance (lit while running); faint group tints show which go together. **Left for you:** the lit state, BG and TRN.
 - [ ] Clock RAND block at the right edge (randomization on): **Left for you:** Ctrl+Z after a Clock RAND press.
 - [ ] Every Clock button is also on MST > CTRL; right-click Learn MIDI/OSC works from both. **Left for you:** MIDI Learn from MST > CTRL's MIDI column.
