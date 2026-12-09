@@ -2,7 +2,7 @@
 
 Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Details and history are in the full file.
 
-237 open items.
+235 open items.
 
 ## 1. Library and browser (16)
 
@@ -51,7 +51,7 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 - [ ] FX slot rows (2026-10-27, Chain view part 1): **Left for you:** the die, focusing a slot on the FX row, Twister shades.
 - [ ] Chain view on the Twister (2026-10-27): _(no auto notes)_
 
-## 4. Sources (2026-10-22 review) (11)
+## 4. Sources (2026-10-22 review) (10)
 
 - [ ] Badge with a preset reads `curated-0001 · Fractal Flame` (source dimmed); a bare source shows just its name; narrow the window and the source part goes first. **Left for you:** the narrow window.
 - [ ] Browse, saved presets: _(no auto notes)_
@@ -62,7 +62,6 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 - [ ] External video deck: Save greyed with a tooltip. _(no auto notes)_
 - [ ] Chladni Cymatics rebuilt (2026-11-15): **Left for you:** the clip in the review pack `all` (tests/web/.cache/harness/review/all; plan › Progress), Source reels.
 - [ ] Preferences > Shader Locations: _(no auto notes)_
-- [ ] A shader that reads `iMouse` doesn't follow the cursor. _(no auto notes)_
 - [ ] On a packaged install over an older version:
 
 ## 5. Off-air decks (2026-10-22) (8)
@@ -76,12 +75,11 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 - [ ] Preferences > General **Off-air decks at half frame rate** off: _(no auto notes)_
 - [ ] A simulation (Reaction Diffusion, Lenia) cued off-air runs at half speed, then normal speed on air. _(no auto notes)_
 
-## 6. FX chains (2026-10-22 review) (8)
+## 6. FX chains (2026-10-22 review) (7)
 
 - [ ] `FX ON` (lit = on) instead of BYPASS; its state survives a restart.
 - [ ] No chain shows the unsaved `•` at launch. **Left for you:** a Metaknob target change.
 - [ ] Slot name tooltip shows the shortlist position (`★ 3/8`, `Blur 4/12`); stepping off a category's end lands in favorites. _(no auto notes)_
-- [ ] Feedback / trail effects don't flash an old frame when a slot comes back from bypass, 0% wet or FX off. _(no auto notes)_
 - [ ] Eject leaves the deck's FX chain untouched; Clear with FX refreshes the FX row's knobs. **Left for you:** Clear with FX refreshing the knobs.
 - [ ] FX queue arrow tooltips name the deck, say A and B share one position, and that a single effect replaces the whole chain.
 - [ ] Wallpaper FX (2026-12-01, new `wallpaper`, chain *wallpaper*): **Left for you:** seams and looks in the review pack `all` (tests/web/.cache/harness/review/all; plan › Progress), Effect sheets.

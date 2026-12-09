@@ -36,6 +36,7 @@ Every item goes in one of five buckets:
   - Pack `all` = every pack in one page with a Section filter: `cd tests/web/.cache/harness/review/all && python3 -m http.server 8765`, open http://localhost:8765/review.html, Export verdicts, then `scripts/verify/harness/apply_verdicts.py verdicts.json`.
 - w9 `w9_items` (2026-12-09): default chain linking (AUTO reads Linked, UNLINKED unlinked), middle-click (Super Knob unchanged, focused knob back to default), focus on/off keeps values: all pass, ticked. New tour actions `mclick`, `mark`.
 - w10 `w10_items`: undo after Library actions (matches the docs; the checklist item's text predated undo for loads/queues), Super Knob tap / Shift + tap, replacing a focused effect, session restore across a restart (17/17). Six items ticked, one partly.
+- w11 `w11_flash`: feedback / trail effects back from bypass, Dry/Wet 0 and FX ON off show no stale frame (27/27; correlation against the old picture, since pixel distance can't tell black from Mandala). iMouse fixed by code.
 - Pack `all` rebuilt with reels, fxsheets and responses: 210 items.
 - Next: the A waves by section (§1-§9c items with no auto notes), CI loopback for Spout/Syphon.
 

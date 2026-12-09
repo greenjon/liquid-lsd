@@ -114,7 +114,8 @@ Library tabs are now Sources, FX, Transitions, Queues, Macros.
 - [ ] Chladni Cymatics rebuilt (2026-11-15): load it a few times with the die (square plate, round plate, water dish). Thin sand lines on a bare plate, never spongy blobs. Turn Mode M slowly across a whole number: the lines dissolve, the sand spreads and settles into the next mode (Mode Snap high = quick, low = a slow blend). Sweep Mode Mix: crosses turn into loops and lattices. Water: Symmetry 3 to 12. With music, kicks throw the sand off the lines and it settles back. Judge whether bass climbing a mode (bypassed) should run by default. Pitch Follow (2026-11-15): with a melodic track, held notes should change the figure (higher note, finer figure) every couple of seconds; drums alone should not flicker it. Pitch Range: 0 barely moves, 100 reacts to small steps; the stock default now steps Mode M every 8 beats instead of 32 (judge if too busy). Web TV cymatics channels redone too (render-checked only).
   auto 2026-12-09 (w5 reel): 40 s with a real drop, no blank/frozen/flicker flags. Left for you: the clip in the review pack `all` (tests/web/.cache/harness/review/all; plan › Progress), Source reels.
 - [ ] Preferences > Shader Locations: Add Folder and Rescan Now with a new `.fs` in it. No crash, the new source appears, its presets load, FX and transitions in use keep working.
-- [ ] A shader that reads `iMouse` doesn't follow the cursor.
+- [x] A shader that reads `iMouse` doesn't follow the cursor.
+  auto 2026-12-09 (code): the renderer sets iMouse (and u_mouse / mouse) to a fixed centre with no click every frame (Renderer.kt, "the app's own cursor is the operator working the UI"); nothing else writes it. Nothing left.
 - [ ] On a packaged install over an older version: unedited bundled shaders are updated, an edited one is kept (log line). Needs a real install to test. auto (round 5): real release zips, v0.9.165 unzipped over v0.9.164 with an edited shader: edited shader kept, preset kept, no exceptions. A fresh v0.9.165 in a folder with spaces and accents builds all 37 bundled sources on first run.
   auto: real Linux zips, v0.9.162 then v0.9.164 unzipped over it: runs clean, your preset stays. Fixed 2026-11-07: the zip's own copy overwrote an edited shader. The fix only takes effect from the next release's zip; not retested on a built zip.
 
@@ -139,7 +140,8 @@ Library tabs are now Sources, FX, Transitions, Queues, Macros.
 - [ ] Slot name tooltip shows the shortlist position (`★ 3/8`, `Blur 4/12`); stepping off a category's end lands in favorites.
 - [x] Middle-click: Super Knob does nothing; a focused parameter's knob goes to its default.
   auto 2026-12-09 (w9 tw_fx_mid): middle-click on the Super Knob leaves it at 0.6; with slot 1 focused, knob 2 dragged 0.5 -> 0.9, middle-click puts it back to 0.5. Nothing left.
-- [ ] Feedback / trail effects don't flash an old frame when a slot comes back from bypass, 0% wet or FX off.
+- [x] Feedback / trail effects don't flash an old frame when a slot comes back from bypass, 0% wet or FX off.
+  auto 2026-12-09 (w11_flash, 9 cases): Feedback, Fluid smear and Video strobe turned up on Mandala, taken off by slot bypass, Dry/Wet 0 and FX ON off, the deck switched to Voronoi, effect back 3 s later: no frame in the 0.8 s after the return correlates with the old Mandala picture (max 0.07, the same picture scores 0.5-0.99), and the first frames are the new picture, not black. The renderer clears a slot's buffers when it resumes (Renderer noteSlotRendered → clearHistory). Nothing left.
 - [ ] Eject leaves the deck's FX chain untouched; Clear with FX refreshes the FX row's knobs.
   auto: Eject keeps the chain. Left for you: Clear with FX refreshing the knobs.
 - [x] Replace the focused effect with one that has fewer parameters: the focus page follows, knobs 2-4 not blank.
