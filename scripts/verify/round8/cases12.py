@@ -320,8 +320,9 @@ def _(r):
 def c_midi_plus3():
     b=srcq(B(),('tt_alpha','tt_beta','tt_gamma','tt_alpha','tt_beta')); b.st('library_mode',target='HALF'); b.t+=.5
     b.st('midi_map',param='Global/queueNext',unit='40'); b.t+=.3; state(b,'m0')
-    for v in (127,0,127,0,127,0): b.st('midi',target=f'0:40:{v}',dt=0)
+    for v in (127,0,127,0,127,0): b.st('midi',target=f'0:40:{v}',param='nanoKONTROL2',dt=0)
     b.t+=3; state(b,'m1'); return b
+ENVS['c_midi_plus3']={'LSD_FAKE_TWISTER':'1'}  # tour mode opens MIDI only with the fake device; the burst comes from another device
 @chk('c_midi_plus3')
 def _(r):
     a=r.q('m0'); c=r.q('m1'); print('   ',a,c)

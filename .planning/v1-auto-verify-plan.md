@@ -19,6 +19,13 @@ Every item goes in one of five buckets:
 4. Windows + macOS: GitHub runners for both (Spout/Syphon loopback, Java Sound, FFmpeg); you check Windows yourself later by dual boot. No Mac hardware: "macOS untested on hardware" in the release notes.
 5. MIDI phase 5 slice 1 moves to v1.1.
 
+## Progress (update after each wave)
+- Done: H1-H3, H5 partly, H7, H8 (harness, `run.py`, `condense.py`, review page); wave w1 views x sizes x themes, w2 die rolls per source, w3 real-music section timing (`cases/`); web TV headless checks + Playwright specs on v85.
+- MIDI (wave 3 priority), 2026-12-09: the FX-queue CC question was three bugs, all fixed with tests: d8184c0 (presses cleared before read), 0c863b6 (MIDI Learn timeout clock under simulated time), afec62d (A/B + BG queue presses dropped with Auto off). `tw_fxq_midi`, `tw_fxq_learn`, `c_midi_plus3` pass at afec62d.
+- Harness gotcha: tour mode opens MIDI only with `LSD_FAKE_TWISTER=1` (automatic for `tw_*`/`xt_*` cases; others need `ENVS`), and the fake Twister's profile takes events while browsing, so generic-controller tests pass `param='nanoKONTROL2'` on `midi` steps.
+- The other 10 failing `round8/cases12` cases also failed in round 8 and are interpreted in `round8/notes.md` (discovery cases, known limits); not regressions.
+- Next: H4 (virtual ALSA port), then the A waves by section (§1-§9c), then GPU M runs on mains.
+
 ## Phase 0: harness (prerequisite, ~half a day)
 
 H1. **Test build at HEAD.** The rt worktree is at 8a9a458, 114 commits behind, and needs six probe scripts (2-6, 8) re-applied by string patching, which will have drifted. Recommendation: move the probe features into `main` once, all behind tour mode / `LSD_TOUR_*` env vars (arrow/home/end keys, `chars`, `TOUR_TIP`, `LSD_TOUR_PERSIST`, `LSD_TOUR_STARTUP`, `audit_chain`, `midi_map_range`, async scans). Then any checkout is a test build and the harness stops rotting. Unit-tested, no effect outside `--tour`.
