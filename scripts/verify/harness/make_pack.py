@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """make_pack.py <pack>: builds a review pack in tests/web/.cache/harness/review/<pack>/ (manifest.json + media + review.html).
 Packs: rolls (one contact sheet per source from wave 2), music (frame strip + a clip with sound around each drop, wave 3),
-fxrolls (per effect and per transition, wave 4), views (every view dark | light per size, low-contrast widgets ringed; run contrast_views.py first).
+fxrolls (per effect and per transition, wave 4), views (every view dark | light per size, low-contrast widgets ringed; run contrast_views.py first), reels (one 40 s clip
+with sound per source, wave 5), all (every pack above in one page, items prefixed by pack).
 Serve with: cd tests/web/.cache/harness/review/<pack> && python3 -m http.server 8765, then open http://localhost:8765/review.html"""
 import json,os,shutil,subprocess,sys
 from PIL import Image, ImageDraw
@@ -79,5 +80,28 @@ elif pack=='views':
             items.append(dict(id=f'{size}_{view}',checklist='§15 Light theme / layout at each size',section=f'Views {size}',title=view.replace('_',' '),
                 ask=f'Left dark, right light, at {size}. Magenta rings: widgets whose text/icon contrast estimate is under 3:1 ({nb[0]} dark, {nb[1]} light). Light theme readable? Anything clipped, overlapping or ugly? Note which rings matter.',
                 media=[dict(src=f'{size}_{view}.jpg',caption=f'{view} at {size}: dark | light')]))
+elif pack=='reels':
+    sys.path.insert(0,H+'/cases'); import w5_reels as R5
+    for n,d in sorted(last('w5_reels').items()):
+        mp4=f'{W}/out/c_{n}.mp4'
+        if not os.path.exists(mp4): continue
+        subprocess.run(['ffmpeg','-v','error','-y','-i',mp4,'-vf','scale=960:-2','-c:v','libx264','-crf','26','-c:a','aac','-b:a','128k',f'{D}/{n}.mp4'])
+        ex=d.get('extra') or {}; fails=[l.split(':',1)[1].strip() for l in d['lines'] if 'FAIL' in l]
+        flick=ex.get('flicker_at') or []
+        auto=('Automatic flags: '+'; '.join(fails)+'. ' if fails else '')+(f'Sudden jumps at {flick} s (check for flicker). ' if flick else '')
+        items.append(dict(id=n,checklist='§13 Generators / §4 Cymatics',section='Source reels',title=n[5:].replace('_',' '),
+            ask=f"{R5.ASK.get(n,'')} 40 s with sound: 20 s of breakdown, the drop at 0:20 (track {ex.get('track','?')}). Looks good? Flicker, freezes, too busy or too calm? {auto}",
+            media=[dict(src=f'{n}.mp4',caption=f"{n[5:]}: breakdown, then the drop at 0:20")]))
+elif pack=='all':
+    for sub in ('music','rolls','fxrolls','reels','views'):
+        mf=f'{W}/../review/{sub}/manifest.json'
+        if not os.path.exists(mf): continue
+        os.makedirs(f'{D}/{sub}',exist_ok=True)
+        for it in json.load(open(mf))['items']:
+            for m in it['media']:
+                src=f'{W}/../review/{sub}/{m["src"]}'; dst=f'{D}/{sub}/{m["src"]}'
+                if not os.path.exists(dst): os.link(src,dst) if os.stat(src).st_dev==os.stat(D).st_dev else shutil.copy(src,dst)
+                m['src']=f'{sub}/{m["src"]}'
+            it['id']=f'{sub}/{it["id"]}'; items.append(it)
 json.dump(dict(pack=pack,built=built,items=items),open(f'{D}/manifest.json','w'),indent=1)
 print(D,len(items),'items')

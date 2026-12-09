@@ -60,6 +60,7 @@ internal class TourProbes(
 
             // Dumps
             "audit_state" -> mixer()?.let { auditState(step, it) }
+            "mark" -> println("TOUR_MARK ${step.target}")
             "audit_keys" -> println("TOUR_KEYS ${step.target} " + WidgetRegistry.keys().filter { WidgetRegistry.isCurrent(it) }.sorted().joinToString("|"))
             "audit_rects" -> println(
                 "TOUR_RECTS ${step.target} t=${step.t} " + WidgetRegistry.keys().filter { WidgetRegistry.isCurrent(it) }

@@ -16,6 +16,7 @@ textarea{flex:1;min-height:2.2em;font:inherit;background:#1b1b1f;color:#eee;bord
 @media (prefers-color-scheme:light){body{background:#f4f4f6;color:#1b1b1f}header{background:#e8e8ee;border-color:#ccc}.item{background:#fff;border-color:#d6d6dc}button{background:#f0f0f3;color:#1b1b1f;border-color:#bbb}textarea{background:#fff;color:#1b1b1f;border-color:#bbb}}
 </style></head><body>
 <header><b>Review pack</b><span id="prog"></span><span style="flex:1"></span>
+<label>Section <select id="sec"><option value="">all</option></select></label>
 <label>Show <select id="filter"><option value="all">all</option><option value="todo">not judged</option><option value="bad">Not OK</option></select></label>
 <button id="export">Export verdicts</button></header>
 <main id="list">Loading manifest.json…</main>
@@ -28,16 +29,16 @@ const save=()=>{localStorage.setItem(KEY,JSON.stringify(V));prog()};
 const prog=()=>{const n=M.items.length,d=M.items.filter(i=>V[i.id]?.v).length,b=M.items.filter(i=>V[i.id]?.v==='bad').length;document.getElementById('prog').textContent=`${d}/${n} judged, ${b} not OK`};
 function media(m){if(/\.(mp4|webm)$/.test(m.src))return `<figure><video src="${m.src}" controls preload="metadata" ${m.loop?'loop':''}></video><figcaption>${m.caption||''}</figcaption></figure>`;
  return `<figure><a href="${m.src}" target="_blank"><img src="${m.src}" loading="lazy"></a><figcaption>${m.caption||''}</figcaption></figure>`}
-function render(){const f=document.getElementById('filter').value,L=document.getElementById('list');L.innerHTML='';
- for(const it of M.items){const v=V[it.id]||{};if(f==='todo'&&v.v)continue;if(f==='bad'&&v.v!=='bad')continue;
+function render(){const f=document.getElementById('filter').value,sec=document.getElementById('sec').value,L=document.getElementById('list');L.innerHTML='';
+ for(const it of M.items){const v=V[it.id]||{};if(sec&&it.section!==sec)continue;if(f==='todo'&&v.v)continue;if(f==='bad'&&v.v!=='bad')continue;
   const d=document.createElement('section');d.className='item '+(v.v||'');d.innerHTML=`<div class="sec">${it.section||''} · ${it.id}</div><h2>${it.title}</h2><div class="ask">${it.ask||''}</div><div class="media">${(it.media||[]).map(media).join('')}</div>
   <div class="bar"><button class="ok ${v.v==='ok'?'on':''}">OK</button><button class="bad ${v.v==='bad'?'on':''}">Not OK</button><textarea placeholder="What you saw (optional for OK)">${v.note||''}</textarea></div>`;
   d.querySelector('button.ok').onclick=()=>{V[it.id]={...v,v:v.v==='ok'?'':'ok'};save();render()};
   d.querySelector('button.bad').onclick=()=>{V[it.id]={...v,v:v.v==='bad'?'':'bad'};save();render()};
   d.querySelector('textarea').onchange=e=>{V[it.id]={...(V[it.id]||{}),note:e.target.value};save()};
   L.appendChild(d)}prog()}
-document.getElementById('filter').onchange=render;
+document.getElementById('filter').onchange=render;document.getElementById('sec').onchange=render;
 document.getElementById('export').onclick=()=>{const out={pack:M.pack,built:M.built,exported:new Date().toISOString(),verdicts:M.items.map(i=>({id:i.id,checklist:i.checklist,...(V[i.id]||{})}))};
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:'application/json'}));a.download='verdicts.json';a.click()};
-fetch('manifest.json').then(r=>r.json()).then(j=>{M=j;document.title='Review: '+(M.pack||'');render()}).catch(e=>document.getElementById('list').textContent='No manifest.json here: '+e);
+fetch('manifest.json').then(r=>r.json()).then(j=>{M=j;document.title='Review: '+(M.pack||'');const S=document.getElementById('sec');[...new Set(M.items.map(i=>i.section))].forEach(x=>{const o=document.createElement('option');o.value=o.textContent=x;S.appendChild(o)});render()}).catch(e=>document.getElementById('list').textContent='No manifest.json here: '+e);
 </script></body></html>
