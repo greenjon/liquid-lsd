@@ -2,7 +2,7 @@
 
 Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Details and history are in the full file.
 
-233 open items.
+232 open items.
 
 ## 1. Library and browser (16)
 
@@ -297,14 +297,13 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 - [ ] AUDIO ONLY (`V`): black screen with the station, show (or tape) and next show; chat, tapes, SCHED, EQ and volume all work; CH, HOLD, TIME, REACT and MOTION grey out and say why. _(no auto notes)_
 - [ ] COLLAGE + SLIDES (`O`): _(no auto notes)_
 - [ ] FULL VIDEO + SLIDES: stills of the scenes, cut on the bar when the scene changes, 2-beat fade. _(no auto notes)_
-- [ ] During a live desktop broadcast: _(no auto notes)_
+- [ ] During a live desktop broadcast: **Left for you:** full slides take a still every TIME on the bar during a real broadcast.
 
-## 16f. Audit fixes (2026-12-02, TV v80) (4)
+## 16f. Audit fixes (2026-12-02, TV v80) (3)
 
 - [ ] Modulation editor, ENDS roll space with both rows rolling: _(no auto notes)_
 - [ ] Copy a row whose LFO has Min above Max, paste it on another parameter: _(no auto notes)_
 - [ ] Web TV: open `?motion=slides`, press O, reload: **Left for you:** fullscreen during a SLIDES fade.
-- [ ] Web TV collage with SLIDES HOLD on when a live show starts: _(no auto notes)_
 
 ## 17. Before release (3)
 

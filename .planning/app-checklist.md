@@ -498,6 +498,7 @@ auto 2026-12-08 (TV v85 working tree): ui_check 230/230, tape_check 85/85 (3 che
 - [ ] COLLAGE + SLIDES (`O`): a still collage, a new one on the bar every TIME (8 bars ≈ 16 s), old one fading over 2 beats; HOLD keeps it, CH brings the next, TIME works. Pleasant, or too static/too busy?
 - [ ] FULL VIDEO + SLIDES: stills of the scenes, cut on the bar when the scene changes, 2-beat fade. Feedback scenes (Lenia, Reaction Diffusion) look built up, not blank. HOLD / CH / TIME / REACT behave. Laptop fan and heat compared with animated. Then try it as the slow-device fallback in place of the collage (not switched yet: your call).
 - [ ] During a live desktop broadcast: VIDEO and MOTION still work; the collage quietly stays the collage; full slides take a still every TIME on the bar.
+  auto 2026-12-09 (audit_items.spec.ts): during a relay live show the collage stays COLLAGE; O switches MOTION (ANIMATED → SLIDES) and V switches VIDEO (→ FULL VIDEO), still live. Left for you: full slides take a still every TIME on the bar during a real broadcast.
 - [x] MENU: SOUND has no REACT; the new PICTURE page (VIDEO, MOTION, REDUCED MOTION, BIG GPU SCENES); TV has SPAZ LOGOS. The `?` page lists `V` and `O`.
   auto 2026-12-09 (audit_items.spec): SOUND = AUDIO INPUT, SYNC, TAP SYNC; PICTURE = VIDEO, MOTION, REDUCED MOTION, BIG GPU SCENES; TV = FULLSCREEN, THEME, AUTOPLAY, SPAZ LOGOS, RESET, ABOUT; the ? page lists V (VIDEO: OFF / COLLAGE / FULL) and O (MOTION: ANIMATED / SLIDES). Nothing left.
 
@@ -509,7 +510,8 @@ auto 2026-12-08 (TV v85 working tree): ui_check 230/230, tape_check 85/85 (3 che
   auto 2026-12-09 (code): the combo lists "Off", "AM (Amount)", "PM (Phase)", "ADD (Additive)" (Lfo2Section.modeLabels). Nothing left.
 - [ ] Web TV: open `?motion=slides`, press O, reload: stays ANIMATED. Full video SLIDES, toggle fullscreen during the fade: the still is sharp at the new size.
   auto 2026-12-08 (modes.spec): after O the address drops motion= and the saved pick is animated, so a reload stays ANIMATED. Left for you: fullscreen during a SLIDES fade.
-- [ ] Web TV collage with SLIDES HOLD on when a live show starts: it stays held.
+- [x] Web TV collage with SLIDES HOLD on when a live show starts: it stays held.
+  auto 2026-12-09 (audit_items.spec.ts, headless Chromium, a real relay socket): COLLAGE + SLIDES, H → HOLD; the relay sends a broadcaster: after LIVE the hold is still on, the button still pressed and not dimmed, still COLLAGE + SLIDES. Nothing left.
 
 ## 17. Before release
 

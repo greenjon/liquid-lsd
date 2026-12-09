@@ -39,6 +39,7 @@ Every item goes in one of five buckets:
 - w11 `w11_flash`: feedback / trail effects back from bypass, Dry/Wet 0 and FX ON off show no stale frame (27/27; correlation against the old picture, since pixel distance can't tell black from Mandala). iMouse fixed by code.
 - §5 off-air half rate: new unit test `DeckRenderBudgetTest` (7) covers level 0, master 0, BG 0, preference off, streamed PV full size; two items ticked.
 - w12 `w12_items` fx_shortlist_tip (4/4): tooltip position and Ctrl+wheel into favorites work; finding: multi-category effects switch the walk's category (question in the checklist).
+- Web: `audit_items.spec.ts` + SLIDES HOLD across a live start (16f, ticked) and VIDEO/MOTION during live (16e, partly).
 - Pack `all` rebuilt with reels, fxsheets and responses: 210 items.
 - Next: the A waves by section (§1-§9c items with no auto notes), CI loopback for Spout/Syphon.
 

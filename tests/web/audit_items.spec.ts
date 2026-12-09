@@ -90,3 +90,49 @@ test('checklist 16e: AUDIO ONLY (V): radio card, picture controls dimmed and say
   expect(Object.values(pages).every(Boolean)).toBe(true);
   expect(tv.errors).toEqual([]);
 });
+test('checklist 16f: COLLAGE + SLIDES with HOLD on: a live show starting keeps it held', async ({ page, context }) => {
+  only('chromium'); test.setTimeout(90_000);
+  let sock: any = null;
+  await sealOff(context, { relay: (ws) => { sock = ws; } });
+  const tv = await openTV(page); await tv.on(); await watchMessages(page);
+  const vt = (id: string) => page.evaluate((i) => document.getElementById(i)?.getAttribute('aria-valuetext'), id);
+  for (let i = 0; i < 4 && (await vt('videoSwitch')) !== 'COLLAGE'; i++) { await page.keyboard.press('v'); await page.waitForTimeout(400); }
+  for (let i = 0; i < 3 && (await vt('motionSwitch')) !== 'SLIDES'; i++) { await page.keyboard.press('o'); await page.waitForTimeout(400); }
+  await page.waitForTimeout(8000);   // past the power-on ident
+  await page.keyboard.press('h'); await page.waitForTimeout(500);
+  const before = { video: await vt('videoSwitch'), motion: await vt('motionSwitch'), hold: await tv.lsd('LSD.autopilotState.hold'), pressed: await page.getAttribute('#holdBtn', 'aria-pressed') };
+  const t0 = Date.now(); while (!sock && Date.now() - t0 < 15000) await page.waitForTimeout(200);
+  expect(sock, 'the TV connects to the relay').not.toBeNull();
+  sock.send(JSON.stringify({ type: 'state_full', v: 2, clock: { bpm: 128, beats: 16, t: Date.now() }, preset: { deckA: { source: 'metaballs', params: {} }, deckB: null, deckBG: null, mixer: { balance: 0, alpha: 1 }, broadcaster: 'DJ Test' } }));
+  const live = await page.waitForFunction(() => (window as any).LSD.autopilotState.isLiveBroadcast, null, { timeout: 8000 }).then(() => true, () => false);
+  await page.waitForTimeout(1500);
+  const after = { video: await vt('videoSwitch'), motion: await vt('motionSwitch'), hold: await tv.lsd('LSD.autopilotState.hold'), pressed: await page.getAttribute('#holdBtn', 'aria-pressed'), holdDisabled: await page.getAttribute('#holdBtn', 'aria-disabled') };
+  note('16f_slides_hold_live', { before, live, after, msgs: await page.evaluate(() => (window as any).__msgs) });
+  expect(before).toEqual({ video: 'COLLAGE', motion: 'SLIDES', hold: true, pressed: 'true' });
+  expect(live).toBe(true);
+  expect(after).toEqual({ video: 'COLLAGE', motion: 'SLIDES', hold: true, pressed: 'true', holdDisabled: 'false' });
+  expect(tv.errors).toEqual([]);
+});
+test('checklist 16e: during a live show VIDEO and MOTION still switch, and the collage stays the collage', async ({ page, context }) => {
+  only('chromium'); test.setTimeout(90_000);
+  let sock: any = null;
+  await sealOff(context, { relay: (ws) => { sock = ws; } });
+  const tv = await openTV(page); await tv.on();
+  const vt = (id: string) => page.evaluate((i) => document.getElementById(i)?.getAttribute('aria-valuetext'), id);
+  for (let i = 0; i < 4 && (await vt('videoSwitch')) !== 'COLLAGE'; i++) { await page.keyboard.press('v'); await page.waitForTimeout(400); }
+  const t0 = Date.now(); while (!sock && Date.now() - t0 < 15000) await page.waitForTimeout(200);
+  expect(sock, 'the TV connects to the relay').not.toBeNull();
+  sock.send(JSON.stringify({ type: 'state_full', v: 2, clock: { bpm: 128, beats: 16, t: Date.now() }, preset: { deckA: { source: 'metaballs', params: {} }, deckB: null, deckBG: null, mixer: { balance: 0, alpha: 1 }, broadcaster: 'DJ Test' } }));
+  await page.waitForFunction(() => (window as any).LSD.autopilotState.isLiveBroadcast, null, { timeout: 8000 });
+  await page.waitForTimeout(2000);
+  const seen: Record<string, unknown> = { liveVideo: await vt('videoSwitch'), liveMotion: await vt('motionSwitch') };
+  await page.keyboard.press('o'); await page.waitForTimeout(500); seen.motionAfterO = await vt('motionSwitch');
+  await page.keyboard.press('v'); await page.waitForTimeout(800); seen.videoAfterV = await vt('videoSwitch');
+  seen.stillLive = await tv.lsd('LSD.autopilotState.isLiveBroadcast');
+  note('16e_live_switches', seen);
+  expect(seen.liveVideo).toBe('COLLAGE');
+  expect(seen.motionAfterO).not.toBe(seen.liveMotion);
+  expect(seen.videoAfterV).toBe('FULL VIDEO');
+  expect(seen.stillLive).toBe(true);
+  expect(tv.errors).toEqual([]);
+});
