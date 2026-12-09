@@ -48,7 +48,8 @@ Library tabs are now Sources, FX, Transitions, Queues, Macros.
 - [ ] Unsaved-changes prompt: Enter saves, Esc cancels (Esc did nothing there before 2026-10-23), buttons the same width, "Don't ask again" says loads are undoable. Eject and Copy/Move/Swap are not undoable and the Preferences tooltip says so.
   auto: Enter saves and loads, Esc cancels. Left for you: button widths, wording, the Preferences tooltip.
   auto 2026-11-14: three equal buttons, the checkbox says Ctrl+Z undoes loads, Esc keeps the deck as it was. Left for you: the Preferences tooltip.
-- [ ] Closing Video Export while it waits on the unsaved-changes prompt does NOT start the export.
+- [x] Closing Video Export while it waits on the unsaved-changes prompt does NOT start the export.
+  auto 2026-12-09 (code, VideoExportModal): with a preset snapshot the export starts only from the load's callback, and only if a token taken at Start still matches; Close, Esc and the window closing any other way all bump the token first, so a load (or its unsaved-changes prompt) finishing after the window closed starts nothing. Cancel in the prompt says "Export cancelled: preset snapshot ... was not loaded." Nothing left.
 
 ## 2. Slots bound in place, pair view and Edit
 

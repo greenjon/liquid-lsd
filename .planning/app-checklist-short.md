@@ -2,9 +2,9 @@
 
 Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Details and history are in the full file.
 
-231 open items.
+230 open items.
 
-## 1. Library and browser (16)
+## 1. Library and browser (15)
 
 - [ ] (2026-11-14) Add to Playlist submenu on Sources, FX and Transitions: _(no auto notes)_
 - [ ] Rename a saved FX single, an FX chain and a transition that are in a playlist and a queue: **Left for you:** the garden thumbnail.
@@ -21,7 +21,6 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 - [ ] Load a single `.lsdfx` into a full chain:
 - [ ] Drop targets: deck badge takes presets, stock sources, external video, `.lsdfxchain` and `.lsdfx`. **Left for you:** external video, Edit's slot drop.
 - [ ] Unsaved-changes prompt: **Left for you:** the Preferences tooltip.
-- [ ] Closing Video Export while it waits on the unsaved-changes prompt does NOT start the export. _(no auto notes)_
 
 ## 2. Slots bound in place, pair view and Edit (13)
 
