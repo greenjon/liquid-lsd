@@ -446,6 +446,7 @@ auto 2026-12-08 (TV v85 working tree): ui_check 230/230, tape_check 85/85 (3 che
 - [ ] Twister: Ctrl-C the app in native mode, the Twister leaves native mode and goes dark; unplug it while playing, the picture doesn't freeze; plug it back in, it comes back.
   auto (simulated): nothing sent while unplugged, app keeps running, lights rewritten and native mode re-entered on replug. Left for you: Ctrl-C, hardware.
 - [ ] Tooltips: hover the new ones (System Volume, Master BPM and presets, Library tabs, MIDI mapping columns, Broadcast buttons) and a few converted knob/slider tooltips (what / gestures / MIDI layout). Menus say "MIDI Learn (X)" / "OSC Learn (X)"; MIDI Preferences column says Control; the transition on/off checkbox no longer says Bypass; colours of the menu bar, About, Link button and Clock row group tints look unchanged (dark) and sensible (light).
+  auto 2026-12-09 (w7 tooltip sweep, 619 widgets in 21 views, results/tooltips_*.tsv): System Volume, Master BPM, the BPM preset buttons, the Library tabs, Audio Response and Input Trim all show their tooltips; the only widgets without one are the Preferences category buttons, the ISF folder buttons and one unlabelled slider. Left for you: Broadcast buttons and the MIDI mapping columns (not in the swept views), wording.
 
 ## 16c. Audit fixes (2026-11-15)
 
@@ -456,6 +457,7 @@ auto 2026-12-08 (TV v85 working tree): ui_check 230/230, tape_check 85/85 (3 che
 - [ ] Run past 60 s: `last_session.json` updated, no hitch; quit and restart restores it. Starring, recents and a key rebinding survive a restart.
 - [ ] FX list with 3 selected: press one, move off, release, click elsewhere: the selection stays. FX/Transitions row tooltips unchanged. A stock chain loads clean; editing a Metaknob link makes it dirty.
 - [ ] Hover Audio Response, Input Trim, System Volume, Master BPM, Rate Limit and Seq Length/Phase/Step Hold/Offset: the explanation shows under the name in both the label and track tooltips.
+  auto 2026-12-09 (w7 tooltip sweep): Audio Response, Input Trim and System Volume show their tooltips (texts in results/tooltips_tips_prefs_AUDIO_ENGINE.tsv). Left for you: Master BPM, Rate Limit and the Seq tooltips' wording.
 - [ ] MST > CTRL and LEVELS: hover row labels, descriptions and the new names show. BG Queue / BG FX Queue Export and Clear tooltips say "BG Queue" / "BG FX Queue".
 - [ ] Light theme: FX slot cell backgrounds (filled and empty) and the Queues pane column shading look as before; macro/Metaknob-driven row labels still cyan (dark) / teal (light).
 - [ ] Spot-check the new OSC/MIDI preferences, Video Export and Go Live tooltips (Go Live in both states).

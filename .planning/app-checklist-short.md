@@ -274,7 +274,7 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 - [ ] Clear each queue (A/B, BG, both FX queues, Transition), drop files onto one, add a playlist from its right-click menu: **Left for you:** file drops.
 - [ ] Fractal Flame with Pool or Breed: _(no auto notes)_
 - [ ] Twister: Ctrl-C the app in native mode, the Twister leaves native mode and goes dark; unplug it while playing, the picture doesn't freeze; plug it back in, it comes back. **Left for you:** Ctrl-C, hardware.
-- [ ] Tooltips: hover the new ones (System Volume, Master BPM and presets, Library tabs, MIDI mapping columns, Broadcast buttons) and a few converted knob/slider tooltips (what / gestures / MIDI layout). _(no auto notes)_
+- [ ] Tooltips: hover the new ones (System Volume, Master BPM and presets, Library tabs, MIDI mapping columns, Broadcast buttons) and a few converted knob/slider tooltips (what / gestures / MIDI layout). **Left for you:** Broadcast buttons and the MIDI mapping columns (not in the swept views), wording.
 
 ## 16c. Audit fixes (2026-11-15) (11)
 
@@ -284,7 +284,7 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 - [ ] Save a preset, rename one: _(no auto notes)_
 - [ ] Run past 60 s: `last_session.json` updated, no hitch; quit and restart restores it. _(no auto notes)_
 - [ ] FX list with 3 selected: _(no auto notes)_
-- [ ] Hover Audio Response, Input Trim, System Volume, Master BPM, Rate Limit and Seq Length/Phase/Step Hold/Offset: _(no auto notes)_
+- [ ] Hover Audio Response, Input Trim, System Volume, Master BPM, Rate Limit and Seq Length/Phase/Step Hold/Offset: **Left for you:** Master BPM, Rate Limit and the Seq tooltips' wording.
 - [ ] MST > CTRL and LEVELS: _(no auto notes)_
 - [ ] Light theme: FX slot cell backgrounds (filled and empty) and the Queues pane column shading look as before; macro/Metaknob-driven row labels still cyan (dark) / teal (light). _(no auto notes)_
 - [ ] Spot-check the new OSC/MIDI preferences, Video Export and Go Live tooltips (Go Live in both states). _(no auto notes)_
