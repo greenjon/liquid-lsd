@@ -44,6 +44,7 @@ Every item goes in one of five buckets:
 - w12 restore_factory (3/3): Restore adds deleted factory items, overwrites nothing. Bug found and fixed (e729918): its result message was never shown; now a toast (RestoreSummaryTest). Code-checked: Video Export close while waiting.
 - Web: `audit_items.spec.ts` + SLIDES HOLD across a live start (16f, ticked) and VIDEO/MOTION during live (16e, partly).
 - Pack `all` rebuilt with reels, fxsheets and responses: 210 items.
+- Later the same night: unit tests added for the off-air budget, the clock knob's bar flash, multi-target Metaknob placement and the Restore message; full suite 1515/1515 at the end. Findings waiting for a decision are marked "Left for you" in the checklist: FX shortlist walk across categories (§6), section-modulator exceptions on five newer sources (§9b), "Cyclic mutant" display name (§9).
 - Next: the A waves by section (§1-§9c items with no auto notes), CI loopback for Spout/Syphon.
 
 ## Phase 0: harness (prerequisite, ~half a day)
