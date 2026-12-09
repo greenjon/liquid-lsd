@@ -24,7 +24,17 @@ Every item goes in one of five buckets:
 - MIDI (wave 3 priority), 2026-12-09: the FX-queue CC question was three bugs, all fixed with tests: d8184c0 (presses cleared before read), 0c863b6 (MIDI Learn timeout clock under simulated time), afec62d (A/B + BG queue presses dropped with Auto off). `tw_fxq_midi`, `tw_fxq_learn`, `c_midi_plus3` pass at afec62d.
 - Harness gotcha: tour mode opens MIDI only with `LSD_FAKE_TWISTER=1` (automatic for `tw_*`/`xt_*` cases; others need `ENVS`), and the fake Twister's profile takes events while browsing, so generic-controller tests pass `param='nanoKONTROL2'` on `midi` steps.
 - The other 10 failing `round8/cases12` cases also failed in round 8 and are interpreted in `round8/notes.md` (discovery cases, known limits); not regressions.
-- Next: H4 (virtual ALSA port), then the A waves by section (§1-§9c), then GPU M runs on mains.
+- H4, 2026-12-09: no virtual ALSA port without root (Java Sound sees rawmidi devices only; `snd-virmidi` needs modprobe). Instead the tour `midi` step sends real `ShortMessage`s through the device receiver (45ed344): parsing and the CV tables run as for a device. All MIDI/Twister cases rerun: pass except the two known discovery cases, now rewritten (`tw_learn_three` passes; `tw_quick_master` is Shift+tap by design).
+- Overnight 2026-12-09, review packs (GPU, on mains), all checks pass unless noted:
+  - w4 `w4_fxrolls`: 29 effects x 8 deck-die rolls, 8 transitions x 8 die rolls mid-fade (140/140). Pack `fxrolls`. Dim rolls flagged on kaleidoscope (2 of 8 nearly empty) and luma_key (1).
+  - w5 `w5_reels`: 21 source reels, 40 s with sound across a real drop (63/63). Pack `reels`.
+  - w6 `w6_fxsheets`: Wallpaper 17 groups, Gasket 6x6 Sides x Per Vertex (720p and 1080p) + clips. Pack `fxsheets`.
+  - w8 `w8_responses`: 29 effect + 8 transition response clips around a real drop, Metaknob 0/50/100 % sheet (112/112; every Metaknob changes the picture). Pack `responses`.
+  - w1 rerun with widget rectangles; `contrast_views.py` (about 110 widgets under 3:1 per size/theme, an estimate). Pack `views` (dark | light side by side, rings).
+  - w7 `w7_tips`: tooltip sweep, 619 widgets in 21 views; table in `results/tooltips_*.tsv`.
+  - Web: `tests/web/audit_items.spec.ts` (made-up ?tape=, MENU pages, ? page V/O, chat joins only on C, AUDIO ONLY) all pass.
+  - Pack `all` = every pack in one page with a Section filter: `cd tests/web/.cache/harness/review/all && python3 -m http.server 8765`, open http://localhost:8765/review.html, Export verdicts, then `scripts/verify/harness/apply_verdicts.py verdicts.json`.
+- Next: the A waves by section (§1-§9c items with no auto notes), CI loopback for Spout/Syphon.
 
 ## Phase 0: harness (prerequisite, ~half a day)
 
