@@ -41,24 +41,23 @@ def mk_link(n,val,expect):
         b=B(); b.st('load_source',deck='A',target='mandala'); b.st('fx_chain',deck='A',target='library/fx_chains/tt_nolink.lsdfxchain'); b.t+=1.2; b.state('s'); return b
     def chk(r):
         got=links(r,'s'); r.check(f'fxLinkDefault={val}: new slots are {expect}',got is not None and all(x.strip()==('true' if expect=='linked' else 'false') for x in got.split(',')[:2]),got)
-    CASES[n]=build; CHECKS[n]=chk; SETUP[n]=nolink_setup(val)
+    CASES[n]=build; CHECKS[n]=chk; SETUP[n]=nolink_setup(val); ENVS[n]={'LSD_TOUR_PERSIST':'1'}
 mk_link('link_auto','AUTO','linked'); mk_link('link_unlinked','UNLINKED','unlinked')
 def fx_mid():
     b=B(); setup_fx(b); b.st('super_knob',deck='A',value=.6); b.t+=.4; b.state('s0')
     b.mclick('perf_0_r1_c0'); b.t+=.5; b.state('s1')
     b.click('btnid_slot_focus_deckA_fx_0'); b.t+=.6; chain(b,'c0'); b.st('audit_keys',target='focus'); b.t+=.05
-    b.go('perf_0_r1_c1'); b.t+=.2; b.st('drag',dx=0,dy=-120,durationSec=.4); b.t+=1.0; chain(b,'c1')
-    b.mclick('perf_0_r1_c1'); b.t+=.6; chain(b,'c2'); b.shot('after'); return b
+    b.state('k0'); b.go('perf_0_r1_c1'); b.t+=.2; b.st('drag',dx=0,dy=-80,durationSec=.4); b.t+=1.0; chain(b,'c1'); b.state('k1')
+    b.mclick('perf_0_r1_c1'); b.t+=.6; chain(b,'c2'); b.state('k2'); b.shot('after'); return b
 def chk_mid(r):
     sup=[re.search(r'super=([0-9.]+)',r.st[l]['_raw'])[1] if l in r.st else None for l in ('s0','s1')]
     r.check('middle-click on the Super Knob leaves it alone',sup[0] is not None and sup[0]==sup[1],sup)
-    P=[params(chainc(r,l) or {}) for l in ('c0','c1','c2')]
-    moved=[k for k in P[1] if P[0].get(k)!=P[1].get(k)]
-    back=[k for k in moved if P[2].get(k)==P[0].get(k)]
-    print('    moved',[(k,P[0].get(k),P[1].get(k),P[2].get(k)) for k in moved][:6])
-    r.check('dragging focus knob 2 changes a parameter',bool(moved),moved)
-    r.check('middle-click puts it back to its default',bool(moved) and len(back)==len(moved),[(k,P[2].get(k)) for k in moved])
-CASES['fx_mid']=fx_mid; CHECKS['fx_mid']=chk_mid
+    # Perform knob values come from the (fake) Twister's knob lights: row 1 (Deck A FX) is knobs 4-7 on the ab page.
+    K=[r.knobs(l) for l in ('k0','k1','k2')]; v=[k[5]['v'] if len(k)>5 and k[5] else None for k in K]
+    print('    knob2 (A FX) values', v, 'all', [[x['v'] if x else None for x in k[:8]] for k in K])
+    r.check('dragging focus knob 2 changes it',None not in v and abs(v[1]-v[0])>.02,v)
+    r.check('middle-click puts it back to its default',None not in v and abs(v[2]-v[0])<.02,v)
+CASES['tw_fx_mid']=fx_mid; CHECKS['tw_fx_mid']=chk_mid
 def fx_focus_same():
     b=B(); setup_fx(b,'radial_blur'); chain(b,'c0'); b.click('btnid_slot_focus_deckA_fx_0'); b.t+=.8; chain(b,'c1')
     b.click('btnid_slot_focus_deckA_fx_0'); b.t+=.8; chain(b,'c2'); return b

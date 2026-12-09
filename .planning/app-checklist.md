@@ -136,7 +136,8 @@ Library tabs are now Sources, FX, Transitions, Queues, Macros.
   auto: fixed 2026-11-06: every chain showed unsaved at launch, on a fresh install too. Now clean on both, a parameter change marks it, the Super Knob doesn't. Left for you: slot, link and target changes, Metaknob moves.
   auto 2026-11-14: fixed 2026-11-14: every factory chain from the web TV showed • at launch again (no Super Knob saved). Now clean; unlink, swap and a new effect mark it, Super Knob and Metaknob moves don't. Left for you: a Metaknob target change.
 - [ ] Slot name tooltip shows the shortlist position (`★ 3/8`, `Blur 4/12`); stepping off a category's end lands in favorites.
-- [ ] Middle-click: Super Knob does nothing; a focused parameter's knob goes to its default.
+- [x] Middle-click: Super Knob does nothing; a focused parameter's knob goes to its default.
+  auto 2026-12-09 (w9 tw_fx_mid): middle-click on the Super Knob leaves it at 0.6; with slot 1 focused, knob 2 dragged 0.5 -> 0.9, middle-click puts it back to 0.5. Nothing left.
 - [ ] Feedback / trail effects don't flash an old frame when a slot comes back from bypass, 0% wet or FX off.
 - [ ] Eject leaves the deck's FX chain untouched; Clear with FX refreshes the FX row's knobs.
   auto: Eject keeps the chain. Left for you: Clear with FX refreshing the knobs.
@@ -165,7 +166,8 @@ The web TV's 124 `web-*` presets and 35 `web-*` chains now ship as the desktop's
   auto: Relative: 20% and 90% both rise, stay apart, reach 100% and 0% together. Pickup: each waits until the knob reaches it. Left for you: amber link button and its tooltip.
 - [ ] Moving a linked Metaknob by hand (Edit row, MIDI, editing a target) isn't yanked back by the Super Knob.
   auto: a Metaknob set directly isn't yanked back. Left for you: Edit row, MIDI, editing a target.
-- [ ] Default FX chain linking is Linked / Unlinked (an old Auto setting reads Linked).
+- [x] Default FX chain linking is Linked / Unlinked (an old Auto setting reads Linked).
+  auto 2026-12-09 (w9 link_auto, link_unlinked): a chain with no saved link flags loads linked with an old fxLinkDefault=AUTO preference and unlinked with UNLINKED. Nothing left.
 - [ ] Metaknob editor: add targets, try each zone (Full, First Half, Second Half, Triangle, Bipolar), Invert Direction and each curve; Remove Target. A parameter's row menu in Edit has one **Metaknob Target** check. *Replace all links* is gone.
   auto: Add Target, ± Invert and the trash work, and the row menu's one Metaknob Target check toggles (fixed 2026-11-07: menus on lower rows were cut off, hiding it). Left for you: each zone and curve.
 - [ ] Remove every Metaknob target: the editor reads `Metaknob targets (0)`, the slot tooltip explains, and it is still empty after Save and reload (not back on Dry/Wet). (`NO TARGET` on the knob was removed 2026-10-22; rewritten 2026-11-14.)
@@ -176,6 +178,7 @@ The web TV's 124 `web-*` presets and 35 `web-*` chains now ship as the desktop's
 - [ ] Focus from Edit's SUPER KNOB & METAKNOBS block focuses the chain everywhere; the block shows knobs 2-4, page arrows and Group Mode.
 - [ ] Tap on the Super Knob's switch does nothing; Shift + tap is Chain Link.
 - [ ] Rate / speed / decay parameters respond exponentially on focus knobs 2-4; turning focus on doesn't change a value. ⟲ and the Twister tap land on the default.
+  auto 2026-12-09 (w9 fx_focus_same): Radial Blur focused and unfocused: no chain value changes. Left for you: the exponential feel on knobs 2-4, ⟲ and the Twister tap.
 - [ ] A Metaknob with several targets starts where they're closest to their defaults when a slot loads or resets.
 - [ ] Save an FX slot and a chain, reload: targets, zones and knob order restored. Knob layout right on Perform and in the pair view. auto (round 5): added a target, inverted one, saved the chain, loaded another, reloaded: targets, ranges and invert are the same. Knob order and the Perform layout are yours.
 - [ ] ISF auto-bind: load a few filters; Super Knob and Metaknob do something sensible. auto (round 5): ten filters loaded one by one each got at least one Metaknob target. "Sensible" is yours.

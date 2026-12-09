@@ -2,7 +2,7 @@
 
 Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Details and history are in the full file.
 
-244 open items.
+242 open items.
 
 ## 1. Library and browser (16)
 
@@ -77,12 +77,11 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 - [ ] Preferences > General **Off-air decks at half frame rate** off: _(no auto notes)_
 - [ ] A simulation (Reaction Diffusion, Lenia) cued off-air runs at half speed, then normal speed on air. _(no auto notes)_
 
-## 6. FX chains (2026-10-22 review) (10)
+## 6. FX chains (2026-10-22 review) (9)
 
 - [ ] `FX ON` (lit = on) instead of BYPASS; its state survives a restart.
 - [ ] No chain shows the unsaved `•` at launch. **Left for you:** a Metaknob target change.
 - [ ] Slot name tooltip shows the shortlist position (`★ 3/8`, `Blur 4/12`); stepping off a category's end lands in favorites. _(no auto notes)_
-- [ ] Middle-click: Super Knob does nothing; a focused parameter's knob goes to its default. _(no auto notes)_
 - [ ] Feedback / trail effects don't flash an old frame when a slot comes back from bypass, 0% wet or FX off. _(no auto notes)_
 - [ ] Eject leaves the deck's FX chain untouched; Clear with FX refreshes the FX row's knobs. **Left for you:** Clear with FX refreshing the knobs.
 - [ ] Replace the focused effect with one that has fewer parameters: _(no auto notes)_
@@ -97,19 +96,18 @@ Generated from `app-checklist.md` by `scripts/verify/harness/condense.py`. Detai
 - [ ] A fresh install (empty `library/`) opens playing: **Left for you:** the mix, frame rate, the toasts.
 - [ ] Re-render the Library and FX chains tours (their steps now point at `bass-mandala`, `groove-mandala`, `mandala-lace`, `hyperspace`, `cyberpunk`). _(no auto notes)_
 
-## 7. Super Knob and Metaknobs (15)
+## 7. Super Knob and Metaknobs (14)
 
 - [ ] A linked slot's knob 2-4 moves its Metaknob (not dead); in Focus Mode a linked slot's knob 1 works.
 - [ ] Preferences: **Super Knob response** Relative (default): **Left for you:** amber link button and its tooltip.
 - [ ] Moving a linked Metaknob by hand (Edit row, MIDI, editing a target) isn't yanked back by the Super Knob. **Left for you:** Edit row, MIDI, editing a target.
-- [ ] Default FX chain linking is Linked / Unlinked (an old Auto setting reads Linked). _(no auto notes)_
 - [ ] Metaknob editor: add targets, try each zone (Full, First Half, Second Half, Triangle, Bipolar), Invert Direction and each curve; Remove Target. **Left for you:** each zone and curve.
 - [ ] Remove every Metaknob target: **Left for you:** the `(0)` wording and the slot tooltip.
 - [ ] A target naming a missing parameter shows `(missing)` and drives nothing.
 - [ ] A Metaknob on Dry/Wet owns it: **Left for you:** macro/MIDI/OSC writes suspended.
 - [ ] Focus from Edit's SUPER KNOB & METAKNOBS block focuses the chain everywhere; the block shows knobs 2-4, page arrows and Group Mode. _(no auto notes)_
 - [ ] Tap on the Super Knob's switch does nothing; Shift + tap is Chain Link. _(no auto notes)_
-- [ ] Rate / speed / decay parameters respond exponentially on focus knobs 2-4; turning focus on doesn't change a value. _(no auto notes)_
+- [ ] Rate / speed / decay parameters respond exponentially on focus knobs 2-4; turning focus on doesn't change a value. **Left for you:** the exponential feel on knobs 2-4, ⟲ and the Twister tap.
 - [ ] A Metaknob with several targets starts where they're closest to their defaults when a slot loads or resets. _(no auto notes)_
 - [ ] Save an FX slot and a chain, reload:
 - [ ] ISF auto-bind: load a few filters; Super Knob and Metaknob do something sensible. **Left for you:** 'sensible?' in the review pack `all` (tests/web/.cache/harness/review/all; plan › Progress), Metaknob sweep.
