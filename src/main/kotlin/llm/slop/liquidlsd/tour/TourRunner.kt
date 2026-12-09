@@ -84,7 +84,9 @@ class TourRunner(
     private var rippleY = 0f
     private var mouseDown = false
     private var rightPressUntil = -1.0
+    private var middlePressUntil = -1.0
     private var rightDown = false
+    private var middleDown = false
     /** Keyboard and wheel input still to deliver, one entry per frame (type, key, scroll). */
     private val inputQueue = ArrayDeque<(imgui.ImGuiIO) -> Unit>()
     private var highlight: WidgetRegistry.Rect? = null
@@ -215,6 +217,7 @@ class TourRunner(
         }
         mouseDown = t < pressUntil
         rightDown = t < rightPressUntil
+        middleDown = t < middlePressUntil
     }
 
     private fun resolve(step: TourStep): Pair<Float, Float>? {
@@ -307,6 +310,10 @@ class TourRunner(
             }
             "rclick" -> {
                 rightPressUntil = t + (step.durationSec ?: CLICK_HOLD_SEC)
+                rippleStart = t; rippleX = curX; rippleY = curY
+            }
+            "mclick" -> {
+                middlePressUntil = t + (step.durationSec ?: CLICK_HOLD_SEC)
                 rippleStart = t; rippleX = curX; rippleY = curY
             }
             "set_page" -> step.target?.let { UITheme.performancePageId = it }
@@ -506,6 +513,7 @@ class TourRunner(
         io.addMousePosEvent(curX, curY)
         io.addMouseButtonEvent(0, mouseDown)
         io.addMouseButtonEvent(1, rightDown)
+        io.addMouseButtonEvent(2, middleDown)
         inputQueue.removeFirstOrNull()?.invoke(io)
     }
 

@@ -12,6 +12,7 @@ class B:
         s.t+=.13; return s
     def click(s,*a,**k): s.go(*a,**k); s.st("click",dt=.03); s.t+=.2; return s
     def rclick(s,*a,**k): s.go(*a,**k); s.st("rclick",dt=.03); s.t+=.2; return s
+    def mclick(s,*a,**k): s.go(*a,**k); s.st("mclick",dt=.03); s.t+=.2; return s
     def dbl(s,*a,**k):
         s.go(*a,**k); s.st("click",dt=.03,durationSec=.03); s.st("click",dt=.1,durationSec=.03); s.t+=.2; return s
     def key(s,k,w=.25): s.st("key",target=k,dt=.04); s.t+=w; return s
