@@ -5,17 +5,20 @@ Landing page: website/templates/index.html + website/assets.
 Docs:         user guide only, built with MkDocs Material from docs/ into greenjon/docs/.
               Developer docs, release notes and the archive are left out of the public site.
 
+Layout, the web ring strip, header and footer come from greenjon-web's kit (a sibling checkout, or $GREENJON_WEB).
+Pages link root-relative (/docs/, /assets/...), as the site is served at the root of its domain.
+
 Usage: python3 scripts/build_website.py [--out DIR]
 """
 import argparse
 import html
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
-from datetime import date
 from pathlib import Path
 
 import yaml
@@ -30,6 +33,18 @@ SITE_URL = f"https://{SITE_HOST}"
 MEDIA_URL = "https://www.spaz.org/~gj/liquid-lsd-files"
 PUBLIC_NAV_DROP = ("Developer Reference", "Operations & Tuning", "Release Notes")
 STAGE_DROP = ("developer", "archive", "licenses", "release_notes.md")
+KIT = Path(os.environ.get("GREENJON_WEB", ROOT.parent / "greenjon-web")) / "kit"
+if not (KIT / "sitekit.py").exists():
+    sys.exit(f"greenjon-web's kit not found at {KIT}: clone github.com/greenjon/greenjon-web next to this repo, or set GREENJON_WEB")
+sys.path.insert(0, str(KIT))
+import sitekit  # noqa: E402
+
+SITE = sitekit.Site(
+    id="liquid-lsd", name="Liquid LSD", host=SITE_HOST, icon="/assets/images/logo.svg",
+    nav=[("Features", "/#features"), ("Tour", "/tour/"), ("Docs", "/docs/"), ("Source", GITHUB_URL)],
+    cta=("Download", "/#download"),
+    footer=f"""<p>Audio-reactive visuals for live performance. Free software under the <a href="{GITHUB_URL}/blob/main/LICENSE">GPL-3.0</a>.</p>
+      <p><a href="{GITHUB_URL}">Source code</a> · <a href="{GITHUB_URL}/releases">All releases</a> · <a href="{GITHUB_URL}/issues">Report a bug</a> · <a href="/tour/">Guided tour</a> · <a href="/docs/">Documentation</a></p>""")
 
 
 
@@ -105,43 +120,30 @@ def landing_section(steps: list, hero: dict | None) -> str:
         if not st:
             continue
         cards.append(
-            f'<a class="action-card" href="tour/#{st["slug"]}">'
+            f'<a class="card action-card" href="/tour/#{st["slug"]}">'
             f'<video muted loop playsinline preload="none" data-loop data-src="{st["loop"]}" poster="{st["poster"]}"></video>'
             f'<span class="action-card-body"><strong>{html.escape(st["title"])}</strong>{html.escape(f["blurb"])}</span></a>')
     if not cards:
         return ""
-    player = f'<div class="action-player">{facade(hero, "", "Watch the overview")}</div>' if hero else ""
+    player = f'<div class="action-player">{facade(hero, "/", "Watch the overview")}</div>' if hero else ""
     return (
-        '<section id="in-action" class="features-section action-section"><div class="container">'
-        '<div class="section-heading text-center"><span class="section-sub">The real app</span>'
-        '<h2 class="section-title">See it in action</h2></div>'
-        f'{player}<div class="action-grid">{"".join(cards)}</div>'
-        f'<p class="text-center action-cta"><a href="tour/" class="btn btn-primary btn-lg">Take the full tour ({len(steps)} chapters)</a></p>'
+        '<section id="in-action" class="section"><div class="container">'
+        '<h2>See it in action</h2><p class="section-lede">The real app.</p>'
+        f'{player}<div class="grid">{"".join(cards)}</div>'
+        f'<p class="action-cta"><a href="/tour/" class="btn btn-primary">Take the full tour ({len(steps)} chapters)</a></p>'
         '</div></section>')
 
 
-def build_landing(out: Path, section: str) -> None:
-    page = (ROOT / "website/templates/index.html").read_text()
-    page = page.replace("{{GITHUB_URL}}", GITHUB_URL).replace("{{SITE_URL}}", SITE_URL).replace("{{TOUR_SECTION}}", section)
-    (out / "index.html").write_text(page)
+def build_landing(out: Path, section: str, has_tour: bool) -> None:
+    subs = sitekit.chrome(SITE) | {"{{GITHUB_URL}}": GITHUB_URL, "{{TOUR_SECTION}}": section}
+    sitekit.write_page(ROOT / "website/templates/index.html", out / "index.html", subs)
     shutil.copytree(ROOT / "website/assets", out / "assets", dirs_exist_ok=True)
-    for name in ("404.html", "robots.txt"):
-        src = ROOT / "website/static" / name
-        if src.exists():
-            (out / name).write_text(src.read_text().replace("{{SITE_URL}}", SITE_URL))
-    (out / "CNAME").write_text(SITE_HOST + "\n")  # GitHub Pages custom domain
-    (out / ".nojekyll").write_text("")
-    pages = [f"{SITE_URL}/"] + [
-        f"{SITE_URL}/docs/{p.parent.relative_to(out / 'docs')}/".replace("/./", "/")
+    pages = ["", "docs/"] + [
+        f"docs/{p.parent.relative_to(out / 'docs')}/"
         for p in sorted((out / "docs").rglob("index.html"))
         if p.parent != out / "docs" and p.parent.name != "search"
-    ]
-    pages.insert(1, f"{SITE_URL}/docs/")
-    urls = "\n".join(f"  <url><loc>{u}</loc><lastmod>{date.today()}</lastmod></url>" for u in pages)
-    (out / "sitemap.xml").write_text(
-        '<?xml version="1.0" encoding="UTF-8"?>\n'
-        f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n'
-    )
+    ] + (["tour/"] if has_tour else [])
+    sitekit.finalize(out, SITE, pages)
 
 
 def fmt_time(t: float) -> str:
@@ -231,7 +233,7 @@ def build_tour(out: Path, tours: Path, hero: dict | None) -> list:
             ]
             i = len(steps)
             slug = f'{v["id"]}/{ch["id"]}'
-            steps.append({"slug": slug, "vtitle": v["title"], "title": ch["title"], "docs": v["docs"],
+            steps.append({"slug": slug, "vtitle": v["title"], "title": ch["title"], "docs": "/" + v["docs"],
                           "clip": f'{MEDIA_URL}/{v["id"]}/{clip.name}', "loop": loop_rel, "poster": f'{MEDIA_URL}/{v["id"]}/{ch["id"]}.jpg', "dur": round(dur, 2), "captions": caps})
             nav.append(f'        <a href="#{slug}" data-step="{i}"><span class="n">{i + 1:02d}</span>{html.escape(ch["title"])}</a>')
             rows = "\n".join(
@@ -242,17 +244,14 @@ def build_tour(out: Path, tours: Path, hero: dict | None) -> list:
             transcript.append(f'        <h4 id="t-{slug.replace("/", "-")}">{i + 1:02d} · {html.escape(ch["title"])}</h4>\n        <ol>\n{rows}\n        </ol>')
     if not steps:
         return []
-    page = (ROOT / "website/templates/tour.html").read_text()
     full = ""
     if hero:
         full = ('<details class="tour-full"><summary>Watch the full overview</summary>'
-                + facade(hero, "../", "Play the full overview") + "</details>")
+                + facade(hero, "/", "Play the full overview") + "</details>")
     data = json.dumps(steps).replace("</", "<\\/")
-    for k, val in {"{{NAV}}": "\n".join(nav), "{{TRANSCRIPT}}": "\n".join(transcript), "{{DATA}}": data,
-                   "{{COUNT}}": f"{len(steps):02d}", "{{FULL}}": full, "{{GITHUB_URL}}": GITHUB_URL, "{{SITE_URL}}": SITE_URL}.items():
-        page = page.replace(k, val)
-    (out / "tour").mkdir(exist_ok=True)
-    (out / "tour/index.html").write_text(page)
+    subs = sitekit.chrome(SITE) | {"{{NAV}}": "\n".join(nav), "{{TRANSCRIPT}}": "\n".join(transcript), "{{DATA}}": data,
+                                   "{{COUNT}}": f"{len(steps):02d}", "{{FULL}}": full, "{{GITHUB_URL}}": GITHUB_URL}
+    sitekit.write_page(ROOT / "website/templates/tour.html", out / "tour/index.html", subs)
     return steps
 
 
@@ -279,10 +278,7 @@ def main() -> int:
     hero = copy_hero(out, tours, hero_video)
     steps = build_tour(out, tours, hero)
     n = len(steps)
-    build_landing(out, landing_section(steps, hero))
-    if n:
-        (out / "sitemap.xml").write_text((out / "sitemap.xml").read_text().replace(
-            "</urlset>", f"  <url><loc>{SITE_URL}/tour/</loc><lastmod>{date.today()}</lastmod></url>\n</urlset>"))
+    build_landing(out, landing_section(steps, hero), bool(n))
     print(f"Tour page: {n} chapters.")
     print(f"Site built in {out}; media in {out / 'tour/media'} for {MEDIA_URL}. Publish with scripts/publish_site.sh.")
     return 0

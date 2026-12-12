@@ -12,231 +12,137 @@
   <meta property="og:url" content="{{SITE_URL}}/">
   <meta property="og:image" content="{{SITE_URL}}/assets/images/og.png">
   <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="assets/css/site.css">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon.png">
-  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <meta name="theme-color" content="#0f141d">
+  <link rel="stylesheet" href="/assets/kit/base.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/logo.svg">
 </head>
-<body class="theme-dark">
-  <!-- Header / Navigation -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="brand">
-        <img src="assets/images/logo.svg" alt="Liquid LSD Logo" class="brand-logo">
-        <span class="brand-text">Liquid <span class="accent-text">LSD</span></span>
-      </a>
-      <nav class="nav-links">
-        <a href="#features">Features</a>
-        <a href="tour/">Tour</a>
-        <a href="docs/index.html">Documentation</a>
-        <a href="#download" class="btn btn-sm btn-primary">Download</a>
-        <a href="{{GITHUB_URL}}" target="_blank" rel="noopener" class="nav-icon-link" title="GitHub Repository">
-          <svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-          </svg>
-        </a>
-      </nav>
-      <button class="mobile-toggle" aria-label="Toggle Navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </header>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  {{RING}}
+  {{HEADER}}
 
-  <!-- Hero Section -->
-  <section class="hero-section">
-    <div class="container hero-inner">
-      <div class="hero-badge">
-        <span class="badge-dot"></span> Free &bull; Open source &bull; <span data-version>0.9 pre-release</span>
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <div class="badge"><span class="badge-dot"></span> Free &bull; Open source &bull; <span data-version>0.9 pre-release</span></div>
+        <h1>Liquid <span class="mint">LSD</span></h1>
+        <p class="lede">Visuals that move with your music. Layer generative shaders, shape them with your hands, and perform
+          live &mdash; on Linux, macOS and Windows.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#download">Download</a>
+          <a class="btn" href="/docs/">Read the docs</a>
+          <a class="btn" href="/tour/">Take the tour</a>
+        </div>
+        <div class="pills">
+          <span>4 decks</span><span>ISF shaders</span><span>MIDI &amp; OSC control</span><span>Ableton Link</span>
+          <span>Linux &bull; macOS &bull; Windows</span>
+        </div>
       </div>
-      <h1 class="hero-title">
-        Liquid <span class="gradient-text">LSD</span>
-      </h1>
-      <p class="hero-tagline">
-        Visuals that move with your music. Layer generative shaders, shape them with your hands, and perform live &mdash; on Linux, macOS and Windows.
-      </p>
-
-      <div class="hero-actions">
-        <a href="#download" class="btn btn-primary btn-lg">
-          <svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-          Download
-        </a>
-        <a href="docs/" class="btn btn-secondary btn-lg">Read the Docs</a>
-        <a href="{{GITHUB_URL}}" target="_blank" rel="noopener" class="btn btn-outline btn-lg">
-          <svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-          </svg>
-          GitHub
-        </a>
-      </div>
-
-      <div class="tech-pills">
-        <span class="tech-pill">4 decks</span>
-        <span class="tech-pill">ISF shaders</span>
-        <span class="tech-pill">MIDI &amp; OSC control</span>
-        <span class="tech-pill">Ableton Link</span>
-        <span class="tech-pill">Linux &bull; macOS &bull; Windows</span>
-      </div>
-    </div>
-  </section>
+    </section>
 
 {{TOUR_SECTION}}
 
-  <!-- Features -->
-  <section id="features" class="features-section">
-    <div class="container">
-      <div class="section-heading text-center">
-        <span class="section-sub">What it does</span>
-        <h2 class="section-title">Built for Live Sets</h2>
-      </div>
-
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">🎚️</div>
-          <h3>Four decks, one mix</h3>
-          <p>Run visuals on decks A, B and a background layer, audition the next look on a preview deck, and blend them with a crossfader.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">🌀</div>
-          <h3>Generators and shaders</h3>
-          <p>Start from built-in generators like mandalas, spirals and gyroids, or load your own ISF shaders, including ones from Shadertoy and GLSLSandbox.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">🎧</div>
-          <h3>Reacts to your audio</h3>
-          <p>Bass, mids and highs, plus beat tracking, drive any parameter. Sync tempo with Ableton Link or tap it in.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">✨</div>
-          <h3>Effects and transitions</h3>
-          <p>Stack effect chains on each deck and on the master output, then move between looks with saved transitions.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">🎛️</div>
-          <h3>Play it with hardware</h3>
-          <p>A 4&times;4 macro knob matrix maps to MIDI controllers (with native Midi Fighter Twister support), OSC and TouchOSC. Learn a control with one click.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">📁</div>
-          <h3>Presets, playlists and queues</h3>
-          <p>Save any look, build playlists and setlists, and let an auto-VJ queue keep the visuals going between your own moves.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">📺</div>
-          <h3>Send it anywhere</h3>
-          <p>Share video with other apps through Spout, Syphon or PipeWire, record your set, or broadcast to a browser-based visualizer.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">🆓</div>
-          <h3>Free and open</h3>
-          <p>Released under the GPL-3.0. No account, no subscription, no Java install needed.</p>
+    <section id="features" class="section">
+      <div class="container">
+        <h2>Built for live sets</h2>
+        <p class="section-lede">What it does.</p>
+        <div class="grid">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🎚️</div>
+            <h3>Four decks, one mix</h3>
+            <p>Run visuals on decks A, B and a background layer, audition the next look on a preview deck, and blend them with a crossfader.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🌀</div>
+            <h3>Generators and shaders</h3>
+            <p>Start from built-in generators like mandalas, spirals and gyroids, or load your own ISF shaders, including ones from Shadertoy and GLSLSandbox.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🎧</div>
+            <h3>Reacts to your audio</h3>
+            <p>Bass, mids and highs, plus beat tracking, drive any parameter. Sync tempo with Ableton Link or tap it in.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">✨</div>
+            <h3>Effects and transitions</h3>
+            <p>Stack effect chains on each deck and on the master output, then move between looks with saved transitions.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🎛️</div>
+            <h3>Play it with hardware</h3>
+            <p>A 4&times;4 macro knob matrix maps to MIDI controllers (with native Midi Fighter Twister support), OSC and TouchOSC. Learn a control with one click.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">📁</div>
+            <h3>Presets, playlists and queues</h3>
+            <p>Save any look, build playlists and setlists, and let an auto-VJ queue keep the visuals going between your own moves.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">📺</div>
+            <h3>Send it anywhere</h3>
+            <p>Share video with other apps through Spout, Syphon or PipeWire, record your set, or broadcast to a browser-based visualizer.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🆓</div>
+            <h3>Free and open</h3>
+            <p>Released under the GPL-3.0. No account, no subscription, no Java install needed.</p>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Download -->
-  <section id="download" class="download-section">
-    <div class="container">
-      <div class="download-card">
-        <div class="download-content">
-          <div class="hero-badge">Latest build: <span data-version>v0.9</span></div>
-          <h2>Get Liquid LSD</h2>
-          <p>Pick your system. Each download is a ready-to-run bundle &mdash; unzip it and launch. Liquid LSD is a 0.9 pre-release: usable and moving fast, with rough edges.</p>
+    <section id="download" class="section">
+      <div class="container">
+        <h2>Get Liquid LSD</h2>
+        <p class="section-lede">Latest build: <span data-version>v0.9</span>. Pick your system: each download is a ready-to-run
+          bundle, so unzip it and launch. Liquid LSD is a 0.9 pre-release: usable and moving fast, with rough edges.</p>
+        <div class="download-grid">
+          <a class="download-tile" data-os="windows" href="{{GITHUB_URL}}/releases/latest/download/liquid-lsd-windows-x64.zip"><strong>Windows</strong><span>64-bit</span></a>
+          <a class="download-tile" data-os="macos" href="{{GITHUB_URL}}/releases/latest/download/liquid-lsd-macos-arm64.zip"><strong>macOS</strong><span>Apple Silicon</span></a>
+          <a class="download-tile" data-os="macos" href="{{GITHUB_URL}}/releases/latest/download/liquid-lsd-macos-x64.zip"><strong>macOS</strong><span>Intel</span></a>
+          <a class="download-tile" data-os="linux" href="{{GITHUB_URL}}/releases/latest/download/liquid-lsd-linux-x64.zip"><strong>Linux</strong><span>x64</span></a>
+          <a class="download-tile" data-os="linux" href="{{GITHUB_URL}}/releases/latest/download/liquid-lsd-linux-arm64.zip"><strong>Linux</strong><span>ARM64</span></a>
+        </div>
+        <p class="fineprint" style="text-align:center">Want more than the latest build? <a href="{{GITHUB_URL}}">Browse the source</a>,
+          build it yourself, <a href="{{GITHUB_URL}}/issues">report a bug</a>, or grab an earlier version from
+          <a href="{{GITHUB_URL}}/releases">all releases</a>.</p>
+      </div>
+    </section>
 
-          <div class="download-grid">
-            <a class="download-tile" data-os="windows" href="{{GITHUB_URL}}/releases/latest/download/liquid-lsd-windows-x64.zip"><strong>Windows</strong><span>64-bit</span></a>
-            <a class="download-tile" data-os="macos" href="{{GITHUB_URL}}/releases/latest/download/liquid-lsd-macos-arm64.zip"><strong>macOS</strong><span>Apple Silicon</span></a>
-            <a class="download-tile" data-os="macos" href="{{GITHUB_URL}}/releases/latest/download/liquid-lsd-macos-x64.zip"><strong>macOS</strong><span>Intel</span></a>
-            <a class="download-tile" data-os="linux" href="{{GITHUB_URL}}/releases/latest/download/liquid-lsd-linux-x64.zip"><strong>Linux</strong><span>x64</span></a>
-            <a class="download-tile" data-os="linux" href="{{GITHUB_URL}}/releases/latest/download/liquid-lsd-linux-arm64.zip"><strong>Linux</strong><span>ARM64</span></a>
-          </div>
-
-          <div class="github-callout">
-            <h3>Want more than the latest build?</h3>
-            <p>Browse the source code, build it yourself, report a bug, or grab an earlier version on GitHub.</p>
-            <a href="{{GITHUB_URL}}" target="_blank" rel="noopener" class="btn btn-outline btn-lg">
-              <svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-          </svg>
-              Liquid LSD on GitHub
-            </a>
-            <a href="{{GITHUB_URL}}/releases" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">All releases</a>
-          </div>
+    <section id="docs" class="section">
+      <div class="container">
+        <h2>Documentation</h2>
+        <p class="section-lede">Learn it.</p>
+        <div class="grid">
+          <article class="card">
+            <h3>🚀 Getting started</h3>
+            <p>Install, route your audio in, and make your first visuals.</p>
+            <p><a href="/docs/getting_started/" class="doc-link">Get started &rarr;</a></p>
+          </article>
+          <article class="card">
+            <h3>🖥️ Your workspace</h3>
+            <p>A tour of the decks, the mixer and the Perform, Edit and Library views.</p>
+            <p><a href="/docs/user_guide/your_workspace/" class="doc-link">Tour the workspace &rarr;</a></p>
+          </article>
+          <article class="card">
+            <h3>🎛️ Performing</h3>
+            <p>Macro knobs, MIDI and OSC mapping, and playing a live set.</p>
+            <p><a href="/docs/user_guide/macros_and_rack/" class="doc-link">Learn to perform &rarr;</a></p>
+          </article>
+          <article class="card">
+            <h3>📖 Full user guide</h3>
+            <p>Sources, modulation, presets, recording and more.</p>
+            <p><a href="/docs/" class="doc-link">Browse the docs &rarr;</a></p>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- Docs -->
-  <section id="docs" class="docs-section">
-    <div class="container">
-      <div class="section-heading">
-        <span class="section-sub">Learn it</span>
-        <h2 class="section-title">Documentation</h2>
-      </div>
+  {{FOOTER}}
 
-      <div class="docs-preview-grid">
-        <div class="doc-box">
-          <h3>🚀 Getting Started</h3>
-          <p>Install, route your audio in, and make your first visuals.</p>
-          <a href="docs/getting_started/" class="doc-link">Get started &rarr;</a>
-        </div>
-        <div class="doc-box">
-          <h3>🖥️ Your Workspace</h3>
-          <p>A tour of the decks, the mixer and the Perform, Edit and Library views.</p>
-          <a href="docs/user_guide/your_workspace/" class="doc-link">Tour the workspace &rarr;</a>
-        </div>
-        <div class="doc-box">
-          <h3>🎛️ Performing</h3>
-          <p>Macro knobs, MIDI and OSC mapping, and playing a live set.</p>
-          <a href="docs/user_guide/macros_and_rack/" class="doc-link">Learn to perform &rarr;</a>
-        </div>
-        <div class="doc-box">
-          <h3>📖 Full User Guide</h3>
-          <p>Sources, modulation, presets, recording and more.</p>
-          <a href="docs/" class="doc-link">Browse the docs &rarr;</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-col">
-        <div class="brand">
-          <img src="assets/images/logo.svg" alt="" class="brand-logo" width="24" height="24">
-          <span class="brand-text">Liquid <span class="accent-text">LSD</span></span>
-        </div>
-        <p class="footer-tagline">Audio-reactive visuals for live performance, by <a href="https://greenjon.com" class="site-link">greenjon.com</a>.</p>
-      </div>
-
-      <div class="footer-col footer-nav">
-        <h4>Site</h4>
-        <a href="#features">Features</a>
-        <a href="#download">Download</a>
-        <a href="tour/">Guided tour</a>
-        <a href="docs/">Documentation</a>
-      </div>
-
-      <div class="footer-col footer-links">
-        <h4>Project</h4>
-        <a href="{{GITHUB_URL}}" target="_blank" rel="noopener">Source code</a>
-        <a href="{{GITHUB_URL}}/releases" target="_blank" rel="noopener">All releases</a>
-        <a href="{{GITHUB_URL}}/issues" target="_blank" rel="noopener">Report a bug</a>
-      </div>
-    </div>
-    <div class="container footer-bottom">
-      <p>&copy; <span id="year">2026</span> greenjon.com &bull; Released under the <a href="{{GITHUB_URL}}/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 license</a>.</p>
-    </div>
-  </footer>
-
-  <script src="assets/js/site.js"></script>
+  <script src="/assets/js/site.js"></script>
 </body>
 </html>
