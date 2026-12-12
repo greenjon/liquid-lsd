@@ -41,4 +41,4 @@ python3 "$ROOT/scripts/build_website.py" --out "$BUILD/site" "${TOURS[@]}"
 
 # Media first, so the pages never link to a video that is not there yet.
 retry rsync -rlc --delete --partial --timeout=120 --info=stats1,progress2 --chmod=D755,F644 "$BUILD/site/tour/media/" "$MEDIA_SSH"
-"$KIT/publish_site.sh" "${ARGS[@]}" --exclude=/tour/media/ "$BUILD/site" "$SITE_REPO" https://github.com/greenjon/liquid-lsd-site.git
+"$KIT/publish_site.sh" "${ARGS[@]}" --exclude /tour/media/ "$BUILD/site" "$SITE_REPO" https://github.com/greenjon/liquid-lsd-site.git
