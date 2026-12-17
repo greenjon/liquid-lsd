@@ -346,6 +346,12 @@
       "description": "Superformula (Gielis shapes) generator"
     },
     {
+      "desktop": "library/sources/bit_weave/bit_weave.fs",
+      "web": "web/shaders/bit_weave.frag",
+      "mode": "auto_shader",
+      "description": "Bit Weave (integer XOR pixel patterns) generator"
+    },
+    {
       "desktop": "library/sources/kuramoto/kuramoto.fs",
       "web": "web/shaders/kuramoto.frag",
       "mode": "auto_shader",

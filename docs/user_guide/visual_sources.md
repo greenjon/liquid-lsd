@@ -343,6 +343,20 @@ Four to twelve balls on Lissajous orbits merge into one field.
 - **Style**: Shaded blobs, iso-line contours, neon outlines or a gooey two-tone.
 - **Orbit Speed, Orbit Spread, Merge, Softness**: Motion and how readily the balls fuse.
 
+### Bit Weave (`bit_weave`)
+
+Pixel-art squares whose colour comes from a tiny integer rule on each square's x and y position: x XOR y (or OR, AND, or (x + y) XOR (x - y)), times a small number, modulo another. XOR compares the two numbers bit by bit, so it builds blocks inside blocks. Light enough for integrated graphics.
+
+- **Recipe**: Which of 64 curated rules colours the squares. Neighbouring numbers are related (the same operator, a nearby modulus), so a small step changes the pattern without changing its family: 0 to 26 are XOR, then OR, AND, and from 50 the diamond family. A new Recipe dissolves in square by square over **Morph Time**, in an order that is itself an XOR pattern; Morph Time 0 cuts.
+- **Cells, Scroll X, Scroll Y**: How many squares fit down the frame (8 to 256), and how fast the grid slides through the pattern (signed). Sliding is what makes it move: the blocks split, merge and travel.
+- **Density**: How many of the rule's levels light up; 100% colours every square.
+- **Warp**: Stretches the modulus, so the levels drift into moiré bands. 0 is the exact rule.
+- **Coarse, Middle, Fine**: Light the squares whose big-block, middle-block or small-detail bits are set and dim the rest. The stock default puts the bass, mids and highs on them, so each part of the music shows at its own scale.
+- **Gap**: Space between the squares.
+- **Palette, Hue Offset, Hue Speed, Saturation, Brightness**: As in Metaballs, plus a hue drift.
+
+The stock default walks to a nearby rule every 4 bars, jumps further on the drop, adds squares on the kick, slides faster as the track builds and breathes the zoom over 32 bars.
+
 ### Superformula (`superformula`)
 
 One organic shape from the Gielis superformula (circle, polygon, star, flower, starfish, pinched blob), drawn as nested copies that grow out of the centre, each a little behind in time, so every change ripples outward. Light enough for integrated graphics.

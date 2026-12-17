@@ -1,5 +1,11 @@
 ## [Unreleased]
 
+### New Source: Bit Weave (`library/sources/bit_weave/`, `stock_defaults/sources/bit_weave.json`, `web/shaders/bit_weave.frag`, `scripts/bit_weave_recipes.py`)
+- **New: Bit Weave,** pixel-art squares coloured by a tiny integer rule on each square's x and y: x XOR y (or OR, AND, or a diamond variant), times a small number, modulo another. It builds blocks inside blocks. Light enough for integrated graphics; also a web TV source.
+- **Recipe** picks one of 64 curated rules. A script scored every combination and kept the good-looking, unalike ones, sorted so neighbouring numbers are related. A new Recipe dissolves in square by square over **Morph Time**, in an XOR-ordered sweep, so changes never jump.
+- **Coarse, Middle and Fine** light the big blocks, the middle blocks and the fine detail. The stock default puts the bass, mids and highs on them, so each part of the music shows at its own scale. **Scroll X / Y** slide the grid through the pattern, **Density** lights more levels (the kick adds), **Warp** drifts the rule into moiré bands, **Gap** spaces the squares.
+- The stock default walks to a nearby rule every 4 bars and jumps further on the drop.
+
 ### Fix: Restore Factory Presets Said Nothing (`ui/PopupManager.kt`, `ui/browser/BrowserPane.kt`)
 - Restore Factory Presets (File menu, or the Sources list's ⋮) worked silently: its result message was never shown. A message now says what it put back, counting FX chains, transition presets and playlists as well as presets, or that nothing was missing. The dialog and the menu tooltip now name all of those kinds.
 

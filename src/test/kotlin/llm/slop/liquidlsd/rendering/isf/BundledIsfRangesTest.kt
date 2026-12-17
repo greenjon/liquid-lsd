@@ -13,7 +13,7 @@ class BundledIsfRangesTest {
         "scanlineCount", "strobeMode", "rate", "spiralArms", "fbKaleido",
         "Symmetries", "ColorMode", "FrequencyM", "FrequencyN", "FrequencyL", "PaletteMode", "Detail",
         "MaxPoints", "SurfaceType", "ColorMethod", "FractalType", "SeedShape", "P", "Q", "Outside", "Neighborhood", "RatioPreset", "Ribbons", "GridMode", "Rule", "Symmetry", "Rings", "Tiers",
-        "Mode", "Layout", "Iterations", "TrapMode", "PlateShape", "View", "Bands"
+        "Mode", "Layout", "Iterations", "TrapMode", "PlateShape", "View", "Bands", "Recipe"
     )
     private val inputRegex = Regex("""\{[^{}]*"TYPE"\s*:\s*"float"[^{}]*\}""")
     private fun num(obj: String, key: String) =

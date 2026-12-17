@@ -249,6 +249,7 @@ class GeneratorDefaultsTest {
             "cyclic_mutant" to listOf("Wildness", "Speed", "StampSize", "StampAmount"),
             "kuramoto" to listOf("Coupling", "Spread", "Range", "Twist"),
             "superformula" to listOf("Symmetry", "Spike", "Pinch", "FlowSpeed"),
+            "bit_weave" to listOf("Recipe", "Cells", "Density", "Warp"),
             "superformula_3d" to listOf("Symmetry", "Tiers", "Spike", "Twist"),
             "metaballs" to listOf("BallSize", "OrbitSpeed", "Merge", "Softness"),
             "wave_ripples" to listOf("Wavelength", "WaveSpeed", "OrbitSpeed", "Falloff"),

@@ -166,6 +166,11 @@
       "name": "Superformula (Gielis shapes) generator"
     },
     {
+      "id": "bit_weave",
+      "file": "shaders/bit_weave.frag",
+      "name": "Bit Weave (integer XOR pixel patterns) generator"
+    },
+    {
       "id": "superformula_3d",
       "file": "shaders/superformula_3d.frag",
       "name": "Superformula 3D (Gielis supershape) generator"

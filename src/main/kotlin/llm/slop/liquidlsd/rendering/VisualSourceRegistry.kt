@@ -91,6 +91,7 @@ object VisualSourceRegistry {
         "kuramoto",
         "metaballs",
         "superformula",
+        "bit_weave",
         "superformula_3d",
         "wave_ripples",
         "aurora_ribbons",

@@ -801,6 +801,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#bit-weave-bit_weave" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bit Weave (bit_weave)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#superformula-superformula" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2374,6 +2385,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#bit-weave-bit_weave" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bit Weave (bit_weave)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#superformula-superformula" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3013,6 +3035,18 @@
 <li><strong>Style</strong>: Shaded blobs, iso-line contours, neon outlines or a gooey two-tone.</li>
 <li><strong>Orbit Speed, Orbit Spread, Merge, Softness</strong>: Motion and how readily the balls fuse.</li>
 </ul>
+<h3 id="bit-weave-bit_weave">Bit Weave (<code>bit_weave</code>)</h3>
+<p>Pixel-art squares whose colour comes from a tiny integer rule on each square's x and y position: x XOR y (or OR, AND, or (x + y) XOR (x - y)), times a small number, modulo another. XOR compares the two numbers bit by bit, so it builds blocks inside blocks. Light enough for integrated graphics.</p>
+<ul>
+<li><strong>Recipe</strong>: Which of 64 curated rules colours the squares. Neighbouring numbers are related (the same operator, a nearby modulus), so a small step changes the pattern without changing its family: 0 to 26 are XOR, then OR, AND, and from 50 the diamond family. A new Recipe dissolves in square by square over <strong>Morph Time</strong>, in an order that is itself an XOR pattern; Morph Time 0 cuts.</li>
+<li><strong>Cells, Scroll X, Scroll Y</strong>: How many squares fit down the frame (8 to 256), and how fast the grid slides through the pattern (signed). Sliding is what makes it move: the blocks split, merge and travel.</li>
+<li><strong>Density</strong>: How many of the rule's levels light up; 100% colours every square.</li>
+<li><strong>Warp</strong>: Stretches the modulus, so the levels drift into moiré bands. 0 is the exact rule.</li>
+<li><strong>Coarse, Middle, Fine</strong>: Light the squares whose big-block, middle-block or small-detail bits are set and dim the rest. The stock default puts the bass, mids and highs on them, so each part of the music shows at its own scale.</li>
+<li><strong>Gap</strong>: Space between the squares.</li>
+<li><strong>Palette, Hue Offset, Hue Speed, Saturation, Brightness</strong>: As in Metaballs, plus a hue drift.</li>
+</ul>
+<p>The stock default walks to a nearby rule every 4 bars, jumps further on the drop, adds squares on the kick, slides faster as the track builds and breathes the zoom over 32 bars.</p>
 <h3 id="superformula-superformula">Superformula (<code>superformula</code>)</h3>
 <p>One organic shape from the Gielis superformula (circle, polygon, star, flower, starfish, pinched blob), drawn as nested copies that grow out of the centre, each a little behind in time, so every change ripples outward. Light enough for integrated graphics.</p>
 <ul>
