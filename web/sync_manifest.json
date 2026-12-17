@@ -340,18 +340,6 @@
       "description": "Mutant Automaton (self-mutating cyclic CA) generator"
     },
     {
-      "desktop": "library/sources/superformula/superformula.fs",
-      "web": "web/shaders/superformula.frag",
-      "mode": "auto_shader",
-      "description": "Superformula (Gielis shapes) generator"
-    },
-    {
-      "desktop": "library/sources/bit_weave/bit_weave.fs",
-      "web": "web/shaders/bit_weave.frag",
-      "mode": "auto_shader",
-      "description": "Bit Weave (integer XOR pixel patterns) generator"
-    },
-    {
       "desktop": "library/sources/kuramoto/kuramoto.fs",
       "web": "web/shaders/kuramoto.frag",
       "mode": "auto_shader",
@@ -362,6 +350,18 @@
       "web": "web/shaders/multipole.frag",
       "mode": "auto_shader",
       "description": "Multipole Flow (field lines of a ring of poles) generator"
+    },
+    {
+      "desktop": "library/sources/superformula/superformula.fs",
+      "web": "web/shaders/superformula.frag",
+      "mode": "auto_shader",
+      "description": "Superformula (Gielis shapes) generator"
+    },
+    {
+      "desktop": "library/sources/bit_weave/bit_weave.fs",
+      "web": "web/shaders/bit_weave.frag",
+      "mode": "auto_shader",
+      "description": "Bit Weave (integer XOR pixel patterns) generator"
     },
     {
       "desktop": "library/sources/superformula_3d/superformula_3d.fs",

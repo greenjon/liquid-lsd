@@ -89,3 +89,6 @@ node_modules/
 # lsd-visuals: assets and VERSION are written only into app copies (scripts/sync_lsd_visuals.sh)
 /android/lsd-visuals/src/main/assets/
 /android/lsd-visuals/VERSION
+
+# Python bytecode
+__pycache__/
