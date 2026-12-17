@@ -335,6 +335,19 @@ A grid of coupled oscillators (the Kuramoto model). Every cell holds a phase, sh
 - **View**: *Phase* colours by phase; *Pulse* flashes each cell as its phase passes zero, like fireflies, tinted by its natural speed; *Defects* darkens where neighbours disagree (spiral cores and packed waves; black shows the layer below); *Contours* draws lines along the wave fronts.
 - **Bands, Palette, Hue Offset, Saturation, Brightness**: How many times the palette repeats around one turn, four palettes, and the usual colour controls.
 
+### Multipole Flow (`multipole`)
+
+The field lines of a ring of poles: each pole is a source the flow pours out of or a sink it drains into, with a swirl that twists its lines into spirals (the flow of a 2D multipole). Dashes and dots march along the lines with the flow, dotted rings sit across it, coloured ink sprays from the poles and is drawn into rainbow streaks that spiral into the sinks, and **Order** tears the perfect symmetry into chaos. The stock default reverses the whole flow every 2 bars (**Flip**), sprays ink on hard kicks and tears the symmetry on the drop.
+
+- **Poles, Pattern, Layout**: 2 to 12 poles on the ring; their charges (*Alternating* source, sink, source..., *Same*: all sources, a starburst, *Pairs*); one ring, two rings (the inner one with opposite charges, turning the other way) or a ring with one more pole in the middle.
+- **Radius, Swirl, Spin**: Size of the ring; how far every pole's flow twists into a spiral, either way; how fast the ring turns.
+- **Order, Wander**: At 100% the picture has perfect N-fold symmetry. Lower, the poles wander off the ring, their swirls wobble and the ink churns; Wander sets how fast.
+- **Flip**: Above 50% every source becomes a sink and back, so the whole flow reverses at once.
+- **Lines, Dashes, Dash Length, Flow, Line Width**: Field lines per pole; how many dashes and dots along them, and how long the dashes are; how fast they march (negative: against the flow); line thickness. Each line is dashed, dotted or a faint solid line.
+- **Rings**: Brightness of the dotted rings around the poles (lines of equal potential, across the flow).
+- **Ink, Trail, Kick**: How much ink sprays from the poles, how long it lasts, and a burst of extra ink while Kick is up (hard kicks in the stock default).
+- **Colour, Palette, Hue Offset, Saturation, Brightness**: The share of lines drawn in palette colours (the rest are white and grey), four palettes, and the usual colour controls. Black is transparent.
+
 ### Metaballs (`metaballs`)
 
 Four to twelve balls on Lissajous orbits merge into one field.

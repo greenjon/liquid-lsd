@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "sourceId": "multipole",
+  "parameters": {
+    "Poles": {
+      "randomizeBase": true,
+      "baseMin": 3,
+      "baseMax": 8
+    },
+    "Pattern": {
+      "randomizeBase": true,
+      "baseMin": 0,
+      "baseMax": 2
+    },
+    "Layout": {
+      "randomizeBase": true,
+      "baseMin": 0,
+      "baseMax": 2
+    },
+    "Radius": {
+      "randomizeBase": true,
+      "baseMin": 0.3,
+      "baseMax": 0.7
+    },
+    "Swirl": {
+      "randomizeBase": true,
+      "baseMin": -0.6,
+      "baseMax": 0.6
+    },
+    "Order": {
+      "note": "The drop tears the symmetry: the poles wander off the ring and the ink churns.",
+      "randomizeBase": true,
+      "baseMin": 0.6,
+      "baseMax": 0.95,
+      "modulators": [
+        {
+          "name": "drop tears",
+          "sourceId": "audio_drop",
+          "operator": "ADD",
+          "depth": -0.4
+        }
+      ]
+    },
+    "Wander": {
+      "randomizeBase": true,
+      "baseMin": 0.15,
+      "baseMax": 0.45
+    },
+    "Spin": {
+      "note": "The ring turns a little faster on the bass.",
+      "randomizeBase": true,
+      "baseMin": -0.3,
+      "baseMax": 0.3,
+      "modulators": [
+        {
+          "name": "bass push",
+          "sourceId": "audio_bass",
+          "operator": "ADD",
+          "depth": 0.15,
+          "followerMode": "PUNCHY",
+          "attackMs": 5,
+          "decayMs": 250
+        }
+      ]
+    },
+    "Flip": {
+      "note": "Every source becomes a sink and back every 2 bars, so the whole flow reverses on the bar (a square wave, 16 beats a cycle).",
+      "modulators": [
+        {
+          "name": "flip 2 bars",
+          "sourceId": "lfo",
+          "operator": "ADD",
+          "waveform": "SQUARE",
+          "genUnit": "BEAT",
+          "subdivision": 16,
+          "depth": 0.5,
+          "dcOffset": 0.5
+        }
+      ]
+    },
+    "Lines": {
+      "randomizeBase": true,
+      "baseMin": 8,
+      "baseMax": 20
+    },
+    "Dashes": {
+      "randomizeBase": true,
+      "baseMin": 0.25,
+      "baseMax": 0.6
+    },
+    "Flow": {
+      "randomizeBase": true,
+      "baseMin": 0.25,
+      "baseMax": 0.6
+    },
+    "DashLength": {
+      "randomizeBase": true,
+      "baseMin": 0.3,
+      "baseMax": 0.7
+    },
+    "Rings": {
+      "randomizeBase": true,
+      "baseMin": 0.0,
+      "baseMax": 0.6
+    },
+    "Ink": {
+      "randomizeBase": true,
+      "baseMin": 0.35,
+      "baseMax": 0.8
+    },
+    "Trail": {
+      "randomizeBase": true,
+      "baseMin": 0.3,
+      "baseMax": 0.7
+    },
+    "Kick": {
+      "note": "Hard kicks spray a burst of ink from every pole.",
+      "modulators": [
+        {
+          "name": "kick spray",
+          "sourceId": "audio_flux_bass",
+          "operator": "ADD",
+          "depth": 1.0,
+          "followerMode": "SNAP",
+          "attackMs": 0,
+          "decayMs": 120
+        }
+      ]
+    },
+    "Color": {
+      "randomizeBase": true,
+      "baseMin": 0.2,
+      "baseMax": 0.7
+    },
+    "PaletteMode": {
+      "randomizeBase": true,
+      "baseMin": 0,
+      "baseMax": 3
+    },
+    "HueOffset": {
+      "randomizeBase": true,
+      "baseMin": 0,
+      "baseMax": 1
+    }
+  },
+  "macroBank": {
+    "knobs": [
+      {
+        "label": "ORDER",
+        "bindings": [
+          {
+            "parameterId": "Order"
+          }
+        ]
+      },
+      {
+        "label": "SWIRL",
+        "bindings": [
+          {
+            "parameterId": "Swirl"
+          }
+        ]
+      },
+      {
+        "label": "INK",
+        "bindings": [
+          {
+            "parameterId": "Ink"
+          }
+        ]
+      },
+      {
+        "label": "FLOW",
+        "bindings": [
+          {
+            "parameterId": "Flow"
+          }
+        ]
+      }
+    ]
+  }
+}

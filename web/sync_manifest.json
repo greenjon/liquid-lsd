@@ -358,6 +358,12 @@
       "description": "Kuramoto Field (coupled oscillators) generator"
     },
     {
+      "desktop": "library/sources/multipole/multipole.fs",
+      "web": "web/shaders/multipole.frag",
+      "mode": "auto_shader",
+      "description": "Multipole Flow (field lines of a ring of poles) generator"
+    },
+    {
       "desktop": "library/sources/superformula_3d/superformula_3d.fs",
       "web": "web/shaders/superformula_3d.frag",
       "mode": "auto_shader",

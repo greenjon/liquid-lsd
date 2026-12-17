@@ -220,7 +220,7 @@ FULL_FRAME_SOURCES = {"bit_weave", "cyclic_ca", "cyclic_mutant", "kuramoto", "ka
 
 # Sources drawn as fine dots or thin lines on black: pixelate and halftone chains average them away to
 # nothing, so their presets are tagged `sparse` and skip those chains (web/pairing.js).
-SPARSE_SOURCES = {"dynamic_spiral", "scope"}
+SPARSE_SOURCES = {"dynamic_spiral", "scope", "multipole"}
 
 
 def preset(name, source, spec, tags, notes=""):

@@ -89,6 +89,7 @@ object VisualSourceRegistry {
         "cyclic_ca",
         "cyclic_mutant",
         "kuramoto",
+        "multipole",
         "metaballs",
         "superformula",
         "bit_weave",

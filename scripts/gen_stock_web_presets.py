@@ -27,7 +27,7 @@ FULL_FRAME_SOURCES = {"bit_weave", "cyclic_ca", "cyclic_mutant", "kuramoto", "ka
                       # their stock ranges run bright: feedback and bloom washed them out in render_check
                       "domain_warp_fluid", "hyper_slice", "hyperbolic_tiling", "mandelbox", "metaballs",
                       "reaction_diffusion", "kifs_storm"}
-SPARSE_SOURCES = {"dynamic_spiral", "scope"}
+SPARSE_SOURCES = {"dynamic_spiral", "scope", "multipole"}
 
 # Audio signals -> the tag a preset earns by having an active modulator on one (reactivity.test.mjs checks each).
 SIGNAL_TAGS = {"audio_bass": "bass", "audio_flux_bass": "kick", "audio_mid": "mid", "audio_amp": "amp",

@@ -11,6 +11,11 @@
       "name": "Aurora Ribbons generator"
     },
     {
+      "id": "bit_weave",
+      "file": "shaders/bit_weave.frag",
+      "name": "Bit Weave (integer XOR pixel patterns) generator"
+    },
+    {
       "id": "celestial_engine",
       "file": "shaders/celestial_engine.frag",
       "name": "Multi-symmetry sacred geometry, Flower of Life folding, and op-art moir\u00e9 fringes"
@@ -131,6 +136,11 @@
       "name": "Metaballs generator"
     },
     {
+      "id": "multipole",
+      "file": "shaders/multipole.frag",
+      "name": "Multipole Flow (field lines of a ring of poles) generator"
+    },
+    {
       "id": "nebula_volume",
       "file": "shaders/nebula_volume.frag",
       "name": "Volumetric nebula"
@@ -164,11 +174,6 @@
       "id": "superformula",
       "file": "shaders/superformula.frag",
       "name": "Superformula (Gielis shapes) generator"
-    },
-    {
-      "id": "bit_weave",
-      "file": "shaders/bit_weave.frag",
-      "name": "Bit Weave (integer XOR pixel patterns) generator"
     },
     {
       "id": "superformula_3d",
