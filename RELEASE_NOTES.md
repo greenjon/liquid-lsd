@@ -1,13 +1,13 @@
 ## [Unreleased]
 
-### New Source: Multipole Flow, TV v86 (`library/sources/multipole/`, `stock_defaults/sources/multipole.json`, `web/shaders/multipole.frag`)
+### New Source: Multipole Flow, TV v87 (`library/sources/multipole/`, `stock_defaults/sources/multipole.json`, `web/shaders/multipole.frag`)
 - **New: Multipole Flow,** the field lines of a ring of 2 to 12 poles, sources and sinks with a swirl. Dashes and dots march along the lines with the flow, dotted rings sit across it, and coloured ink sprays from the poles into rainbow streaks that spiral into the sinks.
 - **Order** tears the perfect N-fold symmetry into chaos: the poles wander off the ring, their swirls wobble and the ink churns. **Pattern** (Alternating, Same, Pairs) and **Layout** (Ring, Two Rings, Ring + Centre) change the family of shapes; **Swirl** twists the lines into spirals.
 - **In step with the music:** the whole flow reverses every 2 bars (**Flip**), hard kicks spray bursts of ink, the drop tears the symmetry and the ring turns faster on the bass.
-- Light: about 7 ms a frame at 1080p on an Intel UHD at the defaults (up to about 19 ms with two rings of 12 poles), no gauge mark. On the web TV rotation (v86).
+- Light: about 7 ms a frame at 1080p on an Intel UHD at the defaults (up to about 19 ms with two rings of 12 poles), no gauge mark. On the web TV rotation (v87; v86 was never published).
 
-### New Source: Bit Weave (`library/sources/bit_weave/`, `stock_defaults/sources/bit_weave.json`, `web/shaders/bit_weave.frag`, `scripts/bit_weave_recipes.py`)
-- **New: Bit Weave,** pixel-art squares coloured by a tiny integer rule on each square's x and y: x XOR y (or OR, AND, or a diamond variant), times a small number, modulo another. It builds blocks inside blocks. Light enough for integrated graphics; also a web TV source.
+### New Source: Bit Weave, TV v87 (`library/sources/bit_weave/`, `stock_defaults/sources/bit_weave.json`, `web/shaders/bit_weave.frag`, `scripts/bit_weave_recipes.py`)
+- **New: Bit Weave,** pixel-art squares coloured by a tiny integer rule on each square's x and y: x XOR y (or OR, AND, or a diamond variant), times a small number, modulo another. It builds blocks inside blocks. Light enough for integrated graphics; on the web TV rotation (v87).
 - **Recipe** picks one of 64 curated rules. A script scored every combination and kept the good-looking, unalike ones, sorted so neighbouring numbers are related. A new Recipe dissolves in square by square over **Morph Time**, in an XOR-ordered sweep, so changes never jump.
 - **Coarse, Middle and Fine** light the big blocks, the middle blocks and the fine detail. The stock default puts the bass, mids and highs on them, so each part of the music shows at its own scale. **Scroll X / Y** slide the grid through the pattern, **Density** lights more levels (the kick adds), **Warp** drifts the rule into moiré bands, **Gap** spaces the squares.
 - The stock default walks to a nearby rule every 4 bars and jumps further on the drop.
