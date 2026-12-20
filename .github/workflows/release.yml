@@ -235,6 +235,9 @@ jobs:
           pipx install mkdocs
           pipx inject mkdocs mkdocs-material
 
+      - name: Unit tests and web content check
+        run: scripts/check.sh --no-daemon
+
       - name: Build and Package ZIPs
         run: ./gradlew packageZips -Pversion=${{ steps.version.outputs.v_num }} --no-daemon
 

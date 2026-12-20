@@ -45,7 +45,7 @@ One JVM process; `main()` is in `Main.kt`. Flags (ZGC, `-XstartOnFirstThread` on
 
 Rules (DECISIONS §1): GL objects are created/disposed only on Thread 0, so anything off-thread queues a task that Thread 0 drains. The audio callback never allocates or blocks. Hot per-frame paths (MIDI/CV routing, controller input, Perform draw) avoid allocation: paths are resolved into flat arrays when mappings change (`ResolvedMidiBinding`, `ParameterResolver.pathCache`). ImGui native buffers (`ImString`, `ImInt`, fonts) are fields, not per-frame locals. `LayerDependencyTest` forbids `midi/` and `control/` from importing `ui/`, allow-lists the only `midi/ -> control/` references, and forbids `midi/ -> rendering/` except `MidiMappingManager` (takes `rendering.Mixer` to resolve learned parameter paths). `macro/` imports nothing from `ui/`; `presets/` takes only `UITheme` preferences, `ToastOverlay`, `FileSystemManager` roots and favorites keys, never panel state. `ToastOverlay` keeps text + expiry in one `AtomicReference` (shown from `PresetManager-IO` too); code that can't reach the UI posts to `utils/UserNotice`, which `UIManager` drains into it. User files are written through `utils/AtomicFile` (temp file + move; unreadable files kept as `<name>.unreadable`).
 
-Deeper: `docs/developer/architecture.md`, `docs/developer/audio_dsp.md`, `.agents/skills/`.
+Deeper: `docs/developer/architecture.md`, `docs/developer/audio_dsp.md`, `.claude/skills/`.
 
 ## 2. Frame loop
 
