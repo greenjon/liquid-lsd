@@ -1,4 +1,4 @@
-# In-app check list (written 2026-10-14, merged 2026-10-22, updated 2026-10-29)
+# In-app check list (written 2026-10-14, merged 2026-10-22, updated 2026-12-20)
 
 Everything here is code that exists and has passing tests but that nobody has looked at in the running app or on hardware. Tick a box when it works. Write what you saw next to anything that doesn't.
 
@@ -40,7 +40,10 @@ Library tabs are now Sources, FX, Transitions, Queues, Macros.
   auto 2026-12-20: a saved session with both FX queues, built-in transitions, an unstarted A/B queue and an LFO on Randomize A came back right in the real app (tour with a persisted session); a missing chain dropped out; an idle trigger went back to 0. Left for you: quit and relaunch during a real set.
 - [ ] Sets and Styles (menus on the Library tab line): save a Set and a Style, load them mid-show, Ctrl+Z, step with a MIDI button. Judge the four factory Styles by eye with music (Hard Cuts, 4-Bar Morphs, Slow Drift, Hands On).
   auto 2026-12-20, real app at 1280x720: saving through the menu, loading a Set (decks unchanged, all queues not started) and its undo; Hard Cuts steps A/B once a bar, Hands On stops it; 4-Bar Morphs glides Deck A without a jump; names come back after a restart; `*` shows; a Set with a missing file loads without it and says so, a damaged one changes nothing. Left for you: the look of the Styles, MIDI Learn with real hardware, Rename and Delete in the menu.
-  auto 2026-12-20 (FX Auto): Hard Cuts steps both FX queues between the cuts, on A and B in turn; Hands On stops them; with no modulation Auto steps after 30 s. Left for you: the pace of the effects in each Style.
+  auto 2026-12-20 (FX Auto): Hard Cuts steps both FX queues between the cuts, on A and B in turn; Hands On stops them; with no modulation Auto steps after 30 s. Not run: Slow Drift, and 4-Bar Morphs with effects in the queues. Left for you: the pace of the effects in each Style.
+  First, for the Styles with effects: delete the four Styles in your library (it has the first versions), then Restore Factory Presets.
+- [ ] Next / Previous Set and Style: an OSC address and a key (Preferences → Shortcuts, unset at first) each step once. Rename or delete a preset that a Set uses: the Set follows, and the delete prompt names it.
+- [ ] Auto BG with a slow LFO on BG Queue Next (MST > CTRL): the background changes only at the LFO's pace, not every 30 s as well. Without modulation it changes every 30 s, and starts a queue that hasn't played yet. (Unit-tested only.)
 - [ ] Queue edits undo: drag-reorder, row-menu Remove and Delete in each of the five queues, then Ctrl+Z: items, playing marker and shuffle order come back; Remove toasts what went. Drag a BG queue item down: it lands where the line was.
   auto: reorder, Remove, Delete and Clear each undo on all five queues, and a BG item dragged down lands at the line. Left for you: playing marker, shuffle order.
   auto 2026-11-14: Remove from queue moves the playing marker with its item, and Ctrl+Z brings items and marker back. Left for you: shuffle order.
@@ -94,8 +97,10 @@ Library tabs are now Sources, FX, Transitions, Queues, Macros.
 - [ ] Clock QUEUE block: `A/B | A/B FX | BG | BG FX | TRN` captions over ◀ ▶ pairs; play/pause on every queue toggles auto-advance (lit while running); faint group tints show which go together.
   auto: captions and ◀ ▶ pairs fit. Left for you: play/pause behaviour.
   auto 2026-11-15 (round 8): A/B play toggles Auto-VJ (tooltip "running: click to pause" / "paused: click to cycle"); no advance seen in 20 s at the default interval. Left for you: the lit state, BG and TRN.
+  auto 2026-12-20: the FX queues have play / pause too; at 1280x720 all five columns fit with clear captions, and A/B FX is lit while on. Left for you: clicking the two FX buttons here and on the Queues tab.
 - [ ] Clock RAND block at the right edge (randomization on): `A B ALL` over `BG PV`; Ctrl+Z undoes.
   auto: layout right. Left for you: Ctrl+Z after a Clock RAND press.
+  2026-12-20: the QUEUE block is wider now, and RAND doesn't show at 1280x720. Check that it shows at the window size you play at.
   auto 2026-11-14 (round 7): **at 1280x720 the RAND block is not shown at all** (no room, so it gives way as designed; only the title bar's ALL die is left). At 1920x1080 it shows `A B ALL` over `BG PV`; RAND A rolls Deck A and Ctrl+Z puts every value back. Your call whether losing it at the minimum size is OK.
 - [ ] Every Clock button is also on MST > CTRL; right-click Learn MIDI/OSC works from both. A MIDI CC drives the FX queue steps.
   auto 2026-11-15 (round 8): both places list every trigger; the Clock row right-click offers MIDI Learn and OSC Learn; a CTRL row's right-click has OSC Learn only (MIDI Learn is the MIDI column there). A MIDI CC to the FX queue: the tour's mapping didn't step it while the button did; not settled, try with a real controller.
