@@ -34,6 +34,10 @@ object FXBgQueueActionsPanel {
             onPrev = { FXBgQueueManager.advancePrevious(session, mixer) },
             nextTooltip = "Trigger next item in BG FX Queue. A single effect replaces the whole chain.",
             onNext = { FXBgQueueManager.advanceNext(session, mixer) },
+            auto = QueueToolbar.Auto(
+                active = FXBgQueueManager.isAutoEnabled,
+                tooltip = "Auto: step through the BG FX Queue by itself, every 30 seconds or at the pace of the modulation on its Next trigger (MST > CTRL in Edit).",
+            ) { FXBgQueueManager.isAutoEnabled = !FXBgQueueManager.isAutoEnabled },
             repeat = QueueToolbar.Toggle(FXBgQueueManager.isRepeatEnabled,
                 "Repeat Queue: cycle back to start when bottom is reached.") {
                 FXBgQueueManager.isRepeatEnabled = !FXBgQueueManager.isRepeatEnabled

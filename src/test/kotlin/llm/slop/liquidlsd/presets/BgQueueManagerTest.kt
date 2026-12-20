@@ -221,4 +221,17 @@ class BgQueueManagerTest {
         BgQueueManager.advanceBy(2, mixer)
         assertEquals(1, BgQueueManager.activeIndex)
     }
+
+    @Test
+    fun theHoldTimerRestsWhileModulationSetsThePace() {
+        BgQueueManager.appendToQueue(File("library/presets/p1.lsd"))
+        BgQueueManager.appendToQueue(File("library/presets/p2.lsd"))
+        BgQueueManager.isAutoBGEnabled = true
+        every { mixer.isQueueModulated(any(), any()) } returns true
+        repeat(4) { BgQueueManager.update(mixer, 20f) }
+        assertEquals(-1, BgQueueManager.activeIndex)
+        every { mixer.isQueueModulated(any(), any()) } returns false
+        repeat(2) { BgQueueManager.update(mixer, 20f) }
+        assertEquals(0, BgQueueManager.activeIndex, "with no modulation the timer starts a queue that hasn't started")
+    }
 }

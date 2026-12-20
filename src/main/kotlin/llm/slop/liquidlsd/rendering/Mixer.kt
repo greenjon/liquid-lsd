@@ -280,18 +280,26 @@ class Mixer(
         }
     }
 
-    /** FX queue transport. The FX queues have no auto-advance, so only a MIDI CC drives these besides a click. */
     val fxQueuePrev = ModulatableParameter(0.0f, minClamp = 0f, maxClamp = 1f).apply {
-        modulatorFilter = { mod -> mod.sourceId.startsWith("midi_cc_") }
+        modulatorFilter = { mod ->
+            llm.slop.liquidlsd.presets.FXQueueManager.isAutoEnabled || mod.sourceId.startsWith("midi_cc_")
+        }
     }
     val fxQueueNext = ModulatableParameter(0.0f, minClamp = 0f, maxClamp = 1f).apply {
-        modulatorFilter = { mod -> mod.sourceId.startsWith("midi_cc_") }
+        modulatorFilter = { mod ->
+            llm.slop.liquidlsd.presets.FXQueueManager.isAutoEnabled || mod.sourceId.startsWith("midi_cc_")
+        }
     }
+
     val fxBgQueuePrev = ModulatableParameter(0.0f, minClamp = 0f, maxClamp = 1f).apply {
-        modulatorFilter = { mod -> mod.sourceId.startsWith("midi_cc_") }
+        modulatorFilter = { mod ->
+            llm.slop.liquidlsd.presets.FXBgQueueManager.isAutoEnabled || mod.sourceId.startsWith("midi_cc_")
+        }
     }
     val fxBgQueueNext = ModulatableParameter(0.0f, minClamp = 0f, maxClamp = 1f).apply {
-        modulatorFilter = { mod -> mod.sourceId.startsWith("midi_cc_") }
+        modulatorFilter = { mod ->
+            llm.slop.liquidlsd.presets.FXBgQueueManager.isAutoEnabled || mod.sourceId.startsWith("midi_cc_")
+        }
     }
 
     /** Step to the previous / next Set and Style ([llm.slop.liquidlsd.presets.ShowFiles]); a MIDI CC or OSC drives them besides a click. */
@@ -492,6 +500,8 @@ class Mixer(
 
         // Update BG Queue transitions
         llm.slop.liquidlsd.presets.BgQueueManager.update(this, deltaTime)
+        llm.slop.liquidlsd.presets.FXQueueManager.tickAuto(deltaTime, isQueueModulated(fxQueueNext, fxQueuePrev))
+        llm.slop.liquidlsd.presets.FXBgQueueManager.tickAuto(deltaTime, isQueueModulated(fxBgQueueNext, fxBgQueuePrev))
 
         crossfade.evaluate()
         levelA.evaluate()
@@ -626,13 +636,24 @@ class Mixer(
         return delta
     }
 
-    /** Rising-edge poll of the A/B FX queue pair: +1 next, -1 prev, 0 none. */
-    fun pollFxQueueAdvance(): Int {
+    /** Whether modulation sets a queue's pace: an active modulator on one of its triggers. A learned MIDI control is a press, not a pace. */
+    fun isQueueModulated(next: ModulatableParameter, prev: ModulatableParameter): Boolean = hasPace(next) || hasPace(prev)
+
+    private fun hasPace(p: ModulatableParameter): Boolean {
+        for (i in p.modulators.indices) {
+            val m = p.modulators[i]
+            if (!m.bypassed && !m.sourceId.startsWith("midi_cc_")) return true
+        }
+        return false
+    }
+
+    /** Rising-edge poll of the A/B FX queue pair: +1 next, -1 prev, 0 none. [cvDrives] is its Auto: off, only presses step it. */
+    fun pollFxQueueAdvance(cvDrives: Boolean = true): Int {
         val nextVal = triggerLevel(fxQueueNext)
         val prevVal = triggerLevel(fxQueuePrev)
         var delta = 0
-        if (prevFxQueueNextVal < 0.5f && nextVal >= 0.5f) delta += 1
-        if (prevFxQueuePrevVal < 0.5f && prevVal >= 0.5f) delta -= 1
+        if (prevFxQueueNextVal < 0.5f && nextVal >= 0.5f && (cvDrives || fxQueueNext.baseValue >= 0.5f)) delta += 1
+        if (prevFxQueuePrevVal < 0.5f && prevVal >= 0.5f && (cvDrives || fxQueuePrev.baseValue >= 0.5f)) delta -= 1
         prevFxQueueNextVal = nextVal
         prevFxQueuePrevVal = prevVal
         if (fxQueueNext.baseValue != 0f) fxQueueNext.baseValue = 0f
@@ -640,13 +661,13 @@ class Mixer(
         return delta
     }
 
-    /** Rising-edge poll of the BG FX queue pair: +1 next, -1 prev, 0 none. */
-    fun pollFxBgQueueAdvance(): Int {
+    /** Rising-edge poll of the BG FX queue pair: +1 next, -1 prev, 0 none. [cvDrives] is its Auto: off, only presses step it. */
+    fun pollFxBgQueueAdvance(cvDrives: Boolean = true): Int {
         val nextVal = triggerLevel(fxBgQueueNext)
         val prevVal = triggerLevel(fxBgQueuePrev)
         var delta = 0
-        if (prevFxBgQueueNextVal < 0.5f && nextVal >= 0.5f) delta += 1
-        if (prevFxBgQueuePrevVal < 0.5f && prevVal >= 0.5f) delta -= 1
+        if (prevFxBgQueueNextVal < 0.5f && nextVal >= 0.5f && (cvDrives || fxBgQueueNext.baseValue >= 0.5f)) delta += 1
+        if (prevFxBgQueuePrevVal < 0.5f && prevVal >= 0.5f && (cvDrives || fxBgQueuePrev.baseValue >= 0.5f)) delta -= 1
         prevFxBgQueueNextVal = nextVal
         prevFxBgQueuePrevVal = prevVal
         if (fxBgQueueNext.baseValue != 0f) fxBgQueueNext.baseValue = 0f

@@ -36,7 +36,6 @@ runs under any Style. Neither holds the live picture; the old global preset did,
 
 Later, if wanted: a Show file that names one Set and one Style.
 
-## For the user to decide
+## FX Auto
 
-- The FX queues have no Auto: they step only by hand or controller. A Style therefore can't change effects on its own. Adding Auto to the
-  FX queues would fix that, and is a separate piece of work. Recommended: ship Sets and Styles first.
+Done 2026-12-20: the FX queues have Auto, and Styles hold it. Modulation on the triggers sets the pace, else a 30-second timer.

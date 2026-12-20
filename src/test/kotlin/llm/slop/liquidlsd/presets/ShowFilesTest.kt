@@ -29,12 +29,14 @@ class ShowFilesTest {
     private fun flushIo() = PresetManager.presetIoExecutor.submit {}.get()
 
     private val mixer: Mixer = mockk<Mixer>(relaxed = true).also { m ->
-        val params = List(11) { trigger() }
+        val params = List(15) { trigger() }
         every { m.randDeckA } returns params[0]; every { m.randDeckB } returns params[1]; every { m.randDeckBG } returns params[2]
         every { m.randDeckPV } returns params[3]; every { m.randAll } returns params[4]
         every { m.queuePrev } returns params[5]; every { m.queueNext } returns params[6]
         every { m.bgQueuePrev } returns params[7]; every { m.bgQueueNext } returns params[8]
         every { m.transQueuePrev } returns params[9]; every { m.transQueueNext } returns params[10]
+        every { m.fxQueuePrev } returns params[11]; every { m.fxQueueNext } returns params[12]
+        every { m.fxBgQueuePrev } returns params[13]; every { m.fxBgQueueNext } returns params[14]
         val fade = ModulatableParameter(5f, minClamp = 0.1f, maxClamp = 30f)
         every { m.xfadeSpeed } returns fade
         val deck = mockk<Deck>(relaxed = true)
@@ -49,6 +51,8 @@ class ShowFilesTest {
         PlayQueueManager.isAutoVJEnabled = false
         BgQueueManager.isAutoBGEnabled = false
         TransitionQueueManager.isAutoAdvanceEnabled = true
+        FXQueueManager.isAutoEnabled = false
+        FXBgQueueManager.isAutoEnabled = false
     }
 
     @BeforeTest

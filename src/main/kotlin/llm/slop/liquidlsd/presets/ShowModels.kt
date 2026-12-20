@@ -42,6 +42,8 @@ data class StyleDto(
     val autoAb: Boolean = false,
     val autoBg: Boolean = false,
     val autoTransitions: Boolean = true,
+    val autoFxAb: Boolean = false,
+    val autoFxBg: Boolean = false,
     /** Crossfade time in seconds. */
     val crossfadeTime: StyleTriggerDto = StyleTriggerDto(5f),
     /** By trigger name ([ShowStyles.triggers]); a trigger that isn't listed has no modulation. */

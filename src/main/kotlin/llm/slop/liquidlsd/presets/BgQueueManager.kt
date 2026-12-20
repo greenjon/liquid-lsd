@@ -28,7 +28,7 @@ object BgQueueManager {
     var activeIndex = -1
         private set
 
-    // Auto-advance hold time (seconds to stay on current preset)
+    // Auto-advance hold time (seconds to stay on current preset) while the queue's triggers have no modulation to set the pace
     var holdDurationSec: Float = 30.0f
     
     // Dip-to-black transition duration (seconds for fade-out + fade-in total)
@@ -388,7 +388,9 @@ object BgQueueManager {
                 }
             }
             TransitionState.IDLE -> {
-                if (isAutoBGEnabled && queue.isNotEmpty() && activeIndex >= 0) {
+                if (mixer.isQueueModulated(mixer.bgQueueNext, mixer.bgQueuePrev)) {
+                    timeOnCurrentPresetSec = 0f
+                } else if (isAutoBGEnabled && queue.isNotEmpty()) {
                     timeOnCurrentPresetSec += deltaTimeSec
                     if (timeOnCurrentPresetSec >= holdDurationSec) {
                         timeOnCurrentPresetSec = 0f

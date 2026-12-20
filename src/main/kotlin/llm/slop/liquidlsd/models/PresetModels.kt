@@ -394,10 +394,12 @@ data class SessionStateDto(
     val isTransShuffleEnabled: Boolean = false,
     val fxQueue: List<String> = emptyList(),
     val fxActiveIndex: Int = -1,
+    val isFxAutoEnabled: Boolean = false,
     val isFxRepeatEnabled: Boolean = false,
     val isFxShuffleEnabled: Boolean = false,
     val fxBgQueue: List<String> = emptyList(),
     val fxBgActiveIndex: Int = -1,
+    val isFxBgAutoEnabled: Boolean = false,
     val isFxBgRepeatEnabled: Boolean = false,
     val isFxBgShuffleEnabled: Boolean = false,
     /** Names of the Set and Style in use (ShowFiles), so the Library still shows them after a restart. */

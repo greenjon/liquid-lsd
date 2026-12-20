@@ -385,4 +385,24 @@ class PresetDirtyLoadingTest {
         noPress.value = 1f
         assertEquals(1, mixer.pollBgQueueAdvance(cvDrives = true), "with Auto on it does")
     }
+
+    /** The FX queues follow their own Auto the same way. */
+    @Test
+    fun testFxQueueModulationStepsOnlyWithAutoOn() {
+        val mixer = mockk<Mixer>(relaxed = true)
+        val next = ModulatableParameter(0.0f, minClamp = 0f, maxClamp = 1f)
+        val prev = ModulatableParameter(0.0f, minClamp = 0f, maxClamp = 1f)
+        every { mixer.fxQueueNext } returns next
+        every { mixer.fxQueuePrev } returns prev
+        every { mixer.pollFxQueueAdvance(any()) } answers { callOriginal() }
+        next.evaluate(); prev.evaluate(); mixer.pollFxQueueAdvance(cvDrives = false)
+        next.value = 1f
+        assertEquals(0, mixer.pollFxQueueAdvance(cvDrives = false), "modulation alone does not step with Auto off")
+        next.value = 0f; mixer.pollFxQueueAdvance(cvDrives = true)
+        next.value = 1f
+        assertEquals(1, mixer.pollFxQueueAdvance(cvDrives = true), "with Auto on it does")
+        next.evaluate(); mixer.pollFxQueueAdvance(cvDrives = false)
+        next.baseValue = 1f
+        assertEquals(1, mixer.pollFxQueueAdvance(cvDrives = false), "a press steps with Auto off")
+    }
 }

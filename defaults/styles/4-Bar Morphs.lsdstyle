@@ -3,6 +3,8 @@
     "autoAb": true,
     "autoBg": true,
     "autoTransitions": true,
+    "autoFxAb": true,
+    "autoFxBg": true,
     "crossfadeTime": {
         "base": 4.0
     },
@@ -90,6 +92,42 @@
                     "waveform": "SQUARE",
                     "subdivision": 128.0,
                     "phaseOffset": 0.25,
+                    "slope": 0.5,
+                    "genUnit": "BEAT",
+                    "morph": 1.0,
+                    "hold": 0.0
+                }
+            ]
+        },
+        "fxQueueNext": {
+            "base": 0.0,
+            "modulators": [
+                {
+                    "sourceId": "lfo",
+                    "operator": "ADD",
+                    "depth": 0.5,
+                    "dcOffset": 0.5,
+                    "waveform": "SQUARE",
+                    "subdivision": 32.0,
+                    "phaseOffset": 0.0,
+                    "slope": 0.5,
+                    "genUnit": "BEAT",
+                    "morph": 1.0,
+                    "hold": 0.0
+                }
+            ]
+        },
+        "fxBgQueueNext": {
+            "base": 0.0,
+            "modulators": [
+                {
+                    "sourceId": "lfo",
+                    "operator": "ADD",
+                    "depth": 0.5,
+                    "dcOffset": 0.5,
+                    "waveform": "SQUARE",
+                    "subdivision": 64.0,
+                    "phaseOffset": 0.0,
                     "slope": 0.5,
                     "genUnit": "BEAT",
                     "morph": 1.0,

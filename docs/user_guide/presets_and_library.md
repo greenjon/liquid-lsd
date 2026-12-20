@@ -209,7 +209,7 @@ On the **Queues** tab the two FX columns are independent **live FX queues** — 
 - **🔀 Shuffle** — Play items in random order.
 - **⋮ menu** (right of the column caption) — **Export as playlist...** saves the current live queue as a new `.lsdfxplay` playlist; **Clear queue** empties it.
 - **Drag-and-drop** — Reorder items within a queue, or drag a preset/chain from the list to append or insert it.
-- **No Auto button** on the FX queues: they have no timer of their own and step with `<` / `>`, the controller, or their deck's preset queue.
+- **`▶/⏸` Auto** — Steps the queue by itself, every 30 seconds. To set your own pace, add modulation to **A/B FX Queue Next** or **BG FX Queue Next** (**MST › CTRL** in Edit), such as a square LFO every 8 bars; the timer then rests. Like `<` / `>`, Auto replaces the deck's whole chain, including changes you haven't saved. A queue with only one item, already playing, is left alone.
 - **Double-click** an item to jump straight to it. Pressing the MIDI controller's accept on a queue item does the same: it moves the queue position, fades to the loaded deck and advances the transition queue.
 
 The **A/B queue** applies to whichever of Deck A/B is currently dominant on the crossfader; the **BG queue** always applies to Deck BG.
@@ -221,7 +221,7 @@ The **A/B queue** applies to whichever of Deck A/B is currently dominant on the 
 Two kinds of file hold a show you have prepared. They are separate, so any Set can run under any Style:
 
 - A **Set** is *what plays*: the contents of all five queues, with each queue's Repeat and Shuffle.
-- A **Style** is *how it moves*: the modulation on the Randomize triggers (A, B, BG, PV, All) and on the A/B, BG and Transition queues' previous/next triggers, Auto on or off for those three queues, and the crossfade time.
+- A **Style** is *how it moves*: the modulation on the Randomize triggers (A, B, BG, PV, All) and on all five queues' previous/next triggers, Auto on or off for each queue, and the crossfade time.
 
 Neither one saves what is on the decks, the levels, the FX chains or the tempo. MIDI and OSC mappings aren't saved in them either, so a controller keeps working whatever you load.
 
@@ -237,12 +237,12 @@ The **Set** and **Style** menus are on the Library's tab line, to the right of t
 
 | Factory Style | What it does |
 |---|---|
-| **Hard Cuts** | Next preset every bar with a near-instant crossfade; BG changes every 4 bars |
-| **4-Bar Morphs** | Decks A, B and BG glide to a new random look every 4 bars; next preset every 16 bars |
-| **Slow Drift** | Morphs of 16 bars or more and 20-second crossfades; next preset every 64 bars |
+| **Hard Cuts** | Next preset every bar with a near-instant crossfade, new effects every 3 bars; BG and its effects change every 4 bars |
+| **4-Bar Morphs** | Decks A, B and BG glide to a new random look every 4 bars; new effects every 8 bars, next preset every 16 bars |
+| **Slow Drift** | Morphs of 16 bars or more and 20-second crossfades; new effects every 32 bars, next preset every 64 bars |
 | **Hands On** | Nothing automatic: Auto off and no modulation on the triggers |
 
-They are ordinary files, so change and save them as you like. **Restore Factory Presets** brings back any you delete. A Style can't change effects by itself, because the FX queues have no Auto.
+They are ordinary files, so change and save them as you like. **Restore Factory Presets** brings back any you delete. Effects change only if there is something in the FX queues.
 
 Sets are stored in `library/sets/` (`.lsdset`) and Styles in `library/styles/` (`.lsdstyle`). A Set links to presets, as a playlist does, and follows them when you rename or move them in the app.
 
@@ -281,6 +281,8 @@ When the queue is playing, the crossfader moves automatically between decks as p
 ---
 
 ## BG Queue (Deck BG)
+
+With Auto on, the BG Queue moves on every 30 seconds, or at the pace of the modulation on **BG Queue Next** (**MST › CTRL** in Edit) if there is any.
 
 The BG Queue works the same way as the main queue but drives Deck BG independently. Add presets with `Shift+Q`. Background transitions use dip-to-black fades — double-click or right-click a queued item to choose between an instant cut or a fade.
 

@@ -76,12 +76,14 @@ class SessionStateTest {
             bgActiveIndex = 0,
             isAutoBGEnabled = true,
             isRepeatEnabled = true,
-            isShuffleEnabled = true
+            isShuffleEnabled = true,
+            isFxAutoEnabled = true
         )
 
         val jsonStr = json.encodeToString(session)
         val decoded = json.decodeFromString<SessionStateDto>(jsonStr)
         assertEquals(6, decoded.version)
+        assertTrue(decoded.isFxAutoEnabled && !decoded.isFxBgAutoEnabled)
         assertEquals("Deck A", decoded.deckA.name)
         assertEquals("Deck B", decoded.deckB.name)
         assertNotNull(decoded.deckBG)

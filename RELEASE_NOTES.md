@@ -8,6 +8,13 @@
 - **Four factory Styles:** Hard Cuts, 4-Bar Morphs, Slow Drift and Hands On (no automation).
 - Renaming, moving or deleting a preset updates the Sets that use it. The loaded Set and Style names survive a restart.
 
+### New: Auto for the FX Queues (`presets/FxQueueEngine.kt`, `ui/PerformanceClockTriggers.kt`, `rendering/Mixer.kt`)
+- **The A/B FX and BG FX queues have a play / pause button,** on the Queues tab and the Clock row. With Auto on, effects change by themselves: every 30 seconds, or at the pace of the modulation you put on the queue's Next trigger (MST > CTRL in Edit).
+- **Styles include it,** so a Style can change effects too. Hard Cuts, 4-Bar Morphs and Slow Drift do.
+
+### Fix: Auto BG Changed Every 30 Seconds Even With Its Own Modulation (`presets/BgQueueManager.kt`)
+- Modulation on the BG Queue's Next or Previous trigger now sets the pace by itself. The 30-second timer used to keep running beside it, so a slower setting had no effect. The timer is still used when there is no modulation, and it now also starts a queue that hasn't played yet.
+
 ### Fix: Queues and Randomize Triggers Lost on Restart (`presets/SessionSerializer.kt`, `presets/QueueEngine.kt`, `models/PresetModels.kt`)
 - **The two FX queues** (A/B FX and BG FX) now come back on restart with their playing position, Repeat and Shuffle, as the other three queues do. They used to start empty.
 - **The Randomize triggers** (A, B, BG, PV and All) keep their modulation, so a morph every 4 bars is still running after a restart. A trigger left part-way up with no modulation goes back to 0, so the restored picture doesn't change by itself.

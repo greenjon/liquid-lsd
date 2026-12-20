@@ -127,10 +127,12 @@ object SessionSerializer {
                 isTransShuffleEnabled = TransitionQueueManager.isShuffleEnabled,
                 fxQueue = FXQueueManager.queue.map { serializeSessionPath(it) },
                 fxActiveIndex = FXQueueManager.activeIndex,
+                isFxAutoEnabled = FXQueueManager.isAutoEnabled,
                 isFxRepeatEnabled = FXQueueManager.isRepeatEnabled,
                 isFxShuffleEnabled = FXQueueManager.isShuffleEnabled,
                 fxBgQueue = FXBgQueueManager.queue.map { serializeSessionPath(it) },
                 fxBgActiveIndex = FXBgQueueManager.activeIndex,
+                isFxBgAutoEnabled = FXBgQueueManager.isAutoEnabled,
                 isFxBgRepeatEnabled = FXBgQueueManager.isRepeatEnabled,
                 isFxBgShuffleEnabled = FXBgQueueManager.isShuffleEnabled,
                 loadedSet = ShowFiles.loaded(ShowKind.SET),
@@ -351,8 +353,10 @@ object SessionSerializer {
         )
         val fx = resolveRestoredQueue(session.fxQueue, session.fxActiveIndex)
         FXQueueManager.restoreSaved(fx.files, fx.activeIndex, session.isFxRepeatEnabled, session.isFxShuffleEnabled)
+        FXQueueManager.isAutoEnabled = session.isFxAutoEnabled
         val fxBg = resolveRestoredQueue(session.fxBgQueue, session.fxBgActiveIndex)
         FXBgQueueManager.restoreSaved(fxBg.files, fxBg.activeIndex, session.isFxBgRepeatEnabled, session.isFxBgShuffleEnabled)
+        FXBgQueueManager.isAutoEnabled = session.isFxBgAutoEnabled
         return listOf(ab, bg, trans, fx, fxBg).flatMap { it.unresolvedPaths }
     }
 
@@ -477,6 +481,8 @@ object SessionSerializer {
         TransitionQueueManager.restoreSessionQueue(emptyList(), -1, false, true, false)
         FXQueueManager.restoreSaved(emptyList(), -1, repeat = false, shuffle = false)
         FXBgQueueManager.restoreSaved(emptyList(), -1, repeat = false, shuffle = false)
+        FXQueueManager.isAutoEnabled = false
+        FXBgQueueManager.isAutoEnabled = false
         for (canonicalId in llm.slop.liquidlsd.macro.MacroEngine.CANONICAL_BANK_IDS) {
             llm.slop.liquidlsd.macro.MacroEngine.registerBank(canonicalId, llm.slop.liquidlsd.macro.MacroEngine.newBankFor(canonicalId))
         }

@@ -13,6 +13,33 @@ import java.io.File
  */
 abstract class FxQueueEngine(queueLabel: String) : QueueEngine(queueLabel) {
 
+    /** Auto: modulation on this queue's Next / Prev triggers steps it, or the [AUTO_HOLD_SEC] timer when they have none. */
+    @Volatile
+    var isAutoEnabled = false
+
+    private var autoElapsedSec = 0f
+    private var autoStepDue = false
+
+    /**
+     * Runs the Auto timer by one frame ([triggersModulated]: the triggers set the pace, so it rests). A queue whose only item is already
+     * playing is left alone rather than reloaded.
+     */
+    fun tickAuto(deltaTimeSec: Float, triggersModulated: Boolean) {
+        if (!isAutoEnabled || triggersModulated || queue.isEmpty() || (queue.size == 1 && activeIndex == 0)) {
+            autoElapsedSec = 0f
+            autoStepDue = false
+            return
+        }
+        autoElapsedSec += deltaTimeSec
+        if (autoElapsedSec >= AUTO_HOLD_SEC) {
+            autoElapsedSec = 0f
+            autoStepDue = true
+        }
+    }
+
+    /** 1 when the Auto timer has run out since the last call, else 0. */
+    fun takeAutoStep(): Int = if (autoStepDue) 1.also { autoStepDue = false } else 0
+
     override fun playlistItemExtension(): String = "lsdfxplay"
 
     override fun playlistRoots(playlistFile: File): List<File> = listOfNotNull(
@@ -35,6 +62,7 @@ abstract class FxQueueEngine(queueLabel: String) : QueueEngine(queueLabel) {
             playedIndices.add(index)
         }
         activeIndex = index
+        autoElapsedSec = 0f
         val file = queue[activeIndex]
         logger.info { "Jumping to $queueLabel item at index $activeIndex: ${file.name}" }
         FxOps.applyItem(session, file, targetDeck.fxChain)
@@ -45,6 +73,7 @@ abstract class FxQueueEngine(queueLabel: String) : QueueEngine(queueLabel) {
         val targetDeck = explicitTargetDeck ?: getTargetDeck(mixer)
 
         activeIndex = nextIndex
+        autoElapsedSec = 0f
         val file = queue[activeIndex]
         logger.info { "Advancing $queueLabel to index $activeIndex: ${file.name}" }
         FxOps.applyItem(session, file, targetDeck.fxChain)
@@ -55,8 +84,14 @@ abstract class FxQueueEngine(queueLabel: String) : QueueEngine(queueLabel) {
         val targetDeck = explicitTargetDeck ?: getTargetDeck(mixer)
 
         activeIndex = prevIndex
+        autoElapsedSec = 0f
         val file = queue[activeIndex]
         logger.info { "Stepping back $queueLabel to index $activeIndex: ${file.name}" }
         FxOps.applyItem(session, file, targetDeck.fxChain)
+    }
+
+    internal companion object {
+        /** As long as the BG Queue holds an item ([BgQueueManager.holdDurationSec]). */
+        const val AUTO_HOLD_SEC = 30f
     }
 }

@@ -15,7 +15,8 @@ import llm.slop.liquidlsd.rendering.Mixer
 
 /**
  * The Clock row's trigger buttons, right of the tempo controls ([PerformanceClockControls]), laid out on the row's two lines. The QUEUE
- * block: captions A/B, A/B FX, BG, BG FX, TRN on line 1, each column's buttons on line 2: prev, next. On the A/B, BG and Transition queues the play / pause button (their auto-advance) sits on line 1 beside the caption. The RAND block (only while
+ * block: captions A/B, A/B FX, BG, BG FX, TRN on line 1, each column's buttons on line 2: prev, next. Each queue's play / pause button (its auto-advance) sits on
+ * line 1 beside the caption. The RAND block (only while
  * randomization is enabled) sits at the right edge: A, B, ALL over BG, PV.
  * Captions and button text are BODY in the normal text color, like the captions under the knobs on the other rows.
  *
@@ -54,11 +55,11 @@ internal object PerformanceClockTriggers {
     private const val RAND_CAPTION_W = 40.3f
     private const val NAV_W = 26f
 
-    /** A queue column: its two buttons; the caption above is centred over it. */
-    private const val COL_W = 2 * NAV_W + GAP
-
     /** Caption slot beside the play / pause button; the prev button below is as wide, so next sits under play / pause. */
     private const val AUTO_LABEL_W = 32f
+
+    /** The same for the longer "A/B FX" and "BG FX". */
+    private const val AUTO_LABEL_FX_W = 42f
 
     private fun nav(
         paramKey: String, glyph: String, title: String, action: String,
@@ -71,9 +72,9 @@ internal object PerformanceClockTriggers {
     ) = Trigger(paramKey, label, title, action, w, param, fire)
 
     /** One queue column: its caption on line 1, its prev / next buttons on line 2. */
-    private class QueueGroup(val label: String, val pair: Array<Trigger>, val auto: AutoToggle? = null) {
-        /** Width of the column: prev and next, or a caption slot plus the play / pause button when the queue has an auto-advance. */
-        val width = if (auto != null) AUTO_LABEL_W + GAP + NAV_W else COL_W
+    private class QueueGroup(val label: String, val pair: Array<Trigger>, val auto: AutoToggle, val labelW: Float = AUTO_LABEL_W) {
+        /** Width of the column: a caption slot plus the play / pause button. */
+        val width = labelW + GAP + NAV_W
     }
 
     /** A queue's auto-advance as a play / pause button: lit and showing pause while the queue runs on its own. */
@@ -98,7 +99,8 @@ internal object PerformanceClockTriggers {
         QueueGroup("A/B FX", arrayOf(
             nav("Mixer/fxQueuePrev", "◀", "A/B FX Queue Prev", "Previous item in the A/B FX Queue, applied to whichever of Deck A/B the crossfader favours. Decks A and B share one queue position. A single effect replaces the whole chain.", { it.fxQueuePrev }) { s, m -> FXQueueManager.advancePrevious(s, m) },
             nav("Mixer/fxQueueNext", "▶", "A/B FX Queue Next", "Next item in the A/B FX Queue, applied to whichever of Deck A/B the crossfader favours. Decks A and B share one queue position. A single effect replaces the whole chain.", { it.fxQueueNext }) { s, m -> FXQueueManager.advanceNext(s, m) }
-        )),
+        ), AutoToggle("perf_clock_auto_abfx", "Auto is running: click to pause the A/B FX Queue.", "Auto is paused: click to step through the A/B FX Queue every 30 seconds, or at the pace of the modulation on its Next trigger.",
+            { FXQueueManager.isAutoEnabled }) { _, _ -> FXQueueManager.isAutoEnabled = !FXQueueManager.isAutoEnabled }, AUTO_LABEL_FX_W),
         QueueGroup("BG", arrayOf(
             nav("Mixer/bgQueuePrev", "◀", "BG Queue Prev", "Previous item in the BG Queue.", { it.bgQueuePrev }) { s, m -> s.bgQueueManager.advanceBy(-1, m) },
             nav("Mixer/bgQueueNext", "▶", "BG Queue Next", "Next item in the BG Queue.", { it.bgQueueNext }) { s, m -> s.bgQueueManager.advanceBy(1, m) }
@@ -107,7 +109,8 @@ internal object PerformanceClockTriggers {
         QueueGroup("BG FX", arrayOf(
             nav("Mixer/fxBgQueuePrev", "◀", "BG FX Queue Prev", "Previous item in the BG FX Queue, applied to Deck BG.", { it.fxBgQueuePrev }) { s, m -> FXBgQueueManager.advancePrevious(s, m) },
             nav("Mixer/fxBgQueueNext", "▶", "BG FX Queue Next", "Next item in the BG FX Queue, applied to Deck BG.", { it.fxBgQueueNext }) { s, m -> FXBgQueueManager.advanceNext(s, m) }
-        )),
+        ), AutoToggle("perf_clock_auto_bgfx", "Auto is running: click to pause the BG FX Queue.", "Auto is paused: click to step through the BG FX Queue every 30 seconds, or at the pace of the modulation on its Next trigger.",
+            { FXBgQueueManager.isAutoEnabled }) { _, _ -> FXBgQueueManager.isAutoEnabled = !FXBgQueueManager.isAutoEnabled }, AUTO_LABEL_FX_W),
         QueueGroup("TRN", arrayOf(
             nav("Mixer/transQueuePrev", "◀", "Transition Queue Prev", "Previous transition in the Transition Queue.", { it.transQueuePrev }) { _, m -> TransitionQueueManager.advancePrevious(m) },
             nav("Mixer/transQueueNext", "▶", "Transition Queue Next", "Next transition in the Transition Queue.", { it.transQueueNext }) { _, m -> TransitionQueueManager.advanceNext(m) }
@@ -132,7 +135,7 @@ internal object PerformanceClockTriggers {
     internal fun boundParameters(mixer: Mixer): List<Pair<String, ModulatableParameter>> =
         (QUEUE_GROUPS.flatMap { it.pair.asList() } + RAND_ROW1 + RAND_ROW2).map { it.paramKey to it.param!!(mixer) }
 
-    /** Width of the QUEUE block: caption, then five columns (three with a play / pause button). */
+    /** Width of the QUEUE block: caption, then five columns. */
     val QUEUE_LINE_W: Float = QUEUE_CAPTION_W + GAP + QUEUE_GROUPS.sumOf { it.width.toDouble() }.toFloat() + (QUEUE_GROUPS.size - 1) * GROUP_GAP
 
     /** Width of the RAND block: caption, then the three columns. */
@@ -163,22 +166,14 @@ internal object PerformanceClockTriggers {
         var cx = x + QUEUE_CAPTION_W + GAP
         for ((gi, g) in QUEUE_GROUPS.withIndex()) {
             if (gi % 2 == 0) tint(dl, cx - GROUP_GAP / 2f, row1Y, g.width + GROUP_GAP, blockH)
-            if (g.auto != null) {
-                // Line 1: caption, then play / pause. Line 2: prev (under the caption), next (under play / pause).
-                caption(session, g.label, cx, row1Y, AUTO_LABEL_W, h, centered = true)
-                place(cx + AUTO_LABEL_W + GAP, row1Y)
-                autoButton(session, mixer, g.auto, h)
-                place(cx, row2Y)
-                button(session, mixer, g.pair[0], h, dl, AUTO_LABEL_W)
-                place(cx + AUTO_LABEL_W + GAP, row2Y)
-                button(session, mixer, g.pair[1], h, dl)
-            } else {
-                caption(session, g.label, cx, row1Y, g.width, h, centered = true)
-                place(cx, row2Y)
-                button(session, mixer, g.pair[0], h, dl)
-                place(cx + NAV_W + GAP, row2Y)
-                button(session, mixer, g.pair[1], h, dl)
-            }
+            // Line 1: caption, then play / pause. Line 2: prev (under the caption), next (under play / pause).
+            caption(session, g.label, cx, row1Y, g.labelW, h, centered = true)
+            place(cx + g.labelW + GAP, row1Y)
+            autoButton(session, mixer, g.auto, h)
+            place(cx, row2Y)
+            button(session, mixer, g.pair[0], h, dl, g.labelW)
+            place(cx + g.labelW + GAP, row2Y)
+            button(session, mixer, g.pair[1], h, dl)
             cx += g.width + GROUP_GAP
         }
 

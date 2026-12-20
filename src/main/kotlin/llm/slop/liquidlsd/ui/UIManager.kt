@@ -308,8 +308,10 @@ class UIManager(
             else llm.slop.liquidlsd.presets.TransitionQueueManager.advancePrevious(mixer)
         }
 
-        stepFxQueue(llm.slop.liquidlsd.presets.FXQueueManager, mixer, fxMidiDelta + mixer.pollFxQueueAdvance())
-        stepFxQueue(llm.slop.liquidlsd.presets.FXBgQueueManager, mixer, fxBgMidiDelta + mixer.pollFxBgQueueAdvance())
+        val fxAb = llm.slop.liquidlsd.presets.FXQueueManager
+        stepFxQueue(fxAb, mixer, fxMidiDelta + mixer.pollFxQueueAdvance(cvDrives = fxAb.isAutoEnabled) + fxAb.takeAutoStep())
+        val fxBg = llm.slop.liquidlsd.presets.FXBgQueueManager
+        stepFxQueue(fxBg, mixer, fxBgMidiDelta + mixer.pollFxBgQueueAdvance(cvDrives = fxBg.isAutoEnabled) + fxBg.takeAutoStep())
         ShowFiles.step(ShowKind.SET, setMidiDelta + mixer.pollSetStep())
         ShowFiles.step(ShowKind.STYLE, styleMidiDelta + mixer.pollStyleStep())
     }

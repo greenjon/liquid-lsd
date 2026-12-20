@@ -34,6 +34,10 @@ object FXQueueActionsPanel {
             onPrev = { FXQueueManager.advancePrevious(session, mixer) },
             nextTooltip = "Trigger next item in A/B FX Queue. It goes to whichever of Deck A/B the crossfader favours. Decks A and B share one queue position. A single effect replaces the whole chain.",
             onNext = { FXQueueManager.advanceNext(session, mixer) },
+            auto = QueueToolbar.Auto(
+                active = FXQueueManager.isAutoEnabled,
+                tooltip = "Auto: step through the A/B FX Queue by itself, every 30 seconds or at the pace of the modulation on its Next trigger (MST > CTRL in Edit).",
+            ) { FXQueueManager.isAutoEnabled = !FXQueueManager.isAutoEnabled },
             repeat = QueueToolbar.Toggle(FXQueueManager.isRepeatEnabled,
                 "Repeat Queue: cycle back to start when bottom is reached.") {
                 FXQueueManager.isRepeatEnabled = !FXQueueManager.isRepeatEnabled

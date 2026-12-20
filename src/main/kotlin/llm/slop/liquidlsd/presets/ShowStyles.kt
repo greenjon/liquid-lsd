@@ -11,19 +11,23 @@ import llm.slop.liquidlsd.rendering.Mixer
 
 /** Takes the show's triggers and timing into a [StyleDto] and puts them back. Thread 0 only. */
 object ShowStyles {
-    /** The triggers a Style holds. Not the FX queues': those have no auto-advance and take only a MIDI control. */
+    /** The triggers a Style holds. */
     internal fun triggers(m: Mixer): List<Pair<String, ModulatableParameter>> = listOf(
         "randDeckA" to m.randDeckA, "randDeckB" to m.randDeckB, "randDeckBG" to m.randDeckBG, "randDeckPV" to m.randDeckPV,
         "randAll" to m.randAll,
         "queuePrev" to m.queuePrev, "queueNext" to m.queueNext,
         "bgQueuePrev" to m.bgQueuePrev, "bgQueueNext" to m.bgQueueNext,
-        "transQueuePrev" to m.transQueuePrev, "transQueueNext" to m.transQueueNext
+        "transQueuePrev" to m.transQueuePrev, "transQueueNext" to m.transQueueNext,
+        "fxQueuePrev" to m.fxQueuePrev, "fxQueueNext" to m.fxQueueNext,
+        "fxBgQueuePrev" to m.fxBgQueuePrev, "fxBgQueueNext" to m.fxBgQueueNext
     )
 
     fun capture(mixer: Mixer): StyleDto = StyleDto(
         autoAb = PlayQueueManager.isAutoVJEnabled,
         autoBg = BgQueueManager.isAutoBGEnabled,
         autoTransitions = TransitionQueueManager.isAutoAdvanceEnabled,
+        autoFxAb = FXQueueManager.isAutoEnabled,
+        autoFxBg = FXBgQueueManager.isAutoEnabled,
         crossfadeTime = StyleTriggerDto(mixer.xfadeSpeed.baseValue, savedModulators(mixer.xfadeSpeed)),
         triggers = triggers(mixer).associate { (name, p) -> name to captureTrigger(p) }.filterValues { it != StyleTriggerDto() }
     )
@@ -59,6 +63,8 @@ object ShowStyles {
         PlayQueueManager.isAutoVJEnabled = dto.autoAb
         BgQueueManager.isAutoBGEnabled = dto.autoBg
         TransitionQueueManager.isAutoAdvanceEnabled = dto.autoTransitions
+        FXQueueManager.isAutoEnabled = dto.autoFxAb
+        FXBgQueueManager.isAutoEnabled = dto.autoFxBg
         mixer.syncQueueTriggerPrevValues()
 
         holdUntilNextWave(mixer.deckA.morphController, mixer.randDeckA)
