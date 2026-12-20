@@ -305,7 +305,12 @@ jobs:
         shell: bash
         run: |
           mkdir -p test-run
-          unzip -q dist/${{ matrix.zip }} -d test-run/
+          # GitHub's Windows image no longer has unzip, but it has 7z.
+          if command -v unzip >/dev/null; then
+            unzip -q dist/${{ matrix.zip }} -d test-run/
+          else
+            7z x -y -bso0 -otest-run dist/${{ matrix.zip }}
+          fi
           find test-run -type f \( -name "*.sh" -o -name "*.command" -o -name "java" -o -name "jspawnhelper" \) -exec chmod +x {} + 2>/dev/null || true
 
       - name: Run Smoke Test (--version & --smoke-test)
