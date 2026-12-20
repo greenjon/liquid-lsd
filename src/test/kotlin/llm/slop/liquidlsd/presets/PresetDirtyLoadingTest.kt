@@ -54,7 +54,8 @@ class PresetDirtyLoadingTest {
 
     @Test
     fun testAllPresetFilesDecodeSuccessfully() {
-        val presetsDir = File("library/presets")
+        // The shipped presets: library/presets is the user's own folder and is absent in a clean checkout.
+        val presetsDir = File("defaults/presets/garden/curated")
         val files = presetsDir.listFiles { f -> f.extension == "lsd" } ?: emptyArray()
         assertTrue(files.isNotEmpty(), "Preset library should not be empty")
 

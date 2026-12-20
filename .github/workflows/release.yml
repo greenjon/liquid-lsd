@@ -235,6 +235,9 @@ jobs:
           pipx install mkdocs
           pipx inject mkdocs mkdocs-material
 
+      - name: Install FFmpeg (the video export tests run it)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+
       - name: Unit tests and web content check
         run: scripts/check.sh --no-daemon
 
