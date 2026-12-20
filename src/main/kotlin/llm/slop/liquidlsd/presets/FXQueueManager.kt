@@ -5,7 +5,7 @@ import llm.slop.liquidlsd.rendering.Deck
 import llm.slop.liquidlsd.rendering.Mixer
 
 /**
- * Manages the live volatile FX Queue for Deck A / Deck B.
+ * Manages the live FX Queue for Deck A / Deck B.
  * Advancing applies deterministically to the crossfader-active deck (A or B) via FXItemApplier.
  */
 object FXQueueManager : FxQueueEngine(queueLabel = "FX queue") {

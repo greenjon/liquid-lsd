@@ -36,6 +36,8 @@ Library tabs are now Sources, FX, Transitions, Queues, Macros.
 - [ ] Drag to the bottom edge of a long queue (and of the browser list/tree): it scrolls. `Q` / `Shift+Q` and drops flash the receiving queue's border (dark and light theme).
 - [ ] Controller cursor on the split: tree, list, then each queue that has items; `Q` with the cursor in a queue does nothing. The arrow keys stay in the browser (user's call 2026-11-15; guide fixed).
   auto 2026-11-15 (round 8): the pane step goes tree, list, A/B queue; `Q` / Shift+Q with its cursor in the queue does nothing. Left for you: with items in the BG and FX queues, the step reaches them too (empty queues are skipped by design).
+- [ ] All five queues and the Randomize triggers survive a restart: items, playing marker, Repeat, Shuffle; an LFO on Randomize A keeps morphing.
+  auto 2026-12-20: a saved session with both FX queues, built-in transitions, an unstarted A/B queue and an LFO on Randomize A came back right in the real app (tour with a persisted session); a missing chain dropped out; an idle trigger went back to 0. Left for you: quit and relaunch during a real set.
 - [ ] Queue edits undo: drag-reorder, row-menu Remove and Delete in each of the five queues, then Ctrl+Z: items, playing marker and shuffle order come back; Remove toasts what went. Drag a BG queue item down: it lands where the line was.
   auto: reorder, Remove, Delete and Clear each undo on all five queues, and a BG item dragged down lands at the line. Left for you: playing marker, shuffle order.
   auto 2026-11-14: Remove from queue moves the playing marker with its item, and Ctrl+Z brings items and marker back. Left for you: shuffle order.

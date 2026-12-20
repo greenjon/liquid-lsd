@@ -408,7 +408,8 @@ object BgQueueManager {
     ) {
         queue.clear()
         queue.addAll(files)
-        activeIndex = if (savedActiveIndex in files.indices) savedActiveIndex else if (files.isNotEmpty()) 0 else -1
+        // -1 = not started: the first item is still the next to play.
+        activeIndex = if (savedActiveIndex in files.indices) savedActiveIndex else -1
         isAutoBGEnabled = autoBG
         isRepeatEnabled = repeat
         isShuffleEnabled = shuffle

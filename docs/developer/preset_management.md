@@ -75,7 +75,7 @@ val paramNotes: Map<String, String> = emptyMap()
 
 ## 3. PlayQueueManager (`PlayQueueManager.kt`)
 
-[`PlayQueueManager.kt`](https://github.com/greenjon/liquid-lsd/blob/main/src/main/kotlin/llm/slop/liquidlsd/presets/PlayQueueManager.kt) controls the volatile RAM play queue and AutoVJ set transitions.
+[`PlayQueueManager.kt`](https://github.com/greenjon/liquid-lsd/blob/main/src/main/kotlin/llm/slop/liquidlsd/presets/PlayQueueManager.kt) controls the live play queue and AutoVJ set transitions.
 
 ### AutoVJ Crossfading Pipeline
 When `triggerNext()` is called:
@@ -115,12 +115,15 @@ Every change to what a deck holds goes through `DeckOps.request(slot, change, or
 
 ## 5. Transition Queue Manager (`TransitionQueueManager.kt`)
 
-[`TransitionQueueManager.kt`](https://github.com/greenjon/liquid-lsd/blob/main/src/main/kotlin/llm/slop/liquidlsd/presets/TransitionQueueManager.kt) manages the volatile Transition Queue engine (Phase 2).
+[`TransitionQueueManager.kt`](https://github.com/greenjon/liquid-lsd/blob/main/src/main/kotlin/llm/slop/liquidlsd/presets/TransitionQueueManager.kt) manages the live Transition Queue engine (Phase 2).
 
 ### Unified Queue Item Resolution
 The transition queue supports two types of transition items seamlessly:
 1. **Transition Presets (`.lsdtrans`)**: Customized transition presets containing shader ID, customized parameter values (wipe angle, smoothness, glitch rate), and dry/wet settings.
 2. **Stock Shaders (`.fs` files or shader IDs)**: Raw transition filters loaded with standard parameter defaults.
+
+### Queues in the Session File
+`SessionSerializer.restoreQueues` puts back all five queues (items, playing index, Repeat, Shuffle, and Auto where a queue has it) from `last_session.json` without loading anything onto a deck, and returns the entries whose file is gone for the Missing Session Files list. A stock transition is saved as its shader id (`serializeTransitionItem`); a queue that had not started (index -1) stays that way. The Randomize triggers are restored by `restoreRandomizeTrigger`: modulators are kept, but the base goes back to 0 when none is running, because the value is a morph position and would change the restored picture.
 
 ### Auto-Advance Crossfade Hook Timing
 Auto-advance triggers inside `PlayQueueManager.triggerNext()`, `triggerPrevious()`, and `playIndex()` immediately before crossfading begins (`mixer.targetCrossfade = ...`), ensuring the new transition is loaded into `mixer.transitionFilter` prior to the crossfader moving.

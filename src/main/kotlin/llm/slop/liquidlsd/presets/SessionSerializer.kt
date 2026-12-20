@@ -76,6 +76,11 @@ object SessionSerializer {
                 fxBgQueueNext = mixer.fxBgQueueNext.toDto(),
                 fxBgQueuePrev = mixer.fxBgQueuePrev.toDto(),
                 tapTempo = mixer.tapTempo.toDto(),
+                randDeckA = mixer.randDeckA.toDto(),
+                randDeckB = mixer.randDeckB.toDto(),
+                randDeckBG = mixer.randDeckBG.toDto(),
+                randDeckPV = mixer.randDeckPV.toDto(),
+                randAll = mixer.randAll.toDto(),
                 levelA = mixer.levelA.toDto(),
                 levelB = mixer.levelB.toDto(),
                 levelBG = mixer.levelBG.toDto(),
@@ -111,11 +116,19 @@ object SessionSerializer {
                 isAutoBGEnabled = BgQueueManager.isAutoBGEnabled,
                 isBgRepeatEnabled = BgQueueManager.isRepeatEnabled,
                 isBgShuffleEnabled = BgQueueManager.isShuffleEnabled,
-                transQueue = TransitionQueueManager.queue.map { serializeSessionPath(it) },
+                transQueue = TransitionQueueManager.queue.map { serializeTransitionItem(it) },
                 transActiveIndex = TransitionQueueManager.activeIndex,
                 isTransAutoAdvanceEnabled = TransitionQueueManager.isAutoAdvanceEnabled,
                 isTransRepeatEnabled = TransitionQueueManager.isRepeatEnabled,
                 isTransShuffleEnabled = TransitionQueueManager.isShuffleEnabled,
+                fxQueue = FXQueueManager.queue.map { serializeSessionPath(it) },
+                fxActiveIndex = FXQueueManager.activeIndex,
+                isFxRepeatEnabled = FXQueueManager.isRepeatEnabled,
+                isFxShuffleEnabled = FXQueueManager.isShuffleEnabled,
+                fxBgQueue = FXBgQueueManager.queue.map { serializeSessionPath(it) },
+                fxBgActiveIndex = FXBgQueueManager.activeIndex,
+                isFxBgRepeatEnabled = FXBgQueueManager.isRepeatEnabled,
+                isFxBgShuffleEnabled = FXBgQueueManager.isShuffleEnabled,
                 deckMacroBanks = llm.slop.liquidlsd.macro.MacroEngine.CANONICAL_BANK_IDS.associateWith {
                     llm.slop.liquidlsd.macro.MacroEngine.getBank(it) ?: llm.slop.liquidlsd.macro.MacroEngine.newBankFor(it)
                 }
@@ -199,6 +212,11 @@ object SessionSerializer {
             mDto.fxBgQueueNext?.let { mixer.fxBgQueueNext.applyDto(it) }
             mDto.fxBgQueuePrev?.let { mixer.fxBgQueuePrev.applyDto(it) }
             mDto.tapTempo?.let { mixer.tapTempo.applyDto(it) }
+            mDto.randDeckA?.let { restoreRandomizeTrigger(mixer.randDeckA, it) }
+            mDto.randDeckB?.let { restoreRandomizeTrigger(mixer.randDeckB, it) }
+            mDto.randDeckBG?.let { restoreRandomizeTrigger(mixer.randDeckBG, it) }
+            mDto.randDeckPV?.let { restoreRandomizeTrigger(mixer.randDeckPV, it) }
+            mDto.randAll?.let { restoreRandomizeTrigger(mixer.randAll, it) }
             mixer.queueNext.baseValue = 0f
             mixer.queuePrev.baseValue = 0f
             mixer.bgQueueNext.baseValue = 0f
@@ -241,35 +259,7 @@ object SessionSerializer {
                 }
             }
 
-            val restoredQueue = resolveRestoredQueue(session.queue, session.activeIndex)
-            allUnresolved.addAll(restoredQueue.unresolvedPaths)
-            PlayQueueManager.restoreSessionQueue(
-                restoredQueue.files,
-                restoredQueue.activeIndex,
-                session.isAutoVJEnabled,
-                session.isRepeatEnabled,
-                session.isShuffleEnabled
-            )
-
-            val restoredBgQueue = resolveRestoredQueue(session.bgQueue, session.bgActiveIndex)
-            allUnresolved.addAll(restoredBgQueue.unresolvedPaths)
-            BgQueueManager.restoreSessionQueue(
-                restoredBgQueue.files,
-                restoredBgQueue.activeIndex,
-                session.isAutoBGEnabled,
-                session.isBgRepeatEnabled,
-                session.isBgShuffleEnabled
-            )
-
-            val restoredTransQueue = resolveRestoredQueue(session.transQueue, session.transActiveIndex)
-            allUnresolved.addAll(restoredTransQueue.unresolvedPaths)
-            TransitionQueueManager.restoreSessionQueue(
-                restoredTransQueue.files,
-                restoredTransQueue.activeIndex,
-                session.isTransAutoAdvanceEnabled,
-                session.isTransRepeatEnabled,
-                session.isTransShuffleEnabled
-            )
+            allUnresolved.addAll(restoreQueues(session))
 
             for (canonicalId in llm.slop.liquidlsd.macro.MacroEngine.CANONICAL_BANK_IDS) {
                 val targetCount = llm.slop.liquidlsd.macro.MacroEngine.defaultKnobCountFor(canonicalId)
@@ -327,6 +317,56 @@ object SessionSerializer {
         }
     }
 
+    /** Puts back all five queues as they were saved, without loading anything onto a deck. Returns the entries whose file is gone. */
+    internal fun restoreQueues(
+        session: SessionStateDto,
+        isStockTransition: (String) -> Boolean = llm.slop.liquidlsd.rendering.isf.ISFTransitionRegistry::hasTransition
+    ): List<String> {
+        val ab = resolveRestoredQueue(session.queue, session.activeIndex)
+        PlayQueueManager.restoreSessionQueue(
+            ab.files, ab.activeIndex, session.isAutoVJEnabled, session.isRepeatEnabled, session.isShuffleEnabled
+        )
+        val bg = resolveRestoredQueue(session.bgQueue, session.bgActiveIndex)
+        BgQueueManager.restoreSessionQueue(
+            bg.files, bg.activeIndex, session.isAutoBGEnabled, session.isBgRepeatEnabled, session.isBgShuffleEnabled
+        )
+        val trans = resolveRestoredQueue(session.transQueue, session.transActiveIndex) { resolveTransitionItem(it, isStockTransition) }
+        TransitionQueueManager.restoreSessionQueue(
+            trans.files, trans.activeIndex, session.isTransAutoAdvanceEnabled, session.isTransRepeatEnabled, session.isTransShuffleEnabled
+        )
+        val fx = resolveRestoredQueue(session.fxQueue, session.fxActiveIndex)
+        FXQueueManager.restoreSaved(fx.files, fx.activeIndex, session.isFxRepeatEnabled, session.isFxShuffleEnabled)
+        val fxBg = resolveRestoredQueue(session.fxBgQueue, session.fxBgActiveIndex)
+        FXBgQueueManager.restoreSaved(fxBg.files, fxBg.activeIndex, session.isFxBgRepeatEnabled, session.isFxBgShuffleEnabled)
+        return listOf(ab, bg, trans, fx, fxBg).flatMap { it.unresolvedPaths }
+    }
+
+    /**
+     * Restores a Randomize trigger. Its value is a morph position, so a base left above 0 with no modulator running would
+     * start a morph on the first frame and change the restored picture: it goes back to 0. Under a modulator the base is
+     * part of the motion and is kept.
+     */
+    internal fun restoreRandomizeTrigger(param: llm.slop.liquidlsd.parameters.ModulatableParameter, dto: ParameterDto) {
+        param.applyDto(dto)
+        if (!param.hasActiveModulator()) {
+            param.baseValue = 0f
+            param.value = 0f
+        }
+    }
+
+    /** A transition queue entry: a stock transition is its shader id, which has no file; anything else is a path. */
+    internal fun serializeTransitionItem(file: File): String =
+        if (!file.extension.equals("lsdtrans", ignoreCase = true) && !file.isFile) TransitionOps.stockIdFor(file)
+        else serializeSessionPath(file)
+
+    /** Reverses [serializeTransitionItem]. Sessions from before it wrote a stock id as a path in the working directory. */
+    private fun resolveTransitionItem(entry: String, isStockTransition: (String) -> Boolean): File? {
+        resolveSessionPath(entry)?.takeIf { it.isFile }?.let { return it }
+        val file = File(entry)
+        if (file.extension.equals("lsdtrans", ignoreCase = true)) return null
+        return TransitionOps.stockIdFor(file).takeIf(isStockTransition)?.let { File(it) }
+    }
+
     internal fun serializeSessionPath(file: File): String {
         val rootPath = PresetManager.LIBRARY_ROOT.absolutePath
         return if (file.absolutePath.startsWith(rootPath)) {
@@ -366,25 +406,33 @@ object SessionSerializer {
         return if (f.exists()) f else null
     }
 
-    internal fun resolveRestoredQueue(paths: List<String>, activeIndex: Int): PresetManager.RestoredQueueState {
+    /**
+     * The saved queue with the missing files taken out. A playing item that is gone hands over to the next one left; a queue
+     * that had not started (-1) stays that way, so its first item is still the next to play.
+     */
+    internal fun resolveRestoredQueue(
+        paths: List<String>,
+        activeIndex: Int,
+        resolve: (String) -> File? = { p -> resolveSessionPath(p)?.takeIf { it.exists() } }
+    ): PresetManager.RestoredQueueState {
         val resolvedFiles = mutableListOf<File>()
         var resolvedActiveIndex = -1
         val unresolvedPaths = mutableListOf<String>()
 
         for ((idx, pathStr) in paths.withIndex()) {
-            val f = resolveSessionPath(pathStr)
-            if (f != null && f.exists()) {
+            val f = resolve(pathStr)
+            if (f != null) {
                 resolvedFiles.add(f)
                 if (idx == activeIndex) {
                     resolvedActiveIndex = resolvedFiles.size - 1
-                } else if (idx > activeIndex && resolvedActiveIndex == -1) {
+                } else if (activeIndex >= 0 && idx > activeIndex && resolvedActiveIndex == -1) {
                     resolvedActiveIndex = resolvedFiles.size - 1
                 }
             } else {
                 unresolvedPaths.add(pathStr)
             }
         }
-        if (resolvedActiveIndex == -1 && resolvedFiles.isNotEmpty()) {
+        if (activeIndex >= 0 && resolvedActiveIndex == -1 && resolvedFiles.isNotEmpty()) {
             resolvedActiveIndex = 0
         }
         return PresetManager.RestoredQueueState(resolvedFiles, resolvedActiveIndex, unresolvedPaths)
@@ -412,6 +460,8 @@ object SessionSerializer {
         PlayQueueManager.restoreSessionQueue(emptyList(), -1, false, true, false)
         BgQueueManager.restoreSessionQueue(emptyList(), -1, false, true, false)
         TransitionQueueManager.restoreSessionQueue(emptyList(), -1, false, true, false)
+        FXQueueManager.restoreSaved(emptyList(), -1, repeat = false, shuffle = false)
+        FXBgQueueManager.restoreSaved(emptyList(), -1, repeat = false, shuffle = false)
         for (canonicalId in llm.slop.liquidlsd.macro.MacroEngine.CANONICAL_BANK_IDS) {
             llm.slop.liquidlsd.macro.MacroEngine.registerBank(canonicalId, llm.slop.liquidlsd.macro.MacroEngine.newBankFor(canonicalId))
         }

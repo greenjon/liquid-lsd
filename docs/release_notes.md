@@ -1,5 +1,12 @@
 ## [Unreleased]
 
+### Fix: Queues and Randomize Triggers Lost on Restart (`presets/SessionSerializer.kt`, `presets/QueueEngine.kt`, `models/PresetModels.kt`)
+- **The two FX queues** (A/B FX and BG FX) now come back on restart with their playing position, Repeat and Shuffle, as the other three queues do. They used to start empty.
+- **The Randomize triggers** (A, B, BG, PV and All) keep their modulation, so a morph every 4 bars is still running after a restart. A trigger left part-way up with no modulation goes back to 0, so the restored picture doesn't change by itself.
+- **Built-in transitions** in the Transition Queue come back too. They were dropped and listed under Missing Session Files.
+- **A queue you filled but hadn't started** still starts at its first item. After a restart, Next used to skip it.
+- An FX file picked with **Locate...** in Missing Session Files goes to the A/B FX Queue, not the preset queue.
+
 ### New Source: Multipole Flow, TV v87 (`library/sources/multipole/`, `stock_defaults/sources/multipole.json`, `web/shaders/multipole.frag`)
 - **New: Multipole Flow,** the field lines of a ring of 2 to 12 poles, sources and sinks with a swirl. Dashes and dots march along the lines with the flow, dotted rings sit across it, and coloured ink sprays from the poles into rainbow streaks that spiral into the sinks.
 - **Order** tears the perfect N-fold symmetry into chaos: the poles wander off the ring, their swirls wobble and the ink churns. **Pattern** (Alternating, Same, Pairs) and **Layout** (Ring, Two Rings, Ring + Centre) change the family of shapes; **Swirl** twists the lines into spirals.

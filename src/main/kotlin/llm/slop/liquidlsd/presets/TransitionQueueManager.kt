@@ -72,18 +72,7 @@ object TransitionQueueManager : QueueEngine(queueLabel = "transition queue") {
         repeat: Boolean = false,
         shuffle: Boolean = false
     ) {
-        if (files !== queue) {
-            queue.clear()
-            queue.addAll(files)
-        }
-        activeIndex = activeIdx
+        restoreSaved(files, activeIdx, repeat, shuffle)
         isAutoAdvanceEnabled = autoAdvance
-        isRepeatEnabled = repeat
-        isShuffleEnabled = shuffle
-        playedIndices.clear()
-        playbackHistory.clear()
-        if (shuffle && activeIdx in queue.indices) {
-            playedIndices.add(activeIdx)
-        }
     }
 }

@@ -6,7 +6,7 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CopyOnWriteArrayList
 
 /**
- * Shared bookkeeping engine backing every live volatile playback queue (Preset A/B, Preset BG,
+ * Shared bookkeeping engine backing every live playback queue (Preset A/B, Preset BG,
  * FX A/B, FX BG, Transition): shuffle/repeat state, played/history index tracking, playlist
  * parsing, and queue mutation (append/insert/remove/move/clear). Subclasses only need to supply
  * how a playlist file's items resolve to disk (`playlistItemExtension`/`playlistRoots`) and,
@@ -245,6 +245,18 @@ abstract class QueueEngine(protected val queueLabel: String) {
         playedIndices.addAll(played)
         playbackHistory.clear()
         playbackHistory.addAll(history)
+    }
+
+    /** Replaces the queue with a saved one, its playing position and modes. Applies nothing to a deck. */
+    fun restoreSaved(files: List<File>, active: Int, repeat: Boolean, shuffle: Boolean) {
+        if (files !== queue) {
+            queue.clear()
+            queue.addAll(files)
+        }
+        activeIndex = active
+        isRepeatEnabled = repeat
+        isShuffleEnabled = shuffle
+        initializeShuffle()
     }
 
     fun clearQueue() {

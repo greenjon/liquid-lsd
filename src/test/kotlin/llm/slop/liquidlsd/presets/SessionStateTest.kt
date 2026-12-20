@@ -11,6 +11,9 @@ import llm.slop.liquidlsd.models.DeckPresetDto
 import llm.slop.liquidlsd.models.MixerDto
 import llm.slop.liquidlsd.models.ParameterDto
 import llm.slop.liquidlsd.models.SessionStateDto
+import llm.slop.liquidlsd.models.toDto
+import llm.slop.liquidlsd.parameters.CvModulator
+import llm.slop.liquidlsd.parameters.ModulatableParameter
 import llm.slop.liquidlsd.rendering.Mixer
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -240,6 +243,109 @@ class SessionStateTest {
         assertTrue(restored.files.isEmpty())
         assertEquals(-1, restored.activeIndex)
         assertEquals(paths, restored.unresolvedPaths)
+    }
+
+    @Test
+    fun testRestoredQueueNotStartedStaysNotStarted() {
+        val first = tempPreset("first")
+        val restored = PresetManager.resolveRestoredQueue(listOf(first.absolutePath, absent("second")), activeIndex = -1)
+        assertEquals(1, restored.files.size)
+        assertEquals(-1, restored.activeIndex, "Next must still play the first item")
+    }
+
+    private fun clearQueues() {
+        PlayQueueManager.restoreSessionQueue(emptyList(), -1, false, false, false)
+        BgQueueManager.restoreSessionQueue(emptyList(), -1, false, false, false)
+        TransitionQueueManager.restoreSessionQueue(emptyList(), -1)
+        FXQueueManager.restoreSaved(emptyList(), -1, repeat = false, shuffle = false)
+        FXBgQueueManager.restoreSaved(emptyList(), -1, repeat = false, shuffle = false)
+    }
+
+    private fun sessionWithQueues(): SessionStateDto {
+        val param = ParameterDto(0f, 0f, 1f, false, emptyList())
+        val deck = DeckPresetDto(name = "Deck A", visualSourceType = "mandala", parameters = emptyMap(), globalAlpha = param, isEmpty = true)
+        return SessionStateDto(
+            deckA = deck, deckB = deck, mixer = MixerDto(param), queue = emptyList(), activeIndex = -1, isAutoVJEnabled = false
+        )
+    }
+
+    @Test
+    fun testFxQueuesAreRestored() {
+        val fx = tempPreset("fxone")
+        val chain = tempPreset("chain")
+        val bg = tempPreset("bgfx")
+        try {
+            val saved = sessionWithQueues().copy(
+                fxQueue = listOf(fx.absolutePath, chain.absolutePath), fxActiveIndex = 1, isFxShuffleEnabled = true,
+                fxBgQueue = listOf(bg.absolutePath, absent("gone")), fxBgActiveIndex = -1, isFxBgRepeatEnabled = true
+            )
+            val decoded = json.decodeFromString<SessionStateDto>(json.encodeToString(saved))
+            val missing = SessionSerializer.restoreQueues(decoded) { false }
+
+            assertEquals(listOf(absent("gone")), missing)
+            assertEquals(listOf(fx.absoluteFile, chain.absoluteFile), FXQueueManager.queue.map { it.absoluteFile })
+            assertEquals(1, FXQueueManager.activeIndex)
+            assertTrue(FXQueueManager.isShuffleEnabled)
+            assertFalse(FXQueueManager.isRepeatEnabled)
+            assertEquals(setOf(1), FXQueueManager.playedIndices.toSet())
+            assertEquals(listOf(bg.absoluteFile), FXBgQueueManager.queue.map { it.absoluteFile })
+            assertEquals(-1, FXBgQueueManager.activeIndex)
+            assertTrue(FXBgQueueManager.isRepeatEnabled)
+        } finally {
+            clearQueues()
+        }
+    }
+
+    @Test
+    fun testUnstartedPresetQueuesStayUnstarted() {
+        val a = tempPreset("first").absolutePath
+        try {
+            SessionSerializer.restoreQueues(sessionWithQueues().copy(queue = listOf(a), bgQueue = listOf(a))) { false }
+            assertEquals(1, BgQueueManager.queue.size)
+            assertEquals(-1, PlayQueueManager.activeIndex)
+            assertEquals(-1, BgQueueManager.activeIndex)
+        } finally {
+            clearQueues()
+        }
+    }
+
+    @Test
+    fun testStockTransitionsSurviveARestart() {
+        assertEquals("film_burn", SessionSerializer.serializeTransitionItem(File("film_burn")))
+        assertEquals("wipe", SessionSerializer.serializeTransitionItem(File("stock/wipe.fs")))
+        assertTrue(SessionSerializer.serializeTransitionItem(File("library/transitions/gone.lsdtrans")).endsWith("gone.lsdtrans"))
+        try {
+            // The middle one is how older sessions wrote a stock id.
+            val old = File("wipe").absolutePath
+            val session = sessionWithQueues().copy(
+                transQueue = listOf("film_burn", old, "not_a_transition", "library/transitions/wipe.lsdtrans"), transActiveIndex = 1
+            )
+            val missing = SessionSerializer.restoreQueues(session) { it == "film_burn" || it == "wipe" }
+            assertEquals(listOf("film_burn", "wipe"), TransitionQueueManager.queue.map { it.path })
+            assertEquals(1, TransitionQueueManager.activeIndex)
+            assertEquals(listOf("not_a_transition", "library/transitions/wipe.lsdtrans"), missing)
+        } finally {
+            clearQueues()
+        }
+    }
+
+    @Test
+    fun testRandomizeTriggerKeepsItsModulatorsButNotAnIdlePosition() {
+        fun trigger() = ModulatableParameter(0f, minClamp = 0f, maxClamp = 1f, isRandomizeDisabled = true)
+        val saved = trigger().apply {
+            baseValue = 0.25f
+            modulators.add(CvModulator(sourceId = "lfo", depth = 0.5f, subdivision = 16f))
+        }
+        val running = trigger()
+        SessionSerializer.restoreRandomizeTrigger(running, saved.toDto())
+        assertEquals(0.25f, running.baseValue)
+        assertEquals(16f, running.modulators.single().subdivision)
+
+        saved.modulators.clear()
+        val idle = trigger()
+        SessionSerializer.restoreRandomizeTrigger(idle, saved.toDto())
+        assertEquals(0f, idle.baseValue, "an idle trigger above 0 would morph the restored picture")
+        assertEquals(0f, idle.value)
     }
 
     @Test

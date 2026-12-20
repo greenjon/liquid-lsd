@@ -4,7 +4,7 @@ import llm.slop.liquidlsd.rendering.Deck
 import llm.slop.liquidlsd.rendering.Mixer
 
 /**
- * Manages the live volatile FX Queue for Background Deck (Deck BG).
+ * Manages the live FX Queue for Background Deck (Deck BG).
  * Advancing applies deterministically to Deck BG via FXItemApplier.
  */
 object FXBgQueueManager : FxQueueEngine(queueLabel = "BG FX queue") {

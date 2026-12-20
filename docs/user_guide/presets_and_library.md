@@ -202,7 +202,7 @@ FX playlists are entries under **Playlists** in the FX tree. Select one to edit 
 
 ### A/B FX Queues (A/B and BG)
 
-On the **Queues** tab the two FX columns are independent **live FX queues** — volatile, RAM-only sequences of FX singles/chains you can improvise with mid-set:
+On the **Queues** tab the two FX columns are independent **live FX queues** — sequences of FX singles/chains you can improvise with mid-set. Like the other queues, they come back when you restart the app:
 
 - **`<` / `>`** — Step to the previous/next queued FX item and apply it. Each item is a whole look: a chain replaces the deck's chain, and a single effect replaces it too (it goes into Slot 1 and the other slots are emptied). That differs from a Library double-click, which adds a single effect to the chain.
 - **🔁 Repeat** — Cycle back to the start when the bottom of the queue is reached.
