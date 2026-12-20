@@ -1,0 +1,9 @@
+{
+    "version": 1,
+    "autoAb": false,
+    "autoBg": false,
+    "autoTransitions": false,
+    "crossfadeTime": {
+        "base": 5.0
+    }
+}

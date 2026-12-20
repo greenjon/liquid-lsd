@@ -292,6 +292,10 @@ class PresetDirtyLoadingTest {
         every { mixer.fxBgQueueNext } returns ModulatableParameter(0.8f, minClamp = 0f, maxClamp = 1f)
         every { mixer.fxBgQueuePrev } returns ModulatableParameter(0.0f, minClamp = 0f, maxClamp = 1f)
         every { mixer.tapTempo } returns tapTempoParam
+        every { mixer.setPrev } returns ModulatableParameter(0.0f, minClamp = 0f, maxClamp = 1f)
+        every { mixer.setNext } returns ModulatableParameter(0.0f, minClamp = 0f, maxClamp = 1f)
+        every { mixer.stylePrev } returns ModulatableParameter(0.0f, minClamp = 0f, maxClamp = 1f)
+        every { mixer.styleNext } returns ModulatableParameter(0.0f, minClamp = 0f, maxClamp = 1f)
         every { mixer.syncQueueTriggerPrevValues() } answers { callOriginal() }
         every { mixer.pollQueueAdvance() } answers { callOriginal() }
         every { mixer.pollBgQueueAdvance() } answers { callOriginal() }
@@ -310,6 +314,23 @@ class PresetDirtyLoadingTest {
         val transDelta = mixer.pollTransQueueAdvance()
         assertEquals(0, transDelta, "pollTransQueueAdvance must return 0 after syncQueueTriggerPrevValues on session load")
         assertEquals(0f, mixer.transQueueNext.baseValue, "baseValue should be reset to 0f after polling")
+    }
+
+    /** A MIDI or OSC press on Style Next steps once, however long it is held. */
+    @Test
+    fun testStylePressStepsOnce() {
+        val mixer = mockk<Mixer>(relaxed = true)
+        val next = ModulatableParameter(0.0f, minClamp = 0f, maxClamp = 1f)
+        val prev = ModulatableParameter(0.0f, minClamp = 0f, maxClamp = 1f)
+        every { mixer.styleNext } returns next
+        every { mixer.stylePrev } returns prev
+        every { mixer.pollStyleStep() } answers { callOriginal() }
+        assertEquals(0, mixer.pollStyleStep())
+        next.baseValue = 1f
+        assertEquals(1, mixer.pollStyleStep())
+        assertEquals(0f, next.baseValue)
+        next.evaluate(); prev.evaluate()
+        assertEquals(0, mixer.pollStyleStep())
     }
 
     /** A MIDI/OSC press writes baseValue before the frame's evaluate(); the next poll must still see it, once. */

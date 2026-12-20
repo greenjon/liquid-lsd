@@ -1,6 +1,6 @@
 # Sets and Styles (v1.0)
 
-Status: direction agreed 2026-12-20, plan not yet approved. Step 0 is done.
+Status: approved 2026-12-20. Steps 0-6 are built on branch `sets-and-styles`. Left: tune the factory Styles by eye with the user.
 
 A **Set** is what plays: the five queues. A **Style** is how it moves: triggers and timing. They are separate files, so any Set
 runs under any Style. Neither holds the live picture; the old global preset did, and was dropped as not useful.
@@ -28,9 +28,9 @@ runs under any Style. Neither holds the live picture; the old global preset did,
 1. `SetDto` and `StyleDto`, a `ShowFiles` save/load object (AtomicFile, IO on `presetIoExecutor`, apply on Thread 0), and unit tests for
    the recall rules above.
 2. Library upkeep: `LibraryRefs.relocate` / `forget` / `impact` include Sets, so renaming a preset doesn't break a show.
-3. UI: a Set menu above the Queues tab (pick, Save, Save As, Rename, Delete) and a Style menu in the Clock row, next to the triggers it
-   changes. Both show the loaded name and an unsaved mark. Tooltips on every control.
-4. Commands `set.next/prev` and `style.next/prev` in `GlobalCommands`, so MIDI, OSC and the keyboard can recall them.
+3. UI: a Set and a Style menu (pick, Save, Save As, Rename, Delete) on the Library tab line. The plan had Style in the Clock row, but that
+   row is only on the MIXER page and has no room at 1280x720. Both show the loaded name and an unsaved mark. Tooltips on every control.
+4. Commands `show.set_next/prev` and `show.style_next/prev` in `GlobalCommands`, so MIDI, OSC and the keyboard can recall them.
 5. Factory Styles: Hard Cuts, 4-Bar Morphs, Slow Drift, Hands On (no automation). Tuned by eye in the app with the user.
 6. Docs, both release notes, a DECISIONS.md entry (two files, not one; no live picture), an in-app check, checklist items.
 

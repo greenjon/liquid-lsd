@@ -34,6 +34,12 @@ object ShortcutManager {
         register(ShortcutAction("global.preferences", ShortcutCategory.GLOBAL, "Open Preferences", "Opens the application preferences dialog.", KeyCombination(GLFW_KEY_P, GLFW_MOD_CONTROL)))
         register(ShortcutAction("global.osc_map_mode", ShortcutCategory.GLOBAL, "Toggle OSC Map Mode", "Arms click-to-map on every OSC-learnable control; click one to map it, then click the next.", KeyCombination(GLFW_KEY_O, GLFW_MOD_CONTROL or GLFW_MOD_SHIFT)))
 
+        // Unbound until the user picks keys: a stray press would swap the whole show.
+        register(ShortcutAction("show.set_next", ShortcutCategory.GLOBAL, "Next Set", "Puts the next saved Set in the five queues. The picture stays until the next advance.", null))
+        register(ShortcutAction("show.set_prev", ShortcutCategory.GLOBAL, "Previous Set", "Puts the previous saved Set in the five queues. The picture stays until the next advance.", null))
+        register(ShortcutAction("show.style_next", ShortcutCategory.GLOBAL, "Next Style", "Switches to the next saved Style: triggers, Auto and crossfade time.", null))
+        register(ShortcutAction("show.style_prev", ShortcutCategory.GLOBAL, "Previous Style", "Switches to the previous saved Style: triggers, Auto and crossfade time.", null))
+
         // 2. Deep Edit & Modulation Matrix
         register(ShortcutAction("parameters.save_deck", ShortcutCategory.PARAMETERS, "Save Active Deck Preset", "Saves the preset of the deck open in Edit (opens Save As if untitled).", KeyCombination(GLFW_KEY_S, GLFW_MOD_CONTROL)))
         register(ShortcutAction("parameters.save_deck_as", ShortcutCategory.PARAMETERS, "Save Active Deck Preset As...", "Opens Save As modal for the deck open in Edit.", KeyCombination(GLFW_KEY_S, GLFW_MOD_CONTROL or GLFW_MOD_SHIFT)))

@@ -1,5 +1,13 @@
 ## [Unreleased]
 
+### New: Sets and Styles (`presets/ShowFiles.kt`, `presets/ShowSets.kt`, `presets/ShowStyles.kt`, `ui/ShowMenus.kt`, `defaults/styles/`)
+- **A Set saves what plays:** the contents of all five queues, with Repeat and Shuffle. Loading one leaves the picture alone; the new queues start at the next advance.
+- **A Style saves how the show moves:** the modulation on the Randomize and queue triggers, Auto on or off, and the crossfade time. It changes at once, without a jump in the picture.
+- They are separate files, so any Set runs under any Style. Two new menus on the Library's tab line load, save, rename and delete them. A `*` marks unsaved changes, and Ctrl+Z undoes a load.
+- **Next and Previous** Set and Style can be put on a MIDI control, an OSC address or a key.
+- **Four factory Styles:** Hard Cuts, 4-Bar Morphs, Slow Drift and Hands On (no automation).
+- Renaming, moving or deleting a preset updates the Sets that use it. The loaded Set and Style names survive a restart.
+
 ### Fix: Queues and Randomize Triggers Lost on Restart (`presets/SessionSerializer.kt`, `presets/QueueEngine.kt`, `models/PresetModels.kt`)
 - **The two FX queues** (A/B FX and BG FX) now come back on restart with their playing position, Repeat and Shuffle, as the other three queues do. They used to start empty.
 - **The Randomize triggers** (A, B, BG, PV and All) keep their modulation, so a morph every 4 bars is still running after a restart. A trigger left part-way up with no modulation goes back to 0, so the restored picture doesn't change by itself.

@@ -1,0 +1,101 @@
+{
+    "version": 1,
+    "autoAb": true,
+    "autoBg": true,
+    "autoTransitions": true,
+    "crossfadeTime": {
+        "base": 20.0
+    },
+    "triggers": {
+        "randDeckA": {
+            "base": 0.0,
+            "modulators": [
+                {
+                    "sourceId": "lfo",
+                    "operator": "ADD",
+                    "depth": 0.5,
+                    "dcOffset": 0.5,
+                    "waveform": "SINE",
+                    "subdivision": 128.0,
+                    "phaseOffset": 0.0,
+                    "slope": 0.5,
+                    "genUnit": "BEAT",
+                    "morph": 0.0,
+                    "hold": 0.0
+                }
+            ]
+        },
+        "randDeckB": {
+            "base": 0.0,
+            "modulators": [
+                {
+                    "sourceId": "lfo",
+                    "operator": "ADD",
+                    "depth": 0.5,
+                    "dcOffset": 0.5,
+                    "waveform": "SINE",
+                    "subdivision": 128.0,
+                    "phaseOffset": 0.5,
+                    "slope": 0.5,
+                    "genUnit": "BEAT",
+                    "morph": 0.0,
+                    "hold": 0.0
+                }
+            ]
+        },
+        "randDeckBG": {
+            "base": 0.0,
+            "modulators": [
+                {
+                    "sourceId": "lfo",
+                    "operator": "ADD",
+                    "depth": 0.5,
+                    "dcOffset": 0.5,
+                    "waveform": "SINE",
+                    "subdivision": 256.0,
+                    "phaseOffset": 0.0,
+                    "slope": 0.5,
+                    "genUnit": "BEAT",
+                    "morph": 0.0,
+                    "hold": 0.0
+                }
+            ]
+        },
+        "queueNext": {
+            "base": 0.0,
+            "modulators": [
+                {
+                    "sourceId": "lfo",
+                    "operator": "ADD",
+                    "depth": 0.5,
+                    "dcOffset": 0.5,
+                    "waveform": "SQUARE",
+                    "subdivision": 256.0,
+                    "phaseOffset": 0.25,
+                    "slope": 0.5,
+                    "genUnit": "BEAT",
+                    "morph": 1.0,
+                    "hold": 0.0
+                }
+            ]
+        },
+        "bgQueueNext": {
+            "base": 0.0,
+            "modulators": [
+                {
+                    "sourceId": "lfo",
+                    "operator": "ADD",
+                    "depth": 0.5,
+                    "dcOffset": 0.5,
+                    "waveform": "SQUARE",
+                    "subdivision": 512.0,
+                    "phaseOffset": 0.25,
+                    "slope": 0.5,
+                    "genUnit": "BEAT",
+                    "morph": 1.0,
+                    "hold": 0.0
+                }
+            ]
+        }
+    }
+}

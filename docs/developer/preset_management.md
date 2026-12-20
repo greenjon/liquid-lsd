@@ -125,6 +125,17 @@ The transition queue supports two types of transition items seamlessly:
 ### Queues in the Session File
 `SessionSerializer.restoreQueues` puts back all five queues (items, playing index, Repeat, Shuffle, and Auto where a queue has it) from `last_session.json` without loading anything onto a deck, and returns the entries whose file is gone for the Missing Session Files list. A stock transition is saved as its shader id (`serializeTransitionItem`); a queue that had not started (index -1) stays that way. The Randomize triggers are restored by `restoreRandomizeTrigger`: modulators are kept, but the base goes back to 0 when none is running, because the value is a morph position and would change the restored picture.
 
+### Sets and Styles (`ShowFiles.kt`, `ShowSets.kt`, `ShowStyles.kt`, `ShowModels.kt`)
+A Set (`library/sets/*.lsdset`, `SetDto`) holds the five queues' items, Repeat and Shuffle. A Style (`library/styles/*.lsdstyle`, `StyleDto`) holds the Randomize and queue triggers' modulators, the three Auto flags and the crossfade time. Both are JSON with a `version`; the file name is the item's name. Why they are two files: `DECISIONS.md`, "Sets and Styles Are Two Files".
+
+- **`ShowFiles`** lists, loads, saves, renames and deletes. Disk work runs on `presetIoExecutor`; results are applied in `drainOnGlThread(mixer)`, first of the per-frame drains. It keeps the loaded name and the file's content, and `isDirty` compares that with the live state at most twice a second. Every load pushes one undo step through `undoSink`.
+- **`ShowSets.recall`** replaces the queues with every position at -1 and loads nothing. Items use the session's path format (`SessionSerializer.serializeSessionPath`, or a stock transition's id).
+- **`ShowStyles.recall`** replaces each trigger's modulators but keeps its learned MIDI control and `midi_cc_*` modulators. It then calls `Mixer.syncQueueTriggerPrevValues`, so a trigger that is already high doesn't step a queue, and `holdUntilNextWave`, which sets both ends of a running morph to the current picture.
+- A trigger missing from a Style file has no modulation. One with no active modulator is saved at 0.
+- **Stepping**: `Mixer/setPrev`, `setNext`, `stylePrev` and `styleNext` take MIDI and OSC only (`pollSetStep`, `pollStyleStep`). The commands are `show.set_next/prev` and `show.style_next/prev`.
+- **References**: `LibraryRefs` calls `ShowFiles.relocateItems` / `forgetItems`, so Sets follow renames, moves and deletes. The session stores only the two loaded names (`loadedSet`, `loadedStyle`).
+- **Factory Styles** are in `defaults/styles/`. They are copied when `library/styles/` first appears, so existing libraries get them once, and by Restore Factory Presets.
+
 ### Auto-Advance Crossfade Hook Timing
 Auto-advance triggers inside `PlayQueueManager.triggerNext()`, `triggerPrevious()`, and `playIndex()` immediately before crossfading begins (`mixer.targetCrossfade = ...`), ensuring the new transition is loaded into `mixer.transitionFilter` prior to the crossfader moving.
 

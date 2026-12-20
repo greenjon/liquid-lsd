@@ -346,6 +346,7 @@ The side buttons change meaning with the view:
 - **Library:** a preset or generator loads onto the deck the crossfader is moving away from, a BG queue item onto Deck BG, a transition onto the mixer. In the FX tab, a tap applies the item to the live deck (a single effect goes into the first empty slot, the last slot if all are full; a chain replaces the deck's chain) and **Shift + tap** adds it to the FX queue. Holding Shift, the side buttons add to the BG queue and step the tab and list backwards.
 - **Unified browser:** a fresh tab starts in the list. **Right-bottom** moves on to the queues and **Shift +** it goes back to the folder tree. In the tree, turning moves a cursor (an outline) over the visible folders and playlists without changing the list; a **tap** selects the folder or playlist under it, which fills the list and clears the list's selection. A playlist is just a tree entry, so there is no separate playlist pane.
 - The FX queue transport commands (`fx.queue_next/prev`, `fx.bg_queue_next/prev`) have no free button in the built-in profile; map them in your own profile.
+- **Sets and Styles:** `show.set_next/prev` and `show.style_next/prev` step through your saved [Sets and Styles](presets_and_library.md#sets-and-styles). They have no button in the built-in profile either; map them in your own, or use **MIDI Learn** in the Set and Style menus.
 
 <a id="twister-lights"></a>
 #### Rings and LEDs

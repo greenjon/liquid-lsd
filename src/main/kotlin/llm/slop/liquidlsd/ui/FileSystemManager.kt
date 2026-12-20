@@ -33,6 +33,8 @@ object FileSystemManager {
     private const val FX_PLAYLISTS_ROOT = "library/fx_playlists"
     private const val TRANSITIONS_ROOT = "library/transitions"
     private const val TRANSITION_PLAYLISTS_ROOT = "library/transition_playlists"
+    private const val SETS_ROOT = "library/sets"
+    private const val STYLES_ROOT = "library/styles"
     private const val GENERATOR_DEFAULTS_ROOT = "library/generator_defaults"
     private const val ISF_OVERRIDES_ROOT = "library/isf_overrides"
     private const val SCAN_CACHE_TTL_MS = 2_000L
@@ -130,7 +132,8 @@ object FileSystemManager {
         return listOf(
             getPresetsRoot(), getPlaylistsRoot(),
             getFxPresetsRoot(), getFxChainsRoot(), getFxPlaylistsRoot(),
-            getTransitionsRoot(), getTransitionPlaylistsRoot()
+            getTransitionsRoot(), getTransitionPlaylistsRoot(),
+            getSetsRoot(), getStylesRoot()
         ).map { it.canonicalFile.toPath() }
     }
 
@@ -974,6 +977,24 @@ object FileSystemManager {
         return root
     }
 
+    /** The folder of saved Sets (.lsdset). */
+    fun getSetsRoot(): File {
+        val root = File(SETS_ROOT)
+        if (!root.exists()) {
+            root.mkdirs()
+        }
+        return root
+    }
+
+    /** The folder of saved Styles (.lsdstyle). */
+    fun getStylesRoot(): File {
+        val root = File(STYLES_ROOT)
+        if (!root.exists()) {
+            root.mkdirs()
+        }
+        return root
+    }
+
     /**
      * Gets the root directory for visual generator defaults.
      */
@@ -1002,6 +1023,7 @@ object FileSystemManager {
         val fxChainsExtracted: Int = 0,
         val transitionsExtracted: Int = 0,
         val transitionPlaylistsExtracted: Int = 0,
+        val stylesExtracted: Int = 0,
         val wasAlreadyInstalled: Boolean
     )
 
@@ -1012,9 +1034,11 @@ object FileSystemManager {
      * If [forceRestore] is true, missing factory files will be re-extracted without overwriting existing files.
      */
     fun ensureDefaultLibrary(forceRestore: Boolean = false): LibrarySeedResult {
+        // Styles came after the marker file: a library from before them gets the factory ones once, when the folder first appears.
+        val stylesCount = if (forceRestore || !File(STYLES_ROOT).exists()) extractBundledAssets("default_styles", getStylesRoot()) else 0
         val markerFile = File(DEFAULTS_MARKER_FILE)
         if (markerFile.exists() && !forceRestore) {
-            return LibrarySeedResult(0, 0, 0, 0, 0, wasAlreadyInstalled = true)
+            return LibrarySeedResult(0, 0, 0, 0, 0, stylesCount, wasAlreadyInstalled = true)
         }
 
         val presetsRoot = getPresetsRoot()
@@ -1056,7 +1080,7 @@ object FileSystemManager {
             logger.info { "Seeded library defaults: $presetsCount preset(s), $playlistsCount playlist(s), $fxChainsCount fx chain(s), $transitionsCount transition(s), $transPlaylistsCount transition playlist(s)" }
         }
 
-        return LibrarySeedResult(presetsCount, playlistsCount, fxChainsCount, transitionsCount, transPlaylistsCount, wasAlreadyInstalled = false)
+        return LibrarySeedResult(presetsCount, playlistsCount, fxChainsCount, transitionsCount, transPlaylistsCount, stylesCount, wasAlreadyInstalled = false)
     }
 
     private fun extractBundledAssets(resourceFolder: String, targetDir: File): Int {

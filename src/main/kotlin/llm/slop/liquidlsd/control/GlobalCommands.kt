@@ -16,6 +16,10 @@ object GlobalCommands {
     const val FX_QUEUE_PREV = "fx.queue_prev"
     const val FX_BG_QUEUE_NEXT = "fx.bg_queue_next"
     const val FX_BG_QUEUE_PREV = "fx.bg_queue_prev"
+    const val SET_NEXT = "show.set_next"
+    const val SET_PREV = "show.set_prev"
+    const val STYLE_NEXT = "show.style_next"
+    const val STYLE_PREV = "show.style_prev"
     const val TAP_TEMPO = "clock.tap_tempo"
     const val AUTO_CROSSFADE = "mixer.auto_crossfade_trigger"
     const val SNAP_A = "mixer.crossfade_snap_a"
@@ -39,6 +43,12 @@ object GlobalCommands {
         fxTrigger(FX_QUEUE_PREV, "Step the A/B FX Queue back") { it.fxQueueDelta -= 1 }
         fxTrigger(FX_BG_QUEUE_NEXT, "Advance the BG FX Queue") { it.fxBgQueueDelta += 1 }
         fxTrigger(FX_BG_QUEUE_PREV, "Step the BG FX Queue back") { it.fxBgQueueDelta -= 1 }
+        fun showTrigger(id: String, description: String, run: (CommandContext) -> Unit) =
+            registry.register(Command(id, CommandKind.TRIGGER, "show", description) { _, ctx -> run(ctx) })
+        showTrigger(SET_NEXT, "Put the next Set in the queues") { it.setDelta += 1 }
+        showTrigger(SET_PREV, "Put the previous Set in the queues") { it.setDelta -= 1 }
+        showTrigger(STYLE_NEXT, "Switch to the next Style") { it.styleDelta += 1 }
+        showTrigger(STYLE_PREV, "Switch to the previous Style") { it.styleDelta -= 1 }
         trigger(TAP_TEMPO, "Global/tapTempo", "clock", "Tap tempo") { it.onTapTempo() }
 
         trigger(AUTO_CROSSFADE, "Global/autoFade", "xf", "Start or cancel an automated crossfade") { ctx ->

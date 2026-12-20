@@ -9,6 +9,7 @@ class MixerParamDescriptionTest {
         "crossfade", "xfadeSpeed", "masterLevel", "levelA", "levelB", "levelBG", "levelPV",
         "queuePrev", "queueNext", "bgQueuePrev", "bgQueueNext", "transQueuePrev", "transQueueNext",
         "fxQueuePrev", "fxQueueNext", "fxBgQueuePrev", "fxBgQueueNext", "tapTempo",
+        "setPrev", "setNext", "stylePrev", "styleNext",
         "randDeckA", "randDeckB", "randDeckBG", "randDeckPV", "randAll"
     )
 

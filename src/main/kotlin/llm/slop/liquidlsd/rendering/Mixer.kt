@@ -294,6 +294,20 @@ class Mixer(
         modulatorFilter = { mod -> mod.sourceId.startsWith("midi_cc_") }
     }
 
+    /** Step to the previous / next Set and Style ([llm.slop.liquidlsd.presets.ShowFiles]); a MIDI CC or OSC drives them besides a click. */
+    val setPrev = ModulatableParameter(0.0f, minClamp = 0f, maxClamp = 1f, isRandomizeDisabled = true).apply {
+        modulatorFilter = { mod -> mod.sourceId.startsWith("midi_cc_") }
+    }
+    val setNext = ModulatableParameter(0.0f, minClamp = 0f, maxClamp = 1f, isRandomizeDisabled = true).apply {
+        modulatorFilter = { mod -> mod.sourceId.startsWith("midi_cc_") }
+    }
+    val stylePrev = ModulatableParameter(0.0f, minClamp = 0f, maxClamp = 1f, isRandomizeDisabled = true).apply {
+        modulatorFilter = { mod -> mod.sourceId.startsWith("midi_cc_") }
+    }
+    val styleNext = ModulatableParameter(0.0f, minClamp = 0f, maxClamp = 1f, isRandomizeDisabled = true).apply {
+        modulatorFilter = { mod -> mod.sourceId.startsWith("midi_cc_") }
+    }
+
     val tapTempo = ModulatableParameter(0.0f, minClamp = 0f, maxClamp = 1f, isRandomizeDisabled = true).apply {
         modulatorFilter = { mod -> mod.sourceId.startsWith("midi_cc_") }
     }
@@ -337,6 +351,10 @@ class Mixer(
     private var prevFxBgQueueNextVal = 0.0f
     private var prevTransQueueNextVal = 0.0f
     private var prevTapTempoVal = 0.0f
+    private var prevSetPrevVal = 0.0f
+    private var prevSetNextVal = 0.0f
+    private var prevStylePrevVal = 0.0f
+    private var prevStyleNextVal = 0.0f
     private var lastUpdateTimeNs: Long = System.nanoTime()
 
     fun getAllMixerRandomizableParameters(): List<ModulatableParameter> {
@@ -377,6 +395,10 @@ class Mixer(
         list.add("$prefix/fxBgQueuePrev" to fxBgQueuePrev)
         list.add("$prefix/fxBgQueueNext" to fxBgQueueNext)
         list.add("$prefix/tapTempo" to tapTempo)
+        list.add("$prefix/setPrev" to setPrev)
+        list.add("$prefix/setNext" to setNext)
+        list.add("$prefix/stylePrev" to stylePrev)
+        list.add("$prefix/styleNext" to styleNext)
         list.add("$prefix/randDeckA" to randDeckA)
         list.add("$prefix/randDeckB" to randDeckB)
         list.add("$prefix/randDeckBG" to randDeckBG)
@@ -489,6 +511,10 @@ class Mixer(
         fxBgQueuePrev.evaluate()
         fxBgQueueNext.evaluate()
         tapTempo.evaluate()
+        setPrev.evaluate()
+        setNext.evaluate()
+        stylePrev.evaluate()
+        styleNext.evaluate()
         randDeckA.evaluate()
         randDeckB.evaluate()
         randDeckBG.evaluate()
@@ -628,6 +654,34 @@ class Mixer(
         return delta
     }
 
+    /** Rising-edge poll of the Set pair: +1 next, -1 prev, 0 none. */
+    fun pollSetStep(): Int {
+        val nextVal = triggerLevel(setNext)
+        val prevVal = triggerLevel(setPrev)
+        var delta = 0
+        if (prevSetNextVal < 0.5f && nextVal >= 0.5f) delta += 1
+        if (prevSetPrevVal < 0.5f && prevVal >= 0.5f) delta -= 1
+        prevSetNextVal = nextVal
+        prevSetPrevVal = prevVal
+        if (setNext.baseValue != 0f) setNext.baseValue = 0f
+        if (setPrev.baseValue != 0f) setPrev.baseValue = 0f
+        return delta
+    }
+
+    /** Rising-edge poll of the Style pair: +1 next, -1 prev, 0 none. */
+    fun pollStyleStep(): Int {
+        val nextVal = triggerLevel(styleNext)
+        val prevVal = triggerLevel(stylePrev)
+        var delta = 0
+        if (prevStyleNextVal < 0.5f && nextVal >= 0.5f) delta += 1
+        if (prevStylePrevVal < 0.5f && prevVal >= 0.5f) delta -= 1
+        prevStyleNextVal = nextVal
+        prevStylePrevVal = prevVal
+        if (styleNext.baseValue != 0f) styleNext.baseValue = 0f
+        if (stylePrev.baseValue != 0f) stylePrev.baseValue = 0f
+        return delta
+    }
+
     /**
      * Evaluates if the tapTempo parameter crossed the 0.5 threshold on a rising edge since last frame.
      * Returns true if triggered.
@@ -656,6 +710,10 @@ class Mixer(
         fxBgQueueNext.evaluate()
         fxBgQueuePrev.evaluate()
         tapTempo.evaluate()
+        setPrev.evaluate()
+        setNext.evaluate()
+        stylePrev.evaluate()
+        styleNext.evaluate()
         prevQueueNextVal = queueNext.value
         prevQueuePrevVal = queuePrev.value
         prevBgQueueNextVal = bgQueueNext.value
@@ -667,6 +725,10 @@ class Mixer(
         prevFxBgQueueNextVal = fxBgQueueNext.value
         prevFxBgQueuePrevVal = fxBgQueuePrev.value
         prevTapTempoVal = tapTempo.value
+        prevSetPrevVal = setPrev.value
+        prevSetNextVal = setNext.value
+        prevStylePrevVal = stylePrev.value
+        prevStyleNextVal = styleNext.value
     }
 
     /**

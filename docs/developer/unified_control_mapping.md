@@ -115,6 +115,8 @@ The following is an exhaustive breakdown of every user-accessible function, menu
 | `mixer.queue_next` | Play next item in play queue | Trigger |
 | `fx.queue_next` / `fx.queue_prev` | Step the A/B FX queue (target deck follows the crossfader) | Trigger |
 | `fx.bg_queue_next` / `fx.bg_queue_prev` | Step the background FX queue | Trigger |
+| `show.set_next` / `show.set_prev` | Load the next / previous Set (the five queues) | Trigger |
+| `show.style_next` / `show.style_prev` | Load the next / previous Style (triggers, Auto, crossfade time) | Trigger |
 | `mixer.toggle_auto_vj` | Enable / disable Auto-VJ automated setlist playback | Toggle |
 
 ---

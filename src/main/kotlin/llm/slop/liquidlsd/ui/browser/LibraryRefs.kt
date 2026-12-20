@@ -7,6 +7,7 @@ import llm.slop.liquidlsd.presets.FxOps
 import llm.slop.liquidlsd.presets.GardenThumbnails
 import llm.slop.liquidlsd.presets.PlayQueueManager
 import llm.slop.liquidlsd.presets.PresetManager
+import llm.slop.liquidlsd.presets.ShowFiles
 import llm.slop.liquidlsd.presets.TransitionQueueManager
 import llm.slop.liquidlsd.rendering.FxChain
 import llm.slop.liquidlsd.ui.FileSystemManager
@@ -86,6 +87,7 @@ object LibraryRefs {
             BrowseFavorites.relocate(kind, paths)
             BrowseRecents.relocate(kind, paths)
         }
+        ShowFiles.relocateItems(moves.filterKeys { kindOf(it) != null }.entries.associate { it.key.absolutePath to it.value.absolutePath })
         LibraryPanel.activePlaylistData = null
         LibraryPanel.refreshAssets()
     }
@@ -125,16 +127,18 @@ object LibraryRefs {
             BrowseFavorites.forget(kind, paths)
             BrowseRecents.forget(kind, paths)
         }
+        ShowFiles.forgetItems(files.filter { kindOf(it) != null }.mapTo(HashSet()) { it.absolutePath })
         LibraryPanel.activePlaylistData = null
         LibraryPanel.refreshAssets()
     }
 
-    /** What deleting some files would touch beyond the files themselves: the playlists that list them and the live queues holding them. */
-    data class Impact(val playlists: List<String>, val queues: List<String>) {
+    /** What deleting some files would touch beyond the files themselves: the playlists and Sets that list them and the live queues holding them. */
+    data class Impact(val playlists: List<String>, val queues: List<String>, val sets: List<String> = emptyList()) {
         /** "used in 2 playlists and the A/B Queue", or "" when nothing refers to them. */
         fun describe(): String {
             val parts = mutableListOf<String>()
             if (playlists.isNotEmpty()) parts += if (playlists.size == 1) "the playlist '${playlists.first()}'" else "${playlists.size} playlists"
+            if (sets.isNotEmpty()) parts += if (sets.size == 1) "the Set '${sets.first()}'" else "${sets.size} Sets"
             parts += queues.map { "the $it" }
             if (parts.isEmpty()) return ""
             return "used in " + if (parts.size == 1) parts.first() else parts.dropLast(1).joinToString(", ") + " and " + parts.last()
@@ -171,7 +175,7 @@ object LibraryRefs {
                 }
             }
         }
-        return Impact(playlists.toList(), queues)
+        return Impact(playlists.toList(), queues, ShowFiles.setsUsing(files.filter { kindOf(it) != null }.mapTo(HashSet()) { it.absolutePath }))
     }
 
     /** Swaps moved files in place, so the queue's order, active index and shuffle order are untouched. */

@@ -127,7 +127,7 @@ A few keyboard shortcuts work anywhere in the app:
 | A letter key | With the Library list focused, start a search with that letter (keys bound to a shortcut keep it) |
 | `Ctrl+C` / `Ctrl+V` | Copy / paste a modulation cell or row in Edit |
 
-Every shortcut except `Caps Lock` and `Space` can be rebound in **Preferences → Shortcuts**. Shortcuts are ignored while you are typing in a text field.
+Every shortcut except `Caps Lock` and `Space` can be rebound in **Preferences → Shortcuts**. Next / Previous Set and Next / Previous Style are listed there too, with no key set. Shortcuts are ignored while you are typing in a text field.
 
 ## Glossary
 
@@ -137,6 +137,8 @@ Every shortcut except `Caps Lock` and `Space` can be rebound in **Preferences �
 | **Preset** | A Source you configured, named and saved. |
 | **Edit** | The parameter editor, with the open unit's two rows above it (a deck's source and FX, Master's Transitions and FX): parameter grid, modulators and Modulation. |
 | **Bank** | A saved set of macro knob targets (Library → Macros → Banks). Perform pages (Library → Macros → Pages) are saved row layouts. |
+| **Set** | A saved copy of all five queues: what plays. |
+| **Style** | Saved trigger modulation, Auto and crossfade time: how the show moves. |
 | **A/B Queue / BG Queue** | The auto-VJ queues feeding Decks A/B and the Background deck. FX and Transitions have their own queues. |
 | **Level** | A deck's or the Master's output opacity. |
 | **MST** | The Master row's pill: deck levels and the master level. (It was called MIX before.) |

@@ -42,6 +42,9 @@ class CommandContext(
     var transQueueDelta = 0
     var fxQueueDelta = 0
     var fxBgQueueDelta = 0
+    /** Steps to another Set / Style (+1 next, -1 previous). */
+    var setDelta = 0
+    var styleDelta = 0
     /** Bank steps (+1 next, -1 previous) asked for by a bank-step button; [ControllerRuntime] applies and clears it. */
     var bankDelta = 0
 }

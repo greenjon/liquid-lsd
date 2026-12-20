@@ -340,6 +340,10 @@ data class MixerDto(
     val fxBgQueueNext: ParameterDto? = null,
     val fxBgQueuePrev: ParameterDto? = null,
     val tapTempo: ParameterDto? = null,
+    val setPrev: ParameterDto? = null,
+    val setNext: ParameterDto? = null,
+    val stylePrev: ParameterDto? = null,
+    val styleNext: ParameterDto? = null,
     val randDeckA: ParameterDto? = null,
     val randDeckB: ParameterDto? = null,
     val randDeckBG: ParameterDto? = null,
@@ -396,6 +400,9 @@ data class SessionStateDto(
     val fxBgActiveIndex: Int = -1,
     val isFxBgRepeatEnabled: Boolean = false,
     val isFxBgShuffleEnabled: Boolean = false,
+    /** Names of the Set and Style in use (ShowFiles), so the Library still shows them after a restart. */
+    val loadedSet: String? = null,
+    val loadedStyle: String? = null,
     // The canonical per-deck/mixer/FX-bank MacroBanks (see MacroEngine.CANONICAL_BANK_IDS), keyed by
     // their canonical bank id. Absent/empty on session files saved before this field existed, or
     // missing an individual key -- SessionSerializer.loadSession falls back to an empty bank for

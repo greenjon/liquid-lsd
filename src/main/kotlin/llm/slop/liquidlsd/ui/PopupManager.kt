@@ -220,6 +220,7 @@ internal fun restoreSummary(res: FileSystemManager.LibrarySeedResult): String {
     val parts = listOf(
         res.presetsExtracted to "preset", res.playlistsExtracted to "playlist", res.fxChainsExtracted to "FX chain",
         res.transitionsExtracted to "transition preset", res.transitionPlaylistsExtracted to "transition playlist",
+        res.stylesExtracted to "Style",
     ).filter { it.first > 0 }.map { (n, what) -> "$n $what${if (n == 1) "" else "s"}" }
     return if (parts.isEmpty()) "Nothing to restore: every factory item is in your library."
     else "Restored ${parts.joinToString(", ")}."

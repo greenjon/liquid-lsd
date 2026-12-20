@@ -2,6 +2,9 @@ package llm.slop.liquidlsd.ui
 
 import llm.slop.liquidlsd.presets.DeckChange
 import llm.slop.liquidlsd.presets.DeckOps
+import llm.slop.liquidlsd.presets.ShowFiles
+import llm.slop.liquidlsd.presets.ShowKind
+import llm.slop.liquidlsd.ui.shortcuts.ShortcutManager
 import imgui.ImGui
 import imgui.flag.ImGuiCol
 import imgui.flag.ImGuiConfigFlags
@@ -115,6 +118,7 @@ class UIManager(
                 else -> popupManager.requestDeckConfirm(slot.deck(mixer), slot.label, { parametersState.noteDirtyPromptAnswered(slot.name); proceed() }, cancel)
             }
         }
+        ShowFiles.undoSink = { restore -> parametersState.pushUndoState(ParametersUndoSnapshot(emptyMap(), restore)) }
         DeckOps.undoSink = { restore -> currentMixer?.let { ParametersUndo.pushUndoState(parametersState, it, restore) } }
         llm.slop.liquidlsd.presets.FxOps.undoSink = DeckOps.undoSink
         llm.slop.liquidlsd.presets.TransitionOps.undoSink = DeckOps.undoSink
@@ -268,7 +272,7 @@ class UIManager(
         val performSurface = performSurfaceFor(mixer)
         navSurface.sampleBrowsing()
         LibraryNavigation.tickAutoPreview(session, mixer, parametersState, viewStateOf(session).maximized, llm.slop.liquidlsd.utils.TimeSource.getEpochMillis())
-        val (midiCcDelta, bgMidiCcDelta, transMidiCcDelta, fxMidiDelta, fxBgMidiDelta) = session.midiMappingManager.processGlobalMidiEvents(
+        val (midiCcDelta, bgMidiCcDelta, transMidiCcDelta, fxMidiDelta, fxBgMidiDelta, setMidiDelta, styleMidiDelta) = session.midiMappingManager.processGlobalMidiEvents(
             midiEnabled = session.uiTheme.midiEnabled,
             parametersState = parametersState,
             mixer = mixer,
@@ -306,6 +310,8 @@ class UIManager(
 
         stepFxQueue(llm.slop.liquidlsd.presets.FXQueueManager, mixer, fxMidiDelta + mixer.pollFxQueueAdvance())
         stepFxQueue(llm.slop.liquidlsd.presets.FXBgQueueManager, mixer, fxBgMidiDelta + mixer.pollFxBgQueueAdvance())
+        ShowFiles.step(ShowKind.SET, setMidiDelta + mixer.pollSetStep())
+        ShowFiles.step(ShowKind.STYLE, styleMidiDelta + mixer.pollStyleStep())
     }
 
     fun render(mixer: Mixer, renderer: Renderer, displayWidth: Float, displayHeight: Float) {
@@ -440,6 +446,11 @@ class UIManager(
             LibraryPanel.show(session)
             LibraryPanel.focusActiveSearch()
         }
+
+        if (ShortcutManager.isTriggered("show.set_next")) ShowFiles.step(ShowKind.SET, 1)
+        if (ShortcutManager.isTriggered("show.set_prev")) ShowFiles.step(ShowKind.SET, -1)
+        if (ShortcutManager.isTriggered("show.style_next")) ShowFiles.step(ShowKind.STYLE, 1)
+        if (ShortcutManager.isTriggered("show.style_prev")) ShowFiles.step(ShowKind.STYLE, -1)
 
         if (!wantTextInput) {
             if (session.uiTheme.queueKeyTrigger != UITheme.QueueKeyTrigger.SPACE_BACKSPACE) {

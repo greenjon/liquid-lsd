@@ -216,6 +216,38 @@ The **A/B queue** applies to whichever of Deck A/B is currently dominant on the 
 
 ---
 
+## Sets and Styles
+
+Two kinds of file hold a show you have prepared. They are separate, so any Set can run under any Style:
+
+- A **Set** is *what plays*: the contents of all five queues, with each queue's Repeat and Shuffle.
+- A **Style** is *how it moves*: the modulation on the Randomize triggers (A, B, BG, PV, All) and on the A/B, BG and Transition queues' previous/next triggers, Auto on or off for those three queues, and the crossfade time.
+
+Neither one saves what is on the decks, the levels, the FX chains or the tempo. MIDI and OSC mappings aren't saved in them either, so a controller keeps working whatever you load.
+
+The **Set** and **Style** menus are on the Library's tab line, to the right of the tabs. Each button shows the loaded name, with a `*` when the queues or triggers have changed since it was saved. In a menu:
+
+- **Pick a name** to load it. Ctrl+Z puts back what was there.
+- **Save** writes the current state to the loaded file; **Save As...** makes a new one. **Rename...** and **Delete...** act on the loaded one. Deleting a file doesn't change the queues or triggers.
+- **Previous / Next** steps through the list in alphabetical order and wraps round. Open its submenu for **Go**, **MIDI Learn** and **OSC Learn**, to change Set or Style from a controller. You can also give the steps a key in **Preferences → Shortcuts** (none is set at first).
+
+**Loading a Set doesn't change the picture.** The five queues are replaced and none has started, so the next advance plays the first item. If Auto-VJ is on and you had already loaded a preset onto the waiting deck, that preset still plays first. Files that are gone are left out, and a message says how many.
+
+**Loading a Style takes effect at once, without a jump.** A running morph holds the current picture until its wave next reaches an end, then glides on from there. With a slow Style that can take several bars.
+
+| Factory Style | What it does |
+|---|---|
+| **Hard Cuts** | Next preset every bar with a near-instant crossfade; BG changes every 4 bars |
+| **4-Bar Morphs** | Decks A, B and BG glide to a new random look every 4 bars; next preset every 16 bars |
+| **Slow Drift** | Morphs of 16 bars or more and 20-second crossfades; next preset every 64 bars |
+| **Hands On** | Nothing automatic: Auto off and no modulation on the triggers |
+
+They are ordinary files, so change and save them as you like. **Restore Factory Presets** brings back any you delete. A Style can't change effects by itself, because the FX queues have no Auto.
+
+Sets are stored in `library/sets/` (`.lsdset`) and Styles in `library/styles/` (`.lsdstyle`). A Set links to presets, as a playlist does, and follows them when you rename or move them in the app.
+
+---
+
 ## Playlists (Setlists)
 
 Playlists are where you build your setlist; they appear under **Playlists** in the Sources folder tree. Playlists are `.lsdplay` files — simple ordered lists of presets.

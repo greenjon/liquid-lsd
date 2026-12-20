@@ -76,6 +76,10 @@ object SessionSerializer {
                 fxBgQueueNext = mixer.fxBgQueueNext.toDto(),
                 fxBgQueuePrev = mixer.fxBgQueuePrev.toDto(),
                 tapTempo = mixer.tapTempo.toDto(),
+                setPrev = mixer.setPrev.toDto(),
+                setNext = mixer.setNext.toDto(),
+                stylePrev = mixer.stylePrev.toDto(),
+                styleNext = mixer.styleNext.toDto(),
                 randDeckA = mixer.randDeckA.toDto(),
                 randDeckB = mixer.randDeckB.toDto(),
                 randDeckBG = mixer.randDeckBG.toDto(),
@@ -129,6 +133,8 @@ object SessionSerializer {
                 fxBgActiveIndex = FXBgQueueManager.activeIndex,
                 isFxBgRepeatEnabled = FXBgQueueManager.isRepeatEnabled,
                 isFxBgShuffleEnabled = FXBgQueueManager.isShuffleEnabled,
+                loadedSet = ShowFiles.loaded(ShowKind.SET),
+                loadedStyle = ShowFiles.loaded(ShowKind.STYLE),
                 deckMacroBanks = llm.slop.liquidlsd.macro.MacroEngine.CANONICAL_BANK_IDS.associateWith {
                     llm.slop.liquidlsd.macro.MacroEngine.getBank(it) ?: llm.slop.liquidlsd.macro.MacroEngine.newBankFor(it)
                 }
@@ -212,6 +218,10 @@ object SessionSerializer {
             mDto.fxBgQueueNext?.let { mixer.fxBgQueueNext.applyDto(it) }
             mDto.fxBgQueuePrev?.let { mixer.fxBgQueuePrev.applyDto(it) }
             mDto.tapTempo?.let { mixer.tapTempo.applyDto(it) }
+            mDto.setPrev?.let { mixer.setPrev.applyDto(it) }
+            mDto.setNext?.let { mixer.setNext.applyDto(it) }
+            mDto.stylePrev?.let { mixer.stylePrev.applyDto(it) }
+            mDto.styleNext?.let { mixer.styleNext.applyDto(it) }
             mDto.randDeckA?.let { restoreRandomizeTrigger(mixer.randDeckA, it) }
             mDto.randDeckB?.let { restoreRandomizeTrigger(mixer.randDeckB, it) }
             mDto.randDeckBG?.let { restoreRandomizeTrigger(mixer.randDeckBG, it) }
@@ -228,6 +238,10 @@ object SessionSerializer {
             mixer.fxBgQueueNext.baseValue = 0f
             mixer.fxBgQueuePrev.baseValue = 0f
             mixer.tapTempo.baseValue = 0f
+            mixer.setPrev.baseValue = 0f
+            mixer.setNext.baseValue = 0f
+            mixer.stylePrev.baseValue = 0f
+            mixer.styleNext.baseValue = 0f
             mixer.syncQueueTriggerPrevValues()
             
             val allUnresolved = mutableListOf<String>()
@@ -260,6 +274,7 @@ object SessionSerializer {
             }
 
             allUnresolved.addAll(restoreQueues(session))
+            ShowFiles.restoreLoaded(session.loadedSet, session.loadedStyle)
 
             for (canonicalId in llm.slop.liquidlsd.macro.MacroEngine.CANONICAL_BANK_IDS) {
                 val targetCount = llm.slop.liquidlsd.macro.MacroEngine.defaultKnobCountFor(canonicalId)
@@ -360,7 +375,7 @@ object SessionSerializer {
         else serializeSessionPath(file)
 
     /** Reverses [serializeTransitionItem]. Sessions from before it wrote a stock id as a path in the working directory. */
-    private fun resolveTransitionItem(entry: String, isStockTransition: (String) -> Boolean): File? {
+    internal fun resolveTransitionItem(entry: String, isStockTransition: (String) -> Boolean): File? {
         resolveSessionPath(entry)?.takeIf { it.isFile }?.let { return it }
         val file = File(entry)
         if (file.extension.equals("lsdtrans", ignoreCase = true)) return null
@@ -466,6 +481,7 @@ object SessionSerializer {
             llm.slop.liquidlsd.macro.MacroEngine.registerBank(canonicalId, llm.slop.liquidlsd.macro.MacroEngine.newBankFor(canonicalId))
         }
         PresetManager.sessionState = SessionState()
+        ShowFiles.restoreLoaded(null, null)
         llm.slop.liquidlsd.midi.MidiMappingManager.invalidateBindings()
         llm.slop.liquidlsd.parameters.ParameterResolver.clearCache()
         // loadDefaultFxChains() also pre-populates every FX row's knobs (Super Knob + 3 Metaknobs)

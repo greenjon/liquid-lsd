@@ -110,8 +110,8 @@ class CommandRegistryTest {
             "Global/snapDeckB" to GlobalCommands.SNAP_B
         )
         for ((path, id) in legacy) assertEquals(id, registry.resolveId(path), path)
-        // The four fx.* queue commands are new and have no legacy path.
-        assertEquals(legacy.size + 4, registry.all().size)
+        // The four fx.* queue commands and the four show.* ones are new and have no legacy path.
+        assertEquals(legacy.size + 8, registry.all().size)
     }
 
     @Test
@@ -138,5 +138,15 @@ class CommandRegistryTest {
         assertEquals(2, c.fxQueueDelta)
         assertEquals(-1, c.fxBgQueueDelta)
         assertEquals(0, c.queueDelta)
+    }
+
+    @Test
+    fun setAndStyleCommandsAccumulateTheirOwnDeltas() {
+        val registry = CommandRegistry().also { GlobalCommands.registerAll(it) }
+        val c = ctx()
+        registry.execute(GlobalCommands.SET_NEXT, CommandInput.Press(true), c)
+        registry.execute(GlobalCommands.STYLE_PREV, CommandInput.Press(true), c)
+        assertEquals(1, c.setDelta)
+        assertEquals(-1, c.styleDelta)
     }
 }

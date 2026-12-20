@@ -412,6 +412,13 @@ abstract class PrepareDefaultAssetsTask : DefaultTask() {
             transPlayLines.add(f.name)
         }
         transPlayManifest.writeText(transPlayLines.joinToString("\n"))
+
+        val stylesOut = File(outBase, "default_styles")
+        stylesOut.deleteRecursively()
+        stylesOut.mkdirs()
+        val styleFiles = File(inBase, "styles").listFiles { f -> f.isFile && f.extension.lowercase() == "lsdstyle" }?.sortedBy { it.name } ?: emptyList<File>()
+        styleFiles.forEach { f -> f.copyTo(File(stylesOut, f.name), overwrite = true) }
+        File(stylesOut, "manifest.txt").writeText(styleFiles.joinToString("\n") { it.name })
     }
 }
 

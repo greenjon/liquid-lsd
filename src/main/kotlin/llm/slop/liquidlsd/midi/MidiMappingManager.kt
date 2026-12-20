@@ -598,7 +598,8 @@ object MidiMappingManager {
 
     /** Queue-navigation deltas accumulated from global MIDI CC actions this frame. */
     data class GlobalMidiDeltas(val queueDelta: Int, val bgQueueDelta: Int, val transQueueDelta: Int = 0,
-                                val fxQueueDelta: Int = 0, val fxBgQueueDelta: Int = 0) {
+                                val fxQueueDelta: Int = 0, val fxBgQueueDelta: Int = 0,
+                                val setDelta: Int = 0, val styleDelta: Int = 0) {
         companion object {
             /** Shared result for frames that produced no queue movement (the common case). */
             val NONE = GlobalMidiDeltas(0, 0, 0, 0, 0)
@@ -799,8 +800,8 @@ object MidiMappingManager {
 
         val done = dispatchCtx ?: return GlobalMidiDeltas.NONE
         if (done.queueDelta == 0 && done.bgQueueDelta == 0 && done.transQueueDelta == 0 &&
-            done.fxQueueDelta == 0 && done.fxBgQueueDelta == 0) return GlobalMidiDeltas.NONE
-        return GlobalMidiDeltas(done.queueDelta, done.bgQueueDelta, done.transQueueDelta, done.fxQueueDelta, done.fxBgQueueDelta)
+            done.fxQueueDelta == 0 && done.fxBgQueueDelta == 0 && done.setDelta == 0 && done.styleDelta == 0) return GlobalMidiDeltas.NONE
+        return GlobalMidiDeltas(done.queueDelta, done.bgQueueDelta, done.transQueueDelta, done.fxQueueDelta, done.fxBgQueueDelta, done.setDelta, done.styleDelta)
     }
 
     /**

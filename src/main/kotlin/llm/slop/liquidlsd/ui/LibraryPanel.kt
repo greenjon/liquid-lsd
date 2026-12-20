@@ -229,6 +229,8 @@ object LibraryPanel {
             val showSplit = isFull && LibraryNavigation.unifiedKind() != null
             val rightW = if (showSplit) 2f * windowBtnW + 4f else windowBtnW
             val rightX = (safeW - rightW - 8f).coerceAtLeast(ImGui.getCursorPosX() + 8f)
+            // A bound row's chip has the line while it is up.
+            if (binding == null) ShowMenus.draw(session, mixer, btnH, yOffset, rightX - 8f)
             ImGui.sameLine(0f, 0f)
             ImGui.setCursorPosX(rightX)
             ImGui.setCursorPosY(yOffset)
@@ -260,6 +262,7 @@ object LibraryPanel {
         BrowserDock.drawBody(session, mixer, parametersState, binding, queueSplit = true)
         BrowserDock.drawShortcuts(session, mixer)
         BrowserDock.drawPopups(session, mixer)
+        ShowMenus.drawDialogs(mixer)
     }
 
     /**
