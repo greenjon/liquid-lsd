@@ -204,7 +204,7 @@ fun main(args: Array<String>) {
     java.io.File("library/playlists").mkdirs()
     java.io.File("library/midi").mkdirs()
     java.io.File("library/osc").mkdirs()
-    llm.slop.liquidlsd.ui.FileSystemManager.ensureDefaultLibrary()
+    llm.slop.liquidlsd.ui.FileSystemManager.ensureDefaultLibrary(updateExisting = tour == null)
 
 
 

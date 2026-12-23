@@ -107,7 +107,7 @@ In a full audit, run all of it and number the findings `L6-<n>`.
 
 ### 7. Licensing and provenance
 
-- Run `python3 scripts/shipped_source_hashes.py --check` (writes nothing; exits 1 if the hash list is out of date).
+- Run `python3 scripts/shipped_source_hashes.py --check` and `python3 scripts/shipped_content_hashes.py --check` (they write nothing; exit 1 if the hash list is out of date).
 - Every shader, font, library and image added since the baseline has an entry in `docs/licenses/` or
   `src/main/notices/`, with a compatible license and the attribution kept.
 - New clean-room work is recorded in `docs/developer/clean_room_provenance.md`.

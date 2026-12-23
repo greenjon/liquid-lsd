@@ -41,7 +41,7 @@ Download the archive for your platform, unzip it, and launch:
 
   On a laptop with NVIDIA graphics next to an Intel or AMD chip, the launcher picks the NVIDIA GPU. `LSD_GPU=integrated ./run-linux.sh` uses the integrated one.
 
-**Upgrading:** unzip the new version over the old folder. Your library lives in that folder, so your saved presets, chains, playlists and settings stay. Bundled shaders you haven't edited update themselves at the next launch, and edited ones are kept. The few presets the download ships are replaced if you saved over them under the same name.
+**Upgrading:** unzip the new version over the old folder. Your library lives in that folder, so your saved presets, chains, playlists and settings stay. Bundled shaders and factory presets, FX chains, transitions and Styles you haven't edited update themselves at the next launch. Edited ones are kept, and deleted ones stay deleted. A new folder starts with its own empty library.
 
 > **Building from source?** See the [README](https://github.com/greenjon/liquid-lsd) for Gradle build instructions.
 

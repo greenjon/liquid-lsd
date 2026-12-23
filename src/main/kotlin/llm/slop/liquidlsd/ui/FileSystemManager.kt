@@ -7,6 +7,7 @@ import llm.slop.liquidlsd.models.FXPlaylistDto
 import llm.slop.liquidlsd.models.FXPresetDto
 import llm.slop.liquidlsd.models.TransitionPlaylistDto
 import llm.slop.liquidlsd.models.TransitionPresetDto
+import llm.slop.liquidlsd.presets.FactoryContent
 import llm.slop.liquidlsd.presets.PlaylistParser
 import mu.KotlinLogging
 import java.io.File
@@ -1027,93 +1028,50 @@ object FileSystemManager {
         val wasAlreadyInstalled: Boolean
     )
 
-    private const val DEFAULTS_MARKER_FILE = "library/.defaults_installed"
+    private const val DEFAULTS_MARKER_FILE = ".defaults_installed"
 
     /**
-     * Seeds default presets, playlists, FX chains, transitions, and transition playlists into library/ if not already initialized.
-     * If [forceRestore] is true, missing factory files will be re-extracted without overwriting existing files.
+     * Fills a new library with the factory presets, playlists, FX chains, transitions and Styles, and brings the unedited ones in an
+     * existing library up to date ([FactoryContent]). [forceRestore] instead puts back every missing one and changes nothing else;
+     * [updateExisting] false (tours) leaves an existing library as it is. Call it before anything loads from the library.
      */
-    fun ensureDefaultLibrary(forceRestore: Boolean = false): LibrarySeedResult {
-        // Styles came after the marker file: a library from before them gets the factory ones once, when the folder first appears.
-        val stylesCount = if (forceRestore || !File(STYLES_ROOT).exists()) extractBundledAssets("default_styles", getStylesRoot()) else 0
-        val markerFile = File(DEFAULTS_MARKER_FILE)
-        if (markerFile.exists() && !forceRestore) {
-            return LibrarySeedResult(0, 0, 0, 0, 0, stylesCount, wasAlreadyInstalled = true)
-        }
+    fun ensureDefaultLibrary(
+        forceRestore: Boolean = false,
+        updateExisting: Boolean = true,
+        library: File = File("library"),
+        content: FactoryContent = FactoryContent(library)
+    ): LibrarySeedResult {
+        val markerFile = File(library, DEFAULTS_MARKER_FILE)
+        val installed = markerFile.exists()
+        if (installed && !forceRestore && !updateExisting) return LibrarySeedResult(0, 0, wasAlreadyInstalled = true)
 
-        val presetsRoot = getPresetsRoot()
-        val playlistsRoot = getPlaylistsRoot()
-        val fxChainsRoot = getFxChainsRoot()
-        val transitionsRoot = getTransitionsRoot()
-        val transitionPlaylistsRoot = getTransitionPlaylistsRoot()
-        var presetsCount = 0
-        var playlistsCount = 0
-        var fxChainsCount = 0
-        var transitionsCount = 0
-        var transPlaylistsCount = 0
-
-        // Extract bundled presets
-        presetsCount += extractBundledAssets("default_presets", presetsRoot)
-
-        // Extract bundled playlists
-        playlistsCount += extractBundledAssets("default_playlists", playlistsRoot)
-
-        // Extract bundled FX chains
-        fxChainsCount += extractBundledAssets("default_fx_chains", fxChainsRoot)
-
-        // Extract bundled transition presets
-        transitionsCount += extractBundledAssets("default_transition_presets", transitionsRoot)
-
-        // Extract bundled transition playlists
-        transPlaylistsCount += extractBundledAssets("default_transition_playlists", transitionPlaylistsRoot)
-
-        try {
-            val parent = markerFile.parentFile
-            if (parent != null && !parent.exists()) parent.mkdirs()
-            markerFile.writeText("installed_at=${System.currentTimeMillis()}\npresets=$presetsCount\nplaylists=$playlistsCount\nfxChains=$fxChainsCount\ntransitions=$transitionsCount\ntransitionPlaylists=$transPlaylistsCount\n")
-        } catch (e: Exception) {
-            logger.warn(e) { "Failed to write defaults marker file" }
-        }
-
-        if (presetsCount > 0 || playlistsCount > 0 || fxChainsCount > 0 || transitionsCount > 0 || transPlaylistsCount > 0) {
-            clearScanCache()
-            logger.info { "Seeded library defaults: $presetsCount preset(s), $playlistsCount playlist(s), $fxChainsCount fx chain(s), $transitionsCount transition(s), $transPlaylistsCount transition playlist(s)" }
-        }
-
-        return LibrarySeedResult(presetsCount, playlistsCount, fxChainsCount, transitionsCount, transPlaylistsCount, stylesCount, wasAlreadyInstalled = false)
-    }
-
-    private fun extractBundledAssets(resourceFolder: String, targetDir: File): Int {
-        val classLoader = FileSystemManager::class.java.classLoader
-        val manifestStream = classLoader.getResourceAsStream("$resourceFolder/manifest.txt")
-            ?: return 0
-        val filenames = manifestStream.bufferedReader().useLines { lines ->
-            lines.map { it.trim() }.filter { it.isNotEmpty() && !it.startsWith("#") }.toList()
-        }
-
-        var count = 0
-        for (filename in filenames) {
-            val targetFile = File(targetDir, filename)
-            if (targetFile.exists()) {
-                // Never overwrite user-modified or existing files
-                continue
-            }
-            val assetStream = classLoader.getResourceAsStream("$resourceFolder/$filename")
-                ?: continue
+        val res = if (installed && !forceRestore) {
+            val installedAt = runCatching { markerFile.readLines() }.getOrDefault(emptyList())
+                .firstNotNullOfOrNull { it.trim().removePrefix("installed_at=").toLongOrNull() } ?: System.currentTimeMillis()
+            content.update(installedAt)
+        } else content.restore()
+        val result = LibrarySeedResult(
+            presetsExtracted = res.addedIn("presets"),
+            playlistsExtracted = res.addedIn("playlists"),
+            fxChainsExtracted = res.addedIn("fx_chains"),
+            transitionsExtracted = res.addedIn("transitions"),
+            transitionPlaylistsExtracted = res.addedIn("transition_playlists"),
+            stylesExtracted = res.addedIn("styles"),
+            wasAlreadyInstalled = installed && !forceRestore
+        )
+        if (result.wasAlreadyInstalled) {
+            res.notice()?.let { llm.slop.liquidlsd.utils.UserNotice.post(it) }
+        } else {
             try {
-                val parent = targetFile.parentFile
-                if (parent != null && !parent.exists()) parent.mkdirs()
-                assetStream.use { input ->
-                    targetFile.outputStream().use { output ->
-                        input.copyTo(output)
-                    }
-                }
-                count++
+                library.mkdirs()
+                markerFile.writeText("installed_at=${System.currentTimeMillis()}\n")
             } catch (e: Exception) {
-                logger.error(e) { "Failed to extract default asset: $filename" }
+                logger.warn(e) { "Failed to write defaults marker file" }
             }
+            if (res.added.isNotEmpty()) logger.info { "Seeded library defaults: ${res.added.size} file(s)" }
         }
-        return count
+        if (res != FactoryContent.Result()) clearScanCache()
+        return result
     }
 
     /**

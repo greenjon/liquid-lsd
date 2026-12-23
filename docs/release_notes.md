@@ -1,5 +1,13 @@
 ## [Unreleased]
 
+### New: Factory Presets Update Themselves (`presets/FactoryContent.kt`, `scripts/shipped_content_hashes.py`)
+- **Factory presets, FX chains, transitions, playlists and Styles you haven't edited now follow the app.** They used to be copied into your library once and never touched again, so later fixes didn't arrive and some old ones loaded with settings stuck at maximum. A message at launch says how many changed.
+- **Your own work is safe.** Edited files are kept, deleted ones stay deleted, and names and tags you gave a factory file survive its update.
+- **New factory files are added** to an existing library.
+- **Ones the app no longer ships** move to `library/.retired/`, unless you edited, renamed or tagged them or something uses them.
+- **Startup messages can be read.** One that Auto-VJ's first loads covered up is shown again (`ui/ToastOverlay.kt`).
+- The unit tests no longer write factory files into the developer's own library: one ran Restore Factory Presets there, another put back 16 retired FX chains on every run.
+
 ### New: Sets and Styles (`presets/ShowFiles.kt`, `presets/ShowSets.kt`, `presets/ShowStyles.kt`, `ui/ShowMenus.kt`, `defaults/styles/`)
 - **A Set saves what plays:** the contents of all five queues, with Repeat and Shuffle. Loading one leaves the picture alone; the new queues start at the next advance.
 - **A Style saves how the show moves:** the modulation on the Randomize and queue triggers, Auto on or off, and the crossfade time. It changes at once, without a jump in the picture.

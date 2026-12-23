@@ -31,6 +31,33 @@ object ToastOverlay {
         return toast.text
     }
 
+    private var notice: Toast? = null
+    private var noticeSinceMs = 0L
+    private var retry: String? = null
+
+    /**
+     * Shows the next waiting [llm.slop.liquidlsd.utils.UserNotice] when nothing else is on screen. A notice another toast replaced
+     * before it could be read (at launch, Auto-VJ's first loads do) is shown again once that one is gone. UI thread, once per frame.
+     */
+    fun pumpNotices(nowMs: Long = llm.slop.liquidlsd.utils.TimeSource.getEpochMillis(), poll: () -> String? = llm.slop.liquidlsd.utils.UserNotice::poll) {
+        val showing = active(nowMs)
+        notice?.let { n ->
+            if (current.get() !== n) {
+                if (nowMs - noticeSinceMs < NOTICE_READ_MS) retry = n.text
+                notice = null
+            }
+        }
+        if (showing != null) return
+        val text = retry ?: poll() ?: return
+        retry = null
+        show(text, NOTICE_MS)
+        notice = current.get()
+        noticeSinceMs = nowMs
+    }
+
+    private const val NOTICE_MS = 8000L
+    private const val NOTICE_READ_MS = 3000L
+
     fun draw(displayWidth: Float, displayHeight: Float, fallback: String? = null) {
         val text = active() ?: fallback ?: return
         val flags = ImGuiWindowFlags.NoDecoration or ImGuiWindowFlags.NoInputs or

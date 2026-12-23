@@ -113,8 +113,8 @@ class FXPresetSerializationTest {
 
     @Test
     fun generateAndValidateDefaultBundledFxChains() {
-        val chainsDir = java.io.File("library/fx_chains")
-        chainsDir.mkdirs()
+        // A temporary folder: on the real library this put 16 retired chains back on every test run.
+        val chainsDir = java.nio.file.Files.createTempDirectory("fx_chains").toFile()
 
         val chains = listOf(
             FXChainDto(
@@ -712,5 +712,6 @@ class FXPresetSerializationTest {
             assertEquals(chain.name, readBack.name)
             assertEquals(3, readBack.slots.size)
         }
+        chainsDir.deleteRecursively()
     }
 }

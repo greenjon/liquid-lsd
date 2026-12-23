@@ -166,15 +166,18 @@ To ensure users never start with a blank screen on clean git clones or new relea
 - **Syncing from Library**: Developers can run `./gradlew syncDefaultsFromLibrary` to copy curated `.lsd` presets from `library/presets/` and `.lsdplay` setlists from `library/playlists/` into `defaults/`.
 - **Automated Packaging (`prepareDefaultAssets`)**: During build, Gradle automatically generates `manifest.txt` indices and packages the contents of `defaults/` into the classpath (`/default_presets/`, `/default_playlists/`, `/default_fx_chains/` and the transition folders).
 
-### Safe First-Run Seeding (`FileSystemManager.ensureDefaultLibrary`)
-- On first launch, `FileSystemManager.ensureDefaultLibrary()` checks for the presence of `library/.defaults_installed`.
-- If uninitialized, it extracts all bundled presets into `library/presets/` and bundled playlists into `library/playlists/` (skipping any existing files to protect user data), then records `library/.defaults_installed`.
-- **Deletion Safety**: If a user intentionally deletes a factory preset or playlist, the existence of `library/.defaults_installed` ensures it will **not** be resurrected on subsequent application launches.
+### Seeding and Updates (`presets/FactoryContent.kt`)
+- `FileSystemManager.ensureDefaultLibrary()` runs at startup, before anything loads from the library. Without `library/.defaults_installed` it copies in every factory file; otherwise it runs `FactoryContent.update()`. Tours skip the update.
+- **Unedited** means the file's content is a version we shipped before. `src/main/resources/shipped_content_hashes.txt` lists them all. The hash is of the parsed JSON, so formatting doesn't count. Each version has a look hash (without `name` and `tags`) and a full hash: when only the look matches, the update keeps the user's name and tags.
+- **After changing factory content** (`defaults/`, `web/presets`, `web/fxchains`) run `./scripts/shipped_content_hashes.py`. `FactoryContentTest.everyBundledFileIsInTheShippedList` fails until you do. The hashing rules are in both the script and `FactoryContent.hashes`.
+- **`library/.factory_content.json`** holds `seen` (factory files this library has had, so a missing one was deleted) and `retired` (moved out once, so one put back stays). A library from before this file compares each missing file's first shipping date with `installed_at` in the marker: only later ones are new to it.
+- **Retired files** move to `library/.retired/` when their full hash is on the list and no playlist, Set, favorite or `last_session.json` names them. The flames under `presets/garden/` are left alone by a build that doesn't ship them.
+- A preset that `PresetMigrator` has rewritten no longer matches the list, so it counts as edited and is kept.
 - **First-Run Visual Autoload**: When starting without a pre-existing `last_session.json` (and unless Startup is set to Empty), `SessionSerializer.loadSession` loads a factory preset onto every deck (`SessionSerializer.FIRST_RUN_PRESETS`: `groove-mandala` on A, `tunnel-synthwave` on B, `ambient-tides` on BG, `julia-groove` on PV), skipping any the user has deleted. The decks' FX chains come from `Mixer.loadDefaultFxChains`, so the app opens playing. The picks avoid the sources the web TV lists as heavy (`web/settings.json` `heavySources`), and `StarterFxChainsTest` checks that.
 
 ### Factory Restore Action (`FileSystemManager.restoreFactoryPresets`)
 - Users can trigger **File > Restore Factory Presets...** (or via the empty preset browser button) at any time.
-- Calls `ensureDefaultLibrary(forceRestore = true)` which re-extracts any missing factory presets and playlists without touching or overwriting custom presets.
+- Calls `ensureDefaultLibrary(forceRestore = true)`, which puts back every missing factory file and changes no existing one.
 
 ---
 

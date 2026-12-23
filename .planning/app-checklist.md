@@ -539,6 +539,11 @@ auto 2026-12-08 (TV v85 working tree): ui_check 230/230, tape_check 85/85 (3 che
 - [x] Web TV collage with SLIDES HOLD on when a live show starts: it stays held.
   auto 2026-12-09 (audit_items.spec.ts, headless Chromium, a real relay socket): COLLAGE + SLIDES, H → HOLD; the relay sends a broadcaster: after LIVE the hold is still on, the button still pressed and not dimmed, still COLLAGE + SLIDES. Nothing left.
 
+## 16g. Factory content updates (2026-12-23)
+
+- [ ] First launch after the update: a toast says how many factory files changed, and a second launch says nothing.
+  auto 2026-12-23 (real app, Xvfb, copy of a 0.9.224 library): "4 updated, 7 new" once the deck toasts clear; an edited chain kept, a deleted one not restored; the second launch says and changes nothing. Left for you: your own first launch.
+
 ## 17. Before release
 
 - [ ] Walkthrough videos re-rendered where `scripts/tour_staleness.py` says (much of the UI they show changed).

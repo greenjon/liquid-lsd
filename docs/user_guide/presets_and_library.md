@@ -193,7 +193,12 @@ Liquid LSD ships 36 FX chains in `library/fx_chains/`. Most of them move with th
 
 On a fresh install, Master FX starts with *warmth*, Deck A with *mercury*, Deck B with *chrome*, Deck BG with *hyperspace*, and Deck PV with *prism*. The decks start playing too: *groove-mandala* on A (on air), *tunnel-synthwave* on B, *ambient-tides* on BG and *julia-groove* on PV. Eject a deck to start from a blank one.
 
-An existing library keeps the chains it already has. Choose **Restore Factory Presets** (Sources tab **⋮**) to add the new ones; it never overwrites a file you have.
+**Updates.** When a new version of the app changes its factory presets, FX chains, transitions, playlists or Styles, your library follows at the next launch, and a message says how many changed:
+
+- One you haven't edited becomes the new version. A name or tags you gave it stay.
+- One you edited is kept as it is. One you deleted stays deleted; **Restore Factory Presets** (Sources tab **⋮**) brings it back, and never overwrites a file you have.
+- New ones are added.
+- One the app no longer ships moves to `library/.retired/`, unless you edited, renamed or tagged it, or a playlist, Set, favorite or your last session uses it. To keep it, move it back; it won't be moved again.
 
 
 ### FX Playlists (`.lsdfxplay`)

@@ -1,6 +1,7 @@
 package llm.slop.liquidlsd.ui
 
 import java.io.File
+import java.nio.file.Files
 import kotlin.io.path.createTempDirectory
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -103,26 +104,22 @@ class FileSystemManagerTest {
 
     @Test
     fun testEnsureDefaultLibraryInstallsDefaultsAndRespectsMarker() {
-        val marker = File("library/.defaults_installed")
-        val existedBefore = marker.exists()
-        val originalContent = if (existedBefore) marker.readText() else null
-
+        // A temporary library: Restore on the real one would put back factory files the developer deleted.
+        val library = Files.createTempDirectory("factory").toFile()
         try {
-            // First call with forceRestore = true
-            val result = FileSystemManager.ensureDefaultLibrary(forceRestore = true)
-            assertTrue(marker.exists())
+            val first = FileSystemManager.ensureDefaultLibrary(library = library)
+            assertTrue(File(library, ".defaults_installed").exists())
+            assertTrue(first.presetsExtracted > 0 && first.fxChainsExtracted > 0 && first.stylesExtracted > 0)
 
-            // Calling without forceRestore should recognize it was already installed
-            val secondResult = FileSystemManager.ensureDefaultLibrary(forceRestore = false)
-            assertTrue(secondResult.wasAlreadyInstalled)
-            assertEquals(0, secondResult.presetsExtracted)
-            assertEquals(0, secondResult.playlistsExtracted)
+            File(library, "fx_chains/trails.lsdfxchain").delete()
+            val second = FileSystemManager.ensureDefaultLibrary(library = library)
+            assertTrue(second.wasAlreadyInstalled)
+            assertEquals(0, second.presetsExtracted)
+            assertEquals(0, second.fxChainsExtracted, "a deleted factory file stays deleted")
+
+            assertEquals(1, FileSystemManager.ensureDefaultLibrary(forceRestore = true, library = library).fxChainsExtracted)
         } finally {
-            if (existedBefore && originalContent != null) {
-                marker.writeText(originalContent)
-            } else {
-                marker.delete()
-            }
+            library.deleteRecursively()
         }
     }
 
