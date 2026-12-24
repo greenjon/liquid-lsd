@@ -1776,6 +1776,11 @@ The next audit starts from <code>git describe --tags --match 'audit-*' --abbrev=
 <td><code>audit-2026-12-02</code></td>
 <td>scoped to the changes since the 2026-11-15 audit and the 2026-11-26 TV audit</td>
 </tr>
+<tr>
+<td>2026-12-24</td>
+<td><code>audit-2026-12-24</code></td>
+<td>all eight lanes since 2026-12-02; TV v88; report at <code>.planning/audit-2026-12-24.md</code></td>
+</tr>
 </tbody>
 </table>
 <h2 id="lanes">Lanes</h2>
@@ -1994,6 +1999,16 @@ In a full audit, run all of it and number the findings <code>L6-&lt;n&gt;</code>
 <tr>
 <td><code>LayerDependencyTest</code></td>
 <td>package layering (midi/control ↛ ui, ...)</td>
+<td>exists</td>
+</tr>
+<tr>
+<td><code>LayerDependencyTest.nothingBelowUiDependsOnTour</code></td>
+<td><code>tour/</code> referenced outside <code>Main</code>, <code>cli/</code>, <code>ui/</code> and <code>tour/</code></td>
+<td>exists</td>
+</tr>
+<tr>
+<td><code>LayerDependencyTest.userFilesAreWrittenThroughAtomicFile</code></td>
+<td>a direct file write in a file not on its allow-list</td>
 <td>exists</td>
 </tr>
 <tr>

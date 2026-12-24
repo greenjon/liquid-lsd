@@ -2106,7 +2106,7 @@
 <p>The <code>[ Sources ]</code> list shows two kinds of row side by side, each marked with its own icon:</p>
 <ul>
 <li><strong>Stock Sources</strong> — The bundled generators (see <a href="../visual_sources/">Visual Sources</a> for the list), plus external video streams and any custom sources dropped into your configured shader directories. They load straight to a deck's source stage with their shader's default parameters; they can't be added to a playlist or queue.</li>
-<li><strong>Saved Presets (<code>.lsd</code>)</strong> — A full deck preset: the source plus every parameter value, modulation connection, and note. Its row shows the source it plays before its tags; a preset whose source isn't installed (or failed to compile) shows ⚠ and won't load. A new library comes with over a hundred factory presets that move with the music (the tags say how: <code>kick</code>, <code>bass</code>, <code>beat</code>, <code>bar</code>, <code>ambient</code>, <code>groove</code>, <code>hard</code>...), plus, in a build with the Fractal Flame (not in release builds for now), the curated Garden flames; <strong>Restore Factory Presets</strong> brings back any you deleted, or adds new ones to an older library (factory FX chains, transition presets and playlists too; it never overwrites a file you have), and a message says what it put back.</li>
+<li><strong>Saved Presets (<code>.lsd</code>)</strong> — A full deck preset: the source plus every parameter value, modulation connection, and note. Its row shows the source it plays before its tags; a preset whose source isn't installed (or failed to compile) shows ⚠ and won't load. A new library comes with over a hundred factory presets that move with the music (the tags say how: <code>kick</code>, <code>bass</code>, <code>beat</code>, <code>bar</code>, <code>ambient</code>, <code>groove</code>, <code>hard</code>...), plus, in a build with the Fractal Flame (not in release builds for now), the curated Garden flames; <strong>Restore Factory Presets</strong> brings back any you deleted, or adds new ones to an older library (factory FX chains, transition presets, playlists and Styles too; it never overwrites a file you have), and a message says what it put back.</li>
 <li><strong>External Video</strong> — Live Spout, Syphon or PipeWire streams running right now, one row each in the <strong>External video</strong> folder (empty when none is active). Load one like a stock source (double-click, the menu, or drag it onto a deck); it appears and disappears as the stream starts and stops. Streams are not files, so they have no favorites, playlists or queues and cannot be saved as presets.</li>
 </ul>
 <p>Pick a section in the folder tree to show only stock sources, saved presets or live streams. Use the <strong>New preset</strong> button above the list to eject a deck to blank so you can build a new preset on it (see <a href="#saving-a-preset">Saving a preset</a> above).</p>
@@ -2147,7 +2147,7 @@
 <li><strong>Right-click or ⋮ menu</strong>: <code>Load to &gt; Deck [A|B|BG|PV] / Master FX &gt; Slot [1|2|3]</code> (stock filters and singles) or <code>Load to Deck [A|B|BG|PV] / Master FX</code> (chains), plus <strong>Add to A/B FX Queue</strong>, <strong>Add to BG FX Queue</strong>, <strong>Add to Playlist</strong> (saved effects), <strong>Rename...</strong>, <strong>Clone</strong>, <strong>Delete...</strong> and <strong>Reveal in File Manager</strong>. Deleting a saved effect also removes it from the queues and playlists.</li>
 </ul>
 <h4 id="factory-fx-chains">Factory FX Chains</h4>
-<p>Liquid LSD ships 36 FX chains in <code>library/fx_chains/</code>. Most of them move with the music: a slot parameter is driven by the kick, the bass, the hi-hats, the beat or the bar, and a few open up only on a big bass hit (<em>bass-gated</em>). The tags say what each chain reacts to, so searching <code>kick</code> or <code>bar</code> in the FX list finds them. Unused slots are left empty for you to fill.</p>
+<p>Liquid LSD ships 37 FX chains in <code>library/fx_chains/</code>. Most of them move with the music: a slot parameter is driven by the kick, the bass, the hi-hats, the beat or the bar, and a few open up only on a big bass hit (<em>bass-gated</em>). The tags say what each chain reacts to, so searching <code>kick</code> or <code>bar</code> in the FX list finds them. Unused slots are left empty for you to fill.</p>
 <table>
 <thead>
 <tr>
@@ -2392,11 +2392,11 @@
 <tbody>
 <tr>
 <td><strong>Hard Cuts</strong></td>
-<td>Next preset every bar with a near-instant crossfade, new effects every 3 bars; BG and its effects change every 4 bars</td>
+<td>Next preset every bar with a near-instant crossfade, new effects every 3 bars; Deck BG cuts to a new random look every bar, and its preset and effects change every 4 bars</td>
 </tr>
 <tr>
 <td><strong>4-Bar Morphs</strong></td>
-<td>Decks A, B and BG glide to a new random look every 4 bars; new effects every 8 bars, next preset every 16 bars</td>
+<td>Decks A, B and BG glide to a new random look every 4 bars; new effects every 8 bars and next preset every 16 bars (BG: 16 and 32)</td>
 </tr>
 <tr>
 <td><strong>Slow Drift</strong></td>
