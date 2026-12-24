@@ -104,7 +104,7 @@ internal object PerformanceClockTriggers {
         QueueGroup("BG", arrayOf(
             nav("Mixer/bgQueuePrev", "◀", "BG Queue Prev", "Previous item in the BG Queue.", { it.bgQueuePrev }) { s, m -> s.bgQueueManager.advanceBy(-1, m) },
             nav("Mixer/bgQueueNext", "▶", "BG Queue Next", "Next item in the BG Queue.", { it.bgQueueNext }) { s, m -> s.bgQueueManager.advanceBy(1, m) }
-        ), AutoToggle("perf_clock_auto_bg", "Auto-BG is running: click to pause the BG Queue.", "Auto-BG is paused: click to cycle through the BG Queue with dip-to-black transitions.",
+        ), AutoToggle("perf_clock_auto_bg", "Auto-BG is running: click to pause the BG Queue.", "Auto-BG is paused: click to step through the BG Queue every 30 seconds, or at the pace of the modulation on its Next trigger, with dip-to-black transitions.",
             { it.bgQueueManager.isAutoBGEnabled }) { s, _ -> s.bgQueueManager.isAutoBGEnabled = !s.bgQueueManager.isAutoBGEnabled }),
         QueueGroup("BG FX", arrayOf(
             nav("Mixer/fxBgQueuePrev", "◀", "BG FX Queue Prev", "Previous item in the BG FX Queue, applied to Deck BG.", { it.fxBgQueuePrev }) { s, m -> FXBgQueueManager.advancePrevious(s, m) },

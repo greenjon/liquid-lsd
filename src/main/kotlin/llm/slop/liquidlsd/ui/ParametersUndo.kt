@@ -35,6 +35,7 @@ object ParametersUndo {
         pushUndoState(state, mixer) {
             knobs.forEach { (knob, v) -> knob.value = v }
             bases.forEach { (p, v) -> p.baseValue = v }
+            llm.slop.liquidlsd.macro.TransitionMacroSync.knobsRestored()
         }
     }
 

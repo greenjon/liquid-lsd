@@ -1,5 +1,7 @@
 package llm.slop.liquidlsd.osc
 
+import llm.slop.liquidlsd.parameters.RandHold
+import llm.slop.liquidlsd.parameters.SlewTarget
 import llm.slop.liquidlsd.macro.MacroOscBridge
 import llm.slop.liquidlsd.parameters.ParameterResolver
 import llm.slop.liquidlsd.parameters.SoftTakeover
@@ -333,6 +335,14 @@ object OscMappingManager {
             if (!state.hasTarget) continue
             if (llm.slop.liquidlsd.macro.MacroEngine.mappingSuspendReason(mapping.parameterPath) != null) continue
             val (getter, setter) = resolveTarget(mixer, mapping.parameterPath) ?: continue
+            // Handed back to Rand mid-slew: the target is the hand's, so it goes too.
+            if (!mapping.parameterPath.contains(":mod/") &&
+                ParameterResolver.findParameterByPath(mixer, mapping.parameterPath)?.randHold == RandHold.RELEASING
+            ) {
+                state.hasTarget = false
+                state.hasSmoothed = false
+                continue
+            }
 
             val current = if (state.hasSmoothed) state.smoothedValue else (getter() ?: 0f)
             val tau = (mapping.slewMs / 1000f).coerceAtLeast(0.001f)
@@ -340,7 +350,14 @@ object OscMappingManager {
             val nextVal = current + (state.targetValue - current) * alpha
             state.smoothedValue = nextVal
             state.hasSmoothed = true
-            setter(nextVal)
+            if (SlewTarget.converged(current, nextVal, state.targetValue, mapping.maxVal - mapping.minVal)) {
+                // Stop writing, so that whatever moves the parameter next (Rand, a load, the UI) is not undone.
+                setter(state.targetValue)
+                state.hasTarget = false
+                state.hasSmoothed = false
+            } else {
+                setter(nextVal)
+            }
         }
     }
 }

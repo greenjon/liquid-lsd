@@ -1,5 +1,7 @@
 package llm.slop.liquidlsd.midi
 
+import llm.slop.liquidlsd.parameters.RandHold
+import llm.slop.liquidlsd.parameters.SlewTarget
 import llm.slop.liquidlsd.control.CommandContext
 import llm.slop.liquidlsd.control.CommandInput
 import llm.slop.liquidlsd.control.CommandRegistry
@@ -333,6 +335,12 @@ object MidiMappingManager {
         var targetValue: Float = 0f
         var hasSmoothed: Boolean = false
         var smoothedValue: Float = 0f
+
+        /** The next move slews from wherever the parameter is by then. */
+        fun dropTarget() {
+            hasTarget = false
+            hasSmoothed = false
+        }
 
         /** A macro binding or Metaknob link owns the target, so this mapping must not write to it. */
         fun isSuspended(): Boolean =
@@ -834,6 +842,11 @@ object MidiMappingManager {
             val b = bindings[i]
             if (!b.hasTarget) continue
             if (b.slewMs > 0f && b.isSuspended()) continue
+            // Handed back to Rand mid-slew: the target is the hand's, so it goes too.
+            if (b.slewMs > 0f && b.modRef == null && b.param.randHold == RandHold.RELEASING) {
+                b.dropTarget()
+                continue
+            }
             val target = b.targetValue
 
             if (b.slewMs > 0f) {
@@ -843,7 +856,13 @@ object MidiMappingManager {
                 val nextVal = current + (target - current) * alpha
                 b.smoothedValue = nextVal
                 b.hasSmoothed = true
-                b.applyValue(nextVal)
+                if (SlewTarget.converged(current, nextVal, target, b.maxVal - b.minVal)) {
+                    // Stop writing, so that whatever moves the parameter next (Rand, a load, the UI) is not undone.
+                    b.applyValue(target)
+                    b.dropTarget()
+                } else {
+                    b.applyValue(nextVal)
+                }
             }
         }
     }

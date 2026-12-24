@@ -191,6 +191,33 @@ class OscMappingManagerTest {
         assertTrue(param.baseValue > 0f && param.baseValue < 1f)
     }
 
+    @Test
+    fun testSlewedMappingStopsWritingOnceThereAndHandsBackToRand() {
+        val param = ModulatableParameter(0f, randomizeBase = true).apply { baseMin = 0f; baseMax = 1f }
+        val mixer = mockMixerWithParams("Test/param" to param)
+        llm.slop.liquidlsd.parameters.ParameterResolver.clearCache()
+        OscMappingManager.addMapping("/1/fader1", OscControlMapping(parameterPath = "Test/param", minVal = 0f, maxVal = 1f, slewMs = 1f))
+        val rand = llm.slop.liquidlsd.rendering.DeckMorphController { listOf(param) }
+        rand.update(0.2f)
+        fun move(v: Float) = OscMappingManager.onOscMessage(OscMessage("/1/fader1", listOf(v)), mixer)
+        fun settle() = repeat(20) { Thread.sleep(2); OscMappingManager.update(mixer) }
+
+        move(1f); settle()
+        assertEquals(1f, param.baseValue)
+        param.baseValue = 0.25f
+        settle()
+        assertEquals(0.25f, param.baseValue)
+
+        move(0.5f)
+        param.releaseToRand()
+        settle()
+        assertEquals(0.25f, param.baseValue)
+
+        move(0.75f); settle()
+        assertEquals(0.75f, param.baseValue, 1e-6f)
+        llm.slop.liquidlsd.parameters.ParameterResolver.clearCache()
+    }
+
     // --- Macro bridge forwarding ---
 
     @Test

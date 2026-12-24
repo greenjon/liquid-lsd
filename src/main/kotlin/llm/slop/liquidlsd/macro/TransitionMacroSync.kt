@@ -31,6 +31,11 @@ object TransitionMacroSync {
     // The crossfader knob's value as of the last mirror, to tell "the user moved the knob" from "the crossfader moved".
     private var lastKnobValue = Float.NaN
 
+    /** Undo put knob values back: knob 1 follows the crossfader again instead of reading as turned by hand. */
+    fun knobsRestored() {
+        lastKnobValue = Float.NaN
+    }
+
     fun sync(mixer: Mixer) {
         val bank = MacroEngine.getBank(MacroEngine.TRANS) ?: MacroEngine.newBankFor(MacroEngine.TRANS).also {
             MacroEngine.registerBank(MacroEngine.TRANS, it)
@@ -83,7 +88,7 @@ object TransitionMacroSync {
         if (knob.label != CROSSFADE_LABEL) return
         if (!lastKnobValue.isNaN() && knob.value != lastKnobValue) {
             mixer.onCrossfadeManualTakeover()
-            mixer.crossfade.baseValue = (knob.value * 2f - 1f).coerceIn(-1f, 1f)
+            mixer.setCrossfade((knob.value * 2f - 1f).coerceIn(-1f, 1f))
         } else {
             knob.value = crossfadeToKnob(mixer)
         }

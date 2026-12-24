@@ -195,7 +195,7 @@ class Mixer(
      */
     fun setLevelByUser(path: String, value: Float) {
         val param = levelFor(path) ?: return
-        param.baseValue = value
+        param.setBaseByHand(value)
         if (param.modulators.any { !it.sourceId.startsWith("midi_cc_") && !it.bypassed }) {
             val updated = param.modulators.map { if (!it.sourceId.startsWith("midi_cc_")) it.copy(bypassed = true) else it }
             param.modulators.clear()
@@ -208,7 +208,11 @@ class Mixer(
     @Volatile override var targetCrossfade = -1.0f
     override var isAutoFading = false
     override val crossfadeBase: Float get() = crossfade.baseValue
-    override fun setCrossfade(value: Float) = crossfade.set(value)
+    /**
+     * The one by-hand write of the crossfader (slider, snaps, TRANS knob 1, touch console): Rand lets go of it.
+     * Auto-fade, Auto-VJ, restores and the morph write [crossfade] directly.
+     */
+    override fun setCrossfade(value: Float) = crossfade.setByHand(value)
 
     /**
      * Mutes all non-MIDI modulators on the crossfader (e.g. when Auto-VJ or auto-fading starts).
@@ -342,8 +346,8 @@ class Mixer(
 
         /**
          * A trigger parameter's level for the rising-edge polls below. MIDI and OSC set [ModulatableParameter.baseValue]
-         * in [llm.slop.liquidlsd.ui.UIManager.processInput], before this frame's [update] has evaluated it, and the poll
-         * then clears the base; reading only `value` (last frame's) lost every press that arrived that way.
+         * between two [update] calls (MIDI before this frame's, OSC after the polls, so it is seen a frame later), and
+         * the poll then clears the base; reading only `value` (last evaluated) lost every press that arrived that way.
          */
         internal fun triggerLevel(p: ModulatableParameter) = maxOf(p.value, p.baseValue)
     }
@@ -365,12 +369,19 @@ class Mixer(
     private var prevStyleNextVal = 0.0f
     private var lastUpdateTimeNs: Long = System.nanoTime()
 
+    /** Adds [deck]'s parameters and recounts its held ones, which only Rand All morphs while the deck's Rand is off. */
+    private fun addDeckParameters(list: MutableList<ModulatableParameter>, deck: Deck) {
+        val params = deck.getAllRandomizableParameters()
+        deck.morphController.countHolds(params)
+        list.addAll(params)
+    }
+
     fun getAllMixerRandomizableParameters(): List<ModulatableParameter> {
         val list = mutableListOf<ModulatableParameter>()
-        list.addAll(deckA.getAllRandomizableParameters())
-        list.addAll(deckB.getAllRandomizableParameters())
-        list.addAll(deckBG.getAllRandomizableParameters())
-        list.addAll(deckPV.getAllRandomizableParameters())
+        addDeckParameters(list, deckA)
+        addDeckParameters(list, deckB)
+        addDeckParameters(list, deckBG)
+        addDeckParameters(list, deckPV)
         if (masterFxChain.enabled) {
             list.add(masterFxChain.dryWet)
             list.addAll(masterFxChain.slotRandomizableParameters())

@@ -112,7 +112,7 @@ class Deck(
         fxPongFBO.clear(0f, 0f, 0f, 0f)
         fxOutFBO.clear(0f, 0f, 0f, 0f)
         activeOutputTexture = cleanFBO.texture
-        morphController.initFromCurrentState()
+        morphController.restart()
     }
 
     /**

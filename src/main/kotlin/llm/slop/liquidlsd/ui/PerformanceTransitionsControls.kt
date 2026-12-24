@@ -387,7 +387,7 @@ internal object PerformanceTransitionsControls {
         }
         if (ImGui.isItemClicked(0)) {
             mixer.onCrossfadeManualTakeover()
-            mixer.crossfade.set(-1.0f)
+            mixer.setCrossfade(-1.0f)
         }
         pushOpenDropdownPadding()
         if (ImGui.beginPopupContextItem("perf_snap_a_ctx")) {
@@ -396,7 +396,7 @@ internal object PerformanceTransitionsControls {
             ImGui.separator()
             if (Ui.menuItem("Snap Crossfader to Deck A")) {
                 mixer.onCrossfadeManualTakeover()
-                mixer.crossfade.set(-1.0f)
+                mixer.setCrossfade(-1.0f)
             }
             ImGui.separator()
             if (isMidiLearnSnapA) {
@@ -457,7 +457,7 @@ internal object PerformanceTransitionsControls {
         }
         if (ImGui.isItemClicked(0)) {
             mixer.onCrossfadeManualTakeover()
-            mixer.crossfade.set(1.0f)
+            mixer.setCrossfade(1.0f)
         }
         pushOpenDropdownPadding()
         if (ImGui.beginPopupContextItem("perf_snap_b_ctx")) {
@@ -466,7 +466,7 @@ internal object PerformanceTransitionsControls {
             ImGui.separator()
             if (Ui.menuItem("Snap Crossfader to Deck B")) {
                 mixer.onCrossfadeManualTakeover()
-                mixer.crossfade.set(1.0f)
+                mixer.setCrossfade(1.0f)
             }
             ImGui.separator()
             if (isMidiLearnSnapB) {

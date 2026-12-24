@@ -34,6 +34,7 @@ class TouchConsoleControllerTest {
         every { mixer.levelA } returns levelAParam
         every { mixer.levelB } returns levelBParam
         every { mixer.levelBG } returns levelBGParam
+        every { mixer.setCrossfade(any()) } answers { crossfadeParam.setByHand(firstArg()) }
 
         controller = TouchConsoleController()
         controller.initialize(0L, mixer)
@@ -180,5 +181,15 @@ class TouchConsoleControllerTest {
         assertTrue(controller.isActive)
         controller.onFocusLost()
         assertFalse(controller.isActive, "Focus loss must immediately deactivate touch console and ungrab hardware")
+    }
+
+    @Test
+    fun aTouchOnALevelHoldsItFromRand() {
+        levelAParam.randomizeBase = true
+        val rand = llm.slop.liquidlsd.rendering.DeckMorphController { listOf(levelAParam) }
+        rand.update(0.2f)
+        controller.eventQueue.add(TouchConsoleEvent.TouchDown(1L, 0.10f, 0.70f))
+        controller.processPendingEvents()
+        assertEquals(llm.slop.liquidlsd.parameters.RandHold.HELD, levelAParam.randHold)
     }
 }

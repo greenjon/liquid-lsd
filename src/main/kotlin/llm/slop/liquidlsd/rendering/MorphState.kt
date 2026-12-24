@@ -5,6 +5,7 @@ import llm.slop.liquidlsd.parameters.MeterType
 import llm.slop.liquidlsd.parameters.ModulatableParameter
 import llm.slop.liquidlsd.parameters.RandDriver
 import llm.slop.liquidlsd.parameters.RandHold
+import llm.slop.liquidlsd.parameters.RandSequence
 import kotlin.math.PI
 import kotlin.math.abs
 
@@ -185,11 +186,46 @@ class DeckMorphController(
     override var running: Boolean = false
         private set
 
-    /** The Rand trigger went idle: the morph lets go, and holds against it end. Cheap to call every frame. */
+    override var runStamp: Long = 0L
+        private set
+
+    /**
+     * The Rand trigger went idle: the morph lets go, holds against it end, and its states are forgotten so the next
+     * run starts from what is on screen then. Cheap to call every frame.
+     */
     fun stop() {
         if (!running) return
         running = false
+        heldCount = 0
+        // The snapshot keys also cover parameters that left the list during the run (a bypassed FX slot).
+        for (param in state0.parameters.keys) if (param.randDriver === this) param.randHoldState = RandHold.NONE
         for (param in paramsProvider()) if (param.randDriver === this) param.randHoldState = RandHold.NONE
+        forgetStates()
+    }
+
+    private fun forgetStates() {
+        state0.clear()
+        state1.clear()
+        isInitialized = false
+    }
+
+    /** The deck was reset: a running morph carries on from the new values, a stopped one starts over when it next runs. */
+    fun restart() {
+        if (running) initFromCurrentState() else {
+            for (param in paramsProvider()) param.randHoldState = RandHold.NONE
+            forgetStates()
+        }
+    }
+
+    /**
+     * [param] joins this run: a hold taken before the run started ends, unless another morph that was already running
+     * then still drives it.
+     */
+    private fun joinRun(param: ModulatableParameter) {
+        if (param.randHoldState == RandHold.NONE || param.holdStamp > runStamp) return
+        val other = param.randDriver
+        if (other != null && other !== this && other.running && other.runStamp < param.holdStamp) return
+        param.randHoldState = RandHold.NONE
     }
 
     /** Hands every held parameter back; each rejoins at the wave's next turn. */
@@ -199,19 +235,42 @@ class DeckMorphController(
 
     /**
      * Ends every hold at once for a load. The held value is dropped from both ends of the morph, so the next [update]
-     * starts those parameters from what was loaded instead of writing the old value over it.
+     * starts those parameters from what was loaded instead of writing the old value over it. [alsoIn] is another morph
+     * over the same parameters (Rand All), which forgets the same ones. Also prunes the states of replaced parameters.
      */
-    fun dropHolds() {
-        for (param in paramsProvider()) {
+    fun dropHolds(alsoIn: DeckMorphController? = null) {
+        val params = paramsProvider()
+        for (param in params) {
             if (param.randHoldState == RandHold.NONE) continue
             param.randHoldState = RandHold.NONE
-            state0.parameters.remove(param)
-            state1.parameters.remove(param)
+            forget(param)
+            alsoIn?.forget(param)
         }
+        prune(params)
     }
 
-    /** How many parameters a hand holds right now. */
-    fun heldCount(): Int = paramsProvider().count { it.randHold == RandHold.HELD }
+    private fun forget(param: ModulatableParameter) {
+        state0.parameters.remove(param)
+        state1.parameters.remove(param)
+    }
+
+    /** Drops snapshots of parameters no longer in [params], so loads do not pile up. Call at a turn or a load, not per frame. */
+    private fun prune(params: List<ModulatableParameter>) {
+        val live = HashSet(params)
+        state0.parameters.keys.retainAll(live)
+        state1.parameters.keys.retainAll(live)
+    }
+
+    /** How many parameters a hand holds, as of the last [update] (or [countHolds]). */
+    var heldCount: Int = 0
+        private set
+
+    /** Recounts [heldCount] over [params], this morph's parameters, when a caller has the list at hand anyway. */
+    internal fun countHolds(params: List<ModulatableParameter>) {
+        var held = 0
+        for (i in params.indices) if (params[i].randHold == RandHold.HELD) held++
+        heldCount = held
+    }
 
     private fun genome(): GenomeMorph? = sourceProvider() as? GenomeMorph
 
@@ -247,12 +306,13 @@ class DeckMorphController(
     /**
      * Initializes state0 and state1 from current parameter values.
      */
-    fun initFromCurrentState() {
+    fun initFromCurrentState() = initFrom(paramsProvider(), clearHolds = true)
+
+    private fun initFrom(params: List<ModulatableParameter>, clearHolds: Boolean) {
         state0.clear()
         state1.clear()
-        val params = paramsProvider()
         for (param in params) {
-            param.randHoldState = RandHold.NONE
+            if (clearHolds) param.randHoldState = RandHold.NONE else joinRun(param)
             val snap0 = ParameterSnapshot(param.baseValue)
             val snap1 = ParameterSnapshot(param.baseValue)
             for (mod in param.modulators) {
@@ -320,7 +380,9 @@ class DeckMorphController(
     /** [sampleNewState] at the wave's turn: parameters waiting to rejoin the morph do so with this target. */
     private fun sampleAtTurn(target: DeckMorphSnapshot) {
         sampleNewState(target)
-        for (param in paramsProvider()) if (param.randHoldState == RandHold.RELEASING) param.randHoldState = RandHold.NONE
+        val params = paramsProvider()
+        for (param in params) if (param.randHoldState == RandHold.RELEASING) param.randHoldState = RandHold.NONE
+        prune(params)
     }
 
     /**
@@ -329,10 +391,11 @@ class DeckMorphController(
      */
     fun update(vRaw: Float) {
         val v = vRaw.coerceIn(0f, 1f)
+        if (!running) runStamp = RandSequence.next()
         running = true
 
         if (!isInitialized) {
-            initFromCurrentState()
+            initFrom(paramsProvider(), clearHolds = false)
             sampleNewState(state1)
             prevV = v
             hasPrevV = true
@@ -390,8 +453,10 @@ class DeckMorphController(
         // Apply interpolation
         val genome = genome()
         val params = paramsProvider()
+        var held = 0
         for (param in params) {
             var snap0 = state0.parameters[param]
+            if (snap0 == null || state1.parameters[param] == null) joinRun(param)
             if (snap0 == null) {
                 snap0 = ParameterSnapshot(param.baseValue)
                 state0.parameters[param] = snap0
@@ -404,6 +469,7 @@ class DeckMorphController(
 
             // 1. Interpolate base value if enabled
             if (param.randomizeBase) param.randDriver = this else if (param.randDriver === this) param.randDriver = null
+            if (param.randHold == RandHold.HELD) held++
             if (param.randomizeBase && param.randHold == RandHold.NONE) {
                 val lerpedBase = when {
                     // A stepped parameter jumps at the midpoint instead of passing through every step in between.
@@ -562,6 +628,7 @@ class DeckMorphController(
                 }
             }
         }
+        heldCount = held
         genome?.onMorphUpdate(state0, state1, v)
     }
 
@@ -586,7 +653,8 @@ class DeckMorphController(
         sampleNewState(state0, random, fresh = true, strategy = startStrategy)
         sampleNewState(state1, random)
         latchTarget = BoundaryTarget.READY_FOR_ONE
-        isInitialized = true
+        // Rolled while stopped, these states would be stale by the time a run starts.
+        isInitialized = running
         resetTracking()
         val params = paramsProvider()
         for (param in params) {

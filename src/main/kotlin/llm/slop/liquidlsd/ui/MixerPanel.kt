@@ -299,7 +299,7 @@ class MixerPanel(
         }
         if (ImGui.isItemClicked(0)) {
             mixer.onCrossfadeManualTakeover()
-            mixer.crossfade.set(-1.0f)
+            mixer.setCrossfade(-1.0f)
         }
 
         // 2. Deck B Box
@@ -326,7 +326,7 @@ class MixerPanel(
         }
         if (ImGui.isItemClicked(0)) {
             mixer.onCrossfadeManualTakeover()
-            mixer.crossfade.set(1.0f)
+            mixer.setCrossfade(1.0f)
         }
 
         // 3. Crossfader Slider (Standard track slider style from CustomRangeSlider)
@@ -364,7 +364,7 @@ class MixerPanel(
             val mouseX = ImGui.getIO().mousePos.x
             val pct = ((mouseX - lineStartX) / lineWidth).coerceIn(0f, 1f)
             val newVal = -1.0f + pct * 2.0f
-            mixer.crossfade.set(newVal)
+            mixer.setCrossfade(newVal)
         }
 
         val io = ImGui.getIO()
@@ -375,12 +375,12 @@ class MixerPanel(
                 val ctrl = io.keyCtrl
                 val delta = if (ctrl && shift) 0.1f else if (shift) 0.02f else 0.05f
                 val newVal = (mixer.crossfade.baseValue + io.mouseWheel * delta).coerceIn(-1.0f, 1.0f)
-                mixer.crossfade.set(newVal)
+                mixer.setCrossfade(newVal)
                 io.mouseWheel = 0f
             }
             if (ImGui.isMouseClicked(2) || ImGui.isItemClicked(2)) { // Middle-click center reset
                 mixer.onCrossfadeManualTakeover()
-                mixer.crossfade.set(0.0f)
+                mixer.setCrossfade(0.0f)
             }
         }
 

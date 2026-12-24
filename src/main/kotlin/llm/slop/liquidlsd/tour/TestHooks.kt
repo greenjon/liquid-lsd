@@ -4,8 +4,9 @@ import llm.slop.liquidlsd.cv.CVRegistry
 
 /**
  * Switches for scripted verification (`scripts/verify/harness/`), read once from the environment. None is set in
- * normal use, and each costs one boolean check when off. They only add log lines or swap a device for a fake one;
- * none changes what a user can do.
+ * normal use, and each costs one boolean check when off. Most only add log lines or set up a tour; two change what a
+ * user can do: `LSD_MONKEY` turns Exit into a log line, and `LSD_FAKE_TWISTER` disables real MIDI and the MIDI profile
+ * load.
  *
  * - `LSD_TOUR_W` / `LSD_TOUR_H`: tour window size (default 1920x1080).
  * - `LSD_TOUR_PROMPTS`: keep the unsaved-changes prompt in a tour (tours discard by default so a prompt can't block them).

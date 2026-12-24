@@ -558,7 +558,7 @@ internal class PerformanceDeckControls(private val ctx: PerformanceUiContext) {
 
         // Row 2 of a SRC row: how many knobs a hand holds out of the Rand morph; a click hands them all back.
         if (pinned == "SRC") {
-            val held = if (deck.morphController.running || mixer.morphControllerAll.running) deck.morphController.heldCount() else 0
+            val held = if (deck.morphController.running || mixer.morphControllerAll.running) deck.morphController.heldCount else 0
             if (held > 0) {
                 ImGui.setCursorScreenPos(startX, row2Y)
                 session.uiTheme.withFont(UITheme.FontLevel.BODY) {

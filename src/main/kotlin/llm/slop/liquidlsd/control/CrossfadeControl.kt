@@ -8,7 +8,7 @@ interface CrossfadeControl {
     /** The crossfader's base value, -1 = Deck A, 1 = Deck B. */
     val crossfadeBase: Float
 
-    /** Sets the crossfader's base value directly. */
+    /** Sets the crossfader's base value by hand: a running Rand lets go of it. */
     fun setCrossfade(value: Float)
 
     /** Halts an auto-fade, disarms Auto-VJ and mutes non-MIDI CV on the crossfader. */

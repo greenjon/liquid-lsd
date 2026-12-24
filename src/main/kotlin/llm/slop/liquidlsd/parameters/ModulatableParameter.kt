@@ -64,6 +64,9 @@ class ModulatableParameter(
     @Volatile
     internal var randHoldState: RandHold = RandHold.NONE
 
+    /** When the hold was last taken, on [RandSequence]; a morph run that started later does not inherit it. */
+    internal var holdStamp = 0L
+
     val randHold: RandHold
         get() = if (randDriver?.running == true) randHoldState else RandHold.NONE
 
@@ -72,7 +75,10 @@ class ModulatableParameter(
      * while no morph drives it. Every by-hand write calls this; the morph, a restore and undo must not.
      */
     fun holdFromRand() {
-        if (randDriver?.running == true && metaDrivenBy == null) randHoldState = RandHold.HELD
+        if (randDriver?.running == true && metaDrivenBy == null) {
+            randHoldState = RandHold.HELD
+            holdStamp = RandSequence.next()
+        }
     }
 
     /** Hands a held parameter back: it stays put until the wave next turns, then glides on from there. */
@@ -320,6 +326,15 @@ class ModulatableParameter(
     }
 
     /**
+     * A hand on an on-screen control whose value Rand may also be driving: [set], except that a random range stays as
+     * it is (collapsing it would leave Rand nothing to roll after the hand-back), and Rand lets go.
+     */
+    fun setByHand(newValue: Float) {
+        if (randomizeBase) baseValue = newValue else set(newValue)
+        holdFromRand()
+    }
+
+    /**
      * Creates a deep clone of this parameter.
      */
     fun clone(): ModulatableParameter {
@@ -355,6 +370,15 @@ enum class RandHold { NONE, HELD, RELEASING }
 /** A morph that writes base values continuously (see [ModulatableParameter.randDriver]). */
 interface RandDriver {
     val running: Boolean
+
+    /** When the current (or last) run started, on [RandSequence]. */
+    val runStamp: Long
+}
+
+/** Orders Rand runs against holds, so a hold made in an earlier run can be told apart. */
+internal object RandSequence {
+    private val counter = java.util.concurrent.atomic.AtomicLong()
+    fun next(): Long = counter.incrementAndGet()
 }
 
 /** Whatever owns a parameter's base value and must move with it (a macro knob, see [ModulatableParameter.baseDriver]). */

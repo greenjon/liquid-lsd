@@ -40,6 +40,35 @@ class MidiMappingManagerModulatorTest {
     }
 
     @Test
+    fun slewedMappingStopsWritingOnceThereAndHandsBackToRand() {
+        val param = ModulatableParameter(0f, randomizeBase = true).apply { baseMin = 0f; baseMax = 1f }
+        val mixer = mockMixerWithParams("Deck A/zoom" to param)
+        llm.slop.liquidlsd.parameters.ParameterResolver.clearCache()
+        MidiMappingManager.addMapping("Deck A/zoom", cc = 11, channel = 0, minVal = 0f, maxVal = 1f, slewMs = 1f)
+        MidiMappingManager.invalidateBindings()
+        val rand = llm.slop.liquidlsd.rendering.DeckMorphController { listOf(param) }
+        rand.update(0.2f)
+        fun move(v: Float) = MidiMappingManager.onMidiEvent(MidiEvent(0, MidiMessageType.CC, 11, (v * 127).toInt(), v), mixer)
+        fun settle() = repeat(20) { Thread.sleep(2); MidiMappingManager.update(mixer) }
+
+        move(1f); settle()
+        assertEquals(1f, param.baseValue)
+        assertEquals(llm.slop.liquidlsd.parameters.RandHold.HELD, param.randHold)
+        param.baseValue = 0.25f // anything else writing afterwards sticks
+        settle()
+        assertEquals(0.25f, param.baseValue)
+
+        move(0.5f) // a new move starts the slew again
+        param.releaseToRand() // handed back before it arrives
+        settle()
+        assertEquals(0.25f, param.baseValue)
+
+        move(0.75f); settle()
+        assertEquals(0.75f, param.baseValue, 1e-6f)
+        llm.slop.liquidlsd.parameters.ParameterResolver.clearCache()
+    }
+
+    @Test
     fun testFormatDisplayPath() {
         assertEquals("Mixer/crossfade", MidiMappingManager.formatDisplayPath("Mixer/crossfade"))
         assertEquals("Deck A/zoom [Speed]", MidiMappingManager.formatDisplayPath("Deck A/zoom:mod/0/subdivision"))

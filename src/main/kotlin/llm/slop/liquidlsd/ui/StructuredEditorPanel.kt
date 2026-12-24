@@ -88,7 +88,7 @@ object StructuredEditorPanel {
                 ImGui.setNextWindowSizeConstraints(0f, 0f, Float.MAX_VALUE, ImGui.getTextLineHeightWithSpacing() * POPUP_ITEMS)
                 if (ImGui.beginCombo("##choice_$name", labels[cur])) {
                     for (i in labels.indices.sortedBy { labels[it].lowercase() }) {
-                        if (Ui.selectable(labels[i], i == cur) && i != cur && !locked) { onPushUndo(); p.baseValue = i.toFloat() }
+                        if (Ui.selectable(labels[i], i == cur) && i != cur && !locked) { onPushUndo(); p.setBaseByHand(i.toFloat()) }
                     }
                     ImGui.endCombo()
                 }

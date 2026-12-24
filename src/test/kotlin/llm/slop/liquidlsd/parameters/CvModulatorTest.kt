@@ -439,6 +439,19 @@ class CvModulatorTest {
     }
 
     @Test
+    fun rowPasteHoldsTheValueFromRand() {
+        val source = ModulatableParameter(baseValue = 0.8f)
+        val rowData = RowClipboardData("Mixer/masterLevel", source.toDto())
+        val mixer = mockk<Mixer>()
+        every { mixer.masterLevel } returns source
+        val destParam = ModulatableParameter(baseValue = 0.2f, randomizeBase = true)
+        val rand = llm.slop.liquidlsd.rendering.DeckMorphController { listOf(destParam) }
+        rand.update(0.2f)
+        ClipboardManager.applyRowClipboard(destParam, rowData, mixer)
+        assertEquals(llm.slop.liquidlsd.parameters.RandHold.HELD, destParam.randHoldState)
+    }
+
+    @Test
     fun testForbiddenRandomizeRandomizer() {
         val disabledParam = ModulatableParameter(baseValue = 0.5f, isRandomizeDisabled = true)
         assertTrue(disabledParam.isRandomizeDisabled)

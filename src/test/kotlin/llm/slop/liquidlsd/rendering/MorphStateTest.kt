@@ -423,7 +423,8 @@ class MorphStateTest {
         val c = DeckMorphController { listOf(held, free) }
         for (f in 0..30) c.update(wave(f))
         held.setBaseByHand(0.77f)
-        assertEquals(1, c.heldCount())
+        c.update(wave(30))
+        assertEquals(1, c.heldCount)
         val before = free.baseValue
         var moved = 0f
         for (f in 31..700) {
@@ -503,5 +504,132 @@ class MorphStateTest {
         DeckMorphController { listOf(p) }.update(0.2f)
         p.setBaseByHand(0.3f)
         assertEquals(RandHold.NONE, p.randHold)
+    }
+
+    @Test
+    fun aByHandSetKeepsARandomRange() {
+        val p = ranged()
+        p.setByHand(0.3f)
+        assertEquals(0.3f, p.baseValue)
+        assertEquals(0f, p.baseMin)
+        assertEquals(1f, p.baseMax)
+        val plain = ModulatableParameter(0.5f)
+        plain.setByHand(0.3f)
+        assertEquals(0.3f, plain.baseMin)
+        assertEquals(0.3f, plain.baseMax)
+    }
+
+    @Test
+    fun aHoldDoesNotComeBackOnAParameterThatWasOutOfTheListWhenRandStopped() {
+        for (turnWhileOut in listOf(false, true)) {
+            val p = ranged(); val other = ranged()
+            val list = mutableListOf(p, other)
+            val c = DeckMorphController { list }
+            c.update(0.2f)
+            p.setBaseByHand(0.77f)
+            c.update(0.2f)
+            list.remove(p) // a bypassed FX slot
+            if (turnWhileOut) c.update(1.0f) // prunes its snapshot
+            c.stop()
+            c.update(0.2f)
+            list.add(p)
+            c.update(0.21f)
+            assertEquals(RandHold.NONE, p.randHold, "turnWhileOut=$turnWhileOut")
+        }
+    }
+
+    @Test
+    fun aHoldDoesNotComeBackAfterRandomizeWasOffWhenRandStopped() {
+        val p = ranged()
+        val c = DeckMorphController { listOf(p) }
+        c.update(0.2f)
+        p.setBaseByHand(0.77f)
+        p.randomizeBase = false
+        c.update(0.21f)
+        c.stop()
+        p.randomizeBase = true
+        c.update(0.2f)
+        assertEquals(RandHold.NONE, p.randHold)
+    }
+
+    @Test
+    fun aHoldSurvivesAnotherMorphStartingAndTheFirstStopping() {
+        val p = ranged()
+        val deck = DeckMorphController { listOf(p) }
+        val all = DeckMorphController { listOf(p) }
+        all.update(0.2f); all.stop() // an earlier run of All
+        deck.update(0.2f)
+        p.setBaseByHand(0.77f)
+        deck.update(0.21f)
+        all.update(0.2f)
+        assertEquals(RandHold.HELD, p.randHold)
+        assertEquals(0.77f, p.baseValue)
+        deck.stop(); all.update(0.21f) // Mixer stops the deck morph instead of updating it
+        assertEquals(RandHold.HELD, p.randHold)
+    }
+
+    @Test
+    fun aRestartedRandBeginsFromTheCurrentValues() {
+        val p = ranged()
+        val c = DeckMorphController { listOf(p) }
+        c.update(0.2f)
+        c.state1.parameters[p]!!.baseValue = 0.9f
+        c.stop()
+        p.baseValue = 0.1f // edited while Rand was off
+        c.update(0f)
+        assertEquals(0.1f, p.baseValue, 0.0001f)
+
+        c.stop()
+        c.forceRandomize(kotlin.random.Random(1)) // a die while off, then another edit
+        p.baseValue = 0.33f
+        c.update(0f)
+        assertEquals(0.33f, p.baseValue, 0.0001f)
+    }
+
+    @Test
+    fun replacedParametersLeaveTheSnapshotsAtATurnAndAtALoad() {
+        val kept = ranged()
+        val list = mutableListOf(kept, ranged())
+        val c = DeckMorphController { list }
+        c.update(0.2f)
+        list[1] = ranged()
+        c.update(1.0f)
+        assertEquals(list.toSet(), c.state0.parameters.keys)
+        assertEquals(list.toSet(), c.state1.parameters.keys)
+        list[1] = ranged()
+        c.dropHolds()
+        assertTrue(c.state0.parameters.keys.all { it in list })
+        assertTrue(c.state1.parameters.keys.all { it in list })
+    }
+
+    @Test
+    fun aBypassedParameterReturnsWithoutAJump() {
+        val p = ranged(); val other = ranged()
+        val list = mutableListOf(p, other)
+        val c = DeckMorphController { list }
+        c.update(0.3f)
+        list.remove(p)
+        c.update(1.0f) // turn: p is pruned
+        val left = p.baseValue
+        list.add(p)
+        c.update(0.98f)
+        assertEquals(left, p.baseValue, 0.0001f)
+    }
+
+    @Test
+    fun aLoadAlsoForgetsTheHeldParametersInRandAll() {
+        val zoom = ranged(); val otherDeck = ranged()
+        val deck = DeckMorphController { listOf(zoom) }
+        val all = DeckMorphController { listOf(zoom, otherDeck) }
+        all.update(0.2f)
+        zoom.setBaseByHand(0.77f)
+        otherDeck.setBaseByHand(0.66f)
+        all.update(0.21f)
+        zoom.baseValue = 0.1f // what the preset brings
+        deck.dropHolds(all)
+        all.update(0.22f)
+        assertEquals(0.1f, zoom.baseValue, 0.0001f)
+        assertEquals(RandHold.HELD, otherDeck.randHold, "another deck keeps its holds")
+        assertEquals(0.66f, otherDeck.baseValue)
     }
 }

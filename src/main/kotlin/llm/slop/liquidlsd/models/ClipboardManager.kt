@@ -172,7 +172,7 @@ object ClipboardManager {
             ).toDomain()
         }
         
-        destParam.baseValue = newBaseValue
+        destParam.setBaseByHand(newBaseValue)
         destParam.baseMin = newBaseMin
         destParam.baseMax = newBaseMax
         destParam.randomizeBase = data.parameter.randomizeBase

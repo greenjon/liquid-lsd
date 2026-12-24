@@ -46,7 +46,7 @@ object BgQueueActionsPanel {
             onNext = { BgQueueManager.triggerNext(mixer) },
             auto = QueueToolbar.Auto(
                 active = BgQueueManager.isAutoBGEnabled,
-                tooltip = "Auto-BG: Automatically cycle through background presets with smooth dip-to-black transitions.",
+                tooltip = "Auto-BG: step through the BG Queue by itself with dip-to-black transitions, every 30 seconds or at the pace of the modulation on its Next trigger (MST > CTRL in Edit).",
             ) { BgQueueManager.isAutoBGEnabled = !BgQueueManager.isAutoBGEnabled },
             repeat = QueueToolbar.Toggle(BgQueueManager.isRepeatEnabled,
                 "Repeat BG Queue: cycle back to start when the bottom is reached.") {

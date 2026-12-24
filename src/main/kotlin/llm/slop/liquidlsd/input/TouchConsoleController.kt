@@ -237,21 +237,21 @@ class TouchConsoleController(
                     }
                 }
                 m.onCrossfadeManualTakeover()
-                m.crossfade.set(mappedX)
+                m.setCrossfade(mappedX)
             }
             TouchZone.LEVEL_A -> {
                 val level = mapAlphaY(contact.y)
-                m.levelA.baseValue = level
+                m.levelA.setBaseByHand(level)
                 holdLevelA = level
             }
             TouchZone.LEVEL_BG -> {
                 val level = mapAlphaY(contact.y)
-                m.levelBG.baseValue = level
+                m.levelBG.setBaseByHand(level)
                 holdLevelBG = level
             }
             TouchZone.LEVEL_B -> {
                 val level = mapAlphaY(contact.y)
-                m.levelB.baseValue = level
+                m.levelB.setBaseByHand(level)
                 holdLevelB = level
             }
             TouchZone.DEADZONE -> {}
