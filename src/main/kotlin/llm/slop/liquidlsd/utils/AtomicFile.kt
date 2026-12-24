@@ -55,6 +55,12 @@ object AtomicFile {
         }
     }
 
+    /** [write] for a properties file. `Properties.store` escapes everything outside ASCII, so the text is safe in any encoding. */
+    fun writeProperties(target: File, props: java.util.Properties, comment: String) {
+        val bytes = java.io.ByteArrayOutputStream().also { props.store(it, comment) }
+        write(target, bytes.toString(Charsets.ISO_8859_1))
+    }
+
     /**
      * Writes [text] to a temp file beside [target] then moves it into place, so a crash or a full disk never leaves a
      * truncated file: the old one stays until the new one is complete. A [target] made read-only is refused (a move would

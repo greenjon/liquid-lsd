@@ -208,6 +208,13 @@ fun main(args: Array<String>) {
 
 
 
+    if (llm.slop.liquidlsd.tour.TestHooks.fakeTwister) llm.slop.liquidlsd.midi.MidiMappingManager.controllerFactory = { commands ->
+        llm.slop.liquidlsd.control.ControllerManager(
+            commands,
+            connectedDevices = { if (llm.slop.liquidlsd.tour.TestHooks.fakeTwisterPlugged) listOf(llm.slop.liquidlsd.tour.TestHooks.FAKE_TWISTER_NAME) else emptyList() },
+            openSink = { _, _ -> llm.slop.liquidlsd.tour.TestHooks.fakeTwisterSink }
+        )
+    }
     llm.slop.liquidlsd.control.ControllerProfileStore.default.preferredIdFor = { llm.slop.liquidlsd.tour.TestHooks.fakeTwisterProfile ?: llm.slop.liquidlsd.ui.UITheme.controllerProfileChoices[it] }
 
     // Wire midi/ to the UI preference switch and controller-profile logging (midi/ must not import ui/ or control/).

@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.broadcast
 
+import llm.slop.liquidlsd.utils.AtomicFile
 import mu.KotlinLogging
 import java.io.File
 import java.util.Properties
@@ -72,7 +73,7 @@ object BroadcastPreferences {
             props.setProperty("broadcast.autoConnect", autoConnect.toString())
             props.setProperty("broadcast.targetFps", targetFps.toString())
             props.setProperty("broadcast.broadcasterName", broadcasterName)
-            preferencesFile.outputStream().use { props.store(it, "Liquid LSD User Preferences") }
+            AtomicFile.writeProperties(preferencesFile, props, "Liquid LSD User Preferences")
             logger.info { "Saved broadcast preferences to ${preferencesFile.name}" }
         } catch (e: Exception) {
             logger.warn(e) { "Failed to save broadcast preferences to ${preferencesFile.name}" }

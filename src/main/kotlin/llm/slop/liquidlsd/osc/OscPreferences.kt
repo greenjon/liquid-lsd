@@ -1,5 +1,6 @@
 package llm.slop.liquidlsd.osc
 
+import llm.slop.liquidlsd.utils.AtomicFile
 import mu.KotlinLogging
 import java.io.File
 import java.util.Properties
@@ -53,7 +54,7 @@ object OscPreferences {
             props.setProperty("osc.inboundPort", inboundPort.toString())
             props.setProperty("osc.outboundPort", outboundPort.toString())
             props.setProperty("osc.activeProfile", activeProfile)
-            preferencesFile.outputStream().use { props.store(it, "Liquid LSD User Preferences") }
+            AtomicFile.writeProperties(preferencesFile, props, "Liquid LSD User Preferences")
             logger.info { "Saved OSC preferences" }
         } catch (e: Exception) {
             logger.warn(e) { "Failed to save OSC preferences" }

@@ -405,14 +405,9 @@ class UIManager(
         imguiGl3.renderDrawData(ImGui.getDrawData())
     }
 
-    /**
-     * Handles the fixed set of keyboard shortcuts for driving the play queue and library
-     * search, honoring the user's configured [UITheme.QueueKeyTrigger] binding. Returns the
-     * net queue-navigation delta (-1/0/+1) produced by this frame's key presses; search-focus
-     * and library-mode side effects are applied directly.
-     */
+    /** Steps an FX queue by [delta], capped like the other queues: every step loads a chain. */
     private fun stepFxQueue(queue: llm.slop.liquidlsd.presets.FxQueueEngine, mixer: Mixer, delta: Int) {
-        repeat(kotlin.math.abs(delta)) {
+        repeat(kotlin.math.abs(delta).coerceAtMost(MAX_QUEUE_STEPS_PER_FRAME)) {
             if (delta > 0) queue.advanceNext(session, mixer) else queue.advancePrevious(session, mixer)
         }
     }
@@ -421,6 +416,12 @@ class UIManager(
     private var popupOpenLastFrame = false
     private var popupOpenFrameBefore = false
 
+    /**
+     * Handles the fixed set of keyboard shortcuts for driving the play queue and library
+     * search, honoring the user's configured [UITheme.QueueKeyTrigger] binding. Returns the
+     * net queue-navigation delta (-1/0/+1) produced by this frame's key presses; search-focus
+     * and library-mode side effects are applied directly.
+     */
     private fun processQueueKeyboardShortcuts(): Int {
         var keyDelta = 0
         // Esc takes the same path as the controller's back button ([NavigationSurface.back]; see DECISIONS.md).

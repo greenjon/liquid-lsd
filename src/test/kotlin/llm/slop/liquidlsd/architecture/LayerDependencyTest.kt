@@ -39,6 +39,32 @@ class LayerDependencyTest {
         assertTrue(v.isEmpty(), "macro/ must not reference ui/: $v")
     }
 
+    /** tour/ (scripted renders and test hooks) imports ui/; only Main, cli/ and ui/ may use it. */
+    @Test
+    fun nothingBelowUiDependsOnTour() {
+        val v = root.walkTopDown().filter { it.isFile && it.extension == "kt" }
+            .filter { f -> f.relativeTo(root).path.let { it != "Main.kt" && it.substringBefore(File.separatorChar) !in setOf("cli", "ui", "tour") } }
+            .filter { "llm.slop.liquidlsd.tour" in it.readText() }.map { it.path }.toList()
+        assertTrue(v.isEmpty(), "only Main, cli/ and ui/ may reference tour/: $v")
+    }
+
+    /**
+     * Files that write to disk without [llm.slop.liquidlsd.utils.AtomicFile], each reviewed: a user's file must never be left half written.
+     * A new entry needs a reason (an image, a log, an export the user named, or something extracted again at the next start).
+     */
+    private val directWriters = setOf(
+        "Main.kt", "TourRunner.kt", "FileSystemManager.kt", "AppPreferencesStore.kt", "DocManager.kt", "MidiPreferencesPanel.kt",
+        "VisualSourceRegistry.kt", "FactoryContent.kt", "NativeLibraryLoader.kt", "AtomicFile.kt"
+    )
+
+    @Test
+    fun userFilesAreWrittenThroughAtomicFile() {
+        val direct = Regex("""\.writeText\(|\.writeBytes\(|\.outputStream\(\)|FileOutputStream\(""")
+        val v = root.walkTopDown().filter { it.isFile && it.extension == "kt" && it.name !in directWriters }
+            .filter { direct.containsMatchIn(it.readText()) }.map { it.path }.toList()
+        assertTrue(v.isEmpty(), "write through AtomicFile, or add the file to directWriters with a reason: $v")
+    }
+
     /**
      * File name -> reason, for the existing midi -> control references. These are the dispatch plumbing
      * (command registry, controller runtime, knob/nav surfaces) that `MidiMappingManager` hosts and the

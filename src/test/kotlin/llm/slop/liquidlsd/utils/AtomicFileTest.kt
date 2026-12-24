@@ -78,4 +78,13 @@ class AtomicFileTest {
         // The umask probe is gone too.
         assertEquals(setOf("shared.lsd", "plain.lsd", "new.lsd"), dir.list()!!.toSet())
     }
+
+    @Test
+    fun `properties survive a round trip, also outside ASCII`() {
+        val target = File(tempDir(), "p.properties")
+        val props = java.util.Properties().apply { setProperty("name", "Spaz é → ✨"); setProperty("path", "C:\\x = y") }
+        AtomicFile.writeProperties(target, props, "test")
+        assertEquals(props, java.util.Properties().apply { target.inputStream().use { load(it) } })
+        assertEquals(listOf(target.name), target.parentFile.list()!!.toList())
+    }
 }

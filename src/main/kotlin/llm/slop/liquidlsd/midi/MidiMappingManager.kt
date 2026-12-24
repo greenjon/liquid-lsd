@@ -133,11 +133,10 @@ object MidiMappingManager {
     }
 
     /** Runs connected controllers that match a controller profile (e.g. Midi Fighter Twister). */
-    val controllers = if (llm.slop.liquidlsd.tour.TestHooks.fakeTwister) ControllerManager(
-        commands,
-        connectedDevices = { if (llm.slop.liquidlsd.tour.TestHooks.fakeTwisterPlugged) listOf(llm.slop.liquidlsd.tour.TestHooks.FAKE_TWISTER_NAME) else emptyList() },
-        openSink = { _, _ -> llm.slop.liquidlsd.tour.TestHooks.fakeTwisterSink }
-    ) else ControllerManager(commands)
+    val controllers: ControllerManager by lazy { controllerFactory(commands) }
+
+    /** Builds [controllers] on first use. Main swaps in a fake device for scripted checks, before anything uses it. */
+    var controllerFactory: (CommandRegistry) -> ControllerManager = { ControllerManager(it) }
 
     init {
         if (!midiDir.exists()) midiDir.mkdirs()
