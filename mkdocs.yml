@@ -38,6 +38,7 @@ nav:
     - Performance Controls: user_guide/performance_controls.md
     - Macro Controls & the Perform View: user_guide/macros_and_rack.md
     - Hardware Control: user_guide/hardware.md
+    - Midi Fighter Twister: user_guide/twister.md
     - Web Broadcast: user_guide/web_broadcast.md
     - Command Line Usage & Startup Options: user_guide/cli_usage.md
   - Developer Reference:

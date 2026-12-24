@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" font-family="Roboto, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img">
+<title>Midi Fighter Twister: getting around</title>
+<defs>
+<marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B4BAC0"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F2F2F2"/></marker>
+<marker id="s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FFE066"/></marker>
+</defs>
+<rect width="960" height="560" rx="14" fill="#15181B"/>
+<text x="480.0" y="34.0" font-size="24" fill="#FFFFFF" text-anchor="middle" font-weight="700">Getting around</text>
+<text x="480.0" y="59.0" font-size="14" fill="#B4BAC0" text-anchor="middle" font-weight="400">Left-top always takes you back.</text>
+<rect x="40" y="268" width="210" height="84" rx="12" fill="#2D3339" stroke="#F57900" stroke-width="3"/>
+<text x="145.0" y="300.0" font-size="18" fill="#FFFFFF" text-anchor="middle" font-weight="700">PERFORM</text>
+<text x="145.0" y="321.0" font-size="13" fill="#B4BAC0" text-anchor="middle" font-weight="400">play the page on screen</text>
+<rect x="500" y="92" width="230" height="84" rx="12" fill="#2D3339" stroke="#66FFCC" stroke-width="3"/>
+<text x="615.0" y="124.0" font-size="18" fill="#FFFFFF" text-anchor="middle" font-weight="700">Library</text>
+<text x="615.0" y="145.0" font-size="13" fill="#B4BAC0" text-anchor="middle" font-weight="400">load, send or queue anything</text>
+<path d="M250 310H285V134H494" fill="none" stroke="#F2F2F2" stroke-width="2" stroke-linejoin="round" marker-end="url(#t)"/>
+<text x="390.0" y="125.0" font-size="14" fill="#F2F2F2" text-anchor="middle" font-weight="700">right-middle</text>
+<rect x="500" y="204" width="230" height="84" rx="12" fill="#2D3339" stroke="#FFFFFF" stroke-width="3"/>
+<text x="615.0" y="236.0" font-size="18" fill="#FFFFFF" text-anchor="middle" font-weight="700">Browsing</text>
+<text x="615.0" y="257.0" font-size="13" fill="#B4BAC0" text-anchor="middle" font-weight="400">fill the row you touched</text>
+<path d="M250 310H285V246H494" fill="none" stroke="#F2F2F2" stroke-width="2" stroke-linejoin="round" marker-end="url(#t)"/>
+<text x="390.0" y="237.0" font-size="14" fill="#F2F2F2" text-anchor="middle" font-weight="700">right-bottom</text>
+<rect x="500" y="316" width="230" height="84" rx="12" fill="#2D3339" stroke="#06AFDF" stroke-width="3"/>
+<text x="615.0" y="348.0" font-size="18" fill="#FFFFFF" text-anchor="middle" font-weight="700">Chain view</text>
+<text x="615.0" y="369.0" font-size="13" fill="#B4BAC0" text-anchor="middle" font-weight="400">one deck, all three effects</text>
+<path d="M250 310H285V358H494" fill="none" stroke="#FFE066" stroke-width="2" stroke-linejoin="round" marker-end="url(#s)"/>
+<text x="390.0" y="349.0" font-size="14" fill="#FFE066" text-anchor="middle" font-weight="700">shift + tap a source knob</text>
+<rect x="500" y="428" width="230" height="84" rx="12" fill="#2D3339" stroke="#AD7FA8" stroke-width="3"/>
+<text x="615.0" y="460.0" font-size="18" fill="#FFFFFF" text-anchor="middle" font-weight="700">Edit</text>
+<text x="615.0" y="481.0" font-size="13" fill="#B4BAC0" text-anchor="middle" font-weight="400">all parameters, by mouse</text>
+<path d="M250 310H285V470H494" fill="none" stroke="#FFE066" stroke-width="2" stroke-linejoin="round" marker-end="url(#s)"/>
+<text x="390.0" y="461.0" font-size="14" fill="#FFE066" text-anchor="middle" font-weight="700">shift + left-top</text>
+<rect x="790" y="316" width="140" height="84" rx="12" fill="#2D3339" stroke="#06AFDF" stroke-width="3"/>
+<text x="860.0" y="348.0" font-size="18" fill="#FFFFFF" text-anchor="middle" font-weight="700">Loading</text>
+<text x="860.0" y="369.0" font-size="13" fill="#B4BAC0" text-anchor="middle" font-weight="400">swap effects</text>
+<path d="M734 358H786" stroke="#F2F2F2" stroke-width="2" marker-start="url(#t)" marker-end="url(#t)"/>
+<text x="860.0" y="306.0" font-size="14" fill="#F2F2F2" text-anchor="middle" font-weight="700">right-bottom</text>
+<text x="480.0" y="540.0" font-size="13" fill="#B4BAC0" text-anchor="middle" font-weight="400">yellow = while holding Shift (left-bottom)</text>
+</svg>

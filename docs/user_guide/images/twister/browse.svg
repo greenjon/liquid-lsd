@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 668" font-family="Roboto, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img">
+<title>Midi Fighter Twister: Browsing for one slot</title>
+<defs>
+<marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B4BAC0"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F2F2F2"/></marker>
+<marker id="s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FFE066"/></marker>
+</defs>
+<rect width="960" height="668" rx="14" fill="#15181B"/>
+<text x="480.0" y="34.0" font-size="24" fill="#FFFFFF" text-anchor="middle" font-weight="700">Browsing for one slot</text>
+<text x="480.0" y="59.0" font-size="14" fill="#B4BAC0" text-anchor="middle" font-weight="400">Touch a knob in the row you want to fill, then press right-bottom. Nothing loads until you tap.</text>
+<rect x="190" y="84" width="580" height="504" rx="16" fill="#23282D" stroke="#4A525A" stroke-width="2"/>
+<rect x="206" y="94" width="548" height="96" rx="10" fill="#2D3339"/>
+<circle cx="271.5" cy="132" r="23" fill="#0E1012" stroke="#F57900" stroke-width="5"/>
+<text x="271.5" y="138.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">1</text>
+<path d="M247.7 110.6A32 32 0 0 1 295.3 110.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<circle cx="410.5" cy="132" r="23" fill="#0E1012" stroke="#F57900" stroke-width="5"/>
+<text x="410.5" y="138.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">2</text>
+<path d="M386.7 110.6A32 32 0 0 1 434.3 110.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<circle cx="549.5" cy="132" r="23" fill="#0E1012" stroke="#F57900" stroke-width="5"/>
+<text x="549.5" y="138.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">3</text>
+<path d="M525.7 110.6A32 32 0 0 1 573.3 110.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<circle cx="688.5" cy="132" r="23" fill="#0E1012" stroke="#F57900" stroke-width="5"/>
+<text x="688.5" y="138.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">4</text>
+<path d="M664.7 110.6A32 32 0 0 1 712.3 110.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<text x="480.0" y="177" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan font-size="14" font-weight="700">Play the first row on screen</tspan><tspan dx="12" fill="#B4BAC0">also picks what you browse for</tspan></text>
+<rect x="206" y="198" width="548" height="96" rx="10" fill="#2D3339"/>
+<circle cx="271.5" cy="236" r="23" fill="#0E1012" stroke="#F5F300" stroke-width="5"/>
+<text x="271.5" y="242.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">5</text>
+<path d="M247.7 214.6A32 32 0 0 1 295.3 214.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<circle cx="410.5" cy="236" r="23" fill="#0E1012" stroke="#F5F300" stroke-width="5"/>
+<text x="410.5" y="242.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">6</text>
+<path d="M386.7 214.6A32 32 0 0 1 434.3 214.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<circle cx="549.5" cy="236" r="23" fill="#0E1012" stroke="#F5F300" stroke-width="5"/>
+<text x="549.5" y="242.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">7</text>
+<path d="M525.7 214.6A32 32 0 0 1 573.3 214.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<circle cx="688.5" cy="236" r="23" fill="#0E1012" stroke="#F5F300" stroke-width="5"/>
+<text x="688.5" y="242.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">8</text>
+<path d="M664.7 214.6A32 32 0 0 1 712.3 214.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<text x="480.0" y="281" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan font-size="14" font-weight="700">Play the second row on screen</tspan><tspan dx="12" fill="#B4BAC0">also picks what you browse for</tspan></text>
+<rect x="206.0" y="302" width="131.0" height="126" rx="10" fill="#2D3339"/>
+<circle cx="271.5" cy="340" r="23" fill="#0E1012" stroke="#F57900" stroke-width="5"/>
+<text x="271.5" y="346.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">9</text>
+<text x="271.5" y="383.0" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">Deck A</text>
+<text x="271.5" y="401" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#B4BAC0">tap</tspan><tspan dx="4">send</tspan></text>
+<text x="271.5" y="417" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#FFE066">shift+tap</tspan><tspan dx="4">go there</tspan></text>
+<rect x="345.0" y="302" width="131.0" height="126" rx="10" fill="#2D3339"/>
+<circle cx="410.5" cy="340" r="23" fill="#0E1012" stroke="#3465A4" stroke-width="5"/>
+<text x="410.5" y="346.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">10</text>
+<text x="410.5" y="383.0" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">Deck B</text>
+<text x="410.5" y="401" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#B4BAC0">tap</tspan><tspan dx="4">send</tspan></text>
+<text x="410.5" y="417" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#FFE066">shift+tap</tspan><tspan dx="4">go there</tspan></text>
+<rect x="484.0" y="302" width="131.0" height="126" rx="10" fill="#2D3339"/>
+<circle cx="549.5" cy="340" r="23" fill="#0E1012" stroke="#73D216" stroke-width="5"/>
+<text x="549.5" y="346.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">11</text>
+<text x="549.5" y="383.0" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">Deck BG</text>
+<text x="549.5" y="401" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#B4BAC0">tap</tspan><tspan dx="4">send</tspan></text>
+<text x="549.5" y="417" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#FFE066">shift+tap</tspan><tspan dx="4">go there</tspan></text>
+<rect x="623.0" y="302" width="131.0" height="126" rx="10" fill="#2D3339"/>
+<circle cx="688.5" cy="340" r="23" fill="#0E1012" stroke="#75507B" stroke-width="5"/>
+<text x="688.5" y="346.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">12</text>
+<text x="688.5" y="383.0" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">Deck PV</text>
+<text x="688.5" y="401" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#B4BAC0">tap</tspan><tspan dx="4">send</tspan></text>
+<text x="688.5" y="417" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#FFE066">shift+tap</tspan><tspan dx="4">go there</tspan></text>
+<rect x="206.0" y="436" width="131.0" height="142" rx="10" fill="#2D3339"/>
+<circle cx="271.5" cy="474" r="23" fill="#0E1012" stroke="#CC0000" stroke-width="5"/>
+<text x="271.5" y="480.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">13</text>
+<text x="271.5" y="517.0" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">Master FX</text>
+<text x="271.5" y="535" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#B4BAC0">tap</tspan><tspan dx="4">send FX</tspan></text>
+<text x="271.5" y="551" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#FFE066">shift+tap</tspan><tspan dx="4">go there</tspan></text>
+<rect x="345.0" y="436" width="131.0" height="142" rx="10" fill="#2D3339"/>
+<circle cx="410.5" cy="474" r="23" fill="#0E1012" stroke="#4A525A" stroke-width="5"/>
+<text x="410.5" y="480.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">14</text>
+<text x="410.5" y="517.0" font-size="13" fill="#B4BAC0" text-anchor="middle" font-weight="400">not used</text>
+<rect x="484.0" y="436" width="131.0" height="142" rx="10" fill="#2D3339"/>
+<circle cx="549.5" cy="474" r="23" fill="#0E1012" stroke="#4A525A" stroke-width="5"/>
+<text x="549.5" y="480.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">15</text>
+<text x="549.5" y="517.0" font-size="13" fill="#B4BAC0" text-anchor="middle" font-weight="400">not used</text>
+<rect x="623.0" y="436" width="131.0" height="142" rx="10" fill="#2D3339"/>
+<circle cx="688.5" cy="474" r="23" fill="#0E1012" stroke="#FFFFFF" stroke-width="5"/>
+<text x="688.5" y="480.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">16</text>
+<path d="M664.7 452.6A32 32 0 0 1 712.3 452.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<text x="688.5" y="517.0" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">CURSOR</text>
+<text x="688.5" y="535" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#B4BAC0">turn</tspan><tspan dx="4">highlight</tspan></text>
+<text x="688.5" y="551" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#B4BAC0">tap</tspan><tspan dx="4">load</tspan></text>
+<text x="688.5" y="567" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#FFE066">shift+tap</tspan><tspan dx="4">queue it</tspan></text>
+<rect x="183" y="160.8" width="14" height="48" rx="5" fill="#B4BAC0"/>
+<path d="M152 184.8H178" stroke="#F2F2F2" stroke-width="2" marker-end="url(#t)"/>
+<text x="146.0" y="189.8" font-size="15" fill="#F2F2F2" text-anchor="end" font-weight="700">Stop browsing</text>
+<rect x="183" y="312.0" width="14" height="48" rx="5" fill="#B4BAC0"/>
+<path d="M152 336.0H178" stroke="#F2F2F2" stroke-width="2" marker-end="url(#t)"/>
+<text x="146.0" y="333.0" font-size="15" fill="#F2F2F2" text-anchor="end" font-weight="700">Link All on / off</text>
+<text x="146.0" y="352.0" font-size="13" fill="#FFE066" text-anchor="end" font-weight="400">shift: tap tempo</text>
+<rect x="183" y="463.2" width="14" height="48" rx="5" fill="#FFE066"/>
+<path d="M152 487.2H178" stroke="#FFE066" stroke-width="2" marker-end="url(#s)"/>
+<text x="146.0" y="492.2" font-size="15" fill="#FFE066" text-anchor="end" font-weight="700">SHIFT (hold)</text>
+<rect x="763" y="160.8" width="14" height="48" rx="5" fill="#B4BAC0"/>
+<path d="M808 184.8H782" stroke="#F2F2F2" stroke-width="2" marker-end="url(#t)"/>
+<text x="814.0" y="181.8" font-size="15" fill="#F2F2F2" text-anchor="start" font-weight="700">Next page</text>
+<text x="814.0" y="200.8" font-size="13" fill="#FFE066" text-anchor="start" font-weight="400">shift: previous page</text>
+<text x="814.0" y="218.8" font-size="13" fill="#B4BAC0" text-anchor="start" font-weight="400">and stop browsing*</text>
+<rect x="763" y="312.0" width="14" height="48" rx="5" fill="#B4BAC0"/>
+<path d="M808 336.0H782" stroke="#F2F2F2" stroke-width="2" marker-end="url(#t)"/>
+<text x="814.0" y="333.0" font-size="15" fill="#F2F2F2" text-anchor="start" font-weight="700">Next tab</text>
+<text x="814.0" y="352.0" font-size="13" fill="#FFE066" text-anchor="start" font-weight="400">shift: previous tab</text>
+<rect x="763" y="463.2" width="14" height="48" rx="5" fill="#B4BAC0"/>
+<path d="M808 487.2H782" stroke="#F2F2F2" stroke-width="2" marker-end="url(#t)"/>
+<text x="814.0" y="484.2" font-size="15" fill="#F2F2F2" text-anchor="start" font-weight="700">Next pane</text>
+<text x="814.0" y="503.2" font-size="13" fill="#FFE066" text-anchor="start" font-weight="400">shift: clear slot or chain</text>
+<text x="814.0" y="521.2" font-size="13" fill="#B4BAC0" text-anchor="start" font-weight="400">tree, list</text>
+<text x="480.0" y="626.0" font-size="13" fill="#F2F2F2" text-anchor="middle" font-weight="400">* In the Pair view, right-top goes to the next pair instead and you keep browsing.</text>
+<text x="480.0" y="648.0" font-size="13" fill="#B4BAC0" text-anchor="middle" font-weight="400">tap = press and release   •   hold+turn = fine adjustment   •   yellow = while holding Shift (left-bottom)</text>
+</svg>

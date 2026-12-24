@@ -21,6 +21,10 @@
 - **Fixed on the web TV: a change of picture size no longer restarts Kuramoto Field, Multipole Flow's ink or Voronoi Dive.** It happened when the window changed size, or when the TV lowered or raised its resolution in the middle of a scene.
 - **Fixed: Multipole Flow follows the deck's Zoom and Rotate,** and a field line no longer shows two styles where it wraps round a pole.
 
+### New: Midi Fighter Twister Guide (`docs/user_guide/twister.md`, `scripts/gen_twister_diagrams.py`)
+- **The Twister has its own page in the user guide,** with a diagram for every view showing what each knob and side button does, and a cheat sheet to print.
+- Corrections: the Library's Shift + left-top (add to the BG queue) was missing from the button table, and knobs 1-8, not 1-4, are live in Edit. The built-in profile's description had Chain view's rows in the old order.
+
 ### New: Factory Presets Update Themselves (`presets/FactoryContent.kt`, `scripts/shipped_content_hashes.py`)
 - **Factory presets, FX chains, transitions, playlists and Styles you haven't edited now follow the app.** They used to be copied into your library once and never touched again, so later fixes didn't arrive and some old ones loaded with settings stuck at maximum. A message at launch says how many changed.
 - **Your own work is safe.** Edited files are kept, deleted ones stay deleted, and names and tags you gave a factory file survive its update.

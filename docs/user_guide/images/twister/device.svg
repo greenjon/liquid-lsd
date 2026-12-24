@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 530" font-family="Roboto, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img">
+<title>Midi Fighter Twister: Names used in this guide</title>
+<defs>
+<marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B4BAC0"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F2F2F2"/></marker>
+<marker id="s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FFE066"/></marker>
+</defs>
+<rect width="960" height="530" rx="14" fill="#15181B"/>
+<text x="480.0" y="34.0" font-size="24" fill="#FFFFFF" text-anchor="middle" font-weight="700">Names used in this guide</text>
+<text x="480.0" y="59.0" font-size="14" fill="#B4BAC0" text-anchor="middle" font-weight="400">Knobs count from the top left. Side buttons are named by where they are.</text>
+<rect x="190" y="84" width="580" height="428" rx="16" fill="#23282D" stroke="#4A525A" stroke-width="2"/>
+<rect x="206" y="94" width="548" height="96" rx="10" fill="#2D3339"/>
+<circle cx="271.5" cy="132" r="23" fill="#0E1012" stroke="#4A525A" stroke-width="5"/>
+<text x="271.5" y="138.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">1</text>
+<circle cx="410.5" cy="132" r="23" fill="#0E1012" stroke="#4A525A" stroke-width="5"/>
+<text x="410.5" y="138.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">2</text>
+<circle cx="549.5" cy="132" r="23" fill="#0E1012" stroke="#4A525A" stroke-width="5"/>
+<text x="549.5" y="138.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">3</text>
+<circle cx="688.5" cy="132" r="23" fill="#0E1012" stroke="#4A525A" stroke-width="5"/>
+<text x="688.5" y="138.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">4</text>
+<text x="480.0" y="177" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan font-size="14" font-weight="700">Row 1</tspan><tspan dx="12" fill="#B4BAC0">knobs 1-4</tspan></text>
+<rect x="206" y="198" width="548" height="96" rx="10" fill="#2D3339"/>
+<circle cx="271.5" cy="236" r="23" fill="#0E1012" stroke="#4A525A" stroke-width="5"/>
+<text x="271.5" y="242.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">5</text>
+<circle cx="410.5" cy="236" r="23" fill="#0E1012" stroke="#4A525A" stroke-width="5"/>
+<text x="410.5" y="242.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">6</text>
+<circle cx="549.5" cy="236" r="23" fill="#0E1012" stroke="#4A525A" stroke-width="5"/>
+<text x="549.5" y="242.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">7</text>
+<circle cx="688.5" cy="236" r="23" fill="#0E1012" stroke="#4A525A" stroke-width="5"/>
+<text x="688.5" y="242.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">8</text>
+<text x="480.0" y="281" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan font-size="14" font-weight="700">Row 2</tspan><tspan dx="12" fill="#B4BAC0">knobs 5-8</tspan></text>
+<rect x="206" y="302" width="548" height="96" rx="10" fill="#2D3339"/>
+<circle cx="271.5" cy="340" r="23" fill="#0E1012" stroke="#4A525A" stroke-width="5"/>
+<text x="271.5" y="346.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">9</text>
+<circle cx="410.5" cy="340" r="23" fill="#0E1012" stroke="#4A525A" stroke-width="5"/>
+<text x="410.5" y="346.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">10</text>
+<circle cx="549.5" cy="340" r="23" fill="#0E1012" stroke="#4A525A" stroke-width="5"/>
+<text x="549.5" y="346.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">11</text>
+<circle cx="688.5" cy="340" r="23" fill="#0E1012" stroke="#4A525A" stroke-width="5"/>
+<text x="688.5" y="346.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">12</text>
+<text x="480.0" y="385" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan font-size="14" font-weight="700">Row 3</tspan><tspan dx="12" fill="#B4BAC0">knobs 9-12</tspan></text>
+<rect x="206" y="406" width="548" height="96" rx="10" fill="#2D3339"/>
+<circle cx="271.5" cy="444" r="23" fill="#0E1012" stroke="#4A525A" stroke-width="5"/>
+<text x="271.5" y="450.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">13</text>
+<circle cx="410.5" cy="444" r="23" fill="#0E1012" stroke="#4A525A" stroke-width="5"/>
+<text x="410.5" y="450.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">14</text>
+<circle cx="549.5" cy="444" r="23" fill="#0E1012" stroke="#4A525A" stroke-width="5"/>
+<text x="549.5" y="450.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">15</text>
+<circle cx="688.5" cy="444" r="23" fill="#0E1012" stroke="#4A525A" stroke-width="5"/>
+<text x="688.5" y="450.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">16</text>
+<text x="480.0" y="489" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan font-size="14" font-weight="700">Row 4</tspan><tspan dx="12" fill="#B4BAC0">knobs 13-16</tspan></text>
+<rect x="183" y="145.6" width="14" height="48" rx="5" fill="#B4BAC0"/>
+<path d="M152 169.6H178" stroke="#F2F2F2" stroke-width="2" marker-end="url(#t)"/>
+<text x="146.0" y="174.6" font-size="15" fill="#F2F2F2" text-anchor="end" font-weight="700">left-top</text>
+<rect x="183" y="274.0" width="14" height="48" rx="5" fill="#B4BAC0"/>
+<path d="M152 298.0H178" stroke="#F2F2F2" stroke-width="2" marker-end="url(#t)"/>
+<text x="146.0" y="303.0" font-size="15" fill="#F2F2F2" text-anchor="end" font-weight="700">left-middle</text>
+<rect x="183" y="402.4" width="14" height="48" rx="5" fill="#FFE066"/>
+<path d="M152 426.4H178" stroke="#FFE066" stroke-width="2" marker-end="url(#s)"/>
+<text x="146.0" y="423.4" font-size="15" fill="#FFE066" text-anchor="end" font-weight="700">SHIFT</text>
+<text x="146.0" y="442.4" font-size="13" fill="#B4BAC0" text-anchor="end" font-weight="400">left-bottom</text>
+<rect x="763" y="145.6" width="14" height="48" rx="5" fill="#B4BAC0"/>
+<path d="M808 169.6H782" stroke="#F2F2F2" stroke-width="2" marker-end="url(#t)"/>
+<text x="814.0" y="174.6" font-size="15" fill="#F2F2F2" text-anchor="start" font-weight="700">right-top</text>
+<rect x="763" y="274.0" width="14" height="48" rx="5" fill="#B4BAC0"/>
+<path d="M808 298.0H782" stroke="#F2F2F2" stroke-width="2" marker-end="url(#t)"/>
+<text x="814.0" y="303.0" font-size="15" fill="#F2F2F2" text-anchor="start" font-weight="700">right-middle</text>
+<rect x="763" y="402.4" width="14" height="48" rx="5" fill="#B4BAC0"/>
+<path d="M808 426.4H782" stroke="#F2F2F2" stroke-width="2" marker-end="url(#t)"/>
+<text x="814.0" y="431.4" font-size="15" fill="#F2F2F2" text-anchor="start" font-weight="700">right-bottom</text>
+</svg>
