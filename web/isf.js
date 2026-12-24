@@ -294,33 +294,49 @@ function makeTarget(gl, w, h, floatFmt) {
   return { tex, fbo, w, h };
 }
 
+function freeTargets(gl, { regular, persistent }) {
+  const kill = (t) => { gl.deleteTexture(t.tex); gl.deleteFramebuffer(t.fbo); };
+  for (const t of regular.values()) kill(t);
+  for (const s of persistent.values()) { kill(s.front); kill(s.back); }
+  regular.clear(); persistent.clear();
+}
+
 /** Per-instance pass targets (one per FX slot, transition, or deck source). */
 export class ISFState {
   constructor() { this.w = 0; this.h = 0; this.regular = new Map(); this.persistent = new Map(); this.frame = 0; this.phases = {}; }
 
   ensure(gl, prog, w, h, hasFloat) {
     if (this.w === w && this.h === h && this.prog === prog) return;
-    this.dispose(gl);
+    // A resize keeps targets of a fixed size (a simulation grid, a 1x1 control texel): clearing them restarts the picture,
+    // and the adaptive scaler resizes in the middle of a scene.
+    const kept = this.prog === prog ? { regular: this.regular, persistent: this.persistent } : null;
+    if (kept) { this.regular = new Map(); this.persistent = new Map(); } else this.dispose(gl);
     this.w = w; this.h = h; this.prog = prog;
     for (const p of prog.passes) {
       if (!p.target) continue;
       const pw = Math.max(1, p.width ? p.width(w, h) : w);
       const ph = Math.max(1, p.height ? p.height(w, h) : h);
       const fl = p.float && hasFloat;
+      const from = kept?.[p.persistent ? 'persistent' : 'regular'];
+      const old = from?.get(p.target);
+      const size = old?.front ?? old;
+      if (old && size.w === pw && size.h === ph) {
+        (p.persistent ? this.persistent : this.regular).set(p.target, old);
+        from.delete(p.target);
+        continue;
+      }
       if (p.persistent) {
         if (!this.persistent.has(p.target)) this.persistent.set(p.target, { front: makeTarget(gl, pw, ph, fl), back: makeTarget(gl, pw, ph, fl) });
       } else if (!this.regular.has(p.target)) {
         this.regular.set(p.target, makeTarget(gl, pw, ph, fl));
       }
     }
+    if (kept) freeTargets(gl, kept);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   }
 
   dispose(gl) {
-    const kill = (t) => { gl.deleteTexture(t.tex); gl.deleteFramebuffer(t.fbo); };
-    for (const t of this.regular.values()) kill(t);
-    for (const s of this.persistent.values()) { kill(s.front); kill(s.back); }
-    this.regular.clear(); this.persistent.clear();
+    freeTargets(gl, this);
     this.w = this.h = 0;
   }
 }

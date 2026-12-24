@@ -132,7 +132,7 @@ int metricKind(float p) {
     return 0;
 }
 
-// The six rules a generation can have (Cycle walks them in order, Random picks one, never the previous one):
+// The six rules a generation can have (Cycle walks them in order, Random picks one, seldom the previous one):
 // round, taxicab, square, star, cracks (round, drawn as bare glowing cracks), weighted (round, heavy sites).
 const vec2 RULES[6] = vec2[6](vec2(0.55, 0.0), vec2(0.3, 0.0), vec2(1.0, 0.0), vec2(0.1, 0.0), vec2(0.55, 0.0), vec2(0.55, 0.9));
 

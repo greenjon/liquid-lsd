@@ -1,5 +1,5 @@
 // GPU cost per source on this machine: node web/checks/gpu_bench.mjs [WxH ...]
-// Renders each source (its first web-* preset) at the given sizes in headless Firefox with gl.finish()
+// Renders each source (its first web-* preset, or its stock-* one) at the given sizes in headless Firefox with gl.finish()
 // after every frame and prints ms per frame, so it measures the GPU, not the (throttled) frame timer.
 // Sources over 33 ms (under 30 fps) at the internal render size are too heavy for this machine.
 import http from 'node:http';
@@ -12,7 +12,8 @@ import { fileURLToPath } from 'node:url';
 const web = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sizes = process.argv.slice(2).length ? process.argv.slice(2) : ['1280x720', '768x432'];
 const catalog = JSON.parse(fs.readFileSync(path.join(web, 'catalog.json'), 'utf8'));
-const presetFiles = fs.readdirSync(path.join(web, 'presets')).filter((f) => f.startsWith('web-')).sort();
+const presetFiles = fs.readdirSync(path.join(web, 'presets')).filter((f) => /^(web|stock)-/.test(f))
+  .sort((a, b) => b.startsWith('web-') - a.startsWith('web-') || (a < b ? -1 : 1)); // stock-* only for a source without a web-* preset
 const bySource = new Map();
 for (const f of presetFiles) {
   const src = JSON.parse(fs.readFileSync(path.join(web, 'presets', f), 'utf8')).visualSourceType;

@@ -7,6 +7,8 @@ import { createFakeBroker } from './fakebroker.mjs';
 
 const hex = (u8) => Buffer.from(u8).toString('hex');
 const tick = (ms = 5) => new Promise((r) => setTimeout(r, ms));
+/** Waits for [cond], up to 5 s: fixed waits fail on a loaded machine. */
+const until = async (cond) => { for (const end = Date.now() + 5000; !cond() && Date.now() < end;) await tick(2); };
 
 test('remaining length: 1 to 4 bytes, 7 bits each, low first (spec 2.2.3)', () => {
   assert.deepEqual(encodeLength(0), [0x00]);
@@ -54,7 +56,7 @@ test('UTF-8 both ways', () => {
   assert.equal(decodePublish(p.flags, p.body).payload, 'ça va ✨');
 });
 
-test('client: connects, subscribes, gets retained and live messages, QoS 1 publish resolves on PUBACK', async () => {
+test('client: connects, subscribes, gets retained and live messages, QoS 1 publish resolves on PUBACK', async (t) => {
   const broker = createFakeBroker();
   broker.retained.set('presence/other', 'abu');
   const states = [], msgs = [];
@@ -62,60 +64,64 @@ test('client: connects, subscribes, gets retained and live messages, QoS 1 publi
   const c = createClient({ url: 'wss://x', clientId: 'me', WebSocketImpl: broker.WebSocket,
     subscriptions: [{ topic: 'spazradio', qos: 1 }, { topic: 'presence/#', qos: 1 }],
     onState: (s) => states.push(s), onReady: () => ready++, onMessage: (m) => msgs.push(m) });
+  t.after(() => c.close()); // a failed assertion must not leave the ping timer running: node would never exit
   c.connect();
-  await tick(20);
+  await until(() => c.state === 'online' && ready === 1 && msgs.length === 1);
   assert.deepEqual(states, ['connecting', 'online']);
   assert.equal(ready, 1);
   assert.deepEqual(msgs.map((m) => [m.topic, m.payload, m.retain]), [['presence/other', 'abu', true]]);
   broker.inject('spazradio', '{"user":"abu","message":"yo"}');
   await c.publish('spazradio', '{"user":"me","message":"hi"}', { qos: 1 });
-  await tick(20);
+  await until(() => msgs.length === 3);
   assert.deepEqual(msgs.slice(1).map((m) => m.payload), ['{"user":"abu","message":"yo"}', '{"user":"me","message":"hi"}']);
   c.close();
   await tick(10);
   assert.equal(c.state, 'offline');
 });
 
-test('client: publish while offline rejects; graceful close sends DISCONNECT so the will stays quiet', async () => {
+test('client: publish while offline rejects; graceful close sends DISCONNECT so the will stays quiet', async (t) => {
   const broker = createFakeBroker();
   const c = createClient({ url: 'wss://x', clientId: 'me', WebSocketImpl: broker.WebSocket,
     will: { topic: 'presence/me', payload: '', qos: 1, retain: true }, subscriptions: [{ topic: 'spazradio', qos: 1 }] });
+  t.after(() => c.close()); // a failed assertion must not leave the ping timer running: node would never exit
   await assert.rejects(c.publish('spazradio', 'x'), /offline/);
   c.connect();
-  await tick(20);
+  await until(() => c.state === 'online');
   await c.publish('presence/me', 'gj', { qos: 1, retain: true });
   c.close({ graceful: true });
   await tick(10);
   assert.equal(broker.retained.get('presence/me'), 'gj'); // no will: the caller clears its own name first
 });
 
-test('client: a dropped socket reconnects with backoff, fires the will, and onReady runs again', async () => {
+test('client: a dropped socket reconnects with backoff, fires the will, and onReady runs again', async (t) => {
   const broker = createFakeBroker();
   let ready = 0;
   const c = createClient({ url: 'wss://x', clientId: 'me', WebSocketImpl: broker.WebSocket, random: () => 0.5,
     maxBackoffMs: 40, will: { topic: 'presence/me', payload: '', qos: 1, retain: true },
     subscriptions: [{ topic: 'spazradio', qos: 1 }], onReady: () => ready++ });
+  t.after(() => c.close()); // a failed assertion must not leave the ping timer running: node would never exit
   c.connect();
-  await tick(20);
+  await until(() => c.state === 'online');
   await c.publish('presence/me', 'gj', { qos: 1, retain: true });
   broker.dropAll();
   await tick(5);
   assert.equal(c.state, 'offline');
   assert.equal(broker.retained.has('presence/me'), false); // the will cleared it
-  await tick(80);
+  await until(() => ready === 2);
   assert.equal(c.state, 'online');
   assert.equal(ready, 2);
   assert.equal(broker.connects, 2);
   c.close();
 });
 
-test('client: no PINGRESP in time drops the socket and starts over', async () => {
+test('client: no PINGRESP in time drops the socket and starts over', async (t) => {
   const broker = createFakeBroker();
   broker.answerPings = false;
   const states = [];
   // keepAlive is in seconds on the wire; 0.02 s keeps the test fast (the encoder truncates it to 0).
   const c = createClient({ url: 'wss://x', clientId: 'me', WebSocketImpl: broker.WebSocket, keepAlive: 0.02,
     pingTimeoutMs: 15, maxBackoffMs: 10, random: () => 0.5, subscriptions: [{ topic: 'spazradio', qos: 1 }], onState: (s) => states.push(s) });
+  t.after(() => c.close()); // a failed assertion must not leave the ping timer running: node would never exit
   c.connect();
   await tick(70);
   assert.ok(states.includes('offline'), states.join(','));
@@ -123,10 +129,11 @@ test('client: no PINGRESP in time drops the socket and starts over', async () =>
   c.close();
 });
 
-test('client: a refused CONNACK is treated as a drop and retried', async () => {
+test('client: a refused CONNACK is treated as a drop and retried', async (t) => {
   const broker = createFakeBroker();
   broker.refuse = true;
   const c = createClient({ url: 'wss://x', clientId: 'me', WebSocketImpl: broker.WebSocket, maxBackoffMs: 10, random: () => 0.5 });
+  t.after(() => c.close()); // a failed assertion must not leave the ping timer running: node would never exit
   c.connect();
   await tick(30);
   assert.notEqual(c.state, 'online');
@@ -136,12 +143,13 @@ test('client: a refused CONNACK is treated as a drop and retried', async () => {
   c.close();
 });
 
-test('client: a handshake that never completes is abandoned and retried', async () => {
+test('client: a handshake that never completes is abandoned and retried', async (t) => {
   let made = 0;
   class Silent { constructor() { made++; this.readyState = 0; } send() {} close() { this.readyState = 3; } }
   const states = [];
   const c = createClient({ url: 'wss://x', clientId: 'me', WebSocketImpl: Silent, connectTimeoutMs: 15,
     maxBackoffMs: 10, random: () => 0.5, onState: (s) => states.push(s) });
+  t.after(() => c.close()); // a failed assertion must not leave the ping timer running: node would never exit
   c.connect();
   await tick(80);
   assert.ok(made >= 2, `sockets ${made}`);
@@ -149,9 +157,10 @@ test('client: a handshake that never completes is abandoned and retried', async 
   c.close();
 });
 
-test('client: an oversized or garbled stream drops the connection instead of throwing', async () => {
+test('client: an oversized or garbled stream drops the connection instead of throwing', async (t) => {
   const broker = createFakeBroker();
   const c = createClient({ url: 'wss://x', clientId: 'me', WebSocketImpl: broker.WebSocket, maxBackoffMs: 10, random: () => 0.5 });
+  t.after(() => c.close()); // a failed assertion must not leave the ping timer running: node would never exit
   c.connect();
   await tick(30);
   assert.equal(c.state, 'online');

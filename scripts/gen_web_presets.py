@@ -1127,7 +1127,7 @@ preset("web-julia-hard", "escape_time", {
     "Zoom": (0.5, pulse(1, 0.05)), "ColorMode": 2.0, "HueOffset": (0.0, lfo(8, 1.0)), "Brightness": 0.4,
     "Turbulence": (0.0, hat(0.4)),
 }, ["hard", "beat", "bar", "kick", "high"],
-    "Kicks throw the Julia set into new shapes and hi-hats ripple its edges; the fractal family changes every four bars.")
+    "Kicks throw the Julia set into new shapes and hi-hats ripple its edges; the fractal family changes every two bars.")
 preset("web-julia-ambient", "escape_time", {
     "JuliaAngle": (0.1, lfo(96, 0.4)), "JuliaRadius": (0.65, lfo(64, 0.05)), "ColorCycle": (0.3, amp(0.15, **AMB)),
     "MorphSpeed": 0.05, "Saturation": 0.6, "HueOffset": (0.0, lfo(96, 1.0)), "Brightness": 0.38,

@@ -1,6 +1,6 @@
 /*
 {
-    "DESCRIPTION": "Multipole Flow: the field lines of a ring of poles, each a source or a sink with a swirl (the flow of a 2D multipole). Dashes and dots march along the lines with the flow, coloured ink sprays from the poles and is carried off in streaks that spiral into the sinks, and Order tears the perfect N-fold symmetry apart: the poles wander, the swirls wobble and the ink churns. Flip reverses the whole flow (on the bar in the stock default).",
+    "DESCRIPTION": "Multipole Flow: the field lines of a ring of poles, each a source or a sink with a swirl (the flow of a 2D multipole). Dashes and dots march along the lines with the flow, coloured ink sprays from the poles and is carried off in streaks that spiral into the sinks, and Order tears the perfect N-fold symmetry apart: the poles wander, the swirls wobble and the ink churns. Flip reverses the whole flow (every 2 bars in the stock default).",
     "CREDIT": "Liquid LSD",
     "ISFVSN": "2.0",
     "CATEGORIES": [
@@ -252,8 +252,9 @@ vec4 blackToAlpha(vec3 c) {
 }
 
 vec4 displayPass() {
-    float px = 2.0 / RENDERSIZE.y;
-    vec2 z = (gl_FragCoord.xy - 0.5 * RENDERSIZE) * px;
+    // isf_FragNormCoord, not gl_FragCoord: it carries the deck's Zoom and Rotate. px is one pixel in field units at that zoom.
+    vec2 z = (isf_FragNormCoord - 0.5) * vec2(RENDERSIZE.x / RENDERSIZE.y, 1.0) * 2.0;
+    float px = max(length(dFdx(z)), 1e-6);
     Field f = field(z, px);
     float L = clamp(floor(Lines + 0.5), 4.0, 32.0);
     float gpsi = max(length(f.dW), 1e-6);
@@ -264,8 +265,11 @@ vec4 displayPass() {
     float u = f.psi * L / TAU;
     float spacing = (TAU / L) / gpsi / px;                   // px between neighbouring lines here
     float dl = abs(fract(u + 0.5) - 0.5) * spacing;           // px to the nearest line
-    float idx = mod(floor(u + 0.5), L);
-    uint li = uint(idx);
+    // Integer wrap: mod() of floats may return L instead of 0, which gave one line two styles across a pole's cut.
+    int Li = int(L);
+    int line = ((int(floor(u + 0.5)) % Li) + Li) % Li;
+    float idx = float(line);
+    uint li = uint(line);
     float h1 = rnd(li, 21u), h2 = rnd(li, 22u), h3 = rnd(li, 23u), h4 = rnd(li, 24u);
     float pack = smoothstep(1.5 * w + 1.0, 4.0 * w + 4.0, spacing); // lines that pack tighter than a few px fade out
 

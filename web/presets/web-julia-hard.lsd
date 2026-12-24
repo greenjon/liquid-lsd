@@ -135,7 +135,7 @@
     "high",
     "fullframe"
   ],
-  "presetNotes": "Kicks throw the Julia set into new shapes and hi-hats ripple its edges; the fractal family changes every four bars.",
+  "presetNotes": "Kicks throw the Julia set into new shapes and hi-hats ripple its edges; the fractal family changes every two bars.",
   "globalAlpha": {
     "baseValue": 1.0,
     "baseMin": 0.0,

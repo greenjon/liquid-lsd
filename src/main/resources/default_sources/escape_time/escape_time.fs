@@ -1,6 +1,6 @@
 /*
 {
-    "DESCRIPTION": "High-iteration 2D escape-time fractals: Julia, Burning Ship Julia, relaxed Newton (cubic roots) and Mandelbrot, with smooth colouring, orbit traps, animated constant, a fractional power and a turbulence that ripples the edges.",
+    "DESCRIPTION": "High-iteration 2D escape-time fractals: Classic, Burning Ship, Tricorn and Hybrid as Julia or Mandelbrot sets, plus relaxed Newton (cubic roots), with smooth colouring, orbit traps, animated constant, a fractional power and a turbulence that ripples the edges.",
     "CREDIT": "Liquid LSD",
     "LSD_COST": 3,
     "ISFVSN": "2.0",

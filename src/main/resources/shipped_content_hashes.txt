@@ -838,6 +838,7 @@ ead17f95bfae94d6	9c84f6ca333fb837	presets/julia-ambient.lsd
 189a61af29803945	3fb2c9621a4942cb	presets/julia-hard.lsd
 9d3fc0adcb34b000	be5054ed2c4b2935	presets/julia-hard.lsd
 a411f9658145a286	64fa8b109f93460b	presets/julia-hard.lsd
+b767fda8eb6cf604	98150d5155901d2e	presets/julia-hard.lsd
 c0f248b9b9832217	0eba00e149999ce9	presets/julia-hard.lsd
 cbbdbbcad5b8c125	477b2826df83b34b	presets/julia-hard.lsd
 d301fce38150e1b6	8f672e67e591ace7	presets/julia-hard.lsd
