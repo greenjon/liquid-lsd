@@ -248,7 +248,7 @@ While a deck's **Rand** trigger is modulated (as in the 4-Bar Morphs and Slow Dr
 
 - **What you see:** a pin and a white ring on the knob, a white LED on the Twister, and a pin with the number of held parameters beside the die on the deck's source row.
 - **Hand one back:** tap the knob, or middle-click it on screen. It blinks and stays put until the Rand wave next turns, then glides on from there. Tap again while it blinks to keep it. A value without a knob has a **Held: hand back to Rand** button under its slider in Edit.
-- **Hand them all back:** click the number beside the die. The die itself, loading a preset or source, changing Style and stopping Rand also end every hold.
+- **Hand them all back:** click the number beside the die. The die itself, changing Style and stopping Rand also end every hold. Loading a preset or source ends the holds on the source's knobs, but effects you hold stay held, because the load does not touch them.
 - The mouse, learned MIDI mappings and OSC hold a parameter the same way.
 - **Crossfader:** where it has a random range (Rand All rolls it), moving it by hand (slider, **A** / **B** buttons, TRANS knob 1, touch console) holds it too, and the range stays. TRANS knob 1 shows no pin and the deck counts don't include it: hand it back with **Held: hand back to Rand** on the **Crossfade** row in Edit.
 

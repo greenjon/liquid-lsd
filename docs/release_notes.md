@@ -21,6 +21,10 @@
 - **Fixed on the web TV: a change of picture size no longer restarts Kuramoto Field, Multipole Flow's ink or Voronoi Dive.** It happened when the window changed size, or when the TV lowered or raised its resolution in the middle of a scene.
 - **Fixed: Multipole Flow follows the deck's Zoom and Rotate,** and a field line no longer shows two styles where it wraps round a pole.
 
+### Breakdowns Reach Two More Sources (`stock_defaults/sources/multipole.json`, `stock_defaults/sources/voronoi_dive.json`, `web/playlists/default_bg.lsdplay`)
+- **Multipole Flow's ink dries up in a breakdown,** leaving the bare lines, and flows again when the energy returns. **Voronoi Dive's colour drains** and comes back the same way. Both on the desktop and the web TV.
+- **The web TV's background can now be Voronoi Dive,** in its slow ambient look.
+
 ### New: Midi Fighter Twister Guide (`docs/user_guide/twister.md`, `scripts/gen_twister_diagrams.py`)
 - **The Twister has its own page in the user guide,** with a diagram for every view showing what each knob and side button does, and a cheat sheet to print.
 - Corrections: the Library's Shift + left-top (add to the BG queue) was missing from the button table, and knobs 1-8, not 1-4, are live in Edit. The built-in profile's description had Chain view's rows in the old order.
@@ -36,7 +40,7 @@
 ### New: Your Hand Wins Over Rand (`rendering/MorphState.kt`, `parameters/ModulatableParameter.kt`, `macro/MacroEngine.kt`, `ui/PerformSurface.kt`)
 - **Turning a knob while Rand is running now sticks.** Rand used to write the knob back on the next frame, so with a Style like 4-Bar Morphs or Slow Drift most source knobs felt dead. Now Rand lets go of a parameter you move, and its audio and beat modulators keep playing around your setting.
 - **A held knob shows a pin and a white ring,** and a white LED on the Twister. The deck's source row shows how many are held, beside the die.
-- **Tap the knob to hand it back** (middle-click on screen). It blinks, then glides on from where you left it when the Rand wave next turns, without a jump. Clicking the count hands back the whole deck. The die, loading something else and changing Style also release.
+- **Tap the knob to hand it back** (middle-click on screen). It blinks, then glides on from where you left it when the Rand wave next turns, without a jump. Clicking the count hands back the whole deck. The die and changing Style also release. Loading a preset or source releases the source's knobs; effects you hold stay held.
 - It works the same from the Twister, the mouse, MIDI and OSC, including the crossfader (slider, A / B buttons, TRANS knob 1, touch console), the master level fader and pasting a row.
 - The crossfader keeps its random range when you move it. TRANS knob 1 shows no pin: hand the crossfader back from its own row in Edit.
 

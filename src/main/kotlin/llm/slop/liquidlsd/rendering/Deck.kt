@@ -112,7 +112,7 @@ class Deck(
         fxPongFBO.clear(0f, 0f, 0f, 0f)
         fxOutFBO.clear(0f, 0f, 0f, 0f)
         activeOutputTexture = cleanFBO.texture
-        morphController.restart()
+        morphController.restart(keepHolds = fxRandomizableParameters())
     }
 
     /**
@@ -123,13 +123,27 @@ class Deck(
         val allParams = mutableListOf<ModulatableParameter>()
         allParams.addAll(this.source.parameters.values)
         allParams.add(this.source.globalAlpha)
-        
-        allParams.add(fxChain.dryWet)
-        allParams.addAll(fxChain.slotRandomizableParameters())
-
+        allParams.addAll(fxRandomizableParameters())
         allParams.add(this.viewZoom)
         allParams.add(this.viewRotateZ)
         return allParams
+    }
+
+    /** The FX chain's part of [getAllRandomizableParameters]: a source or preset load leaves these alone. */
+    fun fxRandomizableParameters(): List<ModulatableParameter> = listOf(fxChain.dryWet) + fxChain.slotRandomizableParameters()
+
+    /**
+     * Ends the holds against Rand (in [randAll] too) on what a change replaced: the source with its framing, the FX
+     * chain, or both. What it left alone stays under the hand.
+     */
+    fun dropHolds(source: Boolean, fx: Boolean, randAll: DeckMorphController) {
+        val fxParams = fxRandomizableParameters()
+        val keep = when {
+            source && fx -> emptyList()
+            source -> fxParams
+            else -> getAllRandomizableParameters() - fxParams.toSet()
+        }
+        morphController.dropHolds(randAll, keepHolds = keep)
     }
 
     val morphController = DeckMorphController(sourceProvider = { source }, paramsProvider = ::getAllRandomizableParameters)

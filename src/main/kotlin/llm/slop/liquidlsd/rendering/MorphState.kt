@@ -209,10 +209,14 @@ class DeckMorphController(
         isInitialized = false
     }
 
-    /** The deck was reset: a running morph carries on from the new values, a stopped one starts over when it next runs. */
-    fun restart() {
-        if (running) initFromCurrentState() else {
-            for (param in paramsProvider()) param.randHoldState = RandHold.NONE
+    /**
+     * The deck was reset: a running morph carries on from the new values, a stopped one starts over when it next runs.
+     * Holds end, except on [keepHolds], which the reset did not touch.
+     */
+    fun restart(keepHolds: Collection<ModulatableParameter> = emptyList()) {
+        val params = paramsProvider()
+        for (param in params) if (param !in keepHolds) param.randHoldState = RandHold.NONE
+        if (running) initFrom(params, joinRun = false) else {
             forgetStates()
         }
     }
@@ -236,12 +240,13 @@ class DeckMorphController(
     /**
      * Ends every hold at once for a load. The held value is dropped from both ends of the morph, so the next [update]
      * starts those parameters from what was loaded instead of writing the old value over it. [alsoIn] is another morph
-     * over the same parameters (Rand All), which forgets the same ones. Also prunes the states of replaced parameters.
+     * over the same parameters (Rand All), which forgets the same ones. [keepHolds] are the parameters the load left
+     * alone: a hand keeps those. Also prunes the states of replaced parameters.
      */
-    fun dropHolds(alsoIn: DeckMorphController? = null) {
+    fun dropHolds(alsoIn: DeckMorphController? = null, keepHolds: Collection<ModulatableParameter> = emptyList()) {
         val params = paramsProvider()
         for (param in params) {
-            if (param.randHoldState == RandHold.NONE) continue
+            if (param.randHoldState == RandHold.NONE || param in keepHolds) continue
             param.randHoldState = RandHold.NONE
             forget(param)
             alsoIn?.forget(param)
@@ -306,13 +311,18 @@ class DeckMorphController(
     /**
      * Initializes state0 and state1 from current parameter values.
      */
-    fun initFromCurrentState() = initFrom(paramsProvider(), clearHolds = true)
+    fun initFromCurrentState() {
+        val params = paramsProvider()
+        for (param in params) param.randHoldState = RandHold.NONE
+        initFrom(params, joinRun = false)
+    }
 
-    private fun initFrom(params: List<ModulatableParameter>, clearHolds: Boolean) {
+    /** [joinRun] ends the holds taken before this run started; without it the holds stay as they are. */
+    private fun initFrom(params: List<ModulatableParameter>, joinRun: Boolean) {
         state0.clear()
         state1.clear()
         for (param in params) {
-            if (clearHolds) param.randHoldState = RandHold.NONE else joinRun(param)
+            if (joinRun) joinRun(param)
             val snap0 = ParameterSnapshot(param.baseValue)
             val snap1 = ParameterSnapshot(param.baseValue)
             for (mod in param.modulators) {
@@ -395,7 +405,7 @@ class DeckMorphController(
         running = true
 
         if (!isInitialized) {
-            initFrom(paramsProvider(), clearHolds = false)
+            initFrom(paramsProvider(), joinRun = true)
             sampleNewState(state1)
             prevV = v
             hasPrevV = true

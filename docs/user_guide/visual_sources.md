@@ -337,7 +337,7 @@ A grid of coupled oscillators (the Kuramoto model). Every cell holds a phase, sh
 
 ### Multipole Flow (`multipole`)
 
-The field lines of a ring of poles: each pole is a source the flow pours out of or a sink it drains into, with a swirl that twists its lines into spirals (the flow of a 2D multipole). Dashes and dots march along the lines with the flow, dotted rings sit across it, coloured ink sprays from the poles and is drawn into rainbow streaks that spiral into the sinks, and **Order** tears the perfect symmetry into chaos. The stock default reverses the whole flow every 2 bars (**Flip**), sprays ink on hard kicks and tears the symmetry on the drop.
+The field lines of a ring of poles: each pole is a source the flow pours out of or a sink it drains into, with a swirl that twists its lines into spirals (the flow of a 2D multipole). Dashes and dots march along the lines with the flow, dotted rings sit across it, coloured ink sprays from the poles and is drawn into rainbow streaks that spiral into the sinks, and **Order** tears the perfect symmetry into chaos. The stock default reverses the whole flow every 2 bars (**Flip**), sprays ink on hard kicks and tears the symmetry on the drop. In a breakdown the ink dries up and leaves the bare lines.
 
 - **Poles, Pattern, Layout**: 2 to 12 poles on the ring; their charges (*Alternating* source, sink, source..., *Same*: all sources, a starburst, *Pairs*); one ring, two rings (the inner one with opposite charges, turning the other way) or a ring with one more pole in the middle.
 - **Radius, Swirl, Spin**: Size of the ring; how far every pole's flow twists into a spiral, either way; how fast the ring turns.
@@ -469,7 +469,7 @@ An endless zoom into Voronoi cells: inside every cell are more cells, forever. T
 - **Rule, Shape, Weight**: Rule Cycle walks the six shapes in turn, Random picks one per generation, Fixed uses Shape and Weight (as in Voronoi Cells) for every generation. Weight adds to the rule's own, so a kick on Weight works in every mode.
 - **Style**: Cells (coloured glass with dark leading), Cracks (dark glass, glowing cracks) or Facets (lit gems).
 - **Cell Scale, Edge Width, Edge Glow, Spin, Jitter, Wobble**: Cells across the screen, the walls (parents thicker than children), a twist from each generation to the next, how irregular the cells are and how fast they drift.
-- **Hue Step, Palette, Hue Offset, Saturation, Brightness, Quality**: Colour change per generation and the usual colour controls.
+- **Hue Step, Palette, Hue Offset, Saturation, Brightness, Quality**: Colour change per generation and the usual colour controls. The stock default drains the colour in a breakdown.
 
 Medium GPU cost (no gauge mark): about 15 to 21 ms a frame at 1080p on an Intel UHD at the defaults, more for star shapes; fine on a discrete GPU and at the web TV's size.
 

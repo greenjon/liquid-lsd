@@ -617,6 +617,45 @@ class MorphStateTest {
     }
 
     @Test
+    fun aLoadOrResetKeepsTheHoldsItDoesNotTouch() {
+        val source = ranged(); val fx = ranged()
+        val c = DeckMorphController { listOf(source, fx) }
+        c.update(0.2f)
+        source.setBaseByHand(0.77f); fx.setBaseByHand(0.66f)
+        c.dropHolds(keepHolds = listOf(fx))
+        assertEquals(RandHold.NONE, source.randHold)
+        assertEquals(RandHold.HELD, fx.randHold)
+        source.setBaseByHand(0.77f)
+        c.restart(keepHolds = listOf(fx))
+        assertEquals(RandHold.NONE, source.randHold)
+        assertEquals(RandHold.HELD, fx.randHold)
+        for (v in listOf(0.5f, 1f, 0.5f, 0f)) c.update(v)
+        assertEquals(0.66f, fx.baseValue, "the effect stays under the hand for whole waves")
+    }
+
+    @Test
+    fun aDeckDropsOnlyTheHoldsOnWhatChanged() {
+        fun heldAfter(source: Boolean, fx: Boolean): List<Boolean> {
+            val knob = ranged(); val zoom = ranged(); val effect = ranged()
+            val all = listOf(knob, effect, zoom)
+            val morph = DeckMorphController { all }
+            val randAll = DeckMorphController { all }
+            val deck = io.mockk.mockk<Deck>()
+            io.mockk.every { deck.morphController } returns morph
+            io.mockk.every { deck.getAllRandomizableParameters() } returns all
+            io.mockk.every { deck.fxRandomizableParameters() } returns listOf(effect)
+            io.mockk.every { deck.dropHolds(any(), any(), any()) } answers { callOriginal() }
+            morph.update(0.2f)
+            all.forEach { it.setBaseByHand(0.7f) }
+            deck.dropHolds(source, fx, randAll)
+            return all.map { it.randHold == RandHold.HELD }
+        }
+        assertEquals(listOf(false, true, false), heldAfter(source = true, fx = false), "a preset keeps the effect's hold")
+        assertEquals(listOf(true, false, true), heldAfter(source = false, fx = true), "an FX copy keeps the source's")
+        assertEquals(listOf(false, false, false), heldAfter(source = true, fx = true))
+    }
+
+    @Test
     fun aLoadAlsoForgetsTheHeldParametersInRandAll() {
         val zoom = ranged(); val otherDeck = ranged()
         val deck = DeckMorphController { listOf(zoom) }

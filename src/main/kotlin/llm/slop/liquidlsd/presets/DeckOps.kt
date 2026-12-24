@@ -326,10 +326,21 @@ object DeckOps {
             }
         }
 
-        // A load clears every hold against Rand, on the other deck of a move or swap too.
-        deck.morphController.dropHolds(mixer.morphControllerAll)
-        if (change is DeckChange.MoveFrom) change.from.deck(mixer).morphController.dropHolds(mixer.morphControllerAll)
-        if (change is DeckChange.SwapWith) change.other.deck(mixer).morphController.dropHolds(mixer.morphControllerAll)
+        // A change ends the holds against Rand on what it replaced, on the other deck of a move or swap too.
+        val scope = when (change) {
+            is DeckChange.CopyFrom -> change.scope
+            is DeckChange.MoveFrom -> change.scope
+            is DeckChange.SwapWith -> change.scope
+            is DeckChange.Source, is DeckChange.Preset, DeckChange.Eject -> DeckScope.SOURCE
+        }
+        val otherChanged = when (change) {
+            is DeckChange.MoveFrom -> change.from
+            is DeckChange.SwapWith -> change.other
+            else -> null
+        }
+        for (changed in listOfNotNull(slot, otherChanged)) {
+            changed.deck(mixer).dropHolds(source = scope.source, fx = scope.fx, randAll = mixer.morphControllerAll)
+        }
         if (what != null && bindingsBefore.any { it.isNotEmpty() } && bindingsBefore != bindingsOf(slot)) {
             ToastOverlay.show("${slot.label} macro knobs replaced by $what (previous targets replaced)" + if (undoPushed) ". Ctrl+Z to undo" else "")
         }

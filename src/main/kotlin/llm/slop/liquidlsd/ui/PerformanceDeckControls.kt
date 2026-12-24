@@ -564,7 +564,7 @@ internal class PerformanceDeckControls(private val ctx: PerformanceUiContext) {
                 session.uiTheme.withFont(UITheme.FontLevel.BODY) {
                     if (ButtonChrome.button(str.heldId(held), width, ctrlH)) deck.morphController.releaseHolds()
                 }
-                itemTooltip("Parameters of $deckLabel you moved by hand while Rand was running. Rand leaves them alone.\nClick to hand them all back: each glides on when the wave next turns.\nThe die, or loading something else, releases them too.")
+                itemTooltip("Parameters of $deckLabel you moved by hand while Rand was running. Rand leaves them alone.\nClick to hand them all back: each glides on when the wave next turns.\nThe die releases them too. Loading a preset or source releases the source's knobs, not the effects'.")
             }
         }
 

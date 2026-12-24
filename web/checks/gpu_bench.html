@@ -1,18 +1,25 @@
 <!doctype html>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
 <title>LSD GPU bench</title>
+<body style="background:#111;color:#eee;font:16px/1.5 monospace">
 <canvas id="c" width="16" height="16"></canvas>
+<pre id="log">Starting...
+</pre>
 <script type="module">
 // GPU cost of every web source on this machine, independent of the frame timer (headless rAF is
-// throttled): renders each source's first web preset N times at a fixed size, gl.finish() after each,
-// and reports ms per frame. Driven by gpu_bench.mjs; POSTs the result to /report.
+// throttled): renders each source's first web preset N times at each size, reads one pixel back after each
+// (that waits for the GPU; gl.finish() doesn't in Chromium), and reports ms per frame. Driven by
+// gpu_bench.mjs, on this machine or on a phone; shows the result here and POSTs it to /report.
 import { Library, DeckPipeline } from '../graph.js';
 import { evaluateParameter, makeEvalContext, paramSpec } from '../evaluator.js';
 import { lookupParam } from '../isf.js';
 import { parseDeckPreset } from '../preset.js';
 
 const q = new URLSearchParams(location.search);
-const W = Number(q.get('w') || 1280), H = Number(q.get('h') || 720), N = Number(q.get('n') || 20);
+const sizes = (q.get('sizes') || '1280x720').split(',').map((s) => s.split('x').map(Number)), N = Number(q.get('n') || 20);
+const logEl = document.getElementById('log');
+const log = (line) => { logEl.textContent += line + '\n'; return new Promise((r) => setTimeout(r, 50)); }; // let it paint
 const post = (o) => fetch('/report', { method: 'POST', body: JSON.stringify(o) });
 try {
   const gl = document.getElementById('c').getContext('webgl2', { antialias: false });
@@ -37,20 +44,38 @@ try {
     input: (bag, input) => evalP(lookupParam(bag, input), input.DEFAULT ?? 0, paramSpec(input) ?? undefined),
     scalar: (raw, f) => evalP(raw, f) };
   const presets = (q.get('presets') || '').split(',').filter(Boolean);
+  // The same wait as the TV's own probe (renderer.js probeGpu).
+  const finish = (pipe) => {
+    gl.bindFramebuffer(gl.FRAMEBUFFER, pipe.clean.fbo);
+    const type = gl.getParameter(gl.IMPLEMENTATION_COLOR_READ_TYPE);
+    const px = type === gl.UNSIGNED_BYTE ? new Uint8Array(4) : type === gl.FLOAT ? new Float32Array(4) : new Uint16Array(4);
+    gl.readPixels(0, 0, 1, 1, gl.getParameter(gl.IMPLEMENTATION_COLOR_READ_FORMAT), type, px);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  };
   const results = [];
+  await log(`ms per frame at ${sizes.map((s) => s.join('x')).join(', ')}`);
   for (const name of presets) {
     const deck = parseDeckPreset(JSON.parse(await text(`../presets/${name}.lsd`)));
     await ctx.library.preload('sources', [deck.source]);
-    const pipe = new DeckPipeline(ctx, W, H);
-    const frame = (i) => ({ time: 10 + i / 60, dt: 1 / 60, index: i });
-    for (let i = 0; i < 5; i++) { ev.time = 10 + i / 60; ev.frame = i; pipe.renderSource(deck, frame(i)); } // warm up
-    gl.finish();
-    const t0 = performance.now();
-    for (let i = 5; i < 5 + N; i++) { ev.time = 10 + i / 60; ev.frame = i; pipe.renderSource(deck, frame(i)); gl.finish(); }
-    results.push({ name, source: deck.source, ms: (performance.now() - t0) / N });
+    if (!ctx.library.get('sources', deck.source)) throw new Error(`${deck.source} did not compile`);
+    const row = { name, source: deck.source, ms: [] };
+    for (const [w, h] of sizes) {
+      const pipe = new DeckPipeline(ctx, w, h);
+      const render = (i) => { ev.time = 10 + i / 60; ev.frame = i; pipe.renderSource(deck, { time: ev.time, dt: 1 / 60, index: i }); };
+      for (let i = 0; i < 5; i++) render(i); // warm up
+      finish(pipe);
+      const t0 = performance.now();
+      for (let i = 5; i < 5 + N; i++) { render(i); finish(pipe); }
+      row.ms.push((performance.now() - t0) / N);
+      pipe.dispose();
+    }
+    results.push(row);
+    await log(`${deck.source.padEnd(20)} ${row.ms.map((m) => m.toFixed(1).padStart(6)).join(' ')}`);
   }
-  await post({ w: W, h: H, renderer: (() => { const e = gl.getExtension('WEBGL_debug_renderer_info'); return e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : '?'; })(), results });
+  await post({ renderer: (() => { const e = gl.getExtension('WEBGL_debug_renderer_info'); return e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : '?'; })(), results });
+  await log('Done, sent to the computer.');
 } catch (err) {
+  await log(String(err));
   await post({ fatal: String(err && err.stack || err) });
 }
 </script>

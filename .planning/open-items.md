@@ -71,7 +71,7 @@ Report: `.planning/audit-2026-12-02.md`.
 
 ## Left open by the 2026-12-24 audit
 
-Report: `.planning/audit-2026-12-24.md`; owner decisions are its section E.
+Report: `.planning/audit-2026-12-24.md`; section E has the owner's answers and what is still open (phone timing of Kuramoto and Multipole, stale tours).
 - Queue trigger presses lost under modulation, or repeated by a fader mapped to a trigger (L1-55); partial session fallback keeps mixer modulation (L1-9); delete prompt reads Set files on Thread 0 (L1-6c).
 - A released knob blinks for ever with a static Rand trigger (L1-59); no pin on TRANS knob 1 while the crossfader is held; factory thumbnails not atomic, flame builds only (L1-12).
 - Web: reversed `smoothstep` edges in Kuramoto, hyper_slice, vhs_glitch, vortex_swirl (L6-9); three stock presets differ from the generator (L6-55).

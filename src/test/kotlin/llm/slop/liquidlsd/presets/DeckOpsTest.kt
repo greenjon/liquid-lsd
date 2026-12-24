@@ -3,6 +3,7 @@ package llm.slop.liquidlsd.presets
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkStatic
+import io.mockk.verify
 import llm.slop.liquidlsd.macro.MacroBank
 import llm.slop.liquidlsd.macro.MacroBinding
 import llm.slop.liquidlsd.macro.MacroControl
@@ -366,6 +367,23 @@ class DeckOpsTest {
         assertEquals("chain_a", chainB.name)
         assertEquals("Untitled", chainA.name, "the moved-out chain is a new unsaved one")
         assertNull(chainA.sourceFile)
+    }
+
+    @Test
+    fun aChangeReleasesRandHoldsOnlyOnWhatItReplaced() {
+        fun released(deck: FakeDeck, source: Boolean, fx: Boolean) = verify(exactly = 1) { deck.deck.dropHolds(source, fx, any()) }
+        DeckOps.postLoaded(DeckSlot.A, dto("some_preset"))
+        DeckOps.drainOnGlThread(mixer)
+        released(a, source = true, fx = false)
+
+        DeckOps.request(DeckSlot.B, DeckChange.CopyFrom(DeckSlot.A, DeckScope.FX))
+        DeckOps.drainOnGlThread(mixer)
+        released(b, source = false, fx = true)
+
+        DeckOps.request(DeckSlot.B, DeckChange.SwapWith(DeckSlot.A, DeckScope.BOTH))
+        DeckOps.drainOnGlThread(mixer)
+        released(a, source = true, fx = true)
+        released(b, source = true, fx = true)
     }
 
     @Test

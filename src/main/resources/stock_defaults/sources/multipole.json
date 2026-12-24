@@ -104,9 +104,18 @@
       "baseMax": 0.6
     },
     "Ink": {
+      "note": "Breakdowns dry up the ink, leaving the bare lines; it flows again when the energy returns.",
       "randomizeBase": true,
       "baseMin": 0.35,
-      "baseMax": 0.8
+      "baseMax": 0.8,
+      "modulators": [
+        {
+          "name": "breakdown dries the ink",
+          "sourceId": "audio_energy",
+          "operator": "ADD",
+          "depth": 0.3
+        }
+      ]
     },
     "Trail": {
       "randomizeBase": true,

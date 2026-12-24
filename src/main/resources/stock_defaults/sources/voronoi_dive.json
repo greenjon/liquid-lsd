@@ -156,9 +156,18 @@
       ]
     },
     "Saturation": {
+      "note": "Breakdowns drain the colour; it returns with the energy.",
       "randomizeBase": true,
       "baseMin": 0.5,
-      "baseMax": 0.9
+      "baseMax": 0.9,
+      "modulators": [
+        {
+          "name": "breakdown drains colour",
+          "sourceId": "audio_energy",
+          "operator": "ADD",
+          "depth": 0.4
+        }
+      ]
     }
   },
   "macroBank": {
