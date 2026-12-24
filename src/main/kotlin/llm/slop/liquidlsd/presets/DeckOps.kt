@@ -326,6 +326,10 @@ object DeckOps {
             }
         }
 
+        // A load clears every hold against Rand, on the other deck of a move or swap too.
+        deck.morphController.dropHolds()
+        if (change is DeckChange.MoveFrom) change.from.deck(mixer).morphController.dropHolds()
+        if (change is DeckChange.SwapWith) change.other.deck(mixer).morphController.dropHolds()
         if (what != null && bindingsBefore.any { it.isNotEmpty() } && bindingsBefore != bindingsOf(slot)) {
             ToastOverlay.show("${slot.label} macro knobs replaced by $what (previous targets replaced)" + if (undoPushed) ". Ctrl+Z to undo" else "")
         }

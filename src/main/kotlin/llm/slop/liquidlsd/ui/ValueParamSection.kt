@@ -2,6 +2,7 @@ package llm.slop.liquidlsd.ui
 
 import imgui.ImGui
 import imgui.type.ImInt
+import llm.slop.liquidlsd.parameters.RandHold
 import llm.slop.liquidlsd.parameters.ModulatableParameter
 import llm.slop.liquidlsd.rendering.DynamicVisualSource
 import llm.slop.liquidlsd.rendering.Mandala
@@ -155,6 +156,7 @@ object ValueParamSection {
                 val nextIdx = comboInt.get()
                 val newVal = if (options.size > 1) nextIdx.toFloat() / (options.size - 1).toFloat() else 0.0f
                 param.set(newVal)
+                param.holdFromRand()
             }
             itemTooltip("Select symmetry-preserving cycle count. Keeps color distributions aligned with geometry lobes.")
             ImGui.popItemWidth()
@@ -210,7 +212,7 @@ object ValueParamSection {
                     param.baseValue = param.baseValue.coerceIn(safeMin, safeMax)
                 },
                 onValueChanged = { newVal ->
-                    param.baseValue = newVal
+                    param.setBaseByHand(newVal)
                     param.baseMin = newVal
                     param.baseMax = newVal
                 }
@@ -243,7 +245,7 @@ object ValueParamSection {
                     val isActive = (currentPts == preset)
                     if (ButtonChrome.toggleButton("$label##maxpts_pill_$preset", isActive, themeColor, btnW, pillH)) {
                         val newVal = preset.toFloat()
-                        param.baseValue = newVal
+                        param.setBaseByHand(newVal)
                         param.baseMin = newVal
                         param.baseMax = newVal
                     }
@@ -282,7 +284,7 @@ object ValueParamSection {
                     val isActive = (currentLobe == petal)
                     if (ButtonChrome.toggleButton("$label##lobe_pill_$petal", isActive, themeColor, btnW, pillH)) {
                         val newVal = petal.toFloat()
-                        param.baseValue = newVal
+                        param.setBaseByHand(newVal)
                         if (!param.randomizeBase) {
                             param.baseMin = newVal
                             param.baseMax = newVal
@@ -318,7 +320,7 @@ object ValueParamSection {
                 if (ButtonChrome.button("◀##recipe_prev", stepBtnW, stepBtnH)) {
                     val prevIdx = (currentIdx - 1).coerceAtLeast(0)
                     val newVal = if (count > 1) prevIdx.toFloat() / (count - 1).toFloat() else 0f
-                    param.baseValue = newVal
+                    param.setBaseByHand(newVal)
                     if (!param.randomizeBase) {
                         param.baseMin = newVal
                         param.baseMax = newVal
@@ -337,7 +339,7 @@ object ValueParamSection {
                 if (ButtonChrome.button("▶##recipe_next", stepBtnW, stepBtnH)) {
                     val nextIdx = (currentIdx + 1).coerceAtMost(count - 1)
                     val newVal = if (count > 1) nextIdx.toFloat() / (count - 1).toFloat() else 0f
-                    param.baseValue = newVal
+                    param.setBaseByHand(newVal)
                     if (!param.randomizeBase) {
                         param.baseMin = newVal
                         param.baseMax = newVal
@@ -358,7 +360,7 @@ object ValueParamSection {
                 ImGui.pushItemWidth(ImGui.getContentRegionAvailX() - 10f)
                 if (ImGui.combo("##step_choice_combo", comboInt, choices.toTypedArray())) {
                     val newVal = DiscreteTicks.stepValue(param, comboInt.get())
-                    param.baseValue = newVal
+                    param.setBaseByHand(newVal)
                     if (!param.randomizeBase) {
                         param.baseMin = newVal
                         param.baseMax = newVal
@@ -444,7 +446,7 @@ object ValueParamSection {
                 onValueChanged = { newVal ->
                     val radianVal = newVal * invScale
                     if (!(isLocked && llm.slop.liquidlsd.macro.KnobDrive.setViaKnob(paramKey, param, radianVal))) {
-                        param.baseValue = radianVal
+                        param.setBaseByHand(radianVal)
                         param.baseMin = radianVal
                         param.baseMax = radianVal
                     }
@@ -452,6 +454,12 @@ object ValueParamSection {
                 paramKey = paramKey,
                 driveThroughKnob = isLocked
             )
+        }
+
+        if (param.randHold == RandHold.HELD) {
+            ImGui.spacing()
+            if (ButtonChrome.button("${Icons.PIN}  Held: hand back to Rand", ImGui.getContentRegionAvailX(), 0f)) param.releaseToRand()
+            itemTooltip("You moved this value while Rand was running, so Rand leaves it alone.\nClick to hand it back: it glides on when the wave next turns.")
         }
 
         if (session.uiTheme.randomizationEnabled) {

@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -51,7 +51,7 @@
       
     
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2546,6 +2546,7 @@ using the standard hierarchical path format (e.g. <code>"Deck A/Mandala/Lobes"</
 * <strong>Two-State Snapshot Model</strong>: Each <code>DeckMorphController</code> maintains two state snapshots (<code>state0</code> and <code>state1</code>) storing base values and all active modulator parameters.
 * <strong>In-Place Zero-Allocation Lerping</strong>: Per-frame interpolation mutates runtime fields directly on <code>CvModulator</code> and <code>ModulatableParameter</code> without creating garbage collection pressure on the render thread.
 * <strong>Boundary Hysteresis</strong>: Re-rolls opposite state targets at the $0.01$ and $0.99$ normalized thresholds via a flip-flop state machine (<code>READY_FOR_ONE</code> / <code>READY_FOR_ZERO</code>). A turnaround that came within 0.6 of a frame step of an end (<code>prevDelta</code> against <code>delta</code>, the step capped at <code>MAX_TURNAROUND_STEP</code> = 0.2) counts as reaching it, so a fast LFO whose frames straddle its peak still moves on to a new state.
+* <strong>Hand Over Rand</strong>: a by-hand write calls <code>ModulatableParameter.holdFromRand</code> (for a knob, <code>MacroEngine.touchedByHand</code>, which covers all its targets) and sets <code>randHold</code> to <code>HELD</code>. The morph then skips the base value and keeps both snapshots on the live value; modulator fields still morph. <code>releaseToRand</code> sets <code>RELEASING</code>, and the next turn of the wave (<code>sampleAtTurn</code>) samples a fresh target and rejoins without a jump. <code>forceRandomize</code>, <code>initFromCurrentState</code>, <code>dropHolds</code> (deck loads) and <code>stop</code> (trigger idle) end holds. A new by-hand input path must make this call, or Rand will undo it.
 * <strong>Shortest-Path Angle/Hue Wrapping</strong>: Uses modular circular arithmetic on angle and hue parameters to prevent unwanted unwinding spins.</p>
 
 

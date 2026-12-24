@@ -311,6 +311,7 @@ object OscMappingManager {
         if (hasTakenOver[key] != true) return
 
         val state = slewStates.getOrPut(key) { SlewState() }
+        if (!mapping.parameterPath.contains(":mod/")) ParameterResolver.findParameterByPath(mixer, mapping.parameterPath)?.holdFromRand()
         state.targetValue = scaledTarget
         state.hasTarget = true
         if (mapping.slewMs <= 0f) {

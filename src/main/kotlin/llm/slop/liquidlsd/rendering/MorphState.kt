@@ -3,6 +3,8 @@ package llm.slop.liquidlsd.rendering
 import llm.slop.liquidlsd.parameters.CvModulator
 import llm.slop.liquidlsd.parameters.MeterType
 import llm.slop.liquidlsd.parameters.ModulatableParameter
+import llm.slop.liquidlsd.parameters.RandDriver
+import llm.slop.liquidlsd.parameters.RandHold
 import kotlin.math.PI
 import kotlin.math.abs
 
@@ -177,7 +179,40 @@ private const val MAX_TURNAROUND_STEP = 0.2f
 class DeckMorphController(
     private val sourceProvider: () -> Any? = { null },
     private val paramsProvider: () -> List<ModulatableParameter>
-) {
+) : RandDriver {
+    /** True while the Rand trigger drives this morph, from the first [update] until [stop]. */
+    @Volatile
+    override var running: Boolean = false
+        private set
+
+    /** The Rand trigger went idle: the morph lets go, and holds against it end. Cheap to call every frame. */
+    fun stop() {
+        if (!running) return
+        running = false
+        for (param in paramsProvider()) if (param.randDriver === this) param.randHoldState = RandHold.NONE
+    }
+
+    /** Hands every held parameter back; each rejoins at the wave's next turn. */
+    fun releaseHolds() {
+        for (param in paramsProvider()) param.releaseToRand()
+    }
+
+    /**
+     * Ends every hold at once for a load. The held value is dropped from both ends of the morph, so the next [update]
+     * starts those parameters from what was loaded instead of writing the old value over it.
+     */
+    fun dropHolds() {
+        for (param in paramsProvider()) {
+            if (param.randHoldState == RandHold.NONE) continue
+            param.randHoldState = RandHold.NONE
+            state0.parameters.remove(param)
+            state1.parameters.remove(param)
+        }
+    }
+
+    /** How many parameters a hand holds right now. */
+    fun heldCount(): Int = paramsProvider().count { it.randHold == RandHold.HELD }
+
     private fun genome(): GenomeMorph? = sourceProvider() as? GenomeMorph
 
     /** How genome sources pick the next target (see [SamplerStrategy]); the default keeps the drift behaviour. */
@@ -217,6 +252,7 @@ class DeckMorphController(
         state1.clear()
         val params = paramsProvider()
         for (param in params) {
+            param.randHoldState = RandHold.NONE
             val snap0 = ParameterSnapshot(param.baseValue)
             val snap1 = ParameterSnapshot(param.baseValue)
             for (mod in param.modulators) {
@@ -251,7 +287,7 @@ class DeckMorphController(
             }
 
             // Randomize base value if enabled
-            val newBase = if (param.randomizeBase) {
+            val newBase = if (param.randomizeBase && param.randHold != RandHold.HELD) {
                 param.sampleBase(random)
             } else {
                 param.baseValue
@@ -277,6 +313,14 @@ class DeckMorphController(
         }
         // The state being left is the other snapshot.
         genome()?.sampleMorphTarget(if (target === state0) state1 else state0, target, random, strategy, fresh)
+        // A genome source writes every parameter; a held one keeps the value under the hand.
+        for (param in params) if (param.randHold == RandHold.HELD) target.parameters[param]?.baseValue = param.baseValue
+    }
+
+    /** [sampleNewState] at the wave's turn: parameters waiting to rejoin the morph do so with this target. */
+    private fun sampleAtTurn(target: DeckMorphSnapshot) {
+        sampleNewState(target)
+        for (param in paramsProvider()) if (param.randHoldState == RandHold.RELEASING) param.randHoldState = RandHold.NONE
     }
 
     /**
@@ -285,6 +329,7 @@ class DeckMorphController(
      */
     fun update(vRaw: Float) {
         val v = vRaw.coerceIn(0f, 1f)
+        running = true
 
         if (!isInitialized) {
             initFromCurrentState()
@@ -301,14 +346,14 @@ class DeckMorphController(
                 // We reached state1 at the top of the ramp.
                 // Promote state1 to become state0, and sample fresh target into state1.
                 state0.copyFrom(state1)
-                sampleNewState(state1)
+                sampleAtTurn(state1)
                 latchTarget = BoundaryTarget.READY_FOR_ONE
             } else if (prevV <= 0.3f && v >= 0.7f && delta > 0.4f) {
                 // Reverse ramp wrap-around (e.g. 0.0 -> 1.0):
                 // We reached state0 at the bottom of the ramp.
                 // Promote state0 to become state1, and sample fresh target into state0.
                 state1.copyFrom(state0)
-                sampleNewState(state0)
+                sampleAtTurn(state0)
                 latchTarget = BoundaryTarget.READY_FOR_ZERO
             } else {
                 // Standard bidirectional ping-pong boundary crossing state machine. A fast wave (a triangle of a beat
@@ -321,10 +366,10 @@ class DeckMorphController(
                 val troughedNearZero = prevDelta < 0f && delta > 0f && prevV - tolerance <= 0.01f
                 if (latchTarget == BoundaryTarget.READY_FOR_ONE && (v >= 0.99f || peakedNearOne)) {
                     latchTarget = BoundaryTarget.READY_FOR_ZERO
-                    sampleNewState(state0)
+                    sampleAtTurn(state0)
                 } else if (latchTarget == BoundaryTarget.READY_FOR_ZERO && (v <= 0.01f || troughedNearZero)) {
                     latchTarget = BoundaryTarget.READY_FOR_ONE
-                    sampleNewState(state1)
+                    sampleAtTurn(state1)
                 }
             }
             // Wraps are jumps, not slopes: they must not read as a turnaround next frame.
@@ -332,10 +377,10 @@ class DeckMorphController(
         } else {
             if (latchTarget == BoundaryTarget.READY_FOR_ONE && v >= 0.99f) {
                 latchTarget = BoundaryTarget.READY_FOR_ZERO
-                sampleNewState(state0)
+                sampleAtTurn(state0)
             } else if (latchTarget == BoundaryTarget.READY_FOR_ZERO && v <= 0.01f) {
                 latchTarget = BoundaryTarget.READY_FOR_ONE
-                sampleNewState(state1)
+                sampleAtTurn(state1)
             }
         }
 
@@ -358,7 +403,8 @@ class DeckMorphController(
             }
 
             // 1. Interpolate base value if enabled
-            if (param.randomizeBase) {
+            if (param.randomizeBase) param.randDriver = this else if (param.randDriver === this) param.randDriver = null
+            if (param.randomizeBase && param.randHold == RandHold.NONE) {
                 val lerpedBase = when {
                     // A stepped parameter jumps at the midpoint instead of passing through every step in between.
                     param.isStepped || genome?.isDiscreteMorph(param) == true -> if (v < 0.5f) snap0.baseValue else snap1.baseValue
@@ -368,7 +414,7 @@ class DeckMorphController(
                 }
                 param.writeBase(lerpedBase)
             } else {
-                // Keep snapshots synchronized with current base value when randomization is disabled
+                // Randomization off, or a hand holds it: both ends follow the live value, so rejoining never jumps
                 snap0.baseValue = param.baseValue
                 snap1.baseValue = param.baseValue
             }
@@ -534,6 +580,8 @@ class DeckMorphController(
      */
     fun forceRandomize(random: kotlin.random.Random = llm.slop.liquidlsd.utils.DeterministicRandom.rng) {
         // A is a brand-new genome (a random one unless the strategy draws from the Garden); B follows the strategy
+        // The die rolls everything, held or not.
+        for (param in paramsProvider()) param.randHoldState = RandHold.NONE
         val startStrategy = if (strategy == SamplerStrategy.POOL || strategy == SamplerStrategy.BREED) strategy else SamplerStrategy.RANDOM
         sampleNewState(state0, random, fresh = true, strategy = startStrategy)
         sampleNewState(state1, random)

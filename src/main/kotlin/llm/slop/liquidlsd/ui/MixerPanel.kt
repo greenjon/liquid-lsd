@@ -181,18 +181,18 @@ class MixerPanel(
         if (isFaderActive) {
             val mouseY = ImGui.getIO().mousePos.y
             val pct = ((stripMaxY - mouseY) / stripH).coerceIn(0f, 1f)
-            mixer.masterLevel.baseValue = pct
+            mixer.masterLevel.setBaseByHand(pct)
         }
 
         val io = ImGui.getIO()
         if (isFaderHovered || isFaderActive) {
             if (io.mouseWheel != 0f) {
                 val delta = if (io.keyShift) 0.01f else 0.05f
-                mixer.masterLevel.baseValue = (mixer.masterLevel.value + io.mouseWheel * delta).coerceIn(0f, 1f)
+                mixer.masterLevel.setBaseByHand((mixer.masterLevel.value + io.mouseWheel * delta).coerceIn(0f, 1f))
                 io.mouseWheel = 0f
             }
             if (ImGui.isMouseClicked(2) || ImGui.isItemClicked(2)) { // Middle-click reset to 100%
-                mixer.masterLevel.baseValue = 1.0f
+                mixer.masterLevel.setBaseByHand(1.0f)
             }
             itemTooltip(MASTER_LEVEL_TIP)
         }

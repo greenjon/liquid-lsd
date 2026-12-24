@@ -4,6 +4,7 @@ import llm.slop.liquidlsd.parameters.CvModulator
 import llm.slop.liquidlsd.parameters.ModulatableParameter
 import llm.slop.liquidlsd.parameters.ModulatorPropertyAccessor
 import llm.slop.liquidlsd.parameters.ParameterResolver
+import llm.slop.liquidlsd.parameters.RandHold
 import mu.KotlinLogging
 import llm.slop.liquidlsd.rendering.Deck
 import llm.slop.liquidlsd.rendering.FxChain
@@ -355,6 +356,37 @@ object MacroEngine {
         resolvedBindings = list.toTypedArray()
         baseBindingCache = java.util.concurrent.ConcurrentHashMap()
         bindingsDirty = false
+    }
+
+    /**
+     * A person moved [control] (Twister, mouse, MIDI, OSC): a running Rand morph lets go of every parameter it drives.
+     * Call after each by-hand write of the knob; see [ModulatableParameter.holdFromRand].
+     */
+    fun touchedByHand(control: MacroControl) = forEachBaseTarget(control) { it.holdFromRand() }
+
+    /** Hands [control]'s held parameters back to the Rand morph; false when it held none (a tap then does its usual job). */
+    fun releaseToRand(control: MacroControl): Boolean {
+        if (randHoldOf(control) != RandHold.HELD) return false
+        forEachBaseTarget(control) { it.releaseToRand() }
+        return true
+    }
+
+    /** Whether a hand holds any parameter [control] drives out of the Rand morph. */
+    fun randHoldOf(control: MacroControl): RandHold {
+        var result = RandHold.NONE
+        forEachBaseTarget(control) {
+            val hold = it.randHold
+            if (hold == RandHold.HELD || result == RandHold.NONE) result = hold
+        }
+        return result
+    }
+
+    private inline fun forEachBaseTarget(control: MacroControl, action: (ModulatableParameter) -> Unit) {
+        val bindings = resolvedBindings
+        for (i in bindings.indices) {
+            val rb = bindings[i]
+            if (rb.control === control && rb.binding.targetType == MacroTargetType.PARAM_BASE_VALUE) action(rb.param)
+        }
     }
 
     /**

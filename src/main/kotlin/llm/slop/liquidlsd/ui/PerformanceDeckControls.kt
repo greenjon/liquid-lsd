@@ -88,6 +88,15 @@ internal class PerformanceDeckControls(private val ctx: PerformanceUiContext) {
         val saveId = "${Icons.SAVE}##perf_src_save_$tag"
         val ejectId = "${Icons.EJECT}##perf_eject_$tag"
         val randId = "${Icons.DICES}##perf_rand_$tag"
+        private val heldTag = tag
+        private var heldCount = -1
+        private var heldLabel = ""
+
+        /** The held chip's label and id, rebuilt only when [count] changes. */
+        fun heldId(count: Int): String {
+            if (count != heldCount) { heldCount = count; heldLabel = "${Icons.PIN} $count##perf_held_$heldTag" }
+            return heldLabel
+        }
         val qPrevId = "◀##perf_q_prev_$tag"
         val qPrevCtxId = "perf_q_prev_ctx_$tag"
         val qNextId = "▶##perf_q_next_$tag"
@@ -545,6 +554,18 @@ internal class PerformanceDeckControls(private val ctx: PerformanceUiContext) {
                 drawStrategyPicker(session, deck, tag, pickW, ctrlH)
             }
             ImGui.endGroup()
+        }
+
+        // Row 2 of a SRC row: how many knobs a hand holds out of the Rand morph; a click hands them all back.
+        if (pinned == "SRC") {
+            val held = if (deck.morphController.running || mixer.morphControllerAll.running) deck.morphController.heldCount() else 0
+            if (held > 0) {
+                ImGui.setCursorScreenPos(startX, row2Y)
+                session.uiTheme.withFont(UITheme.FontLevel.BODY) {
+                    if (ButtonChrome.button(str.heldId(held), width, ctrlH)) deck.morphController.releaseHolds()
+                }
+                itemTooltip("Parameters of $deckLabel you moved by hand while Rand was running. Rand leaves them alone.\nClick to hand them all back: each glides on when the wave next turns.\nThe die, or loading something else, releases them too.")
+            }
         }
 
         // Row 2: the FX chain's FX ON button (a pinned SRC row has no FX half)

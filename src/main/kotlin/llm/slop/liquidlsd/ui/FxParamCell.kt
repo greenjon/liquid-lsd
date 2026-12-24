@@ -122,7 +122,7 @@ object FxParamCell {
         ImGui.pushStyleVar(ImGuiStyleVar.FramePadding, 1f, 1f)
         if (ButtonChrome.button("$RESET_GLYPH##fxparam_reset_${bankId}_k$knobIndex", size, size)) {
             val control = MacroEngine.getBank(bankId)?.knobs?.getOrNull(knobIndex - 1)
-            if (control != null) llm.slop.liquidlsd.macro.FxMacroSync.resetFocusParam(control, param) else param.baseValue = param.defaultValue
+            if (control != null) llm.slop.liquidlsd.macro.FxMacroSync.resetFocusParam(control, param) else param.setBaseByHand(param.defaultValue)
         }
         ImGui.popStyleVar()
         ImGui.popStyleColor(4)

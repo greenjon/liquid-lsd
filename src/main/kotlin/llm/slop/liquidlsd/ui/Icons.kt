@@ -57,6 +57,7 @@ object Icons {
     const val MORE_VERTICAL   = "\ue0b7" // ellipsis-vertical
     const val NOTE            = "\ue1f9" // pencil
     const val LOCK            = "\ue10b" // lock
+    const val PIN             = "\ue259" // pin (a knob held out of the Rand morph)
     const val UNLOCK          = "\ue10c" // lock-open / unlock
     const val LINK            = "\ue102" // link / chain link
     const val UNLINK          = "\ue19c" // unlink / broken chain link

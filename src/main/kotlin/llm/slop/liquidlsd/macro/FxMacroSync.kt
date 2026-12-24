@@ -117,11 +117,12 @@ object FxMacroSync {
             return
         }
         if (binding == null) {
-            param.baseValue = default
+            param.setBaseByHand(default)
             return
         }
         control.value = MacroCurve.inverse(default, binding).coerceIn(0f, 1f)
         param.baseValue = MacroCurve.mapToRange(control.value, binding)
+        MacroEngine.touchedByHand(control)
     }
 
     /** Re-syncs every FX bank. */

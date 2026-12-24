@@ -338,6 +338,11 @@ object MidiMappingManager {
         fun isSuspended(): Boolean =
             llm.slop.liquidlsd.macro.MacroEngine.isMappingTargetLocked(path) || (modRef == null && param.metaDrivenBy != null)
 
+        /** The control moved this mapping's target: Rand lets go of it. Not in [applyValue], which slewing also calls every frame. */
+        fun touchedByHand() {
+            if (modRef == null) param.holdFromRand()
+        }
+
         fun getCurrentValue(): Float {
             return if (modRef != null && propertyName != null) {
                 llm.slop.liquidlsd.parameters.ModulatorPropertyAccessor.findByPathRef(param, modRef)?.let {
@@ -453,11 +458,13 @@ object MidiMappingManager {
                             val sign = if (mapping.inverted) -1f else 1f
                             val deltaVal = deltaSteps * mapping.stepSize * sign
                             knob.value = (knob.value + deltaVal).coerceIn(0f, 1f)
+                            llm.slop.liquidlsd.macro.MacroEngine.touchedByHand(knob)
                         }
                     }
                     else -> {
                         val rawNorm = if (mapping.inverted) 1f - event.normalizedValue else event.normalizedValue
                         knob.value = rawNorm.coerceIn(0f, 1f)
+                        llm.slop.liquidlsd.macro.MacroEngine.touchedByHand(knob)
                     }
                 }
             }
@@ -484,6 +491,7 @@ object MidiMappingManager {
                         b.hasTarget = true
                         b.smoothedValue = newVal
                         b.hasSmoothed = true
+                        b.touchedByHand()
                         if (b.isCrossfade) mixer.onCrossfadeManualTakeover()
                     }
                 }
@@ -503,6 +511,7 @@ object MidiMappingManager {
                             b.hasTarget = true
                             b.smoothedValue = newVal
                             b.hasSmoothed = true
+                            b.touchedByHand()
                             if (b.isCrossfade) mixer.onCrossfadeManualTakeover()
                         }
                         TriggerMode.TOGGLE -> {
@@ -520,6 +529,7 @@ object MidiMappingManager {
                                 b.hasTarget = true
                                 b.smoothedValue = newVal
                                 b.hasSmoothed = true
+                                b.touchedByHand()
                                 if (b.isCrossfade) mixer.onCrossfadeManualTakeover()
                             }
                         }
@@ -532,6 +542,7 @@ object MidiMappingManager {
                                 b.hasTarget = true
                                 b.smoothedValue = newVal
                                 b.hasSmoothed = true
+                                b.touchedByHand()
                                 if (b.isCrossfade) mixer.onCrossfadeManualTakeover()
                             }
                         }
@@ -544,6 +555,7 @@ object MidiMappingManager {
                                 b.hasTarget = true
                                 b.smoothedValue = newVal
                                 b.hasSmoothed = true
+                                b.touchedByHand()
                                 if (b.isCrossfade) mixer.onCrossfadeManualTakeover()
                             }
                         }
@@ -583,6 +595,7 @@ object MidiMappingManager {
                             b.smoothedValue = scaledTarget
                             b.hasSmoothed = true
                         }
+                        b.touchedByHand()
                         if (b.isCrossfade) mixer.onCrossfadeManualTakeover()
                     }
                 }

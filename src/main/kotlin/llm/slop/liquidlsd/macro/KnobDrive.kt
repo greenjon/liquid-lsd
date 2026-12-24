@@ -28,6 +28,7 @@ object KnobDrive {
         val info = MacroEngine.findBaseBindingInfo(paramKey) ?: return false
         val knob = MacroCurve.inverse(value, info.binding).coerceIn(0f, 1f)
         info.control.value = knob
+        MacroEngine.touchedByHand(info.control)
         param.baseValue = MacroCurve.mapToRange(knob, info.binding)
         return true
     }

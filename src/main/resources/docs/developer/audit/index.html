@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -51,7 +51,7 @@
       
     
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1889,7 +1889,7 @@ checklist and records the items that came up clean too, so we can tell "checked 
 In a full audit, run all of it and number the findings <code>L6-&lt;n&gt;</code>.</p>
 <h3 id="7-licensing-and-provenance">7. Licensing and provenance</h3>
 <ul>
-<li>Run <code>python3 scripts/shipped_source_hashes.py --check</code> (writes nothing; exits 1 if the hash list is out of date).</li>
+<li>Run <code>python3 scripts/shipped_source_hashes.py --check</code> and <code>python3 scripts/shipped_content_hashes.py --check</code> (they write nothing; exit 1 if the hash list is out of date).</li>
 <li>Every shader, font, library and image added since the baseline has an entry in <code>docs/licenses/</code> or
   <code>src/main/notices/</code>, with a compatible license and the attribution kept.</li>
 <li>New clean-room work is recorded in <code>docs/developer/clean_room_provenance.md</code>.</li>

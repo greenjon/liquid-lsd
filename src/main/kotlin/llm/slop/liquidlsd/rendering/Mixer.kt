@@ -538,23 +538,23 @@ class Mixer(
         val isModA = randDeckA.hasActiveModulator() || randDeckA.value > 0.0001f
         if (isModA) {
             deckA.morphController.update(randDeckA.value)
-        }
+        } else deckA.morphController.stop()
         val isModB = randDeckB.hasActiveModulator() || randDeckB.value > 0.0001f
         if (isModB) {
             deckB.morphController.update(randDeckB.value)
-        }
+        } else deckB.morphController.stop()
         val isModBG = randDeckBG.hasActiveModulator() || randDeckBG.value > 0.0001f
         if (isModBG) {
             deckBG.morphController.update(randDeckBG.value)
-        }
+        } else deckBG.morphController.stop()
         val isModPV = randDeckPV.hasActiveModulator() || randDeckPV.value > 0.0001f
         if (isModPV) {
             deckPV.morphController.update(randDeckPV.value)
-        }
+        } else deckPV.morphController.stop()
         val isModAll = randAll.hasActiveModulator() || randAll.value > 0.0001f
         if (isModAll) {
             morphControllerAll.update(randAll.value)
-        }
+        } else morphControllerAll.stop()
     }
 
     /**

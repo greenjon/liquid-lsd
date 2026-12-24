@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -51,7 +51,7 @@
       
     
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1292,6 +1292,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#queues-in-the-session-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Queues in the Session File
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sets-and-styles-showfileskt-showsetskt-showstyleskt-showmodelskt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sets and Styles (ShowFiles.kt, ShowSets.kt, ShowStyles.kt, ShowModels.kt)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#auto-advance-crossfade-hook-timing" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1359,10 +1381,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#safe-first-run-seeding-filesystemmanagerensuredefaultlibrary" class="md-nav__link">
+  <a href="#seeding-and-updates-presetsfactorycontentkt" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Safe First-Run Seeding (FileSystemManager.ensureDefaultLibrary)
+        Seeding and Updates (presets/FactoryContent.kt)
       
     </span>
   </a>
@@ -1474,6 +1496,17 @@
     <span class="md-ellipsis">
       
         FXQueueManager.kt / FXBgQueueManager.kt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fx-queue-auto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FX Queue Auto
       
     </span>
   </a>
@@ -2077,6 +2110,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#queues-in-the-session-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Queues in the Session File
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sets-and-styles-showfileskt-showsetskt-showstyleskt-showmodelskt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sets and Styles (ShowFiles.kt, ShowSets.kt, ShowStyles.kt, ShowModels.kt)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#auto-advance-crossfade-hook-timing" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2144,10 +2199,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#safe-first-run-seeding-filesystemmanagerensuredefaultlibrary" class="md-nav__link">
+  <a href="#seeding-and-updates-presetsfactorycontentkt" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Safe First-Run Seeding (FileSystemManager.ensureDefaultLibrary)
+        Seeding and Updates (presets/FactoryContent.kt)
       
     </span>
   </a>
@@ -2259,6 +2314,17 @@
     <span class="md-ellipsis">
       
         FXQueueManager.kt / FXBgQueueManager.kt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fx-queue-auto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FX Queue Auto
       
     </span>
   </a>
@@ -2442,7 +2508,7 @@ val paramNotes: Map&lt;String, String&gt; = emptyMap()
 </code></pre>
 <hr />
 <h2 id="3-playqueuemanager-playqueuemanagerkt">3. PlayQueueManager (<code>PlayQueueManager.kt</code>)</h2>
-<p><a href="https://github.com/greenjon/liquid-lsd/blob/main/src/main/kotlin/llm/slop/liquidlsd/presets/PlayQueueManager.kt"><code>PlayQueueManager.kt</code></a> controls the volatile RAM play queue and AutoVJ set transitions.</p>
+<p><a href="https://github.com/greenjon/liquid-lsd/blob/main/src/main/kotlin/llm/slop/liquidlsd/presets/PlayQueueManager.kt"><code>PlayQueueManager.kt</code></a> controls the live play queue and AutoVJ set transitions.</p>
 <h3 id="autovj-crossfading-pipeline">AutoVJ Crossfading Pipeline</h3>
 <p>When <code>triggerNext()</code> is called:
 1. Identifies the inactive/standby deck from <code>mixer.crossfade.value</code>.
@@ -2477,11 +2543,24 @@ val paramNotes: Map&lt;String, String&gt; = emptyMap()
 <li><strong>Double-Click Playback</strong>: Double-clicking any track in BG Queue triggers immediate playback with dip-to-black (<code>playIndex(index, mixer, withDipToBlack = true)</code>), while double-clicking in the A/B Queue triggers standby deck load and auto-fade crossfading.</li>
 </ul>
 <h2 id="5-transition-queue-manager-transitionqueuemanagerkt">5. Transition Queue Manager (<code>TransitionQueueManager.kt</code>)</h2>
-<p><a href="https://github.com/greenjon/liquid-lsd/blob/main/src/main/kotlin/llm/slop/liquidlsd/presets/TransitionQueueManager.kt"><code>TransitionQueueManager.kt</code></a> manages the volatile Transition Queue engine (Phase 2).</p>
+<p><a href="https://github.com/greenjon/liquid-lsd/blob/main/src/main/kotlin/llm/slop/liquidlsd/presets/TransitionQueueManager.kt"><code>TransitionQueueManager.kt</code></a> manages the live Transition Queue engine (Phase 2).</p>
 <h3 id="unified-queue-item-resolution">Unified Queue Item Resolution</h3>
 <p>The transition queue supports two types of transition items seamlessly:
 1. <strong>Transition Presets (<code>.lsdtrans</code>)</strong>: Customized transition presets containing shader ID, customized parameter values (wipe angle, smoothness, glitch rate), and dry/wet settings.
 2. <strong>Stock Shaders (<code>.fs</code> files or shader IDs)</strong>: Raw transition filters loaded with standard parameter defaults.</p>
+<h3 id="queues-in-the-session-file">Queues in the Session File</h3>
+<p><code>SessionSerializer.restoreQueues</code> puts back all five queues (items, playing index, Repeat, Shuffle, and Auto where a queue has it) from <code>last_session.json</code> without loading anything onto a deck, and returns the entries whose file is gone for the Missing Session Files list. A stock transition is saved as its shader id (<code>serializeTransitionItem</code>); a queue that had not started (index -1) stays that way. The Randomize triggers are restored by <code>restoreRandomizeTrigger</code>: modulators are kept, but the base goes back to 0 when none is running, because the value is a morph position and would change the restored picture.</p>
+<h3 id="sets-and-styles-showfileskt-showsetskt-showstyleskt-showmodelskt">Sets and Styles (<code>ShowFiles.kt</code>, <code>ShowSets.kt</code>, <code>ShowStyles.kt</code>, <code>ShowModels.kt</code>)</h3>
+<p>A Set (<code>library/sets/*.lsdset</code>, <code>SetDto</code>) holds the five queues' items, Repeat and Shuffle. A Style (<code>library/styles/*.lsdstyle</code>, <code>StyleDto</code>) holds the Randomize and queue triggers' modulators, the five Auto flags and the crossfade time. Both are JSON with a <code>version</code>; the file name is the item's name. Why they are two files: <code>DECISIONS.md</code>, "Sets and Styles Are Two Files".</p>
+<ul>
+<li><strong><code>ShowFiles</code></strong> lists, loads, saves, renames and deletes. Disk work runs on <code>presetIoExecutor</code>; results are applied in <code>drainOnGlThread(mixer)</code>, first of the per-frame drains. It keeps the loaded name and the file's content, and <code>isDirty</code> compares that with the live state at most twice a second. Every load pushes one undo step through <code>undoSink</code>.</li>
+<li><strong><code>ShowSets.recall</code></strong> replaces the queues with every position at -1 and loads nothing. Items use the session's path format (<code>SessionSerializer.serializeSessionPath</code>, or a stock transition's id).</li>
+<li><strong><code>ShowStyles.recall</code></strong> replaces each trigger's modulators but keeps its learned MIDI control and <code>midi_cc_*</code> modulators. It then calls <code>Mixer.syncQueueTriggerPrevValues</code>, so a trigger that is already high doesn't step a queue, and <code>holdUntilNextWave</code>, which sets both ends of a running morph to the current picture.</li>
+<li>A trigger missing from a Style file has no modulation. One with no active modulator is saved at 0.</li>
+<li><strong>Stepping</strong>: <code>Mixer/setPrev</code>, <code>setNext</code>, <code>stylePrev</code> and <code>styleNext</code> take MIDI and OSC only (<code>pollSetStep</code>, <code>pollStyleStep</code>). The commands are <code>show.set_next/prev</code> and <code>show.style_next/prev</code>.</li>
+<li><strong>References</strong>: <code>LibraryRefs</code> calls <code>ShowFiles.relocateItems</code> / <code>forgetItems</code>, so Sets follow renames, moves and deletes. The session stores only the two loaded names (<code>loadedSet</code>, <code>loadedStyle</code>).</li>
+<li><strong>Factory Styles</strong> are in <code>defaults/styles/</code>. They are copied when <code>library/styles/</code> first appears, so existing libraries get them once, and by Restore Factory Presets.</li>
+</ul>
 <h3 id="auto-advance-crossfade-hook-timing">Auto-Advance Crossfade Hook Timing</h3>
 <p>Auto-advance triggers inside <code>PlayQueueManager.triggerNext()</code>, <code>triggerPrevious()</code>, and <code>playIndex()</code> immediately before crossfading begins (<code>mixer.targetCrossfade = ...</code>), ensuring the new transition is loaded into <code>mixer.transitionFilter</code> prior to the crossfader moving.</p>
 <hr />
@@ -2507,17 +2586,20 @@ val paramNotes: Map&lt;String, String&gt; = emptyMap()
 <li><strong>Syncing from Library</strong>: Developers can run <code>./gradlew syncDefaultsFromLibrary</code> to copy curated <code>.lsd</code> presets from <code>library/presets/</code> and <code>.lsdplay</code> setlists from <code>library/playlists/</code> into <code>defaults/</code>.</li>
 <li><strong>Automated Packaging (<code>prepareDefaultAssets</code>)</strong>: During build, Gradle automatically generates <code>manifest.txt</code> indices and packages the contents of <code>defaults/</code> into the classpath (<code>/default_presets/</code>, <code>/default_playlists/</code>, <code>/default_fx_chains/</code> and the transition folders).</li>
 </ul>
-<h3 id="safe-first-run-seeding-filesystemmanagerensuredefaultlibrary">Safe First-Run Seeding (<code>FileSystemManager.ensureDefaultLibrary</code>)</h3>
+<h3 id="seeding-and-updates-presetsfactorycontentkt">Seeding and Updates (<code>presets/FactoryContent.kt</code>)</h3>
 <ul>
-<li>On first launch, <code>FileSystemManager.ensureDefaultLibrary()</code> checks for the presence of <code>library/.defaults_installed</code>.</li>
-<li>If uninitialized, it extracts all bundled presets into <code>library/presets/</code> and bundled playlists into <code>library/playlists/</code> (skipping any existing files to protect user data), then records <code>library/.defaults_installed</code>.</li>
-<li><strong>Deletion Safety</strong>: If a user intentionally deletes a factory preset or playlist, the existence of <code>library/.defaults_installed</code> ensures it will <strong>not</strong> be resurrected on subsequent application launches.</li>
+<li><code>FileSystemManager.ensureDefaultLibrary()</code> runs at startup, before anything loads from the library. Without <code>library/.defaults_installed</code> it copies in every factory file; otherwise it runs <code>FactoryContent.update()</code>. Tours skip the update.</li>
+<li><strong>Unedited</strong> means the file's content is a version we shipped before. <code>src/main/resources/shipped_content_hashes.txt</code> lists them all. The hash is of the parsed JSON, so formatting doesn't count. Each version has a look hash (without <code>name</code> and <code>tags</code>) and a full hash: when only the look matches, the update keeps the user's name and tags.</li>
+<li><strong>After changing factory content</strong> (<code>defaults/</code>, <code>web/presets</code>, <code>web/fxchains</code>) run <code>./scripts/shipped_content_hashes.py</code>. <code>FactoryContentTest.everyBundledFileIsInTheShippedList</code> fails until you do. The hashing rules are in both the script and <code>FactoryContent.hashes</code>.</li>
+<li><strong><code>library/.factory_content.json</code></strong> holds <code>seen</code> (factory files this library has had, so a missing one was deleted) and <code>retired</code> (moved out once, so one put back stays). A library from before this file compares each missing file's first shipping date with <code>installed_at</code> in the marker: only later ones are new to it.</li>
+<li><strong>Retired files</strong> move to <code>library/.retired/</code> when their full hash is on the list and no playlist, Set, favorite or <code>last_session.json</code> names them. The flames under <code>presets/garden/</code> are left alone by a build that doesn't ship them.</li>
+<li>A preset that <code>PresetMigrator</code> has rewritten no longer matches the list, so it counts as edited and is kept.</li>
 <li><strong>First-Run Visual Autoload</strong>: When starting without a pre-existing <code>last_session.json</code> (and unless Startup is set to Empty), <code>SessionSerializer.loadSession</code> loads a factory preset onto every deck (<code>SessionSerializer.FIRST_RUN_PRESETS</code>: <code>groove-mandala</code> on A, <code>tunnel-synthwave</code> on B, <code>ambient-tides</code> on BG, <code>julia-groove</code> on PV), skipping any the user has deleted. The decks' FX chains come from <code>Mixer.loadDefaultFxChains</code>, so the app opens playing. The picks avoid the sources the web TV lists as heavy (<code>web/settings.json</code> <code>heavySources</code>), and <code>StarterFxChainsTest</code> checks that.</li>
 </ul>
 <h3 id="factory-restore-action-filesystemmanagerrestorefactorypresets">Factory Restore Action (<code>FileSystemManager.restoreFactoryPresets</code>)</h3>
 <ul>
 <li>Users can trigger <strong>File &gt; Restore Factory Presets...</strong> (or via the empty preset browser button) at any time.</li>
-<li>Calls <code>ensureDefaultLibrary(forceRestore = true)</code> which re-extracts any missing factory presets and playlists without touching or overwriting custom presets.</li>
+<li>Calls <code>ensureDefaultLibrary(forceRestore = true)</code>, which puts back every missing factory file and changes no existing one.</li>
 </ul>
 <hr />
 <h2 id="8-canonical-per-deck-macro-banks-macroengine-macrobankserializer-sessionserializer">8. Canonical Per-Deck Macro Banks (<code>MacroEngine</code>, <code>MacroBankSerializer</code>, <code>SessionSerializer</code>)</h2>
@@ -2545,6 +2627,8 @@ val paramNotes: Map&lt;String, String&gt; = emptyMap()
 - <code>FXQueueManager</code> applies deterministically to the crossfader-active deck (A or B); <code>FXBgQueueManager</code> drives Deck BG independently, same as the non-FX background queue.
 - UI: <code>FXQueueActionsPanel.kt</code> (A/B FX Queue) and <code>FXBgQueueActionsPanel.kt</code> (BG FX Queue), two of the five columns of the Library's Queues tab (<code>ui/browser/QueuesPane.kt</code>).
 - <strong>Export Queue to Playlist</strong>: Both managers support instantly exporting the current live queue to a new <code>.lsdfxplay</code> playlist file (<code>BrowserPopupHandler.kt</code> "Export Live FX Queue (A/B) as Playlist" / "Export Background FX Queue as Playlist" popups).</p>
+<h3 id="fx-queue-auto">FX Queue Auto</h3>
+<p><code>FxQueueEngine.isAutoEnabled</code> lets modulation on the queue's Next / Prev triggers step it (<code>Mixer.fxQueueNext</code>'s <code>modulatorFilter</code> and the <code>cvDrives</code> argument of <code>pollFxQueueAdvance</code>). When the triggers have no active modulator (<code>Mixer.isQueueModulated</code>; a learned MIDI control doesn't count), <code>tickAuto</code>, called from <code>Mixer.update</code>, runs a 30-second timer. <code>UIManager.processInput</code> collects its step with <code>takeAutoStep</code>. <code>BgQueueManager.update</code> rests its hold timer by the same rule. FX steps have no unsaved-changes guard, by hand or by Auto: morphs change the chains all the time, so a guard would stop the queue.</p>
 <h3 id="fx-playlists-lsdfxplay">FX Playlists (<code>.lsdfxplay</code>)</h3>
 <p><a href="https://github.com/greenjon/liquid-lsd/blob/main/src/main/kotlin/llm/slop/liquidlsd/models/FXPresetModels.kt"><code>FXPresetModels.kt</code></a> defines <code>FXPlaylistDto</code>, an ordered list of FX asset paths persisted by <code>PresetRepository</code> and <code>FileSystemManager</code> under <code>library/fx_playlists/</code>. A playlist is an entry in the FX tab's folder tree (<code>BrowserPane</code>): selecting it lists its rows, which support drag-and-drop insertion, reordering, double-click application and context-menu actions; the list edits are <code>ui/browser/PlaylistEdit.kt</code> (<code>PlaylistItems</code>), shared with transition playlists. The old column editors (<code>PlaylistEditorPanel</code>, <code>FXPlaylistEditorPanel</code>) are gone.</p>
 <h3 id="fxbrowserpanelkt"><code>FXBrowserPanel.kt</code></h3>

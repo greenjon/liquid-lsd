@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -51,7 +51,7 @@
       
     
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -798,6 +798,17 @@
     <span class="md-ellipsis">
       
         Gestures
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#taking-a-knob-from-rand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Taking a knob from Rand
       
     </span>
   </a>
@@ -1987,6 +1998,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#taking-a-knob-from-rand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Taking a knob from Rand
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#walkthrough-load-an-effect-onto-deck-a-with-only-the-twister" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2454,6 +2476,12 @@ Each rotary mapping includes an editable <strong>Step</strong> multiplier to dia
 <td>reset to the parameter's default</td>
 </tr>
 <tr>
+<td><strong>Tap a knob held against Rand</strong> (white LED)</td>
+<td>hand it back to Rand</td>
+<td>-</td>
+<td>hand it back to Rand</td>
+</tr>
+<tr>
 <td><strong>Hold the switch and turn</strong></td>
 <td>fine adjustment (10× slower)</td>
 <td>same</td>
@@ -2495,6 +2523,15 @@ Each rotary mapping includes an editable <strong>Step</strong> multiplier to dia
 <li><strong>Shift</strong> is the bottom button on the Twister's left side (the same physical button on every bank).</li>
 <li><strong>Fast turns accelerate</strong> up to 4×; slow turns stay exact.</li>
 <li><strong>Your own mappings win.</strong> If you have learned a mapping on a specific Twister channel/CC, that mapping still runs and the profile ignores that input.</li>
+</ul>
+<p><a id="rand-hold"></a></p>
+<h4 id="taking-a-knob-from-rand">Taking a knob from Rand</h4>
+<p>While a deck's <strong>Rand</strong> trigger is modulated (as in the 4-Bar Morphs and Slow Drift Styles), Rand keeps moving every knob whose parameter has a random range. Turn one of those knobs and Rand lets go of it: the value stays where you put it, and only its modulators (audio, beat, LFO) still move the parameter around it.</p>
+<ul>
+<li><strong>What you see:</strong> a pin and a white ring on the knob, a white LED on the Twister, and a pin with the number of held parameters beside the die on the deck's source row.</li>
+<li><strong>Hand one back:</strong> tap the knob, or middle-click it on screen. It blinks and stays put until the Rand wave next turns, then glides on from there. Tap again while it blinks to keep it. A value without a knob has a <strong>Held: hand back to Rand</strong> button under its slider in Edit.</li>
+<li><strong>Hand them all back:</strong> click the number beside the die. The die itself, loading a preset or source, changing Style and stopping Rand also end every hold.</li>
+<li>The mouse, learned MIDI mappings and OSC hold a parameter the same way.</li>
 </ul>
 <p><a id="twister-walkthrough"></a></p>
 <h4 id="walkthrough-load-an-effect-onto-deck-a-with-only-the-twister">Walkthrough: load an effect onto Deck A with only the Twister</h4>
@@ -2599,11 +2636,13 @@ Each rotary mapping includes an editable <strong>Step</strong> multiplier to dia
 <li><strong>Library:</strong> a preset or generator loads onto the deck the crossfader is moving away from, a BG queue item onto Deck BG, a transition onto the mixer. In the FX tab, a tap applies the item to the live deck (a single effect goes into the first empty slot, the last slot if all are full; a chain replaces the deck's chain) and <strong>Shift + tap</strong> adds it to the FX queue. Holding Shift, the side buttons add to the BG queue and step the tab and list backwards.</li>
 <li><strong>Unified browser:</strong> a fresh tab starts in the list. <strong>Right-bottom</strong> moves on to the queues and <strong>Shift +</strong> it goes back to the folder tree. In the tree, turning moves a cursor (an outline) over the visible folders and playlists without changing the list; a <strong>tap</strong> selects the folder or playlist under it, which fills the list and clears the list's selection. A playlist is just a tree entry, so there is no separate playlist pane.</li>
 <li>The FX queue transport commands (<code>fx.queue_next/prev</code>, <code>fx.bg_queue_next/prev</code>) have no free button in the built-in profile; map them in your own profile.</li>
+<li><strong>Sets and Styles:</strong> <code>show.set_next/prev</code> and <code>show.style_next/prev</code> step through your saved <a href="../presets_and_library/#sets-and-styles">Sets and Styles</a>. They have no button in the built-in profile either; map them in your own, or use <strong>MIDI Learn</strong> in the Set and Style menus.</li>
 </ul>
 <p><a id="twister-lights"></a></p>
 <h4 id="rings-and-leds">Rings and LEDs</h4>
 <p>The Twister mirrors the screen. Each encoder's ring shows its knob's value, and its LED takes the colour of the row it controls. A knob with nothing to control goes dark: an empty or bypassed FX slot, or a blank position on a focused effect's parameter page (its ring still shows the value).</p>
 <ul>
+<li><strong>White</strong> means you hold that knob against Rand; blinking white means it is about to rejoin (see <a href="#rand-hold">Taking a knob from Rand</a>).</li>
 <li>LEDs can't show greys, so on the MIXER page the Master row is red (the screen keeps its greys) and Transitions stay cyan.</li>
 <li><strong>The clock knob</strong> (knob 13, the first knob of the Clock row on the MIXER page) is the beat light: its LED sits dim plum and flashes light plum on every beat and orange on beat 1 of the bar, and its ring shows the tempo across the beat tracker's BPM search range (Preferences → Tempo &amp; Sync). <strong>Push it to tap tempo</strong> (the same as the TAP button); turning it does nothing. On the stock firmware the ring brightness pulses instead of the colour. While a Library or picker is browsing, the knob does its browse job instead.</li>
 <li>On pages with a pinned FX row (A/B, BG/PV, MIXER) the FX row's LED is a shifted hue of its source row's, so the four LEDs of a bank differ.</li>

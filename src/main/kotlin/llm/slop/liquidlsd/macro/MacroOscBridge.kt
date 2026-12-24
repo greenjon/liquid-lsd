@@ -63,6 +63,7 @@ object MacroOscBridge {
             val knob = bank.knobs.getOrNull(idx) ?: return false
             val clamped = value.coerceIn(0f, 1f)
             knob.value = clamped
+            MacroEngine.touchedByHand(knob)
             broadcast(address, clamped)
             return true
         }

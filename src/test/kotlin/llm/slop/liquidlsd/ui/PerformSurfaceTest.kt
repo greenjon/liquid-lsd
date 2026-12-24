@@ -4,9 +4,15 @@ import io.mockk.every
 import io.mockk.mockk
 import kotlinx.serialization.json.JsonPrimitive
 import llm.slop.liquidlsd.macro.FxMacroSync
+import llm.slop.liquidlsd.macro.MacroBinding
 import llm.slop.liquidlsd.macro.MacroEngine
+import llm.slop.liquidlsd.macro.MacroTargetType
 import llm.slop.liquidlsd.parameters.MeterType
+import llm.slop.liquidlsd.parameters.ModulatableParameter
+import llm.slop.liquidlsd.parameters.ParameterResolver
+import llm.slop.liquidlsd.parameters.RandHold
 import llm.slop.liquidlsd.presets.FxOps
+import llm.slop.liquidlsd.rendering.DeckMorphController
 import llm.slop.liquidlsd.rendering.FxChain
 import llm.slop.liquidlsd.rendering.Mixer
 import llm.slop.liquidlsd.rendering.Shader
@@ -116,6 +122,46 @@ class PerformSurfaceTest {
         surface().turn(40, 0.5f)
         surface().primary(-1)
         surface().secondary(99)
+    }
+
+    @Test
+    fun turningAKnobUnderRandHoldsItAndTapsReleaseAndRetakeIt() {
+        val scale = ModulatableParameter(0.5f, randomizeBase = true).apply { baseMin = 0f; baseMax = 1f }
+        every { mixer.getParameterPaths("Mixer") } returns listOf("Deck A/Scale" to scale)
+        val control = page().knobs[1]!!.control
+        control.value = 0.5f
+        control.bindings.clear()
+        control.bindings.add(MacroBinding(parameterId = "Deck A/Scale", targetType = MacroTargetType.PARAM_BASE_VALUE, minVal = 0f, maxVal = 1f))
+        MacroEngine.invalidate()
+        ParameterResolver.clearCache()
+        MacroEngine.tick(mixer)
+        val morph = DeckMorphController { listOf(scale) }
+        morph.update(0.2f)
+        var now = 0L
+        val surface = PerformSurface(UITheme, ctx, state, mixer, nowNanos = { now })
+        fun led() = surface.knobLights()[1]!!.let { listOf(it.r, it.g, it.b) }
+        val white = listOf(1f, 1f, 1f)
+        val row = led()
+
+        surface.turn(1, 0.1f)
+        val held = control.value
+        assertEquals(RandHold.HELD, scale.randHold)
+        assertEquals(white, led())
+
+        surface.primary(1)
+        assertEquals(RandHold.RELEASING, scale.randHold)
+        assertEquals(held, control.value, "a releasing tap must not reset the knob")
+        assertEquals(white, led())
+        now = PerformSurface.PICKUP_BLINK_HALF_PERIOD_NANOS
+        assertEquals(row, led(), "it blinks while it waits to rejoin")
+
+        surface.primary(1)
+        assertEquals(RandHold.HELD, scale.randHold, "a second tap takes it again")
+
+        morph.stop()
+        surface.primary(1)
+        assertEquals(PerformSurface.LABEL_KNOB_DEFAULT, control.value, "without Rand a tap resets, as before")
+        ParameterResolver.clearCache()
     }
 
     @Test

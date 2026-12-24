@@ -365,7 +365,7 @@ object FxChainHeader {
         val v = wet.coerceIn(0f, 1f)
         val label = FxMacroSync.labelFor(bankId)
         if (label != null && llm.slop.liquidlsd.macro.KnobDrive.setViaKnob("$label/FX/FX${slotIdx + 1}/DryWet", slot.dryWet, v)) return
-        slot.dryWet.baseValue = v
+        slot.dryWet.setBaseByHand(v)
     }
 
     private fun drawFocusedEffectButton(

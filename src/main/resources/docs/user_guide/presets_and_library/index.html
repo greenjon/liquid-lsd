@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -51,7 +51,7 @@
       
     
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -694,6 +694,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sets-and-styles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sets and Styles
+      
+    </span>
+  </a>
   
 </li>
       
@@ -1859,6 +1870,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#sets-and-styles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sets and Styles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#playlists-setlists" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2323,21 +2345,71 @@
 </tbody>
 </table>
 <p>On a fresh install, Master FX starts with <em>warmth</em>, Deck A with <em>mercury</em>, Deck B with <em>chrome</em>, Deck BG with <em>hyperspace</em>, and Deck PV with <em>prism</em>. The decks start playing too: <em>groove-mandala</em> on A (on air), <em>tunnel-synthwave</em> on B, <em>ambient-tides</em> on BG and <em>julia-groove</em> on PV. Eject a deck to start from a blank one.</p>
-<p>An existing library keeps the chains it already has. Choose <strong>Restore Factory Presets</strong> (Sources tab <strong>⋮</strong>) to add the new ones; it never overwrites a file you have.</p>
+<p><strong>Updates.</strong> When a new version of the app changes its factory presets, FX chains, transitions, playlists or Styles, your library follows at the next launch, and a message says how many changed:</p>
+<ul>
+<li>One you haven't edited becomes the new version. A name or tags you gave it stay.</li>
+<li>One you edited is kept as it is. One you deleted stays deleted; <strong>Restore Factory Presets</strong> (Sources tab <strong>⋮</strong>) brings it back, and never overwrites a file you have.</li>
+<li>New ones are added.</li>
+<li>One the app no longer ships moves to <code>library/.retired/</code>, unless you edited, renamed or tagged it, or a playlist, Set, favorite or your last session uses it. To keep it, move it back; it won't be moved again.</li>
+</ul>
 <h3 id="fx-playlists-lsdfxplay">FX Playlists (<code>.lsdfxplay</code>)</h3>
 <p>FX playlists are entries under <strong>Playlists</strong> in the FX tree. Select one to edit it like a preset playlist: drag singles/chains in from the list to insert them, drag rows to reorder, and double-click an entry to apply it. Entries whose file is gone are listed below the playlist's rows instead, with <strong>Find</strong>, <strong>Locate...</strong> and <strong>Remove</strong> (see <a href="#playlists-setlists">Playlists</a>).</p>
 <h3 id="ab-fx-queues-ab-and-bg">A/B FX Queues (A/B and BG)</h3>
-<p>On the <strong>Queues</strong> tab the two FX columns are independent <strong>live FX queues</strong> — volatile, RAM-only sequences of FX singles/chains you can improvise with mid-set:</p>
+<p>On the <strong>Queues</strong> tab the two FX columns are independent <strong>live FX queues</strong> — sequences of FX singles/chains you can improvise with mid-set. Like the other queues, they come back when you restart the app:</p>
 <ul>
 <li><strong><code>&lt;</code> / <code>&gt;</code></strong> — Step to the previous/next queued FX item and apply it. Each item is a whole look: a chain replaces the deck's chain, and a single effect replaces it too (it goes into Slot 1 and the other slots are emptied). That differs from a Library double-click, which adds a single effect to the chain.</li>
 <li><strong>🔁 Repeat</strong> — Cycle back to the start when the bottom of the queue is reached.</li>
 <li><strong>🔀 Shuffle</strong> — Play items in random order.</li>
 <li><strong>⋮ menu</strong> (right of the column caption) — <strong>Export as playlist...</strong> saves the current live queue as a new <code>.lsdfxplay</code> playlist; <strong>Clear queue</strong> empties it.</li>
 <li><strong>Drag-and-drop</strong> — Reorder items within a queue, or drag a preset/chain from the list to append or insert it.</li>
-<li><strong>No Auto button</strong> on the FX queues: they have no timer of their own and step with <code>&lt;</code> / <code>&gt;</code>, the controller, or their deck's preset queue.</li>
+<li><strong><code>▶/⏸</code> Auto</strong> — Steps the queue by itself, every 30 seconds. To set your own pace, add modulation to <strong>A/B FX Queue Next</strong> or <strong>BG FX Queue Next</strong> (<strong>MST › CTRL</strong> in Edit), such as a square LFO every 8 bars; the timer then rests. Like <code>&lt;</code> / <code>&gt;</code>, Auto replaces the deck's whole chain, including changes you haven't saved. A queue with only one item, already playing, is left alone.</li>
 <li><strong>Double-click</strong> an item to jump straight to it. Pressing the MIDI controller's accept on a queue item does the same: it moves the queue position, fades to the loaded deck and advances the transition queue.</li>
 </ul>
 <p>The <strong>A/B queue</strong> applies to whichever of Deck A/B is currently dominant on the crossfader; the <strong>BG queue</strong> always applies to Deck BG.</p>
+<hr />
+<h2 id="sets-and-styles">Sets and Styles</h2>
+<p>Two kinds of file hold a show you have prepared. They are separate, so any Set can run under any Style:</p>
+<ul>
+<li>A <strong>Set</strong> is <em>what plays</em>: the contents of all five queues, with each queue's Repeat and Shuffle.</li>
+<li>A <strong>Style</strong> is <em>how it moves</em>: the modulation on the Randomize triggers (A, B, BG, PV, All) and on all five queues' previous/next triggers, Auto on or off for each queue, and the crossfade time.</li>
+</ul>
+<p>Neither one saves what is on the decks, the levels, the FX chains or the tempo. MIDI and OSC mappings aren't saved in them either, so a controller keeps working whatever you load.</p>
+<p>The <strong>Set</strong> and <strong>Style</strong> menus are on the Library's tab line, to the right of the tabs. Each button shows the loaded name, with a <code>*</code> when the queues or triggers have changed since it was saved. In a menu:</p>
+<ul>
+<li><strong>Pick a name</strong> to load it. Ctrl+Z puts back what was there.</li>
+<li><strong>Save</strong> writes the current state to the loaded file; <strong>Save As...</strong> makes a new one. <strong>Rename...</strong> and <strong>Delete...</strong> act on the loaded one. Deleting a file doesn't change the queues or triggers.</li>
+<li><strong>Previous / Next</strong> steps through the list in alphabetical order and wraps round. Open its submenu for <strong>Go</strong>, <strong>MIDI Learn</strong> and <strong>OSC Learn</strong>, to change Set or Style from a controller. You can also give the steps a key in <strong>Preferences → Shortcuts</strong> (none is set at first).</li>
+</ul>
+<p><strong>Loading a Set doesn't change the picture.</strong> The five queues are replaced and none has started, so the next advance plays the first item. If Auto-VJ is on and you had already loaded a preset onto the waiting deck, that preset still plays first. Files that are gone are left out, and a message says how many.</p>
+<p><strong>Loading a Style takes effect at once, without a jump.</strong> A running morph holds the current picture until its wave next reaches an end, then glides on from there. With a slow Style that can take several bars.</p>
+<table>
+<thead>
+<tr>
+<th>Factory Style</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hard Cuts</strong></td>
+<td>Next preset every bar with a near-instant crossfade, new effects every 3 bars; BG and its effects change every 4 bars</td>
+</tr>
+<tr>
+<td><strong>4-Bar Morphs</strong></td>
+<td>Decks A, B and BG glide to a new random look every 4 bars; new effects every 8 bars, next preset every 16 bars</td>
+</tr>
+<tr>
+<td><strong>Slow Drift</strong></td>
+<td>Morphs of 16 bars or more and 20-second crossfades; new effects every 32 bars, next preset every 64 bars</td>
+</tr>
+<tr>
+<td><strong>Hands On</strong></td>
+<td>Nothing automatic: Auto off and no modulation on the triggers</td>
+</tr>
+</tbody>
+</table>
+<p>They are ordinary files, so change and save them as you like. <strong>Restore Factory Presets</strong> brings back any you delete. Effects change only if there is something in the FX queues.</p>
+<p>Sets are stored in <code>library/sets/</code> (<code>.lsdset</code>) and Styles in <code>library/styles/</code> (<code>.lsdstyle</code>). A Set links to presets, as a playlist does, and follows them when you rename or move them in the app.</p>
 <hr />
 <h2 id="playlists-setlists">Playlists (Setlists)</h2>
 <p>Playlists are where you build your setlist; they appear under <strong>Playlists</strong> in the Sources folder tree. Playlists are <code>.lsdplay</code> files — simple ordered lists of presets.</p>
@@ -2364,6 +2436,7 @@
 <p>When the queue is playing, the crossfader moves automatically between decks as presets transition. Grabbing the crossfader manually immediately pauses Auto-VJ so you have direct control.</p>
 <hr />
 <h2 id="bg-queue-deck-bg">BG Queue (Deck BG)</h2>
+<p>With Auto on, the BG Queue moves on every 30 seconds, or at the pace of the modulation on <strong>BG Queue Next</strong> (<strong>MST › CTRL</strong> in Edit) if there is any.</p>
 <p>The BG Queue works the same way as the main queue but drives Deck BG independently. Add presets with <code>Shift+Q</code>. Background transitions use dip-to-black fades — double-click or right-click a queued item to choose between an instant cut or a fade.</p>
 <hr />
 <h2 id="curated-transitions-suite-transition-presets">Curated Transitions Suite &amp; Transition Presets</h2>

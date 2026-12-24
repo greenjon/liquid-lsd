@@ -21,6 +21,7 @@ import llm.slop.liquidlsd.presets.TransitionQueueManager
 import llm.slop.liquidlsd.osc.OscLearnState
 import llm.slop.liquidlsd.osc.OscMappingManager
 import llm.slop.liquidlsd.parameters.ParameterResolver
+import llm.slop.liquidlsd.parameters.RandHold
 import llm.slop.liquidlsd.ui.browser.BrowserDeckButtons
 import llm.slop.liquidlsd.ui.browser.PresetListPanel
 import java.io.File
@@ -709,6 +710,7 @@ class PerformanceMatrixPanel {
                 val isMidiLearning = midiPath != null &&
                     parametersState.midiLearnTarget.let { it is MidiLearnTarget.MacroTarget && it.macroPath == midiPath }
                 val knobLabel = control.label.ifEmpty { knobFallbackLabel(knobIdx) }
+                val hold = MacroEngine.randHoldOf(control)
 
                 ImGui.setCursorScreenPos(gridStartX + geo.knobX(col), knobTopY)
                 // The widget draws the face only -- the caption and value readout go into the fixed strip/extras below.
@@ -750,11 +752,18 @@ class PerformanceMatrixPanel {
                     },
                     // The Super Knob ignores it (centring it would move every linked slot at once, as on the Twister);
                     // a focused parameter goes back to its own default, like its ⟲ button.
-                    onReset = when (val under = spec.under) {
+                    randHold = hold,
+                    // On a knob held out of the Rand morph it hands the knob back, as a tap on the Twister does.
+                    onReset = if (hold == RandHold.HELD) ({ MacroEngine.releaseToRand(control) })
+                    else if (hold == RandHold.RELEASING) ({ MacroEngine.touchedByHand(control) })
+                    else when (val under = spec.under) {
                         is UnderKnob.ParamCell -> under.param?.let { p -> { llm.slop.liquidlsd.macro.FxMacroSync.resetFocusParam(control, p) } }
                         else -> if (spec.side is SideButtons.ChainLink) NO_RESET else null
                     },
-                    onChanged = { newVal -> control.value = newVal }
+                    onChanged = { newVal ->
+                        control.value = newVal
+                        MacroEngine.touchedByHand(control)
+                    }
                 )
 
                 // The strip: the knob's caption, or the FX slot / focused-parameter cell.

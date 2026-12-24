@@ -1,6 +1,7 @@
 package llm.slop.liquidlsd.rendering
 
 import llm.slop.liquidlsd.parameters.CvModulator
+import llm.slop.liquidlsd.parameters.RandHold
 import llm.slop.liquidlsd.parameters.RollSpace
 import llm.slop.liquidlsd.parameters.MeterType
 import llm.slop.liquidlsd.parameters.ModulatableParameter
@@ -407,5 +408,100 @@ class MorphStateTest {
         assertEquals(param.baseValue, knob)
         controller.update(0.5f)
         assertEquals(param.baseValue, knob)
+    }
+
+    // --- Holding a parameter out of the Rand morph ---
+
+    private fun ranged(base: Float = 0.5f) = ModulatableParameter(baseValue = base, randomizeBase = true).apply { baseMin = 0f; baseMax = 1f }
+
+    /** A slow triangle between 0 and 1, [frames] steps from [from]. */
+    private fun wave(frame: Int, period: Int = 200): Float = (frame % period).let { if (it < period / 2) it * 2f / period else 2f - it * 2f / period }
+
+    @Test
+    fun aHeldParameterKeepsItsValueAcrossTurnsWhileOthersMove() {
+        val held = ranged(); val free = ranged()
+        val c = DeckMorphController { listOf(held, free) }
+        for (f in 0..30) c.update(wave(f))
+        held.setBaseByHand(0.77f)
+        assertEquals(1, c.heldCount())
+        val before = free.baseValue
+        var moved = 0f
+        for (f in 31..700) {
+            c.update(wave(f))
+            assertEquals(0.77f, held.baseValue)
+            moved = maxOf(moved, abs(free.baseValue - before))
+        }
+        assertTrue(moved > 0.01f, "the free parameter should keep morphing")
+    }
+
+    @Test
+    fun aReleasedParameterStaysPutUntilTheTurnThenGlidesWithoutAJump() {
+        val p = ranged()
+        val c = DeckMorphController { listOf(p) }
+        for (f in 0..30) c.update(wave(f))
+        p.setBaseByHand(0.77f)
+        c.update(wave(31))
+        p.releaseToRand()
+        for (f in 32..98) { c.update(wave(f)); assertEquals(0.77f, p.baseValue) }
+        assertEquals(RandHold.RELEASING, p.randHold)
+        var last = p.baseValue
+        var travelled = 0f
+        for (f in 99..199) {
+            c.update(wave(f))
+            assertTrue(abs(p.baseValue - last) < 0.05f, "jumped from $last to ${p.baseValue} at frame $f")
+            travelled += abs(p.baseValue - last)
+            last = p.baseValue
+        }
+        assertEquals(RandHold.NONE, p.randHold)
+        assertTrue(travelled > 0.001f, "it should be morphing again")
+    }
+
+    @Test
+    fun noHoldWithoutARunningMorphAndStoppingEndsHolds() {
+        val p = ranged()
+        val c = DeckMorphController { listOf(p) }
+        p.setBaseByHand(0.3f)
+        assertEquals(RandHold.NONE, p.randHold)
+        c.update(0.2f)
+        p.setBaseByHand(0.3f)
+        assertEquals(RandHold.HELD, p.randHold)
+        c.stop()
+        assertEquals(RandHold.NONE, p.randHold)
+        c.update(0.2f)
+        assertEquals(RandHold.NONE, p.randHold, "a restarted Rand must not bring the hold back")
+    }
+
+    @Test
+    fun theDieRollsAHeldParameterAndClearsTheHold() {
+        val p = ranged()
+        val c = DeckMorphController { listOf(p) }
+        c.update(0.2f)
+        p.setBaseByHand(0.77f)
+        p.baseMin = 0.1f; p.baseMax = 0.2f
+        c.forceRandomize()
+        assertTrue(p.baseValue in 0.1f..0.2f)
+        assertEquals(RandHold.NONE, p.randHold)
+    }
+
+    @Test
+    fun aLoadDropsTheHoldAndKeepsTheLoadedValue() {
+        val p = ranged()
+        val c = DeckMorphController { listOf(p) }
+        c.update(0.2f)
+        p.setBaseByHand(0.77f)
+        c.update(0.21f)
+        p.baseValue = 0.1f // what the preset brings
+        c.dropHolds()
+        c.update(0.22f)
+        assertEquals(RandHold.NONE, p.randHold)
+        assertEquals(0.1f, p.baseValue, 0.0001f)
+    }
+
+    @Test
+    fun aParameterWithoutARandomRangeIsNeverHeld() {
+        val p = ModulatableParameter(baseValue = 0.5f)
+        DeckMorphController { listOf(p) }.update(0.2f)
+        p.setBaseByHand(0.3f)
+        assertEquals(RandHold.NONE, p.randHold)
     }
 }

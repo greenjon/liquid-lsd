@@ -55,6 +55,36 @@ class ModulatableParameter(
      */
     @Volatile
     var baseDriver: BaseDriver? = null
+
+    /** The Rand morph that last wrote this parameter's base value; only counts while it is [RandDriver.running]. */
+    @Volatile
+    var randDriver: RandDriver? = null
+
+    /** Whether a hand holds this parameter out of the Rand morph. Read [randHold], which is NONE while no morph runs. */
+    @Volatile
+    internal var randHoldState: RandHold = RandHold.NONE
+
+    val randHold: RandHold
+        get() = if (randDriver?.running == true) randHoldState else RandHold.NONE
+
+    /**
+     * A person moved this parameter: a running Rand morph lets go of its base value until [releaseToRand]. Does nothing
+     * while no morph drives it. Every by-hand write calls this; the morph, a restore and undo must not.
+     */
+    fun holdFromRand() {
+        if (randDriver?.running == true && metaDrivenBy == null) randHoldState = RandHold.HELD
+    }
+
+    /** Hands a held parameter back: it stays put until the wave next turns, then glides on from there. */
+    fun releaseToRand() {
+        if (randHoldState == RandHold.HELD) randHoldState = RandHold.RELEASING
+    }
+
+    /** Sets the base value by hand (see [holdFromRand]). */
+    fun setBaseByHand(v: Float) {
+        baseValue = v
+        holdFromRand()
+    }
     val history = CvHistoryBuffer(historySize)
 
     /**
@@ -317,6 +347,14 @@ class ModulatableParameter(
         copy.midiMapMax = this.midiMapMax
         return copy
     }
+}
+
+/** Who has a parameter's base value while Rand runs: the morph (NONE), a hand (HELD), or the morph again from the wave's next turn (RELEASING). */
+enum class RandHold { NONE, HELD, RELEASING }
+
+/** A morph that writes base values continuously (see [ModulatableParameter.randDriver]). */
+interface RandDriver {
+    val running: Boolean
 }
 
 /** Whatever owns a parameter's base value and must move with it (a macro knob, see [ModulatableParameter.baseDriver]). */

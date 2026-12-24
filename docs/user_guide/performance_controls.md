@@ -283,6 +283,7 @@ Each row shows one half (source or FX), so no `SRC`/`FX` switching is needed on 
 |---|---|---|---|
 | **Turn** | moves the knob | moves the slot's Metaknob | moves the parameter |
 | **Tap the switch** | reset to centre | bypass or un-bypass that slot | reset to the parameter's default |
+| **Tap a knob held against Rand** (white LED) | hand it back to Rand | - | hand it back to Rand |
 | **Hold the switch and turn** | fine adjustment (10× slower) | same | same |
 | **Shift + tap** | - | focus that slot | next parameter page |
 | **Shift + tap on knob 1 of a focused row** | - | leave focus | - |
@@ -293,6 +294,16 @@ Each row shows one half (source or FX), so no `SRC`/`FX` switching is needed on 
 - **Shift** is the bottom button on the Twister's left side (the same physical button on every bank).
 - **Fast turns accelerate** up to 4×; slow turns stay exact.
 - **Your own mappings win.** If you have learned a mapping on a specific Twister channel/CC, that mapping still runs and the profile ignores that input.
+
+<a id="rand-hold"></a>
+#### Taking a knob from Rand
+
+While a deck's **Rand** trigger is modulated (as in the 4-Bar Morphs and Slow Drift Styles), Rand keeps moving every knob whose parameter has a random range. Turn one of those knobs and Rand lets go of it: the value stays where you put it, and only its modulators (audio, beat, LFO) still move the parameter around it.
+
+- **What you see:** a pin and a white ring on the knob, a white LED on the Twister, and a pin with the number of held parameters beside the die on the deck's source row.
+- **Hand one back:** tap the knob, or middle-click it on screen. It blinks and stays put until the Rand wave next turns, then glides on from there. Tap again while it blinks to keep it. A value without a knob has a **Held: hand back to Rand** button under its slider in Edit.
+- **Hand them all back:** click the number beside the die. The die itself, loading a preset or source, changing Style and stopping Rand also end every hold.
+- The mouse, learned MIDI mappings and OSC hold a parameter the same way.
 
 <a id="twister-walkthrough"></a>
 #### Walkthrough: load an effect onto Deck A with only the Twister
@@ -353,6 +364,7 @@ The side buttons change meaning with the view:
 
 The Twister mirrors the screen. Each encoder's ring shows its knob's value, and its LED takes the colour of the row it controls. A knob with nothing to control goes dark: an empty or bypassed FX slot, or a blank position on a focused effect's parameter page (its ring still shows the value).
 
+- **White** means you hold that knob against Rand; blinking white means it is about to rejoin (see [Taking a knob from Rand](#rand-hold)).
 - LEDs can't show greys, so on the MIXER page the Master row is red (the screen keeps its greys) and Transitions stay cyan.
 - **The clock knob** (knob 13, the first knob of the Clock row on the MIXER page) is the beat light: its LED sits dim plum and flashes light plum on every beat and orange on beat 1 of the bar, and its ring shows the tempo across the beat tracker's BPM search range (Preferences → Tempo & Sync). **Push it to tap tempo** (the same as the TAP button); turning it does nothing. On the stock firmware the ring brightness pulses instead of the colour. While a Library or picker is browsing, the knob does its browse job instead.
 - On pages with a pinned FX row (A/B, BG/PV, MIXER) the FX row's LED is a shifted hue of its source row's, so the four LEDs of a bank differ.

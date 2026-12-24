@@ -8,6 +8,12 @@
 - **Startup messages can be read.** One that Auto-VJ's first loads covered up is shown again (`ui/ToastOverlay.kt`).
 - The unit tests no longer write factory files into the developer's own library: one ran Restore Factory Presets there, another put back 16 retired FX chains on every run.
 
+### New: Your Hand Wins Over Rand (`rendering/MorphState.kt`, `parameters/ModulatableParameter.kt`, `macro/MacroEngine.kt`, `ui/PerformSurface.kt`)
+- **Turning a knob while Rand is running now sticks.** Rand used to write the knob back on the next frame, so with a Style like 4-Bar Morphs or Slow Drift most source knobs felt dead. Now Rand lets go of a parameter you move, and its audio and beat modulators keep playing around your setting.
+- **A held knob shows a pin and a white ring,** and a white LED on the Twister. The deck's source row shows how many are held, beside the die.
+- **Tap the knob to hand it back** (middle-click on screen). It blinks, then glides on from where you left it when the Rand wave next turns, without a jump. Clicking the count hands back the whole deck. The die, loading something else and changing Style also release.
+- It works the same from the Twister, the mouse, MIDI and OSC.
+
 ### New: Sets and Styles (`presets/ShowFiles.kt`, `presets/ShowSets.kt`, `presets/ShowStyles.kt`, `ui/ShowMenus.kt`, `defaults/styles/`)
 - **A Set saves what plays:** the contents of all five queues, with Repeat and Shuffle. Loading one leaves the picture alone; the new queues start at the next advance.
 - **A Style saves how the show moves:** the modulation on the Randomize and queue triggers, Auto on or off, and the crossfade time. It changes at once, without a jump in the picture.

@@ -7,6 +7,8 @@ import imgui.flag.ImGuiKey
 import imgui.flag.ImGuiMouseCursor
 import imgui.type.ImString
 import llm.slop.liquidlsd.parameters.MeterType
+import llm.slop.liquidlsd.parameters.RandHold
+import llm.slop.liquidlsd.utils.TimeSource
 import java.util.Locale
 import kotlin.math.PI
 import kotlin.math.cos
@@ -133,6 +135,9 @@ object MacroKnobWidget {
 
     const val DRAG_LOCK_DEADZONE_PX = 3.0f
 
+    /** Half period of the pin's blink while a released knob waits to rejoin the Rand morph (as on the Twister). */
+    private const val HOLD_BLINK_MS = 250L
+
     var activeKnobId: String? = null
         internal set
     var dragStartX: Float = 0f
@@ -223,6 +228,8 @@ object MacroKnobWidget {
          * see [llm.slop.liquidlsd.macro.MacroOscBridge]. Pass null to omit the line.
          */
         oscAddress: String? = null,
+        /** Drawn as a pin on the rim and a white ring while a hand holds the knob out of the Rand morph; blinks while it waits to rejoin. */
+        randHold: RandHold = RandHold.NONE,
         onSelect: () -> Unit = {},
         onToggleLearn: () -> Unit = {},
         /** Replaces the middle-click reset to [defaultValue] (e.g. a parameter's own default, or nothing at all). */
@@ -442,6 +449,19 @@ object MacroKnobWidget {
             dl.addCircle(cx, cy, radius + 1.5f, borderCol, 32, thickness)
         }
 
+        // Held out of the Rand morph: a white ring outside the rim and a pin at the upper right.
+        if (randHold == RandHold.HELD || (randHold == RandHold.RELEASING && (TimeSource.getEpochMillis() / HOLD_BLINK_MS) % 2L == 0L)) {
+            val white = ImGui.colorConvertFloat4ToU32(1f, 1f, 1f, 0.95f)
+            dl.addCircle(cx, cy, radius + 4f, white, 32, 2f)
+            session.uiTheme.withFont(UITheme.FontLevel.CAPTION) {
+                val sz = ImGui.calcTextSize(Icons.PIN)
+                val px = cx + radius * 0.80f
+                val py = cy - radius * 0.80f
+                dl.addCircleFilled(px, py, maxOf(sz.x, sz.y) * 0.62f, ImGui.colorConvertFloat4ToU32(0.08f, 0.08f, 0.10f, 1f), 16)
+                dl.addText(px - sz.x / 2f, py - sz.y / 2f, white, Icons.PIN)
+            }
+        }
+
         // In-face text: either active text editor, authored overlay, or subtle hover/drag readout
         if (isEditingThis) {
             val inputW = (diameter * 0.74f).coerceAtLeast(36f)
@@ -507,6 +527,11 @@ object MacroKnobWidget {
             leftClick = "inspect"
             doubleClick = "type"
             rightClick = "MIDI Learn"
+            when (randHold) {
+                RandHold.HELD -> middleClick = "hand back to Rand (you moved it, so Rand leaves it alone)"
+                RandHold.RELEASING -> middleClick = "keep holding (it rejoins Rand when the wave next turns)"
+                RandHold.NONE -> {}
+            }
             if (oscAddress != null) {
                 osc = "$oscAddress (always live, no OSC Learn needed)"
             }

@@ -10,6 +10,7 @@ import llm.slop.liquidlsd.macro.FxMacroSync
 import llm.slop.liquidlsd.macro.MacroControl
 import llm.slop.liquidlsd.macro.MacroEngine
 import llm.slop.liquidlsd.parameters.MeterType
+import llm.slop.liquidlsd.parameters.RandHold
 import llm.slop.liquidlsd.ui.browser.QueueDrop
 import llm.slop.liquidlsd.ui.browser.QueueKnobs
 import llm.slop.liquidlsd.ui.browser.QueueOps
@@ -170,16 +171,26 @@ internal class PerformSurface(
         lastTouchedKnob = knob
         val control = knob(knob)?.control ?: return
         control.value = (control.value + delta).coerceIn(0f, 1f)
+        MacroEngine.touchedByHand(control)
     }
 
     override fun primary(knob: Int) {
         lastTouchedKnob = knob
         val target = knob(knob) ?: return
+        // A knob held out of the Rand morph: the tap hands it back. While it waits to rejoin, a second tap takes it again.
+        if (target.spec.under !is UnderKnob.SlotCell) when (MacroEngine.randHoldOf(target.control)) {
+            RandHold.HELD -> { MacroEngine.releaseToRand(target.control); return }
+            RandHold.RELEASING -> { MacroEngine.touchedByHand(target.control); return }
+            RandHold.NONE -> {}
+        }
         when (val under = target.spec.under) {
             is UnderKnob.SlotCell -> toggleBypass(target.bankId, under.slotIndex)
             is UnderKnob.ParamCell -> under.param?.let { FxMacroSync.resetFocusParam(target.control, it) }
             // The Super Knob (knob 1 of an FX row in group mode) ignores a tap: resetting it would move every linked slot at once.
-            is UnderKnob.Label -> if (target.spec.side !is SideButtons.ChainLink) target.control.value = LABEL_KNOB_DEFAULT
+            is UnderKnob.Label -> if (target.spec.side !is SideButtons.ChainLink) {
+                target.control.value = LABEL_KNOB_DEFAULT
+                MacroEngine.touchedByHand(target.control)
+            }
         }
     }
 
@@ -253,7 +264,8 @@ internal class PerformSurface(
 
     /**
      * Ring = the knob's value; LED = its row's accent colour, dark where nothing is there to
-     * control (an empty or bypassed FX slot, a blank parameter page position). A linked FX slot still
+     * control (an empty or bypassed FX slot, a blank parameter page position). A knob held out of the Rand morph is
+     * white, blinking white / row colour while it waits to rejoin. A linked FX slot still
      * waiting for the Super Knob (Pickup mode) blinks its LED amber / dark and, where the device can
      * dim rings (stock firmware), shows a dimmed ring; see [pickupLight].
      */
@@ -265,12 +277,14 @@ internal class PerformSurface(
         val blinkOn = (nowNanos() / PICKUP_BLINK_HALF_PERIOD_NANOS) % 2L == 0L
         for (target in knobBuffer) {
             lightBuffer.add(target?.let {
+                val hold = MacroEngine.randHoldOf(it.control)
+                val white = hold == RandHold.HELD || (hold == RandHold.RELEASING && blinkOn)
                 if (isAwaitingPickup(it)) pickupLight(it, blinkOn)
                 else KnobLight(
                     value = it.control.value,
-                    r = it.accent[0],
-                    g = it.accent[1],
-                    b = it.accent[2],
+                    r = if (white) 1f else it.accent[0],
+                    g = if (white) 1f else it.accent[1],
+                    b = if (white) 1f else it.accent[2],
                     lit = isLit(it),
                     meterType = it.spec.meterType
                 )
