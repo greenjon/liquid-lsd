@@ -14,7 +14,7 @@
         <link rel="prev" href="../macros_and_rack/">
       
       
-        <link rel="next" href="../web_broadcast/">
+        <link rel="next" href="../twister/">
       
       
         
@@ -663,6 +663,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../twister/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Midi Fighter Twister
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1486,16 +1514,9 @@
 </table>
 <p>MIDI and OSC are both <strong>off by default</strong>. Turn them on in <strong>Preferences</strong> (<code>Ctrl+P</code>) under <strong>MIDI Controls</strong> and <strong>OSC Controls</strong>. Each tab has a live monitor that shows every incoming message, which is the quickest way to check that a device is talking to the app.</p>
 <h2 id="the-midi-fighter-twister">The Midi Fighter Twister</h2>
-<p>The Twister is the controller the app is built around. Its 16 encoders are the 16 knobs of the Performance Matrix: the 4×4 grid on the hardware mirrors the 4×4 grid on screen, and whatever a row is showing is what its encoders control.</p>
-<ul>
-<li><strong>Pages.</strong> The hardware banks (or, in native mode, the top-right side button) step through the Perform pages: <strong>A/B</strong>, <strong>BG/PV</strong> and <strong>MIXER</strong>. The screen follows the hardware, and clicking a tab on screen moves the encoders to match.</li>
-<li><strong>Effects.</strong> On an FX row the first knob is the chain's Super Knob and the other three are the slots' Metaknobs. A tap on a knob's switch bypasses a slot, and <strong>Shift</strong> + tap focuses it so the whole row becomes that effect's parameters.</li>
-<li><strong>Chain view.</strong> <strong>Shift</strong> + tap a deck's source knob and the whole Twister becomes that deck: one row per FX slot, then its source row at the bottom, so all three effects are under your hands. The bottom-right side button turns Load on, which swaps the bottom row for loading: knob 16 scrolls the effect list, as it does in every browse mode, and knobs 13-15 load the highlighted effect into slot 1, 2 or 3.</li>
-<li><strong>Browsing.</strong> The side buttons open the Library and the source and effect pickers, so you can load a source or effect without touching the mouse.</li>
-<li><strong>Lights.</strong> Rings show each knob's value. Knob 13 on the MIXER page pulses on the beat, shows the tempo and taps tempo when pushed. In Pickup mode, an FX slot waiting for the Super Knob blinks amber.</li>
-<li><strong>Native mode.</strong> With the optional XT firmware, rings change style to suit each parameter and the switch LEDs show the row colour.</li>
-</ul>
-<p>Setup, every gesture, a worked example and troubleshooting are in <a href="../performance_controls/#controller-profiles-midi-fighter-twister">Controller Profiles: Midi Fighter Twister</a>. Jump straight to <a href="../performance_controls/#twister-setup">one-time setup</a>, <a href="../performance_controls/#twister-gestures">gestures</a>, <a href="../performance_controls/#twister-side-buttons">side buttons</a> or the <a href="../performance_controls/#twister-xt">XT firmware mode</a>. To change what a page controls, see <a href="../performance_controls/#perform-pages">Perform Pages</a>.</p>
+<p>The Twister is the controller the app is built around. Its 16 knobs are the 16 knobs on screen, and its side buttons open the Library and load sources and effects, so you can play a whole set without the mouse.</p>
+<p><a href="../twister/"><img alt="What each Twister knob and button does on the main page" src="../images/twister/perform.svg" /></a></p>
+<p><strong><a href="../twister/">Midi Fighter Twister</a></strong> has a diagram like this for every view, the <a href="../twister/#twister-setup">one-time setup</a>, a <a href="../twister/#twister-walkthrough">first walkthrough</a> and a <a href="../images/twister/twister-cheat-sheet.pdf">cheat sheet to print</a>.</p>
 <h2 id="other-midi-controllers">Other MIDI controllers</h2>
 <ol>
 <li>Connect the controller and enable <strong>Preferences → MIDI Controls → Enable MIDI Subsystem</strong>. New devices are picked up without restarting.</li>

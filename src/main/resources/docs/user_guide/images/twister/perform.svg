@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 662" font-family="Roboto, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img">
+<title>Midi Fighter Twister: Perform: pages A/B and BG/PV</title>
+<defs>
+<marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B4BAC0"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F2F2F2"/></marker>
+<marker id="s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FFE066"/></marker>
+</defs>
+<rect width="960" height="662" rx="14" fill="#15181B"/>
+<text x="480.0" y="34.0" font-size="24" fill="#FFFFFF" text-anchor="middle" font-weight="700">Perform: pages A/B and BG/PV</text>
+<text x="480.0" y="59.0" font-size="14" fill="#B4BAC0" text-anchor="middle" font-weight="400">The 16 knobs are the 16 knobs on screen. BG/PV is the same with Deck BG on top and Deck PV below.</text>
+<rect x="190" y="84" width="580" height="520" rx="16" fill="#23282D" stroke="#4A525A" stroke-width="2"/>
+<rect x="206" y="94" width="548" height="96" rx="10" fill="#2D3339"/>
+<circle cx="271.5" cy="132" r="23" fill="#0E1012" stroke="#F57900" stroke-width="5"/>
+<text x="271.5" y="138.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">1</text>
+<path d="M247.7 110.6A32 32 0 0 1 295.3 110.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<circle cx="410.5" cy="132" r="23" fill="#0E1012" stroke="#F57900" stroke-width="5"/>
+<text x="410.5" y="138.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">2</text>
+<path d="M386.7 110.6A32 32 0 0 1 434.3 110.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<circle cx="549.5" cy="132" r="23" fill="#0E1012" stroke="#F57900" stroke-width="5"/>
+<text x="549.5" y="138.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">3</text>
+<path d="M525.7 110.6A32 32 0 0 1 573.3 110.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<circle cx="688.5" cy="132" r="23" fill="#0E1012" stroke="#F57900" stroke-width="5"/>
+<text x="688.5" y="138.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">4</text>
+<path d="M664.7 110.6A32 32 0 0 1 712.3 110.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<text x="480.0" y="177" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan font-size="14" font-weight="700">Deck A SOURCE</tspan><tspan dx="12" fill="#B4BAC0">tap</tspan><tspan dx="4">centre</tspan><tspan dx="12" fill="#FFE066">shift+tap</tspan><tspan dx="4">Chain view</tspan></text>
+<rect x="206.0" y="198" width="131.0" height="142" rx="10" fill="#2D3339"/>
+<circle cx="271.5" cy="236" r="23" fill="#0E1012" stroke="#F5F300" stroke-width="5"/>
+<text x="271.5" y="242.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">5</text>
+<path d="M247.7 214.6A32 32 0 0 1 295.3 214.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<text x="271.5" y="279.0" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">Super Knob</text>
+<text x="271.5" y="297" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#B4BAC0">turn</tspan><tspan dx="4">all linked slots</tspan></text>
+<text x="271.5" y="313" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#FFE066">shift+tap</tspan><tspan dx="4">Link All</tspan></text>
+<rect x="345.0" y="198" width="131.0" height="142" rx="10" fill="#2D3339"/>
+<circle cx="410.5" cy="236" r="23" fill="#0E1012" stroke="#F5F300" stroke-width="5"/>
+<text x="410.5" y="242.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">6</text>
+<path d="M386.7 214.6A32 32 0 0 1 434.3 214.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<text x="410.5" y="279.0" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">FX slot 1</text>
+<text x="410.5" y="297" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#B4BAC0">turn</tspan><tspan dx="4">Metaknob</tspan></text>
+<text x="410.5" y="313" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#B4BAC0">tap</tspan><tspan dx="4">bypass</tspan></text>
+<text x="410.5" y="329" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#FFE066">shift+tap</tspan><tspan dx="4">focus</tspan></text>
+<rect x="484.0" y="198" width="131.0" height="142" rx="10" fill="#2D3339"/>
+<circle cx="549.5" cy="236" r="23" fill="#0E1012" stroke="#F5F300" stroke-width="5"/>
+<text x="549.5" y="242.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">7</text>
+<path d="M525.7 214.6A32 32 0 0 1 573.3 214.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<text x="549.5" y="279.0" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">FX slot 2</text>
+<text x="549.5" y="297" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#B4BAC0">turn</tspan><tspan dx="4">Metaknob</tspan></text>
+<text x="549.5" y="313" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#B4BAC0">tap</tspan><tspan dx="4">bypass</tspan></text>
+<text x="549.5" y="329" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#FFE066">shift+tap</tspan><tspan dx="4">focus</tspan></text>
+<rect x="623.0" y="198" width="131.0" height="142" rx="10" fill="#2D3339"/>
+<circle cx="688.5" cy="236" r="23" fill="#0E1012" stroke="#F5F300" stroke-width="5"/>
+<text x="688.5" y="242.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">8</text>
+<path d="M664.7 214.6A32 32 0 0 1 712.3 214.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<text x="688.5" y="279.0" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">FX slot 3</text>
+<text x="688.5" y="297" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#B4BAC0">turn</tspan><tspan dx="4">Metaknob</tspan></text>
+<text x="688.5" y="313" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#B4BAC0">tap</tspan><tspan dx="4">bypass</tspan></text>
+<text x="688.5" y="329" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#FFE066">shift+tap</tspan><tspan dx="4">focus</tspan></text>
+<rect x="206" y="348" width="548" height="96" rx="10" fill="#2D3339"/>
+<circle cx="271.5" cy="386" r="23" fill="#0E1012" stroke="#3465A4" stroke-width="5"/>
+<text x="271.5" y="392.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">9</text>
+<path d="M247.7 364.6A32 32 0 0 1 295.3 364.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<circle cx="410.5" cy="386" r="23" fill="#0E1012" stroke="#3465A4" stroke-width="5"/>
+<text x="410.5" y="392.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">10</text>
+<path d="M386.7 364.6A32 32 0 0 1 434.3 364.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<circle cx="549.5" cy="386" r="23" fill="#0E1012" stroke="#3465A4" stroke-width="5"/>
+<text x="549.5" y="392.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">11</text>
+<path d="M525.7 364.6A32 32 0 0 1 573.3 364.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<circle cx="688.5" cy="386" r="23" fill="#0E1012" stroke="#3465A4" stroke-width="5"/>
+<text x="688.5" y="392.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">12</text>
+<path d="M664.7 364.6A32 32 0 0 1 712.3 364.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<text x="480.0" y="431" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan font-size="14" font-weight="700">Deck B SOURCE</tspan><tspan dx="12" fill="#B4BAC0">tap</tspan><tspan dx="4">centre</tspan><tspan dx="12" fill="#FFE066">shift+tap</tspan><tspan dx="4">Chain view</tspan></text>
+<rect x="206.0" y="452" width="131.0" height="142" rx="10" fill="#2D3339"/>
+<circle cx="271.5" cy="490" r="23" fill="#0E1012" stroke="#3B34A4" stroke-width="5"/>
+<text x="271.5" y="496.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">13</text>
+<path d="M247.7 468.6A32 32 0 0 1 295.3 468.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<text x="271.5" y="533.0" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">Super Knob</text>
+<text x="271.5" y="551" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#B4BAC0">turn</tspan><tspan dx="4">all linked slots</tspan></text>
+<text x="271.5" y="567" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#FFE066">shift+tap</tspan><tspan dx="4">Link All</tspan></text>
+<rect x="345.0" y="452" width="131.0" height="142" rx="10" fill="#2D3339"/>
+<circle cx="410.5" cy="490" r="23" fill="#0E1012" stroke="#3B34A4" stroke-width="5"/>
+<text x="410.5" y="496.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">14</text>
+<path d="M386.7 468.6A32 32 0 0 1 434.3 468.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<text x="410.5" y="533.0" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">FX slot 1</text>
+<text x="410.5" y="551" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#B4BAC0">turn</tspan><tspan dx="4">Metaknob</tspan></text>
+<text x="410.5" y="567" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#B4BAC0">tap</tspan><tspan dx="4">bypass</tspan></text>
+<text x="410.5" y="583" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#FFE066">shift+tap</tspan><tspan dx="4">focus</tspan></text>
+<rect x="484.0" y="452" width="131.0" height="142" rx="10" fill="#2D3339"/>
+<circle cx="549.5" cy="490" r="23" fill="#0E1012" stroke="#3B34A4" stroke-width="5"/>
+<text x="549.5" y="496.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">15</text>
+<path d="M525.7 468.6A32 32 0 0 1 573.3 468.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<text x="549.5" y="533.0" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">FX slot 2</text>
+<text x="549.5" y="551" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#B4BAC0">turn</tspan><tspan dx="4">Metaknob</tspan></text>
+<text x="549.5" y="567" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#B4BAC0">tap</tspan><tspan dx="4">bypass</tspan></text>
+<text x="549.5" y="583" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#FFE066">shift+tap</tspan><tspan dx="4">focus</tspan></text>
+<rect x="623.0" y="452" width="131.0" height="142" rx="10" fill="#2D3339"/>
+<circle cx="688.5" cy="490" r="23" fill="#0E1012" stroke="#3B34A4" stroke-width="5"/>
+<text x="688.5" y="496.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">16</text>
+<path d="M664.7 468.6A32 32 0 0 1 712.3 468.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<text x="688.5" y="533.0" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">FX slot 3</text>
+<text x="688.5" y="551" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#B4BAC0">turn</tspan><tspan dx="4">Metaknob</tspan></text>
+<text x="688.5" y="567" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#B4BAC0">tap</tspan><tspan dx="4">bypass</tspan></text>
+<text x="688.5" y="583" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#FFE066">shift+tap</tspan><tspan dx="4">focus</tspan></text>
+<rect x="183" y="164.0" width="14" height="48" rx="5" fill="#B4BAC0"/>
+<path d="M152 188.0H178" stroke="#F2F2F2" stroke-width="2" marker-end="url(#t)"/>
+<text x="146.0" y="185.0" font-size="15" fill="#F2F2F2" text-anchor="end" font-weight="700">Back (Esc)</text>
+<text x="146.0" y="204.0" font-size="13" fill="#FFE066" text-anchor="end" font-weight="400">shift: Edit on / off</text>
+<rect x="183" y="320.0" width="14" height="48" rx="5" fill="#B4BAC0"/>
+<path d="M152 344.0H178" stroke="#F2F2F2" stroke-width="2" marker-end="url(#t)"/>
+<text x="146.0" y="341.0" font-size="15" fill="#F2F2F2" text-anchor="end" font-weight="700">Link All on / off</text>
+<text x="146.0" y="360.0" font-size="13" fill="#FFE066" text-anchor="end" font-weight="400">shift: tap tempo</text>
+<rect x="183" y="476.0" width="14" height="48" rx="5" fill="#FFE066"/>
+<path d="M152 500.0H178" stroke="#FFE066" stroke-width="2" marker-end="url(#s)"/>
+<text x="146.0" y="505.0" font-size="15" fill="#FFE066" text-anchor="end" font-weight="700">SHIFT (hold)</text>
+<rect x="763" y="164.0" width="14" height="48" rx="5" fill="#B4BAC0"/>
+<path d="M808 188.0H782" stroke="#F2F2F2" stroke-width="2" marker-end="url(#t)"/>
+<text x="814.0" y="185.0" font-size="15" fill="#F2F2F2" text-anchor="start" font-weight="700">Next page</text>
+<text x="814.0" y="204.0" font-size="13" fill="#FFE066" text-anchor="start" font-weight="400">shift: previous page</text>
+<rect x="763" y="320.0" width="14" height="48" rx="5" fill="#B4BAC0"/>
+<path d="M808 344.0H782" stroke="#F2F2F2" stroke-width="2" marker-end="url(#t)"/>
+<text x="814.0" y="341.0" font-size="15" fill="#F2F2F2" text-anchor="start" font-weight="700">Open Library</text>
+<text x="814.0" y="360.0" font-size="13" fill="#FFE066" text-anchor="start" font-weight="400">shift: Library, FX tab</text>
+<rect x="763" y="476.0" width="14" height="48" rx="5" fill="#B4BAC0"/>
+<path d="M808 500.0H782" stroke="#F2F2F2" stroke-width="2" marker-end="url(#t)"/>
+<text x="814.0" y="497.0" font-size="15" fill="#F2F2F2" text-anchor="start" font-weight="700">Browse</text>
+<text x="814.0" y="516.0" font-size="13" fill="#FFE066" text-anchor="start" font-weight="400">shift: Pair view</text>
+<text x="814.0" y="534.0" font-size="13" fill="#B4BAC0" text-anchor="start" font-weight="400">for the row you touched</text>
+<text x="480.0" y="642.0" font-size="13" fill="#B4BAC0" text-anchor="middle" font-weight="400">tap = press and release   •   hold+turn = fine adjustment   •   yellow = while holding Shift (left-bottom)</text>
+</svg>

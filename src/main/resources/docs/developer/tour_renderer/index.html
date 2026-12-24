@@ -595,6 +595,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../user_guide/twister/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Midi Fighter Twister
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../user_guide/web_broadcast/" class="md-nav__link">
         
   
@@ -1757,7 +1785,7 @@ Edit grid: <code>cv_&lt;param path&gt;_&lt;label|val|midi|lfo|seq|audio&gt;</cod
 <h2 id="the-walkthrough-videos">The walkthrough videos</h2>
 <p>One script per video in <code>tours/</code>: <code>overview.json</code> (seven chapters, about 8 minutes, opening with the pipeline diagram), <code>modulation.json</code> (grid, LFO, audio, step sequencer, muting; about 4 minutes), and first drafts of <code>fx_chains.json</code> (about 4.8 minutes), <code>mixing.json</code> (3.8), <code>library.json</code> (2.8), <code>hardware.json</code> (2), <code>output.json</code> (2), each to be embedded on its user-guide page. A UI change re-renders only the videos it touches. In a deck's bound Browse (click the source name) a single click on a row loads it, so scripts show loads with <code>move</code> + <code>click</code> on <code>browser_row_*</code> keys instead of <code>load_source</code>. Things tour mode cannot show: MIDI and OSC are off, so their Preferences panels show the disabled state and nothing arrives (the learn ring and panels are what the Hardware video shows); a menu or modal opened by a click is real (avoid items that open windows or write files, close Save dialogs with <code>btnid_cancelSavePreset</code>); Output View is <code>output_view</code>, not the F key (GLFW key callbacks are ignored). Their soundtrack <code>tours/beat.wav</code> is a generated placeholder (<code>scripts/make_tour_beat.sh</code>, not committed) until the licensed track arrives; the script only names the file, so swapping it changes nothing else.</p>
 <h2 id="the-website-tour-page">The website tour page</h2>
-<p><code>scripts/build_website.py</code> generates <code>/tour/</code> from the rendered videos (<code>--tours DIR</code>; default <code>tours/out</code> if it holds a render, else <code>tours/draft</code>). Video order, titles, summaries and the docs page each video links to live in <code>website/data/tour.json</code>. For every chapter it copies <code>clips/&lt;id&gt;.mp4</code> (the whole chapter, silent) to <code>tour/media/&lt;video&gt;/</code> and <code>loops/&lt;id&gt;.mp4</code> (its first <code>clipSec</code>, at most 20 s) to <code>tour/media/&lt;video&gt;/loops/</code> for the chapters <code>landing.json</code> features, and reads <code>chapters.json</code> + <code>captions.json</code>. It writes the chapter list and the full "Every caption" transcript as static HTML (readable without JS, indexable) and embeds the data as JSON for <code>website/assets/js/tour.js</code>: looping clip with YouTube-style overlay controls (play, prev, next bottom-left; Autoplay next, speed 0.5x-2x and fullscreen bottom-right; a draggable seek line above them; hidden 5 s after the cursor stops moving and at once when it leaves, back on any movement), <code>NN / total</code> counter and chapter title below the video with the current caption under it, keys arrows/space/k/f, Autoplay next on by default (a clip plays once and the next chapter starts), captions synced to the clip, click a transcript line to seek, deep links <code>#&lt;video&gt;/&lt;chapter&gt;</code>. The site header (<code>site.js</code>) fades out 3 s after scrolling stops when the page is not at the top, and any scroll brings it back; it stays while hovered, focused or with the mobile menu open. Hero videos are not published; re-render a video and rebuild the site and the page follows. Videos with no render are skipped. The same build inserts each video's chapter clips (click-to-play, linked back to the tour) after the intro paragraph of the user-guide page named in <code>tour.json</code> (<code>inject_clips</code>); the repo's <code>docs/</code> and the in-app copy stay free of media, so they never show broken video. <code>docs/user_guide/hardware.md</code> is the Hardware video's page; it links into the existing MIDI/Twister/OSC sections of <code>performance_controls.md</code> rather than repeating them.</p>
+<p><code>scripts/build_website.py</code> generates <code>/tour/</code> from the rendered videos (<code>--tours DIR</code>; default <code>tours/out</code> if it holds a render, else <code>tours/draft</code>). Video order, titles, summaries and the docs page each video links to live in <code>website/data/tour.json</code>. For every chapter it copies <code>clips/&lt;id&gt;.mp4</code> (the whole chapter, silent) to <code>tour/media/&lt;video&gt;/</code> and <code>loops/&lt;id&gt;.mp4</code> (its first <code>clipSec</code>, at most 20 s) to <code>tour/media/&lt;video&gt;/loops/</code> for the chapters <code>landing.json</code> features, and reads <code>chapters.json</code> + <code>captions.json</code>. It writes the chapter list and the full "Every caption" transcript as static HTML (readable without JS, indexable) and embeds the data as JSON for <code>website/assets/js/tour.js</code>: looping clip with YouTube-style overlay controls (play, prev, next bottom-left; Autoplay next, speed 0.5x-2x and fullscreen bottom-right; a draggable seek line above them; hidden 5 s after the cursor stops moving and at once when it leaves, back on any movement), <code>NN / total</code> counter and chapter title below the video with the current caption under it, keys arrows/space/k/f, Autoplay next on by default (a clip plays once and the next chapter starts), captions synced to the clip, click a transcript line to seek, deep links <code>#&lt;video&gt;/&lt;chapter&gt;</code>. The site header (<code>site.js</code>) fades out 3 s after scrolling stops when the page is not at the top, and any scroll brings it back; it stays while hovered, focused or with the mobile menu open. Hero videos are not published; re-render a video and rebuild the site and the page follows. Videos with no render are skipped. The same build inserts each video's chapter clips (click-to-play, linked back to the tour) after the intro paragraph of the user-guide page named in <code>tour.json</code> (<code>inject_clips</code>); the repo's <code>docs/</code> and the in-app copy stay free of media, so they never show broken video. <code>docs/user_guide/hardware.md</code> is the Hardware video's page; it links to <code>twister.md</code> and the MIDI and OSC sections of <code>performance_controls.md</code> rather than repeating them.</p>
 <h2 id="publishing-the-site">Publishing the site</h2>
 <p>Videos and their posters are not on GitHub Pages: the build links them at <code>MEDIA_URL</code> (<code>build_website.py</code>, https://www.spaz.org/~gj/liquid-lsd-files, Apache with range requests) and writes them to <code>&lt;build&gt;/tour/media/</code>, which <code>publish_site.sh</code> copies to the server first with <code>rsync -c</code> over SSH (<code>MEDIA_SSH</code>; key login), so only changed videos upload. Captions (<code>tour/captions/*.vtt</code>) stay on the site, since browsers refuse cross-origin caption tracks. <code>--media-url file://...</code> previews a build locally. <code>scripts/publish_site.sh</code> builds the site and pushes it to <code>greenjon/liquid-lsd-site</code> (cloned next to this repo on first run); that repo's Actions workflow (<code>website/deploy/pages.yml</code>) deploys it to GitHub Pages at <code>liquid-lsd.greenjon.com</code> (<code>SITE_HOST</code> in <code>build_website.py</code>; the build writes <code>CNAME</code> and <code>.nojekyll</code>). The site repo holds no media since 2026-10-20 (its history was squashed then); <code>--squash</code> still resets its history to one commit. Pass <code>--tours tours/out</code> (or leave the default) to choose which render is published; check that you are not publishing draft renders.</p>
 <p>Each chapter also gets a <code>.jpg</code> thumbnail (a frame a few seconds into its clip, made with ffmpeg at site build time), used as the <code>poster</code> on the tour page and the docs clips.</p>

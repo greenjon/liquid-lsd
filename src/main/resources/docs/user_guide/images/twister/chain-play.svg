@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 682" font-family="Roboto, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img">
+<title>Midi Fighter Twister: Chain view: playing</title>
+<defs>
+<marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B4BAC0"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F2F2F2"/></marker>
+<marker id="s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FFE066"/></marker>
+</defs>
+<rect width="960" height="682" rx="14" fill="#15181B"/>
+<text x="480.0" y="34.0" font-size="24" fill="#FFFFFF" text-anchor="middle" font-weight="700">Chain view: playing</text>
+<text x="480.0" y="59.0" font-size="14" fill="#B4BAC0" text-anchor="middle" font-weight="400">One deck&#x27;s three effects and its source. Shift+tap one of the deck&#x27;s source knobs to get here.</text>
+<rect x="190" y="84" width="580" height="518" rx="16" fill="#23282D" stroke="#4A525A" stroke-width="2"/>
+<rect x="206.0" y="94" width="131.0" height="126" rx="10" fill="#2D3339"/>
+<circle cx="271.5" cy="132" r="23" fill="#0E1012" stroke="#F5CB00" stroke-width="5"/>
+<text x="271.5" y="138.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">1</text>
+<path d="M247.7 110.6A32 32 0 0 1 295.3 110.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<text x="271.5" y="175.0" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">Slot 1 Metaknob</text>
+<text x="271.5" y="193" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#B4BAC0">tap</tspan><tspan dx="4">bypass</tspan></text>
+<rect x="345.0" y="94" width="131.0" height="126" rx="10" fill="#2D3339"/>
+<circle cx="410.5" cy="132" r="23" fill="#0E1012" stroke="#F5CB00" stroke-width="5"/>
+<text x="410.5" y="138.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">2</text>
+<path d="M386.7 110.6A32 32 0 0 1 434.3 110.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<text x="410.5" y="175.0" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">Parameter 1</text>
+<text x="410.5" y="193" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#B4BAC0">tap</tspan><tspan dx="4">default</tspan></text>
+<text x="410.5" y="209" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#FFE066">shift+tap</tspan><tspan dx="4">more</tspan></text>
+<rect x="484.0" y="94" width="131.0" height="126" rx="10" fill="#2D3339"/>
+<circle cx="549.5" cy="132" r="23" fill="#0E1012" stroke="#F5CB00" stroke-width="5"/>
+<text x="549.5" y="138.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">3</text>
+<path d="M525.7 110.6A32 32 0 0 1 573.3 110.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<text x="549.5" y="175.0" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">Parameter 2</text>
+<text x="549.5" y="193" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#B4BAC0">tap</tspan><tspan dx="4">default</tspan></text>
+<text x="549.5" y="209" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#FFE066">shift+tap</tspan><tspan dx="4">more</tspan></text>
+<rect x="623.0" y="94" width="131.0" height="126" rx="10" fill="#2D3339"/>
+<circle cx="688.5" cy="132" r="23" fill="#0E1012" stroke="#F5CB00" stroke-width="5"/>
+<text x="688.5" y="138.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">4</text>
+<path d="M664.7 110.6A32 32 0 0 1 712.3 110.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<text x="688.5" y="175.0" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">Parameter 3</text>
+<text x="688.5" y="193" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#B4BAC0">tap</tspan><tspan dx="4">default</tspan></text>
+<text x="688.5" y="209" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#FFE066">shift+tap</tspan><tspan dx="4">more</tspan></text>
+<rect x="206.0" y="228" width="131.0" height="126" rx="10" fill="#2D3339"/>
+<circle cx="271.5" cy="266" r="23" fill="#0E1012" stroke="#F5F300" stroke-width="5"/>
+<text x="271.5" y="272.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">5</text>
+<path d="M247.7 244.6A32 32 0 0 1 295.3 244.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<text x="271.5" y="309.0" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">Slot 2 Metaknob</text>
+<text x="271.5" y="327" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#B4BAC0">tap</tspan><tspan dx="4">bypass</tspan></text>
+<rect x="345.0" y="228" width="131.0" height="126" rx="10" fill="#2D3339"/>
+<circle cx="410.5" cy="266" r="23" fill="#0E1012" stroke="#F5F300" stroke-width="5"/>
+<text x="410.5" y="272.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">6</text>
+<path d="M386.7 244.6A32 32 0 0 1 434.3 244.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<text x="410.5" y="309.0" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">Parameter 1</text>
+<text x="410.5" y="327" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#B4BAC0">tap</tspan><tspan dx="4">default</tspan></text>
+<text x="410.5" y="343" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#FFE066">shift+tap</tspan><tspan dx="4">more</tspan></text>
+<rect x="484.0" y="228" width="131.0" height="126" rx="10" fill="#2D3339"/>
+<circle cx="549.5" cy="266" r="23" fill="#0E1012" stroke="#F5F300" stroke-width="5"/>
+<text x="549.5" y="272.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">7</text>
+<path d="M525.7 244.6A32 32 0 0 1 573.3 244.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<text x="549.5" y="309.0" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">Parameter 2</text>
+<text x="549.5" y="327" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#B4BAC0">tap</tspan><tspan dx="4">default</tspan></text>
+<text x="549.5" y="343" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#FFE066">shift+tap</tspan><tspan dx="4">more</tspan></text>
+<rect x="623.0" y="228" width="131.0" height="126" rx="10" fill="#2D3339"/>
+<circle cx="688.5" cy="266" r="23" fill="#0E1012" stroke="#F5F300" stroke-width="5"/>
+<text x="688.5" y="272.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">8</text>
+<path d="M664.7 244.6A32 32 0 0 1 712.3 244.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<text x="688.5" y="309.0" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">Parameter 3</text>
+<text x="688.5" y="327" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#B4BAC0">tap</tspan><tspan dx="4">default</tspan></text>
+<text x="688.5" y="343" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#FFE066">shift+tap</tspan><tspan dx="4">more</tspan></text>
+<rect x="206.0" y="362" width="131.0" height="126" rx="10" fill="#2D3339"/>
+<circle cx="271.5" cy="400" r="23" fill="#0E1012" stroke="#CEF500" stroke-width="5"/>
+<text x="271.5" y="406.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">9</text>
+<path d="M247.7 378.6A32 32 0 0 1 295.3 378.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<text x="271.5" y="443.0" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">Slot 3 Metaknob</text>
+<text x="271.5" y="461" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#B4BAC0">tap</tspan><tspan dx="4">bypass</tspan></text>
+<rect x="345.0" y="362" width="131.0" height="126" rx="10" fill="#2D3339"/>
+<circle cx="410.5" cy="400" r="23" fill="#0E1012" stroke="#CEF500" stroke-width="5"/>
+<text x="410.5" y="406.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">10</text>
+<path d="M386.7 378.6A32 32 0 0 1 434.3 378.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<text x="410.5" y="443.0" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">Parameter 1</text>
+<text x="410.5" y="461" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#B4BAC0">tap</tspan><tspan dx="4">default</tspan></text>
+<text x="410.5" y="477" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#FFE066">shift+tap</tspan><tspan dx="4">more</tspan></text>
+<rect x="484.0" y="362" width="131.0" height="126" rx="10" fill="#2D3339"/>
+<circle cx="549.5" cy="400" r="23" fill="#0E1012" stroke="#CEF500" stroke-width="5"/>
+<text x="549.5" y="406.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">11</text>
+<path d="M525.7 378.6A32 32 0 0 1 573.3 378.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<text x="549.5" y="443.0" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">Parameter 2</text>
+<text x="549.5" y="461" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#B4BAC0">tap</tspan><tspan dx="4">default</tspan></text>
+<text x="549.5" y="477" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#FFE066">shift+tap</tspan><tspan dx="4">more</tspan></text>
+<rect x="623.0" y="362" width="131.0" height="126" rx="10" fill="#2D3339"/>
+<circle cx="688.5" cy="400" r="23" fill="#0E1012" stroke="#CEF500" stroke-width="5"/>
+<text x="688.5" y="406.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">12</text>
+<path d="M664.7 378.6A32 32 0 0 1 712.3 378.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<text x="688.5" y="443.0" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">Parameter 3</text>
+<text x="688.5" y="461" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#B4BAC0">tap</tspan><tspan dx="4">default</tspan></text>
+<text x="688.5" y="477" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan fill="#FFE066">shift+tap</tspan><tspan dx="4">more</tspan></text>
+<rect x="206" y="496" width="548" height="96" rx="10" fill="#2D3339"/>
+<circle cx="271.5" cy="534" r="23" fill="#0E1012" stroke="#F57900" stroke-width="5"/>
+<text x="271.5" y="540.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">13</text>
+<path d="M247.7 512.6A32 32 0 0 1 295.3 512.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<circle cx="410.5" cy="534" r="23" fill="#0E1012" stroke="#F57900" stroke-width="5"/>
+<text x="410.5" y="540.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">14</text>
+<path d="M386.7 512.6A32 32 0 0 1 434.3 512.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<circle cx="549.5" cy="534" r="23" fill="#0E1012" stroke="#F57900" stroke-width="5"/>
+<text x="549.5" y="540.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">15</text>
+<path d="M525.7 512.6A32 32 0 0 1 573.3 512.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<circle cx="688.5" cy="534" r="23" fill="#0E1012" stroke="#F57900" stroke-width="5"/>
+<text x="688.5" y="540.0" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">16</text>
+<path d="M664.7 512.6A32 32 0 0 1 712.3 512.6" fill="none" stroke="#B4BAC0" stroke-width="2" marker-start="url(#m)" marker-end="url(#m)"/>
+<text x="480.0" y="579" font-size="13" text-anchor="middle" fill="#F2F2F2"><tspan font-size="14" font-weight="700">Deck A SOURCE</tspan><tspan dx="12" fill="#B4BAC0">tap</tspan><tspan dx="4">centre</tspan><tspan dx="12" fill="#FFE066">shift+tap</tspan><tspan dx="4">leave Chain view</tspan></text>
+<rect x="183" y="163.6" width="14" height="48" rx="5" fill="#B4BAC0"/>
+<path d="M152 187.6H178" stroke="#F2F2F2" stroke-width="2" marker-end="url(#t)"/>
+<text x="146.0" y="192.6" font-size="15" fill="#F2F2F2" text-anchor="end" font-weight="700">Leave Chain view</text>
+<rect x="183" y="319.0" width="14" height="48" rx="5" fill="#B4BAC0"/>
+<path d="M152 343.0H178" stroke="#F2F2F2" stroke-width="2" marker-end="url(#t)"/>
+<text x="146.0" y="340.0" font-size="15" fill="#F2F2F2" text-anchor="end" font-weight="700">Link All on / off</text>
+<text x="146.0" y="359.0" font-size="13" fill="#FFE066" text-anchor="end" font-weight="400">shift: tap tempo</text>
+<rect x="183" y="474.4" width="14" height="48" rx="5" fill="#FFE066"/>
+<path d="M152 498.4H178" stroke="#FFE066" stroke-width="2" marker-end="url(#s)"/>
+<text x="146.0" y="503.4" font-size="15" fill="#FFE066" text-anchor="end" font-weight="700">SHIFT (hold)</text>
+<rect x="763" y="163.6" width="14" height="48" rx="5" fill="#B4BAC0"/>
+<path d="M808 187.6H782" stroke="#F2F2F2" stroke-width="2" marker-end="url(#t)"/>
+<text x="814.0" y="184.6" font-size="15" fill="#F2F2F2" text-anchor="start" font-weight="700">Next deck</text>
+<text x="814.0" y="203.6" font-size="13" fill="#FFE066" text-anchor="start" font-weight="400">shift: previous deck</text>
+<rect x="763" y="319.0" width="14" height="48" rx="5" fill="#B4BAC0"/>
+<path d="M808 343.0H782" stroke="#F2F2F2" stroke-width="2" marker-end="url(#t)"/>
+<text x="814.0" y="340.0" font-size="15" fill="#F2F2F2" text-anchor="start" font-weight="700">Open Library</text>
+<text x="814.0" y="359.0" font-size="13" fill="#FFE066" text-anchor="start" font-weight="400">shift: Library, FX tab</text>
+<rect x="763" y="474.4" width="14" height="48" rx="5" fill="#B4BAC0"/>
+<path d="M808 498.4H782" stroke="#F2F2F2" stroke-width="2" marker-end="url(#t)"/>
+<text x="814.0" y="503.4" font-size="15" fill="#F2F2F2" text-anchor="start" font-weight="700">Start loading</text>
+<text x="480.0" y="640.0" font-size="13" fill="#F2F2F2" text-anchor="middle" font-weight="400">more = the effect&#x27;s next three parameters.</text>
+<text x="480.0" y="662.0" font-size="13" fill="#B4BAC0" text-anchor="middle" font-weight="400">tap = press and release   •   hold+turn = fine adjustment   •   yellow = while holding Shift (left-bottom)</text>
+</svg>

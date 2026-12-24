@@ -1,0 +1,2049 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for the Liquid LSD real-time graphics and audio workstation.">
+      
+      
+      
+      
+        <link rel="prev" href="../hardware/">
+      
+      
+        <link rel="next" href="../web_broadcast/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Midi Fighter Twister - Liquid LSD</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="dark" data-md-color-primary="teal" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#midi-fighter-twister" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Liquid LSD" class="md-header__button md-logo" aria-label="Liquid LSD" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Liquid LSD
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Midi Fighter Twister
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="dark" data-md-color-primary="teal" data-md-color-accent="cyan"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="cyan"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/greenjon/liquid-lsd" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Liquid LSD" class="md-nav__button md-logo" aria-label="Liquid LSD" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Liquid LSD
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/greenjon/liquid-lsd" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../your_workspace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your Workspace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../visual_sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visual Sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../presets_and_library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Presets & Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../output_and_recording/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Output & Recording
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../performance_controls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance Controls
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../macros_and_rack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Macro Controls & the Perform View
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hardware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Midi Fighter Twister
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Midi Fighter Twister
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-basics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The basics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#getting-around" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Getting around
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#perform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Perform
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Perform">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#focusing-an-effect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Focusing an effect
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#browsing-for-one-slot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Browsing for one slot
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#library" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Library
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chain-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chain view
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-the-app-asks-about-unsaved-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the app asks about unsaved changes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-time-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One-time setup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#walkthrough-load-an-effect-onto-deck-a" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Walkthrough: load an effect onto Deck A
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rings-and-leds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rings and LEDs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#optional-xt-firmware-and-native-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optional: XT firmware and native mode
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#your-own-profiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your own profiles
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web_broadcast/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Broadcast
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli_usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command Line Usage & Startup Options
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developer Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Developer Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer/audio_dsp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real-Time Audio & DSP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer/beat_sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Beat Sync & Stability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer/modulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modulation Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer/rendering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenGL Rendering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer/export_pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Media Export & Recording Pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer/web_subsystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Subsystem & Broadcast Protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer/flame_source/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fractal Flame Source
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer/clean_room_provenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clean-Room Provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer/ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UI Architecture & ImGui
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer/imgui_upgrade_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ImGui Version & ARM64 Notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer/preset_management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preset & Queue Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer/build_arm64_linux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build for ARM64 Linux
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer/unified_control_mapping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unified Control Mapping Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer/cli_and_screenshot_automation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI & Automated Screen Capture Pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer/tour_renderer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tour Renderer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer/audit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Audit Blueprint
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer/audit_web_tv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web TV Audit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer/ops_tuning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations & Tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../release_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release Notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licenses/SHADERS_LICENSE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licenses & Credits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-basics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The basics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#getting-around" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Getting around
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#perform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Perform
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Perform">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#focusing-an-effect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Focusing an effect
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#browsing-for-one-slot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Browsing for one slot
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#library" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Library
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chain-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chain view
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-the-app-asks-about-unsaved-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the app asks about unsaved changes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-time-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One-time setup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#walkthrough-load-an-effect-onto-deck-a" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Walkthrough: load an effect onto Deck A
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rings-and-leds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rings and LEDs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#optional-xt-firmware-and-native-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optional: XT firmware and native mode
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#your-own-profiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your own profiles
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="midi-fighter-twister">Midi Fighter Twister</h1>
+<p>The Twister's 16 knobs are the 16 knobs on screen. Plug it in and the app recognises it, with nothing to learn or map. This page shows what every knob and button does in each view.</p>
+<p><strong>On this page:</strong> <a href="#twister-map">getting around</a> · <a href="#twister-layout">Perform</a> · <a href="#twister-focus">focusing an effect</a> · <a href="#twister-browse">browsing</a> · <a href="#twister-library">Library</a> · <a href="#twister-chain">Chain view</a> · <a href="#twister-setup">setup</a> · <a href="#twister-walkthrough">walkthrough</a> · <a href="#twister-lights">lights</a> · <a href="#twister-troubleshooting">troubleshooting</a></p>
+<p><strong>To print:</strong> the <a href="../images/twister/twister-cheat-sheet.pdf">cheat sheet (PDF)</a> has all the views on one A4 sheet, two sides. Click any diagram here to see it full size.</p>
+<p>First time with this Twister? Do the <a href="#twister-setup">one-time setup</a> first.</p>
+<p><a id="twister-gestures"></a></p>
+<h2 id="the-basics">The basics</h2>
+<p><a href="../images/twister/device.svg"><img alt="The Twister's 16 knobs, numbered from the top left, and the names of its six side buttons" src="../images/twister/device.svg" /></a></p>
+<p>Every knob is also a switch. <strong>Shift</strong> is the left-bottom side button; hold it while you tap a knob or press another side button.</p>
+<table>
+<thead>
+<tr>
+<th>Gesture</th>
+<th>What it usually does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Turn</strong></td>
+<td>changes the value. Fast turns speed up to 4×; slow turns stay exact</td>
+</tr>
+<tr>
+<td><strong>Hold + turn</strong></td>
+<td>fine adjustment, 10× slower</td>
+</tr>
+<tr>
+<td><strong>Tap</strong></td>
+<td>the main action: reset, bypass, load</td>
+</tr>
+<tr>
+<td><strong>Shift + tap</strong></td>
+<td>the second action: focus, Chain view, queue</td>
+</tr>
+</tbody>
+</table>
+<p>"The row you touched" means the row of the last knob you turned or tapped. <strong>Browse</strong>, <strong>Edit</strong>, <strong>Pair view</strong> and <strong>Link All</strong> all act on it.</p>
+<p><a id="twister-map"></a></p>
+<h2 id="getting-around">Getting around</h2>
+<p><a href="../images/twister/map.svg"><img alt="Right-middle opens the Library, right-bottom browses, Shift and tap on a source knob opens Chain view, Shift and left-top opens Edit; left-top goes back" src="../images/twister/map.svg" /></a></p>
+<p><a id="twister-side-buttons"></a>
+Two side buttons do the same thing in every view: <strong>left-middle</strong> turns <strong>Link All</strong> on or off for the FX chain of the row you touched (with Shift, it taps the tempo), and <strong>left-bottom</strong> is Shift.</p>
+<p><a id="twister-layout"></a></p>
+<h2 id="perform">Perform</h2>
+<p><a href="../images/twister/perform.svg"><img alt="Pages A/B and BG/PV: source rows on knobs 1-4 and 9-12, FX rows on knobs 5-8 and 13-16" src="../images/twister/perform.svg" /></a></p>
+<p><a href="../images/twister/mixer.svg"><img alt="Page MIXER: transitions on knobs 1-4, Master FX on 5-8, levels on 9-12, clock on 13" src="../images/twister/mixer.svg" /></a></p>
+<p><strong>Right-top</strong> steps through the three pages. Clicking a page's tab on screen moves the knobs too.</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Knobs 1-4</th>
+<th>Knobs 5-8</th>
+<th>Knobs 9-12</th>
+<th>Knobs 13-16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A/B</strong></td>
+<td>Deck A source</td>
+<td>Deck A FX</td>
+<td>Deck B source</td>
+<td>Deck B FX</td>
+</tr>
+<tr>
+<td><strong>BG/PV</strong></td>
+<td>Deck BG source</td>
+<td>Deck BG FX</td>
+<td>Deck PV source</td>
+<td>Deck PV FX</td>
+</tr>
+<tr>
+<td><strong>MIXER</strong></td>
+<td>Transitions</td>
+<td>Master FX</td>
+<td>Deck and master levels</td>
+<td>Clock (knob 13)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Tapping the Super Knob does nothing,</strong> so a stray tap never moves every linked slot.</li>
+<li><strong>A white LED</strong> means you took that knob from Rand. Tap it to hand it back; see <a href="../performance_controls/#rand-hold">Taking a knob from Rand</a>.</li>
+<li><strong>In Edit,</strong> knobs 1-8 play the two rows shown above the editor. The rest of Edit is for the mouse. <strong>Left-top</strong> closes it, and <strong>right-bottom</strong> opens the Pair view for the row you touched.</li>
+<li><strong>Pair view</strong> (<strong>Shift + right-bottom</strong>) shows only the touched deck's source and FX rows, with the browser below them. It works as in <a href="#twister-browse">Browsing</a>. The Master pair is Transitions and Master FX.</li>
+<li><strong>Your own mappings win.</strong> If you have learned a mapping on one of the Twister's knobs, it runs instead of what is shown here.</li>
+<li>To put other rows on a page, see <a href="../performance_controls/#perform-pages">Perform Pages</a>.</li>
+</ul>
+<p><a id="twister-focus"></a></p>
+<h3 id="focusing-an-effect">Focusing an effect</h3>
+<p><a href="../images/twister/fx-focus.svg"><img alt="Shift and tap on a slot knob spreads that effect's Metaknob and three parameters over the row" src="../images/twister/fx-focus.svg" /></a></p>
+<p><strong>Shift + tap</strong> knob 5 to leave focus; <strong>left-top</strong> does it too.</p>
+<p><a id="twister-browse"></a></p>
+<h2 id="browsing-for-one-slot">Browsing for one slot</h2>
+<p><a href="../images/twister/browse.svg"><img alt="Knobs 1-8 play the first two rows on screen, 9-13 send to a deck or Master, 16 is the cursor" src="../images/twister/browse.svg" /></a></p>
+<ol>
+<li><strong>Touch</strong> a knob in the row you want to fill. On an FX row, touch a slot's knob for that slot, or the Super Knob for a whole chain.</li>
+<li>Press <strong>right-bottom</strong>, turn <strong>knob 16</strong> to an item and tap to load it.</li>
+<li>Keep playing with knobs 1-8, load something else, or press <strong>left-top</strong> to stop.</li>
+</ol>
+<p>Good to know:</p>
+<ul>
+<li><strong>Nothing happens on right-bottom?</strong> You haven't touched a knob since the app started. Turn one first.</li>
+<li><strong>Send and go there.</strong> Tapping knob 9-13 loads the highlighted item on that deck and moves you to it. <strong>Shift + tap</strong> only moves you. A knob glows when the highlighted item can go there.</li>
+<li><strong>Touching a knob in the other live row</strong> changes what you are browsing for. The tab stays where it is unless the target changes.</li>
+<li><strong>If the row isn't on the current page,</strong> the Pair view opens instead, with that deck's two rows on knobs 1-8.</li>
+</ul>
+<p><a id="twister-library"></a></p>
+<h2 id="library">Library</h2>
+<p><a href="../images/twister/library.svg"><img alt="Knobs 1-8 play the deck last sent to, 9-13 send, 14 and 15 are the queues, 16 is the cursor" src="../images/twister/library.svg" /></a></p>
+<p><strong>Loading and sending</strong></p>
+<ul>
+<li><strong>Tap knob 16</strong> to load: a source goes to the deck that isn't showing, a BG queue item to Deck BG, a transition to the mixer. On the FX tab it goes to the live deck.</li>
+<li><strong>Tap knob 9-13</strong> to choose the deck yourself. You stay in the Library with your place kept, so you can send again straight away. Ctrl+Z undoes a send.</li>
+<li><strong>A chain</strong> replaces all three slots. <strong>A single effect</strong> goes into the first empty slot, or the last one if all are full.</li>
+<li><strong>Unsaved changes?</strong> The app asks before it replaces them; see <a href="#twister-unsaved">below</a>.</li>
+<li><strong>Auto-preview</strong> (<strong>Shift + tap knob 12</strong>): Deck PV loads whatever the cursor rests on for 0.4 s, on the Sources and FX tabs, and knob 12 blinks. It stops when you leave the Library and pauses while PV has unsaved changes. Effects preview on whatever PV is playing, so send it a source first.</li>
+</ul>
+<p><strong>Queues (knobs 14 and 15)</strong></p>
+<ul>
+<li>They work while the queues are showing under the browser, and go dark when you hide them.</li>
+<li>Each tab has its own: A/B and BG on Sources, A/B FX and BG FX on FX. On Transitions, knob 14 is the transition queue and knob 15 is not used.</li>
+<li><strong>To queue at a chosen place,</strong> turn knob 14 or 15 to a row, then <strong>Shift + tap knob 16</strong>: the item goes in after that row. With the playing row highlighted, it plays next. If you haven't touched a queue knob, it goes to the end of the main queue.</li>
+<li><strong>Removing</strong> an item can be undone with Ctrl+Z.</li>
+</ul>
+<p><strong>Panes:</strong> the cursor starts in the list. <strong>Right-bottom</strong> moves it on to the queues, then to the folder tree. In the tree, tap to open the highlighted folder or playlist.</p>
+<p><a id="twister-chain"></a></p>
+<h2 id="chain-view">Chain view</h2>
+<p>Chain view puts one deck's three effects under your hands at once. <strong>Shift + tap</strong> any of the deck's source knobs to open it, or a Transitions knob for Master FX.</p>
+<p><a href="../images/twister/chain-play.svg"><img alt="Chain view while playing: one FX slot per row on knobs 1-12 and the deck's source on 13-16" src="../images/twister/chain-play.svg" /></a></p>
+<p>Press <strong>right-bottom</strong> to load effects. Only the bottom row changes, so you can compare a new effect with the other two while you browse.</p>
+<p><a href="../images/twister/chain-load.svg"><img alt="Chain view while loading: knobs 13-15 load the highlighted effect into slots 1-3, knob 16 is the cursor" src="../images/twister/chain-load.svg" /></a></p>
+<ul>
+<li>Knobs 13-15 glow while the highlighted item can go in a slot. Ctrl+Z undoes a load.</li>
+<li><strong>Right-top</strong> steps through A, B, BG, PV and Master, and keeps you in Chain view.</li>
+<li>On the Master chain, the bottom row is Transitions.</li>
+</ul>
+<p><a id="twister-unsaved"></a></p>
+<h2 id="when-the-app-asks-about-unsaved-changes">When the app asks about unsaved changes</h2>
+<p>The question takes over the controller until you answer it.</p>
+<table>
+<thead>
+<tr>
+<th>Answer</th>
+<th>Side button</th>
+<th>Knob 16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cancel</strong></td>
+<td>left-top</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Save</strong></td>
+<td>right-middle</td>
+<td>tap</td>
+</tr>
+<tr>
+<td><strong>Discard</strong></td>
+<td>right-bottom</td>
+<td>Shift + tap</td>
+</tr>
+</tbody>
+</table>
+<p><a id="twister-setup"></a></p>
+<h2 id="one-time-setup">One-time setup</h2>
+<p>Do this once, in DJ TechTools' <strong>Midi Fighter Utility</strong>. The app ships a ready-made settings file for it, <code>midi-fighter-twister.mfs</code>:</p>
+<ol>
+<li>In <strong>Preferences → MIDI Controls → Controller Profiles</strong>, press <strong>Save Utility Settings...</strong> on the Midi Fighter Twister profile and pick a folder (the app remembers it for next time). <strong>Open Folder</strong> then shows the saved file.</li>
+<li>In the Utility, load that file, then send the settings to the Twister.</li>
+<li>That is all. The file sets <strong>every encoder on all four banks</strong> to <code>Relative (ENC 3FH/41H)</code> (binary offset: clockwise sends 65, counter-clockwise 63; relative mode has no end stops, so a knob never gets stuck at 0 or 127), <strong>every knob switch and all six side buttons</strong> to <code>CC Hold</code>, and <strong>every LED black</strong> in both its on and off state, so a knob the app is not using stays dark instead of showing the factory blue.</li>
+</ol>
+<p>Then start Liquid LSD with the Twister plugged in and check <strong>Preferences → MIDI Controls</strong> → <em>Controller Profiles</em>: the Twister profile should be listed with your device. The log reports <code>Controller feedback on for ...</code> when the output port is opened; if it says <code>No MIDI output port found</code>, the app can read the Twister but cannot light it. While the app runs it overrides the ring and LED colours set in the Utility.</p>
+<p><strong>Don't set the side buttons to Previous/Next Bank in the Utility.</strong> The app switches the banks itself and tells the Twister, so the screen and the hardware agree. The side buttons send six CC numbers per bank and would misfire on any other setting.</p>
+<p>If you set the Twister up by hand instead, use those same settings in the Utility.</p>
+<p>To use the factory absolute mode instead, copy the profile to <code>library/controllers/</code> and set <code>"mode": "ABSOLUTE"</code> on the <code>knob</code> input (the app then tracks each change, and a knob can hit the end of its 0-127 range).</p>
+<p><a id="twister-walkthrough"></a></p>
+<h2 id="walkthrough-load-an-effect-onto-deck-a">Walkthrough: load an effect onto Deck A</h2>
+<ol>
+<li><strong>Go to bank 1</strong> (A/B). Deck A's FX row is knobs 5-8 (the second row of the grid): knob 5 is the chain's Super Knob, knobs 6-8 are slots 1-3.</li>
+<li><strong>Touch the slot you want.</strong> Give knob 6 (slot 1) a small turn. Browse opens for the <em>last knob you touched</em>, so this step chooses the target. Don't tap it: a tap bypasses the slot.</li>
+<li><strong>Press the right-bottom side button.</strong> The Library below now applies to that slot (its name shows on the Library's tab line) and lists stock filters, favourites and saved effects. Nothing else on screen moves.</li>
+<li><strong>Browse.</strong> Turn <strong>knob 16</strong> (the last knob of the grid, bottom right) to move the highlight. Nothing is applied while you move. <strong>Right-bottom</strong> moves between the folder tree and the list; <strong>right-middle</strong> steps the tab.</li>
+<li><strong>Tap knob 16</strong> to apply the highlighted effect to the slot. The item currently loaded is tinted in the list.</li>
+<li><strong>Stop browsing</strong> with <strong>left-top</strong>. The effect is now in slot 1; turn knob 6 for its Metaknob and knob 5 for the Super Knob (knobs 1-8 stay live the whole time).</li>
+<li><strong>Tune it.</strong> Hold <strong>Shift</strong> and tap knob 6 to focus the slot: its parameters spread over knobs 6-8 and knob 5 becomes the Metaknob. <strong>Shift + tap knob 5</strong> leaves focus.</li>
+</ol>
+<p>Variations:</p>
+<ul>
+<li><strong>Replace</strong> an effect: repeat steps 2-5 on the same slot. <strong>Clear</strong> a slot: while browsing, <strong>Shift + right-bottom</strong>.</li>
+<li><strong>Load a saved chain</strong> into all three slots: touch <strong>knob 5</strong> (the Super Knob) before step 3. The list then shows your saved chains, and <strong>Shift + right-bottom</strong> clears the whole chain.</li>
+<li><strong>Change Deck A's source</strong> instead: touch any knob in the source row (knobs 1-4) and press right-bottom for the source list. While browsing, touching a knob of the other row (knobs 1-8) moves the target to it.</li>
+<li><strong>Switching decks:</strong> while browsing, <strong>Shift + tap</strong> knob 9-12 (A, B, BG, PV) or 13 (Master) moves the target to that deck. Or stop with <strong>left-top</strong>, touch a knob on the other deck (switching Twister banks if needed), and press <strong>right-bottom</strong> again.</li>
+<li><strong>Master FX or a transition:</strong> use bank 3 and touch a knob in Transitions (knobs 1-4) or Master FX (knobs 5-8).</li>
+<li>If nothing happens when you press right-bottom, you haven't touched a knob since the app started: turn one first.</li>
+<li>To pick from the <strong>Library</strong> instead, see <a href="#twister-library">Library</a>.</li>
+</ul>
+<p><a id="twister-lights"></a></p>
+<h2 id="rings-and-leds">Rings and LEDs</h2>
+<p>The Twister mirrors the screen. Each encoder's ring shows its knob's value, and its LED takes the colour of the row it controls. A knob with nothing to control goes dark: an empty or bypassed FX slot, or a blank position on a focused effect's parameter page (its ring still shows the value).</p>
+<ul>
+<li><strong>White</strong> means you hold that knob against Rand; blinking white means it is about to rejoin (see <a href="../performance_controls/#rand-hold">Taking a knob from Rand</a>).</li>
+<li>LEDs can't show greys, so on the MIXER page the Master row is red (the screen keeps its greys) and Transitions stay cyan.</li>
+<li><strong>The clock knob</strong> (knob 13, the first knob of the Clock row on the MIXER page) is the beat light: its LED sits dim plum and flashes light plum on every beat and orange on beat 1 of the bar, and its ring shows the tempo across the beat tracker's BPM search range (Preferences → Tempo &amp; Sync). <strong>Push it to tap tempo</strong> (the same as the TAP button); turning it does nothing. On the stock firmware the ring brightness pulses instead of the colour. While a Library or picker is browsing, the knob does its browse job instead.</li>
+<li>On pages with a pinned FX row (A/B, BG/PV, MIXER) the FX row's LED is a shifted hue of its source row's, so the four LEDs of a bank differ.</li>
+<li><strong>Waiting for pickup</strong> (Super Knob response set to Pickup): a linked FX slot the Super Knob hasn't reached yet blinks its LED amber and dark twice a second, on both firmwares, until the Super Knob gets there. Its ring keeps showing the Metaknob; on the stock firmware the ring is also dimmed (native mode can't dim rings). In Relative mode slots never wait, so nothing blinks.</li>
+<li><strong>While browsing and in the Library,</strong> knob 16's ring shows the cursor's place in its list. Knobs 14 and 15 do the same for their queues, and fill for a moment when items arrive.</li>
+<li><strong>A knob that can receive the highlighted item</strong> shows a full ring at half brightness in the deck's colour. Set the encoders' indicator to <strong>Bar</strong> in the Utility for this; a <strong>Dot</strong> ring lights a single LED.</li>
+</ul>
+<p><a id="twister-troubleshooting"></a></p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<ul>
+<li><strong>Nothing responds:</strong> check <em>Enable MIDI Subsystem</em> in Preferences → MIDI Controls, and that the log shows the <code>matches MIDI device</code> line. Watch the Live MIDI Monitor to confirm the Twister's messages arrive.</li>
+<li><strong>Knobs jump to the ends or stick:</strong> the encoders are not in <code>Relative (ENC 3FH/41H)</code> mode on every bank (see setup).</li>
+<li><strong>Wrong page, or rings and LEDs from the wrong bank, or a side button doing the wrong thing:</strong> all six side buttons must be <code>CC Hold</code> (save and load the settings file, see setup); on the factory Previous/Next Bank setting the side buttons send different CC numbers.</li>
+<li><strong>Unused knobs glow blue:</strong> the LEDs' off colour in the Utility is not black. Save and load the settings file (see setup), or set every knob's on and off colours to black on all four banks.</li>
+<li><strong>No lights at all:</strong> the log says <code>No MIDI output port found</code>. Reconnect the device, or close other software holding the Twister's port.</li>
+<li><strong>Rings lag or drop:</strong> the app writes lights to the showing bank a few messages at a time (the Twister drops bursts), rewrites the whole bank just after you switch to it, and re-sends it shortly after you stop turning, because the Twister redraws its own stored colours after bank changes. If rings still lag, raise <code>output.minIntervalMs</code> (default 2) in a copy of the profile.</li>
+<li><strong>See exactly what is sent:</strong> set <code>"trace": true</code> in the profile's <code>output</code> section (or start the app with <code>LSD_MIDI_TRACE=1</code>). Every message sent to the device, every bank change and every encoder message is then logged.</li>
+<li><strong>A Twister knob drives something else, or the browse cursor won't move:</strong> a learned mapping on that knob's channel/CC wins over the controller profile in the Perform view (while browsing, the profile wins). Clear the learned binding in the Learned Mappings list.</li>
+<li><strong>The Twister profile isn't in the Learned Mappings bar:</strong> that bar holds your learned mappings. The controller profile is chosen automatically from the device name and is listed under <em>Controller Profiles</em> in MIDI Controls.</li>
+</ul>
+<p><a id="twister-xt"></a></p>
+<h2 id="optional-xt-firmware-and-native-mode">Optional: XT firmware and native mode</h2>
+<p>If you have flashed your Twister with the custom <strong>XT firmware</strong> (the <code>nativeMode</code> build from the Midi Fighter Twister Open Source project; flashing is done with DJ TechTools' tools and is entirely your choice), Liquid LSD can drive it in <strong>native mode</strong>:</p>
+<ul>
+<li>Each ring follows its parameter: a bar, a bar with a centre detent for -100..100 parameters, and a dot for endless and stepped parameters. The style changes live as you change pages, effects and sources.</li>
+<li>The switch LEDs show the exact row colour.</li>
+<li>There are no hardware banks. <strong>Right-top</strong> steps through the Perform pages (<strong>Shift + right-top</strong> goes back); the other side buttons work as before. No Utility settings file is needed.</li>
+<li>The send knobs (9-13) in the Library and while browsing a slot leave the ring off and show the target in the switch LED colour, because native mode has no half-brightness.</li>
+</ul>
+<p>To use it: open <strong>Preferences → MIDI Controls → Controller Profiles</strong>, and in <strong>Use profile</strong> under the Twister choose <em>Midi Fighter Twister (XT firmware, native mode)</em>. Choose the stock profile again to go back. Both profiles fit the same device name, so the app never switches by itself, and a Twister on the stock firmware must keep using the stock profile.</p>
+<p>When the app quits, unplugs the Twister or you change the profile, the app turns the switch LEDs black and returns the device to normal. If the app crashes the Twister stays in native mode until you unplug and replug it.</p>
+<p><a id="twister-own-profiles"></a></p>
+<h2 id="your-own-profiles">Your own profiles</h2>
+<p>Profiles are JSON files: built-ins ship inside the app, and yours go in <code>library/controllers/*.json</code>. A file with the same <code>id</code> as a built-in replaces it, so copy a built-in's JSON and edit it. A file with a mistake is skipped; the reason is logged and shown in the <strong>Controller Profiles</strong> section of Preferences &gt; MIDI Controls. That section lists each profile and the device using it, and has <strong>Copy to User File</strong> (for built-ins), <strong>Delete User File</strong> (reverts to the built-in) and <strong>Reload Profiles</strong> (after you edit a file by hand).</p>
+<p>Each user profile also has a <strong>Mappings</strong> list:</p>
+<ul>
+<li>Click a command to choose another (the list is filterable and dimmed where the command can't be driven by that input).</li>
+<li>Use the trash button to remove a mapping, or add one with the row at the bottom (modifier, input, command). Invalid edits are not saved; the problems are listed.</li>
+<li>To map by touch, choose a command and a modifier in the add row, press <strong>Learn</strong> and move the control on the device. A control the profile doesn't know becomes a new input. Modifier and bank buttons can't be learned.</li>
+<li>Only global mappings can be edited there; per-bank mappings are still edited in the JSON.</li>
+</ul>
+<p>See <code>docs/developer/unified_control_mapping.md</code> for the format.</p>
+<p>Some commands have no button in the built-in profile. Map them in your own if you want them:</p>
+<ul>
+<li><strong>FX queues:</strong> <code>fx.queue_next/prev</code> and <code>fx.bg_queue_next/prev</code>.</li>
+<li><strong><a href="../presets_and_library/#sets-and-styles">Sets and Styles</a>:</strong> <code>show.set_next/prev</code> and <code>show.style_next/prev</code>, or use <strong>MIDI Learn</strong> in the Set and Style menus.</li>
+</ul>
+<p>Which page each bank shows is the profile's <code>banks.pages</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.expand", "search.highlight", "search.share"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
