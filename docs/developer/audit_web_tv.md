@@ -31,6 +31,7 @@ A full audit covers the TV, so its tag also counts as a TV baseline.
 | 2026-11-15 (full, lane 6) | `audit-2026-11-15` | v47 | report at `.planning/audit-2026-11-15.md`, findings L6-1..16 |
 | 2026-11-26 (TV only) | `tv-audit-2026-11-26` | v71 | report at `.planning/tv-audit-2026-11-26.md` |
 | 2026-12-02 (in the full audit) | `tv-audit-2026-12-02` | v80 | report at `.planning/audit-2026-12-02.md` (lane 6 findings L6-1..7) |
+| 2026-12-24 (in the full audit) | `audit-2026-12-24` | v88 | report at `.planning/audit-2026-12-24.md` |
 
 Scope a run with `git log --oneline <tag>..HEAD -- web server scripts/publish_web_tv.sh scripts/make_content_manifest.py tests/web playwright.config.ts`
 and list the TV versions it spans (`git log --oneline <tag>..HEAD | grep -o 'TV v[0-9]*'`).

@@ -23,8 +23,7 @@ import llm.slop.liquidlsd.rendering.Mixer
  * Each button stands for the same [ModulatableParameter] the MST > CTRL rows list (`Mixer/queueNext`, `Mixer/randAll`, ...), under the
  * same param key: right-click MIDI Learn / OSC Learn / Clear and the tooltip's mapping all go through that key, so a mapping made here
  * is the one the CTRL row shows, and the other way round. A click advances the queue (or randomizes the deck) directly, as the
- * keyboard shortcuts and the deck dice do, so it works whether or not Auto-VJ is on (the CTRL rows' edge detection only counts
- * while it is). Tap tempo is the TAP button beside the BPM, not repeated here.
+ * keyboard shortcuts and the deck dice do. Tap tempo is the TAP button beside the BPM, not repeated here.
  */
 internal object PerformanceClockTriggers {
     /** One trigger button: what it fires, its param identity and its cached tooltip. Built once, so drawing allocates nothing. */

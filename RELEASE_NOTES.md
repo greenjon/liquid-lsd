@@ -1,5 +1,26 @@
 ## [Unreleased]
 
+### Fix: Sets, Styles and Library Files (`presets/ShowStyles.kt`, `presets/ShowFiles.kt`, `presets/SessionSerializer.kt`, `ui/FileSystemManager.kt`)
+- **Loading a Style, or undoing the load, keeps what you have learned on the triggers' modulators** (MIDI, OSC, macro). Undo also puts back the modulation on the crossfader that Auto had muted.
+- **Previous and Next go past a damaged Set or Style** instead of stopping at it.
+- **A rename that only changes capitals works** (Sets and Styles everywhere, other library files on macOS and Windows).
+- **Queue items from a folder beside the library whose name starts the same way** (`library-backup`, say) are no longer lost on restart or in a Set.
+
+### Fix: Slewed MIDI and OSC Mappings Never Let Go (`midi/MidiMappingManager.kt`, `osc/OscMappingManager.kt`)
+- A mapping with slew kept writing its value after it had arrived, so a later load, on-screen change or Rand was undone at once. It now stops once it gets there.
+
+### Fix: Rand Starting and Running for Hours (`rendering/MorphState.kt`)
+- **Rand starts from the picture on screen.** A second run could first jump back towards where the last one ended.
+- **Memory no longer grows over a long session with Rand on** and many presets loaded.
+
+### Fix: Settings Files and Fast FX Queue Stepping (`osc/OscPreferences.kt`, `broadcast/BroadcastPreferences.kt`, `ui/UIManager.kt`)
+- OSC and broadcast settings are saved safely, so a crash or a full disk during a save no longer leaves a cut-off file.
+- A burst of presses on an FX queue's Previous / Next now steps at most 8 times a frame, like the other queues; every step loads a chain.
+
+### Web TV v88: Resizing and Multipole Flow (`web/isf.js`, `library/sources/multipole/`, `web/shaders/multipole.frag`)
+- **Fixed on the web TV: a change of picture size no longer restarts Kuramoto Field, Multipole Flow's ink or Voronoi Dive.** It happened when the window changed size, or when the TV lowered or raised its resolution in the middle of a scene.
+- **Fixed: Multipole Flow follows the deck's Zoom and Rotate,** and a field line no longer shows two styles where it wraps round a pole.
+
 ### New: Factory Presets Update Themselves (`presets/FactoryContent.kt`, `scripts/shipped_content_hashes.py`)
 - **Factory presets, FX chains, transitions, playlists and Styles you haven't edited now follow the app.** They used to be copied into your library once and never touched again, so later fixes didn't arrive and some old ones loaded with settings stuck at maximum. A message at launch says how many changed.
 - **Your own work is safe.** Edited files are kept, deleted ones stay deleted, and names and tags you gave a factory file survive its update.
@@ -12,7 +33,8 @@
 - **Turning a knob while Rand is running now sticks.** Rand used to write the knob back on the next frame, so with a Style like 4-Bar Morphs or Slow Drift most source knobs felt dead. Now Rand lets go of a parameter you move, and its audio and beat modulators keep playing around your setting.
 - **A held knob shows a pin and a white ring,** and a white LED on the Twister. The deck's source row shows how many are held, beside the die.
 - **Tap the knob to hand it back** (middle-click on screen). It blinks, then glides on from where you left it when the Rand wave next turns, without a jump. Clicking the count hands back the whole deck. The die, loading something else and changing Style also release.
-- It works the same from the Twister, the mouse, MIDI and OSC.
+- It works the same from the Twister, the mouse, MIDI and OSC, including the crossfader (slider, A / B buttons, TRANS knob 1, touch console), the master level fader and pasting a row.
+- The crossfader keeps its random range when you move it. TRANS knob 1 shows no pin: hand the crossfader back from its own row in Edit.
 
 ### New: Sets and Styles (`presets/ShowFiles.kt`, `presets/ShowSets.kt`, `presets/ShowStyles.kt`, `ui/ShowMenus.kt`, `defaults/styles/`)
 - **A Set saves what plays:** the contents of all five queues, with Repeat and Shuffle. Loading one leaves the picture alone; the new queues start at the next advance.
@@ -49,7 +71,7 @@
 - The stock default walks to a nearby rule every 4 bars and jumps further on the drop.
 
 ### Fix: Restore Factory Presets Said Nothing (`ui/PopupManager.kt`, `ui/browser/BrowserPane.kt`)
-- Restore Factory Presets (File menu, or the Sources list's ⋮) worked silently: its result message was never shown. A message now says what it put back, counting FX chains, transition presets and playlists as well as presets, or that nothing was missing. The dialog and the menu tooltip now name all of those kinds.
+- Restore Factory Presets (File menu, or the Sources list's ⋮) worked silently: its result message was never shown. A message now says what it put back, counting FX chains, transition presets, playlists and Styles as well as presets, or that nothing was missing. If a file couldn't be written it says so, and the next start tries again. The dialog and the menu tooltip now name all of those kinds.
 
 ### Fix: MIDI and OSC on the A/B and BG Queue Arrows Needed Auto On (`rendering/Mixer.kt`)
 - A MIDI control learned on the Clock row's A/B or BG Queue ◀ ▶, or an OSC address learned on those arrows (Clock or deck row), only stepped the queue while Auto-VJ / Auto BG was running. A press now steps it either way; with Auto off, only modulation on those arrows is ignored, as before.
@@ -86,14 +108,14 @@
 - **Range** couples cells up to 8 apart for broad blobs and rings; with **Twist** (a lag in the pull) the waves travel, and high Twist breaks them into turbulence, or with Range into patches of order beside patches of chaos.
 - **In step with the music:** the colours turn once a bar with the beat clock (**Drive**). **Entrain** pulls the whole field into step with it, and the stock default turns it up on the drop, so the frame snaps into one pulsing colour. Breakdowns loosen the field towards static; kicks punch in spiral cores, pairs of cores or scrambled patches (**Kick**, **Kick Size**).
 - Four **Views**: Phase (colour), Pulse (cells flash like fireflies), Defects (dark where neighbours disagree: spiral cores and packed waves), Contours (lines along the wave fronts). Grid 128, 256 or 512 cells; Bands repeats the palette.
-- Light: about 3 ms a frame at 1080p on an Intel UHD (up to about 8 ms at Grid 512 and full Range), no gauge mark. On the web TV rotation (v85).
+- Light: about 3 ms a frame at 1080p on an Intel UHD (up to about 8 ms at Grid 512 and full Range), no gauge mark. On the web TV rotation (v85; v84 was never published).
 
 ### New Source: Voronoi Dive, TV v82 (`library/sources/voronoi_dive/`, `stock_defaults/sources/voronoi_dive.json`, `web/shaders/voronoi_dive.frag`, `web/presets/web-dive-*.lsd`)
 - **New: Voronoi Dive,** an endless zoom into Voronoi cells: inside every cell are more cells, forever. Each generation brings its own shape (round, taxicab diamonds, chessboard squares, stars, bare cracks, weighted cells), in turn (**Rule** Cycle), at random, or fixed to **Shape** and **Weight**.
 - **Synced to the bar:** with **Sync** on, the stock default moves on one generation every 4 bars (a beat-locked ramp on **Dive Clock**; set the LFO to 8 or 32 beats for 2 or 8 bars, or a falling ramp to zoom out). **Ease** makes the zoom surge on the downbeat and glide into the next. Sync off dives freely at **Dive Speed**.
 - **Depth** (2 to 8 child cells across a parent), **Spin** (a twist per generation), three Styles (Cells, Cracks, Facets), **Hue Step** per generation. The kick flashes the cracks and bulges the cells; the drop adds a twist.
 - Medium GPU cost: about 15 to 21 ms a frame at 1080p on an Intel UHD (more for star shapes), no gauge mark.
-- On the web TV (v82) with two channels: groove (every 4 bars, shapes in turn) and ambient (glowing cracks, every 8 bars).
+- On the web TV (v82) with its stock look and two more channels: groove (every 4 bars, shapes in turn) and ambient (glowing cracks, every 8 bars).
 
 ### Voronoi Cells: Shape and Weight, TV v81 (`library/sources/voronoi_cells/`, `stock_defaults/sources/voronoi_cells.json`, `web/shaders/voronoi_cells.frag`, `web/presets/web-voronoi-*.lsd`)
 - **Changed: Voronoi Cells' stepped Metric switch (Euclidean / Manhattan / Chebyshev) is replaced by a Shape knob** that sweeps smoothly from four-point stars (0) through diamonds (taxicab, about 30%) and round cells (55%, the default) to squares (chessboard, 100%), so an LFO or audio on it morphs the whole pattern. Saved presets that set Metric fall back to round cells.
@@ -109,6 +131,9 @@
 - **Changed: the Fractal Flame source is not in the release downloads for now.** Where some of its variations came from is not settled yet (see `docs/developer/clean_room_provenance.md`), so it stays out until it is. The code remains in the public source repository, and you can build it yourself (see below).
 - **If you had flame presets:** the Garden presets and imported `.flame` presets show ⚠ in the browser and won't load, as for any preset whose source is gone, and a saved session that had a flame deck opens with that deck empty. The files are not deleted; they work again in a build that has the flame. Fractal Flame is gone from the source list, Preferences has no Flame Quality or Flame GPU Budget rows, and the browser's **⋮** menu has only Restore Factory Presets (no Import Flame). Your saved Flame Quality setting is kept.
 - **Internal:** `./gradlew run -Pflames=true` (also `test`, `packageZips`) builds the flame in; the default leaves it out, so the release does not have it. The code moved to `src/flame/`, its tests to `src/flameTest/`, and core reaches it only through the `SourceExtension` service (`rendering/SourceExtension.kt`). The curated Garden presets (`defaults/presets/garden/`) and the tasks `flameStats`, `compareVariation` and `curateFlames` also need the flag. A new task `checkNoFlames` runs before every platform zip and fails a build without the flag whose jar carries any flame code, source or presets. See `docs/developer/flame_source.md`.
+
+### Fix: Windows Download Missing From Releases (`.github/workflows/release.yml`)
+- Some releases were published without the Windows download, because the build machine lost a tool the packaging check used. It is included again.
 
 ### Linux Launcher: NVIDIA GPU on Hybrid Laptops (`build.gradle.kts`, `run-linux.sh`, `run-linux-arm.sh`)
 - **Fixed: on a laptop with NVIDIA graphics next to an Intel or AMD chip, the downloaded Linux build ran on the integrated GPU,** so heavy sources stuttered or had to run at lower quality. `run-linux.sh` now renders on the NVIDIA GPU (PRIME render offload), as running from Gradle already did. Machines with only an NVIDIA GPU, or none, are unchanged. To keep the integrated GPU, start it with `LSD_GPU=integrated ./run-linux.sh`; a `__GLX_VENDOR_LIBRARY_NAME` you set yourself is left alone.
@@ -389,7 +414,7 @@
 - **Changed: the 16 stock FX chains are replaced by 35 reactive ones.** Each of the old chains has a reactive version (Hyperspace Trip is now `hyperspace`, Liquid Mercury `mercury` and so on), plus 19 new chains. A fresh install starts Master FX on `warmth`, Deck A on `mercury`, Deck B on `chrome`, Deck BG on `hyperspace` and Deck PV on `prism`. The web TV drops the 16 old chains from its FX list too; it never played them on its own.
 - **New: a fresh install opens playing.** Instead of empty decks, the first run puts a factory preset on every deck (`groove-mandala` on A, on air; `tunnel-synthwave` on B; `ambient-tides` on BG; `julia-groove` on PV) with the chains above, so the first thing you see is the app working. Eject a deck to start from blank.
 - **Removed: seven leftover development presets** (`3d mandala`, `3d spiral`, `3d spiral 2`, `3d spiral test`, `Deck BG`, `mandala-7`, `mandala-10`).
-- An existing library keeps what it has: choose **Restore Factory Presets** (Library, Sources tab **⋮**) to add the new presets and chains. It never overwrites a file you have, and it doesn't delete the old chains or presets.
+- An existing library gets the new presets and chains at the next launch (see Factory Presets Update Themselves).
 
 ### Liquid LSD for Android Works Out of the Box (`web/renderer.js`, `web/autopilot.js`, `web/embed.js`, `android/lsd-visuals/`)
 - **New: an app can raise the picture's render budget** (`maxPixels`) for an external display, and an app built without the photo gallery never shows that background. The web TV and Spaz Radio are unchanged.
@@ -833,13 +858,13 @@
 - **The deck die and the deck's Rand control now roll the deck's effects as well as its source.** 25 of the 27 stock effects ship random ranges on the inputs that change their look: angles, segment and arm counts, centres, palettes and modes, streak and facet sizes, colour casts. A roll on a deck with effects in its chain gives a new source look and a new effect look together; the whole-rig die and Rand All do the same for every deck and for the Master FX chain.
 - **The effect's main knob (its Metaknob) is never rolled.** It means "how much" (Bloom intensity, Feedback decay, Strobe rate) and stays yours; an effect turned down to zero stays off after a roll. Invert and Luma Key have nothing else worth rolling and ship no ranges. Brightness-style inputs, feedback gain and Strobe's Freeze Hold are left alone too, as are the drifts in Feedback and Fluid Smear beyond small amounts (they compound every frame).
 - **The transition die now rolls only the transition's ranged inputs, inside their ranges,** and moves the TRANS knobs that drive them. It used to set every input anywhere in its full range, which could push Luminous Flash's Spread or Film Burn's Burn Spread high enough to make the picture pop the moment a fade started. All eight stock transitions ship ranges (Linear Crossfade rolls its curve); those two stay at or below 0.42. **Rand All rolls the transition too**, as a jump rather than a fade (a transition only shows while it fades). Ctrl+Z undoes all of it.
-- **The eight stock transition presets carry the same ranges**, so AutoVJ, playlists and the web TV get them. Copies already in your library keep their old settings; delete them (or use Restore Factory Presets) to get the new ones.
-- **The 16 stock FX chains carry the ranges too**, so the starting chains roll out of the box (copies already in your library keep their old settings). A chain you saved yourself keeps what it stored, and a default you saved yourself for an effect or transition replaces the ranges, as it does the built-in responses.
+- **The eight stock transition presets carry the same ranges**, so AutoVJ, playlists and the web TV get them. Copies in your library that you haven't edited update themselves at launch.
+- **The 16 stock FX chains carry the ranges too**, so the starting chains roll out of the box (copies in your library that you haven't edited update themselves at launch). A chain you saved yourself keeps what it stored, and a default you saved yourself for an effect or transition replaces the ranges, as it does the built-in responses.
 
 ### Reactivity Recipes: Transitions (`resources/stock_defaults/transitions/`, `rendering/isf/ISFAutoBindEngine.kt`, `presets/TransitionOps.kt`, `ui/TransitionSave.kt`, `defaults/transitions/`)
 - **Seven of the eight stock transitions now move with the music during a fade.** Luminous Flash punches its midpoint flash on the kick, Film Burn flares its ember edge on the kick, Cyber Datamosh tears on the hats and shears its colours on the kick, Kinetic Zoom punches deeper on the kick and streaks harder when it's loud, Liquid Displacement melts further with the bass, Noise Dissolve fringes its edge on the kick, and Vortex Swirl surges with the bass. Each has bypassed alternates to switch on by clicking its AUD or LFO cell, as on sources and effects. Linear Crossfade has nothing to move. Nothing moves at rest: with the crossfader fully on A or B the visible deck is shown as is.
 - **Spread (Luminous Flash) and Burn Spread (Film Burn) are left alone**, and the Inferno Film Burn preset's Burn Spread went from 0.464 to 0.45: above about 0.45 the flash or the burn already shows at the very start of a fade, so the picture pops the moment a fade begins.
-- **The eight stock transition presets carry the same responses**, so AutoVJ, the Festival Elite playlist and the web TV show them. Copies already in your library keep their old settings; delete them (or use Restore Factory Presets) to get the new ones.
+- **The eight stock transition presets carry the same responses**, so AutoVJ, the Festival Elite playlist and the web TV show them. Copies in your library that you haven't edited update themselves at launch.
 - **Save as Default for <transition>** and **Remove Saved Default** are in the transition's **⋮** menu (Transitions row and Mixer TRANS tab): picking that transition from then on starts from your values and modulators. The Save button and the `*` beside the transition name no longer count the built-in responses as a change.
 - **Cyber Datamosh's Blockiness is now 0 to 100 like every other slider** (it was 8 to 64 blocks); the old range maps onto it, and the stock preset was converted. Transition presets you saved yourself with a Blockiness value need it re-set.
 - Fixed in passing: a default saved or removed for an effect or transition now applies to the next copy you pick straight away, not only after a restart (new copies used to take the starting values and Metaknob targets the app read at launch).
@@ -882,7 +907,7 @@
 ### Reactivity Recipes: Effects (`resources/stock_defaults/filters/`, `rendering/isf/ISFAutoBindEngine.kt`)
 - **All 27 stock effects now come with audio responses.** Each gets one running response and a few bypassed alternates, as the sources do: for example the bloom pumping on the bass, the RGB split snapping open on the kick, the feedback trails pushing outward on the kick, the gradient palette cycling when the music is loud, the radial blur bursting and the VHS tracking jumping on the kick. Invert, Luma Key and Video Strobe ship their responses bypassed only: a kick-driven invert, a moving key edge or a faster strobe is too much to switch on for you.
 - **An effect's main knob still means "how much".** When the response sits on the parameter the Metaknob drives, it multiplies (MUL) instead of adding, so it scales with the knob: an effect turned down to zero stays off, and turning it up makes the hits bigger too. Other responses sit on parameters that only show once the effect is on. Feedback and Fluid Smear, which build on their own past frames, get the gentlest responses. Pixelate is the one exception: its size starts at 1 (off), so a kick there makes 2-pixel blocks.
-- **The 16 stock FX chains carry these responses** (and the random ranges, see below), so the starting chains on every deck and on Master react to the music. Each chain keeps its own settings; inputs a chain does not store take the effect's default. Copies of the stock chains already in your library keep their old settings; delete them (or use Restore Factory Presets) to get the new ones. A default you saved yourself with Save as Default replaces the shipped response; Remove Saved Default brings it back. The Vortex Swirl transition shares an id with the Vortex Swirl effect but never picks up the effect's default.
+- **The 16 stock FX chains carry these responses** (and the random ranges, see below), so the starting chains on every deck and on Master react to the music. Each chain keeps its own settings; inputs a chain does not store take the effect's default. Copies of the stock chains in your library that you haven't edited update themselves at launch. A default you saved yourself with Save as Default replaces the shipped response; Remove Saved Default brings it back. The Vortex Swirl transition shares an id with the Vortex Swirl effect but never picks up the effect's default.
 
 ### Stock Defaults Are Files (`presets/StockDefaults.kt`, `presets/GeneratorDefaults.kt`, `rendering/isf/ISFAutoBindEngine.kt`, `resources/stock_defaults/`)
 - **Each stock source and effect now ships one default file** (`stock_defaults/sources/<id>.json`, `stock_defaults/filters/<id>.json`) in the same shape as the default you save yourself, listing only what differs from the shader: knob targets, Metaknob targets, and the built-in audio responses. It replaces the separate recipe files and the knob tables that lived in code. Nothing changes on screen; a default you save still replaces the stock one, and Reset/Remove Saved Default goes back to it.
@@ -1056,7 +1081,6 @@
 
 ### Queue Header Declutter (`ui/browser/QueueToolbar.kt`)
 - **Export and Clear moved into a ⋮ menu** at the right of each queue column's caption ("Export as playlist...", "Clear queue"), so the button row has room to breathe.
-- **The A/B FX and BG FX queues no longer show a greyed play / pause button**; they have no auto-advance, so the slot is gone.
 
 ### Pairs Follow the Twister Page (`ui/PerfRows.kt`, `ui/ParametersState.kt`, `ui/PerformanceDeepEditBay.kt`, `ui/NavigationSurface.kt`)
 - **A pair is now the two rows that share a half of a Twister page, in Browse and in Edit.** On the MIXER page that makes Transitions + Master FX one pair and Master MST + Clock the other. Before, Browse paired Master MIX with Master FX and Transitions with Clock, so half of each pair had nothing to browse.
@@ -1070,7 +1094,7 @@
 - **LEVELS edits every deck's level and the master level in one grid** (a deck's Gain is on its SRC tab). The master level moved here from TRANS, which now starts with Crossfade. Bindings, presets and macros are unchanged.
 - **The Master MST row's gear opens MST > LEVELS**, the Master FX gear opens OUT > FX and the Transitions gear OUT > TRANS. The gear stays lit on the row the editor is on.
 - **The Clock row's tempo controls are a tidy 3 x 2 grid** to leave room for the queue and randomize buttons at 1280 px: `MAN AUDIO LINK` over `TAP SNAP [-|+]`, all the same size, with the BPM readout beside them and the four beat dots under it. `/2` and `x2` are gone (Preferences > Tempo & Sync still has them), `RESYNC` is now `SNAP`, and `LINK` is always in its cell (dim while Link is off).
-- **The Clock row has queue and randomize buttons**, with captions and button text in the same size and colour as the captions under the knobs. `QUEUE` (left): a caption line `A/B | A/B FX | BG | BG FX | TRN` over a line of `◀ ▶` pairs, with a play / pause button beside the caption on the A/B, BG and TRN queues (it toggles that queue's auto-advance, lit while running; the FX queues have no auto-advance). `RAND` (pushed to the right edge, with randomization on): `A B ALL` over `BG PV` (undo with Ctrl+Z). Every button is a Mixer parameter also listed on MST > CTRL, so right-click Learn MIDI / OSC works from either place. The A/B FX and BG FX queues gained those parameters (`Mixer/fxQueuePrev`, `fxQueueNext`, `fxBgQueuePrev`, `fxBgQueueNext`); only a MIDI CC (or a click) drives them, since the FX queues have no auto-advance. The buttons start right after the tempo controls (no room is kept for the Link button while Link is off), so a block is only left out on a window too narrow for it. Every other queue group, and the `RAND` block, has a faint tinted background, like the Library's queue columns, so it is clear which captions and buttons go together.
+- **The Clock row has queue and randomize buttons**, with captions and button text in the same size and colour as the captions under the knobs. `QUEUE` (left): a caption line `A/B | A/B FX | BG | BG FX | TRN` over a line of `◀ ▶` pairs, with a play / pause button beside each caption (it toggles that queue's auto-advance, lit while running). `RAND` (pushed to the right edge, with randomization on): `A B ALL` over `BG PV` (undo with Ctrl+Z). Every button is a Mixer parameter also listed on MST > CTRL, so right-click Learn MIDI / OSC works from either place. The A/B FX and BG FX queues gained those parameters (`Mixer/fxQueuePrev`, `fxQueueNext`, `fxBgQueuePrev`, `fxBgQueueNext`); a MIDI CC, OSC or a click drives them, and modulation on them does while the queue's Auto is on. The buttons start right after the tempo controls (no room is kept for the Link button while Link is off), so a block is only left out on a window too narrow for it. Every other queue group, and the `RAND` block, has a faint tinted background, like the Library's queue columns, so it is clear which captions and buttons go together.
 
 ### Slots Bind the Library In Place (`ui/ParametersState.kt`, `ui/LibraryPanel.kt`, `ui/BackNavigation.kt`, `ui/PairKnobTouch.kt`)
 - **Clicking a source name, an FX chain name, an FX slot or the transition name now works right in the Perform view.** Nothing moves: the Library below starts applying to that slot, and the slot's name and buttons (Save, Clear Slot) show on the Library's tab line with a ✕. The slot is outlined on its row and the list's border takes the row's colour. A click on a row applies it (Ctrl+Z undoes it); a double-click applies it and goes back to the plain Library. Esc, the ✕, or clicking the slot again stop without applying. Changing page stops too.
@@ -1094,7 +1118,7 @@
 - **New Recent folder** in Sources, FX and Transitions: the last 20 items you loaded or applied, newest first, kept across restarts (`library/src_recent.json`, `fx_recent.json`, `transition_recent.json`).
 - **Same menus everywhere.** FX and transition rows open their menu on right-click too, the words match across tabs (`Rename...`, `Clone`, `Delete...`, `Add to '<playlist>'`), every saved file and playlist has **Reveal in File Manager**, and a bound list's menu starts with **Apply to <target>**. The tree's fold arrows, item counts and the header buttons (new playlist, new preset, save FX, save transition) have tooltips that say what they do.
 - **Deleting a saved effect or transition also removes it from the queues and playlists**, as deleting a preset already did.
-- **Queues tab:** an empty queue says how to fill it, all five columns have the same button strip (the FX queues' Auto button is greyed, since they have no timer), and the controller steps the columns left to right as drawn.
+- **Queues tab:** an empty queue says how to fill it, all five columns have the same button strip, and the controller steps the columns left to right as drawn.
 - **External video can be dragged onto a deck** like a stock source.
 
 ### Library Keyboard and Dialogs (`ui/browser/DockActions.kt`, `ui/ModalKeys.kt`, `ui/browser/BrowserPopupHandler.kt`, `ui/UIManager.kt`)

@@ -6,8 +6,8 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CopyOnWriteArrayList
 
 /**
- * Shared bookkeeping engine backing every live playback queue (Preset A/B, Preset BG,
- * FX A/B, FX BG, Transition): shuffle/repeat state, played/history index tracking, playlist
+ * Shared bookkeeping engine backing the FX A/B, FX BG and Transition queues (the A/B and BG preset
+ * queues are standalone): shuffle/repeat state, played/history index tracking, playlist
  * parsing, and queue mutation (append/insert/remove/move/clear). Subclasses only need to supply
  * how a playlist file's items resolve to disk (`playlistItemExtension`/`playlistRoots`) and,
  * for advance/jump, how to turn a selected index into an actual apply action — advance/jump

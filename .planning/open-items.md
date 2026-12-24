@@ -68,3 +68,11 @@ Report: `.planning/audit-2026-12-02.md`.
 - `drawModulatorRange` per-frame allocation (L1-5); leftover-LFO drop shifts index-based modulator paths (L1-7); relink appends without undo, FX relinks to the A/B queue (L1-8).
 - Web: SLIDES at rest blinks black while the window edge is dragged (L6-3 rest); relay `LSD_TOKEN` visible in `ps`; compat.test `:has()` reason stale.
 - Seven stale tours (L4-2): owner re-renders them on AC (~3 h GPU run: `scripts/render_tour.sh --all tours/out --tour-hidden`), then publish_site.sh.
+
+## Left open by the 2026-12-24 audit
+
+Report: `.planning/audit-2026-12-24.md`; owner decisions are its section E.
+- Queue trigger presses lost under modulation, or repeated by a fader mapped to a trigger (L1-55); partial session fallback keeps mixer modulation (L1-9); delete prompt reads Set files on Thread 0 (L1-6c).
+- A released knob blinks for ever with a static Rand trigger (L1-59); no pin on TRANS knob 1 while the crossfader is held; factory thumbnails not atomic, flame builds only (L1-12).
+- Web: reversed `smoothstep` edges in Kuramoto, hyper_slice, vhs_glitch, vortex_swirl (L6-9); three stock presets differ from the generator (L6-55).
+- Proposed checks: ARCHITECTURE.md file counts (L2-2), allow-list for `presets/` -> `ui/` (L2-10).

@@ -25,6 +25,7 @@ The next audit starts from `git describe --tags --match 'audit-*' --abbrev=0`.
 | 2026-10-29 | `audit-2026-10-29` → `fa4335e` | tagged afterwards; report is at `git show 4fa7646^:.planning/audit-2026-10-29.md` |
 | 2026-11-15 | `audit-2026-11-15` | first audit run from this blueprint |
 | 2026-12-02 | `audit-2026-12-02` | scoped to the changes since the 2026-11-15 audit and the 2026-11-26 TV audit |
+| 2026-12-24 | `audit-2026-12-24` | all eight lanes since 2026-12-02; TV v88; report at `.planning/audit-2026-12-24.md` |
 
 ## Lanes
 
@@ -182,6 +183,8 @@ Findings that came up in two audits, and the checks they become. Status is kept 
 | Check | Catches | Status |
 |---|---|---|
 | `LayerDependencyTest` | package layering (midi/control ↛ ui, ...) | exists |
+| `LayerDependencyTest.nothingBelowUiDependsOnTour` | `tour/` referenced outside `Main`, `cli/`, `ui/` and `tour/` | exists |
+| `LayerDependencyTest.userFilesAreWrittenThroughAtomicFile` | a direct file write in a file not on its allow-list | exists |
 | `TooltipHelperTest` | tooltip helper behaviour | exists |
 | `checks.py release_notes_parity` | `RELEASE_NOTES.md` vs `docs/release_notes.md` drift | exists |
 | `checks.py doc_links` | `file:///` or absolute links, links to missing files, docs not in mkdocs nav | exists |

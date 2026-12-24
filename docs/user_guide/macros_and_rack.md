@@ -280,6 +280,7 @@ To maximize vertical space in the matrix and keep the knobs comfortably clustere
     - **In-Face Readouts**: Hovering or dragging over a targetless or group-mode knob displays a subtle real-time value readout in the center of the knob face.
   - **Right Wing**:
     - **Randomize Die Button (`🎲`)**: Randomizes the source's modulators and base values, its Gain, Deck Zoom / Deck Rotate, the FX chain's Dry/Wet and the inputs of the effects in its chain (parameters with randomization turned on), with undo of both the values and the knob positions (when randomization is enabled). Every stock source and most stock effects ship with random ranges on their look parameters (see Modulation, "Built-in random ranges"; an effect's Metaknob is never rolled), and the source knobs move with the roll. On the source row.
+    - **Held count (pin)**: under the die while you hold knobs against Rand. A knob you turn while Rand runs stays where you put it; see [Taking a knob from Rand](performance_controls.md#rand-hold).
     - **`[ FX ON ]`**: Turns the deck's FX chain on or off; lit while on. On the FX row.
   - **Drag-and-Drop**: Dropping a deck preset (`.lsd`; the older `.patch` and `.json` files load too) loads the visual preset; dropping a `.lsdfxchain` loads that FX chain onto the deck.
 - **Whole-Rig Randomize (`[ ALL 🎲 ]`)**: Positioned at the top right of the performance matrix tab strip, pushing undo state and invoking `mixer.randomizeAll()` across all decks (their effects included), the Master parameters and FX, and the transition simultaneously.

@@ -106,7 +106,7 @@ The same browser applies to a slot when you click one on a row (see above); then
 The `[ Sources ]` list shows two kinds of row side by side, each marked with its own icon:
 
 - **Stock Sources** — The bundled generators (see [Visual Sources](visual_sources.md) for the list), plus external video streams and any custom sources dropped into your configured shader directories. They load straight to a deck's source stage with their shader's default parameters; they can't be added to a playlist or queue.
-- **Saved Presets (`.lsd`)** — A full deck preset: the source plus every parameter value, modulation connection, and note. Its row shows the source it plays before its tags; a preset whose source isn't installed (or failed to compile) shows ⚠ and won't load. A new library comes with over a hundred factory presets that move with the music (the tags say how: `kick`, `bass`, `beat`, `bar`, `ambient`, `groove`, `hard`...), plus, in a build with the Fractal Flame (not in release builds for now), the curated Garden flames; **Restore Factory Presets** brings back any you deleted, or adds new ones to an older library (factory FX chains, transition presets and playlists too; it never overwrites a file you have), and a message says what it put back.
+- **Saved Presets (`.lsd`)** — A full deck preset: the source plus every parameter value, modulation connection, and note. Its row shows the source it plays before its tags; a preset whose source isn't installed (or failed to compile) shows ⚠ and won't load. A new library comes with over a hundred factory presets that move with the music (the tags say how: `kick`, `bass`, `beat`, `bar`, `ambient`, `groove`, `hard`...), plus, in a build with the Fractal Flame (not in release builds for now), the curated Garden flames; **Restore Factory Presets** brings back any you deleted, or adds new ones to an older library (factory FX chains, transition presets, playlists and Styles too; it never overwrites a file you have), and a message says what it put back.
 - **External Video** — Live Spout, Syphon or PipeWire streams running right now, one row each in the **External video** folder (empty when none is active). Load one like a stock source (double-click, the menu, or drag it onto a deck); it appears and disappears as the stream starts and stops. Streams are not files, so they have no favorites, playlists or queues and cannot be saved as presets.
 
 Pick a section in the folder tree to show only stock sources, saved presets or live streams. Use the **New preset** button above the list to eject a deck to blank so you can build a new preset on it (see [Saving a preset](#saving-a-preset) above).
@@ -149,7 +149,7 @@ Pick a section in the folder tree to show only stock filters, singles or chains.
 
 #### Factory FX Chains
 
-Liquid LSD ships 36 FX chains in `library/fx_chains/`. Most of them move with the music: a slot parameter is driven by the kick, the bass, the hi-hats, the beat or the bar, and a few open up only on a big bass hit (*bass-gated*). The tags say what each chain reacts to, so searching `kick` or `bar` in the FX list finds them. Unused slots are left empty for you to fill.
+Liquid LSD ships 37 FX chains in `library/fx_chains/`. Most of them move with the music: a slot parameter is driven by the kick, the bass, the hi-hats, the beat or the bar, and a few open up only on a big bass hit (*bass-gated*). The tags say what each chain reacts to, so searching `kick` or `bar` in the FX list finds them. Unused slots are left empty for you to fill.
 
 | Chain | Slots | Tags |
 |---|---|---|
@@ -242,8 +242,8 @@ The **Set** and **Style** menus are on the Library's tab line, to the right of t
 
 | Factory Style | What it does |
 |---|---|
-| **Hard Cuts** | Next preset every bar with a near-instant crossfade, new effects every 3 bars; BG and its effects change every 4 bars |
-| **4-Bar Morphs** | Decks A, B and BG glide to a new random look every 4 bars; new effects every 8 bars, next preset every 16 bars |
+| **Hard Cuts** | Next preset every bar with a near-instant crossfade, new effects every 3 bars; Deck BG cuts to a new random look every bar, and its preset and effects change every 4 bars |
+| **4-Bar Morphs** | Decks A, B and BG glide to a new random look every 4 bars; new effects every 8 bars and next preset every 16 bars (BG: 16 and 32) |
 | **Slow Drift** | Morphs of 16 bars or more and 20-second crossfades; new effects every 32 bars, next preset every 64 bars |
 | **Hands On** | Nothing automatic: Auto off and no modulation on the triggers |
 
