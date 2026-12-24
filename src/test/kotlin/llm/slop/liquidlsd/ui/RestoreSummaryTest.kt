@@ -12,6 +12,12 @@ class RestoreSummaryTest {
 
     @Test fun chainsAloneAreReportedToo() = assertEquals("Restored 1 FX chain.", restoreSummary(res(fx = 1)))
 
+    @Test fun failuresAreReported() {
+        val failed = "Couldn't restore 2 factory files: check the library folder's disk space and permissions."
+        assertEquals(failed, restoreSummary(res().copy(failed = 2)))
+        assertEquals("Restored 1 preset. $failed", restoreSummary(res(p = 1).copy(failed = 2)))
+    }
+
     @Test fun nothingMissingSaysSo() =
         assertEquals("Nothing to restore: every factory item is in your library.", restoreSummary(res()))
 }

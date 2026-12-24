@@ -16,7 +16,8 @@ import java.util.concurrent.ConcurrentLinkedQueue
  */
 object ShowFiles {
     private val logger = KotlinLogging.logger {}
-    private val json = Json { prettyPrint = true; ignoreUnknownKeys = true }
+    /** Defaults are written too (`version` among them), so a later change of one doesn't change old files. */
+    private val json = Json { prettyPrint = true; ignoreUnknownKeys = true; encodeDefaults = true }
     private val pending = ConcurrentLinkedQueue<(Mixer) -> Unit>()
 
     private class Slot(val kind: ShowKind) {
@@ -24,7 +25,10 @@ object ShowFiles {
         /** The loaded item and the file's content, which the live state is compared with. Thread 0. */
         @Volatile var loaded: String? = null
         var baseline: Any? = null
-        /** The last item asked for, so quick repeated steps count from it and not from the one still loading. IO thread. */
+        /**
+         * The last item asked for, so quick repeated steps count from it and not from the one still loading. One that couldn't be
+         * read stays, so the next step goes past it. IO thread.
+         */
         var lastRequested: String? = null
         var dirty = false
         var dirtyCheckedAt = 0L
@@ -53,12 +57,13 @@ object ShowFiles {
         if (s.loaded == null) return false
         if (nowMs - s.dirtyCheckedAt !in 0 until DIRTY_CHECK_MS) {
             s.dirtyCheckedAt = nowMs
-            s.dirty = s.baseline != capture(kind, mixer)
+            s.dirty = when (val saved = s.baseline) {
+                is SetDto -> ShowSets.comparable(saved) != ShowSets.comparableLive()
+                else -> saved != ShowStyles.capture(mixer)
+            }
         }
         return s.dirty
     }
-
-    private fun capture(kind: ShowKind, mixer: Mixer): Any = if (kind == ShowKind.SET) ShowSets.capture() else ShowStyles.capture(mixer)
 
     private fun setLoaded(kind: ShowKind, name: String?, baseline: Any?) {
         val s = slot(kind)
@@ -84,7 +89,9 @@ object ShowFiles {
         else -> error("not a show file: $content")
     }
 
-    private fun io(what: String, work: () -> Unit) = PresetManager.presetIoExecutor.execute {
+    private fun io(what: String, work: () -> Unit) = PresetManager.presetIoExecutor.execute { report(what, work) }
+
+    private fun report(what: String, work: () -> Unit) {
         try {
             work()
         } catch (e: Exception) {
@@ -105,7 +112,8 @@ object ShowFiles {
         io("step to another ${kind.label}") {
             val names = listNow(kind)
             val target = stepTarget(names, slot(kind).lastRequested ?: current, delta)
-            if (target == null) ToastOverlay.show("No ${kind.label}s saved yet") else loadNow(kind, target)
+            if (target == null) ToastOverlay.show("No ${kind.label}s saved yet")
+            else report("load the ${kind.label} '$target'") { loadNow(kind, target) }
         }
     }
 
@@ -121,20 +129,20 @@ object ShowFiles {
         val content = try {
             decode(kind, fileFor(kind, name).readText())
         } catch (e: Exception) {
-            s.lastRequested = null
             // The parser's message is for the log, not for a toast on stage.
             throw if (e is kotlinx.serialization.SerializationException) java.io.IOException("the file is damaged", e) else e
         }
-        pending.add { mixer -> apply(kind, name, content, mixer) }
+        val found = (content as? SetDto)?.let { ShowSets.find(it) }
+        pending.add { mixer -> apply(kind, name, content, found, mixer) }
     }
 
-    private fun apply(kind: ShowKind, name: String, content: Any, mixer: Mixer) {
+    private fun apply(kind: ShowKind, name: String, content: Any, found: ShowSets.Found?, mixer: Mixer) {
         val s = slot(kind)
         val wasLoaded = s.loaded
         val wasBaseline = s.baseline
-        if (kind == ShowKind.SET) {
+        if (found != null) {
             val restore = ShowSets.snapshot()
-            val missing = ShowSets.recall(content as SetDto)
+            val missing = ShowSets.recall(found)
             undoSink?.invoke { restore(); setLoaded(kind, wasLoaded, wasBaseline); forgetRequest(kind) }
             ToastOverlay.show(
                 if (missing.isEmpty()) "Set '$name' is in the queues: it starts at the next advance (Ctrl+Z)"
@@ -142,23 +150,28 @@ object ShowFiles {
             )
             if (missing.isNotEmpty()) logger.warn { "Set '$name': missing ${missing.joinToString()}" }
         } else {
-            val before = ShowStyles.capture(mixer)
+            val restore = ShowStyles.snapshot(mixer)
             ShowStyles.recall(mixer, content as StyleDto)
-            undoSink?.invoke { ShowStyles.recall(mixer, before); setLoaded(kind, wasLoaded, wasBaseline); forgetRequest(kind) }
+            undoSink?.invoke { restore(); setLoaded(kind, wasLoaded, wasBaseline); forgetRequest(kind) }
             ToastOverlay.show("Style '$name' (Ctrl+Z)")
         }
         setLoaded(kind, name, content)
-        forgetRequest(kind)
+        forgetRequest(kind, name)
     }
 
-    private fun forgetRequest(kind: ShowKind) = PresetManager.presetIoExecutor.execute {
-        if (pending.isEmpty()) slot(kind).lastRequested = null
+    /** Stepping counts from the loaded item again; with [only], only if nothing else has been asked for since it. */
+    private fun forgetRequest(kind: ShowKind, only: String? = null) = PresetManager.presetIoExecutor.execute {
+        val s = slot(kind)
+        if (pending.isEmpty() && (only == null || s.lastRequested == only)) s.lastRequested = null
     }
 
     /** Saves the live state as [name], replacing a file of that name, and makes it the loaded one. */
     fun save(kind: ShowKind, name: String, mixer: Mixer) {
-        val content = capture(kind, mixer)
+        val queued = if (kind == ShowKind.SET) ShowSets.queued() else null
+        val style = if (kind == ShowKind.STYLE) ShowStyles.capture(mixer) else null
         io("save the ${kind.label} '$name'") {
+            val content: Any = queued?.toDto() ?: style!!
+            slot(kind).lastRequested = null
             AtomicFile.write(fileFor(kind, name), encode(content))
             listNow(kind)
             pending.add { setLoaded(kind, name, content) }
@@ -168,6 +181,7 @@ object ShowFiles {
 
     fun rename(kind: ShowKind, from: String, to: String) = io("rename the ${kind.label} '$from'") {
         FileSystemManager.renameFile(fileFor(kind, from).path, to).getOrThrow()
+        slot(kind).lastRequested = null
         listNow(kind)
         pending.add { slot(kind).let { s -> if (s.loaded == from) s.loaded = to } }
     }
@@ -175,6 +189,7 @@ object ShowFiles {
     /** Deletes the file (to the trash where there is one). The queues and triggers stay as they are. */
     fun delete(kind: ShowKind, name: String) = io("delete the ${kind.label} '$name'") {
         FileSystemManager.deleteFile(fileFor(kind, name).path).getOrThrow()
+        slot(kind).lastRequested = null
         listNow(kind)
         pending.add { if (slot(kind).loaded == name) setLoaded(kind, null, null) }
     }
@@ -197,6 +212,7 @@ object ShowFiles {
         for ((kind, name) in listOf(ShowKind.SET to set, ShowKind.STYLE to style)) {
             val content = name?.let { n -> runCatching { decode(kind, fileFor(kind, n).readText()) }.getOrNull() }
             setLoaded(kind, name.takeIf { content != null }, content)
+            io("list the ${kind.label}s") { slot(kind).lastRequested = null }
             refresh(kind)
         }
     }
@@ -220,6 +236,8 @@ object ShowFiles {
                 val file = fileFor(ShowKind.SET, name)
                 // An unreadable Set is left alone; loading it reports it.
                 val dto = runCatching { json.decodeFromString<SetDto>(file.readText()) }.getOrNull() ?: continue
+                // Writing a newer build's Set would drop what this one doesn't know.
+                if (dto.version > SetDto.VERSION) continue
                 val changed = dto.mapItems(change)
                 if (changed != dto) AtomicFile.write(file, encode(changed))
             }

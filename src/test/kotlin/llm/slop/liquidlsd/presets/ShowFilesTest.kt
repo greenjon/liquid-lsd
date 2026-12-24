@@ -2,6 +2,7 @@ package llm.slop.liquidlsd.presets
 
 import io.mockk.every
 import io.mockk.mockk
+import llm.slop.liquidlsd.models.toDto
 import llm.slop.liquidlsd.parameters.CvModulator
 import llm.slop.liquidlsd.parameters.ModulatableParameter
 import llm.slop.liquidlsd.rendering.Deck
@@ -39,6 +40,13 @@ class ShowFilesTest {
         every { m.fxBgQueuePrev } returns params[13]; every { m.fxBgQueueNext } returns params[14]
         val fade = ModulatableParameter(5f, minClamp = 0.1f, maxClamp = 30f)
         every { m.xfadeSpeed } returns fade
+        val crossfade = ModulatableParameter(-1f, minClamp = -1f, maxClamp = 1f)
+        every { m.crossfade } returns crossfade
+        every { m.muteCrossfadeNonMidiCv() } answers {
+            val muted = crossfade.modulators.map { it.copy(bypassed = true) }
+            crossfade.modulators.clear()
+            crossfade.modulators.addAll(muted)
+        }
         val deck = mockk<Deck>(relaxed = true)
         val morph = DeckMorphController { emptyList() }
         every { deck.morphController } returns morph
@@ -154,6 +162,127 @@ class ShowFilesTest {
         ShowStyles.recall(mixer, dto)
         assertEquals(listOf("lfo", "midi_cc_0_20"), mixer.randDeckA.modulators.map { it.sourceId })
         assertEquals(dto, ShowStyles.capture(mixer))
+    }
+
+    private fun writeStyle(name: String, dto: StyleDto) = ShowFiles.fileFor(ShowKind.STYLE, name).writeText(ShowFiles.encode(dto))
+    private fun loadAndApply(kind: ShowKind, name: String) {
+        ShowFiles.load(kind, name); flushIo(); ShowFiles.drainOnGlThread(mixer); flushIo()
+    }
+
+    @Test
+    fun loadingAndUndoingAStyleKeepWhatIsMappedToAModulator() {
+        val mine = lfo(16f)
+        mixer.randDeckA.modulators.add(mine)
+        writeStyle("other", StyleDto(triggers = mapOf("randDeckA" to StyleTriggerDto(0f, listOf(lfo(4f).toDto().copy(id = null))))))
+        var undo: (() -> Unit)? = null
+        ShowFiles.undoSink = { undo = it }
+        loadAndApply(ShowKind.STYLE, "other")
+        val loaded = mixer.randDeckA.modulators.single()
+        assertEquals(4f, loaded.subdivision)
+        assertEquals(mine.id, loaded.id)
+        assertFalse(ShowFiles.isDirty(ShowKind.STYLE, mixer, nowMs = 10_000), "ids don't count as a change")
+        undo!!()
+        assertTrue(mixer.randDeckA.modulators.single() === mine)
+    }
+
+    @Test
+    fun eachLiveModulatorIdIsGivenOutOnce() {
+        val mine = lfo(16f)
+        val trigger = trigger().apply { modulators.add(mine) }
+        val audio = CvModulator(sourceId = "amp").toDto().copy(id = null)
+        ShowStyles.applyTrigger(trigger, StyleTriggerDto(0f, listOf(audio, audio, lfo(4f).toDto().copy(id = null))))
+        assertEquals(mine.id, trigger.modulators.single { it.sourceId == "lfo" }.id)
+        assertEquals(3, trigger.modulators.map { it.id }.toSet().size)
+    }
+
+    @Test
+    fun undoingAStyleUnmutesTheCrossfader() {
+        val wave = lfo(8f)
+        mixer.crossfade.modulators.add(wave)
+        writeStyle("cuts", StyleDto(autoAb = true))
+        var undo: (() -> Unit)? = null
+        ShowFiles.undoSink = { undo = it }
+        loadAndApply(ShowKind.STYLE, "cuts")
+        assertTrue(mixer.crossfade.modulators.single().bypassed)
+        undo!!()
+        assertTrue(mixer.crossfade.modulators.single() === wave)
+        assertFalse(PlayQueueManager.isAutoVJEnabled)
+    }
+
+    @Test
+    fun steppingGoesPastADamagedFileInBothDirections() {
+        for (n in listOf("a", "c")) ShowFiles.fileFor(ShowKind.SET, n).writeText(ShowFiles.encode(SetDto()))
+        ShowFiles.fileFor(ShowKind.SET, "b").writeText("not json")
+        loadAndApply(ShowKind.SET, "a")
+        fun step(delta: Int): String? {
+            ShowFiles.step(ShowKind.SET, delta); flushIo(); ShowFiles.drainOnGlThread(mixer); flushIo()
+            return ShowFiles.loaded(ShowKind.SET)
+        }
+        assertEquals("a", step(1), "the damaged one")
+        assertEquals("c", step(1))
+        assertEquals("c", step(-1), "the damaged one")
+        assertEquals("a", step(-1))
+    }
+
+    @Test
+    fun aDamagedFileAskedForBeforeTheLastLoadIsAppliedIsStillSteppedPast() {
+        for (n in listOf("a", "c")) ShowFiles.fileFor(ShowKind.SET, n).writeText(ShowFiles.encode(SetDto()))
+        ShowFiles.fileFor(ShowKind.SET, "b").writeText("not json")
+        ShowFiles.load(ShowKind.SET, "a"); ShowFiles.step(ShowKind.SET, 1); flushIo()
+        ShowFiles.drainOnGlThread(mixer); flushIo()
+        ShowFiles.step(ShowKind.SET, 1); flushIo(); ShowFiles.drainOnGlThread(mixer)
+        assertEquals("c", ShowFiles.loaded(ShowKind.SET))
+    }
+
+    @Test
+    fun aSetsFilesAreLookedUpBeforeThreadZeroGetsIt() {
+        val here = preset("here")
+        ShowFiles.fileFor(ShowKind.SET, "s").writeText(ShowFiles.encode(SetDto(ab = SetQueueDto(listOf(SessionSerializer.serializeSessionPath(here))))))
+        ShowFiles.load(ShowKind.SET, "s"); flushIo()
+        here.delete()
+        ShowFiles.drainOnGlThread(mixer)
+        assertEquals(listOf(here), PlayQueueManager.queue.toList())
+    }
+
+    @Test
+    fun theDirtyCheckDoesNotLookAtTheDisk() {
+        val shader = File(dir, "wipe.fs").apply { writeText("") }
+        TransitionQueueManager.restoreSaved(listOf(shader, File("film_burn")), -1, repeat = false, shuffle = false)
+        ShowFiles.save(ShowKind.SET, "t", mixer); flushIo(); ShowFiles.drainOnGlThread(mixer)
+        shader.delete()
+        assertFalse(ShowFiles.isDirty(ShowKind.SET, mixer, nowMs = 10_000))
+        TransitionQueueManager.restoreSaved(listOf(shader), -1, repeat = false, shuffle = false)
+        assertTrue(ShowFiles.isDirty(ShowKind.SET, mixer, nowMs = 20_000))
+    }
+
+    @Test
+    fun filesWriteTheirDefaultsAndOlderOnesStillMatch() {
+        val set = ShowFiles.encode(SetDto())
+        assertTrue("\"version\": 1" in set && "\"transitions\"" in set)
+        val style = ShowFiles.encode(StyleDto())
+        assertTrue("\"version\": 1" in style && "\"autoTransitions\": true" in style && "\"crossfadeTime\"" in style)
+        assertEquals(SetDto(), ShowFiles.decode(ShowKind.SET, "{}"))
+        ShowFiles.fileFor(ShowKind.STYLE, "old").writeText("{}")
+        loadAndApply(ShowKind.STYLE, "old")
+        assertFalse(ShowFiles.isDirty(ShowKind.STYLE, mixer, nowMs = 10_000))
+    }
+
+    @Test
+    fun aSetFromANewerBuildIsNotRewritten() {
+        val old = preset("old")
+        val file = ShowFiles.fileFor(ShowKind.SET, "s")
+        val text = """{"version": 2, "extra": 1, "ab": {"items": ["${SessionSerializer.serializeSessionPath(old)}"]}}"""
+        file.writeText(text)
+        ShowFiles.forgetItems(setOf(old.absolutePath)); flushIo()
+        assertEquals(text, file.readText())
+    }
+
+    @Test
+    fun aSiblingOfTheLibraryIsNotSavedAsALibraryPath() {
+        val root = PresetManager.LIBRARY_ROOT
+        val sibling = File(root.parentFile, "${root.name}-old/a.lsd")
+        assertEquals(sibling.absolutePath.replace('\\', '/'), SessionSerializer.serializeSessionPath(sibling))
+        assertEquals("\${LIBRARY}/presets/a.lsd", SessionSerializer.serializeSessionPath(File(root, "presets/a.lsd")))
     }
 
     @Test

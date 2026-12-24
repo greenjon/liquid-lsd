@@ -388,7 +388,7 @@ object SessionSerializer {
 
     internal fun serializeSessionPath(file: File): String {
         val rootPath = PresetManager.LIBRARY_ROOT.absolutePath
-        return if (file.absolutePath.startsWith(rootPath)) {
+        return if (file.absolutePath.startsWith(rootPath + File.separator)) {
             "\${LIBRARY}" + file.absolutePath.substring(rootPath.length).replace('\\', '/')
         } else {
             file.absolutePath.replace('\\', '/')

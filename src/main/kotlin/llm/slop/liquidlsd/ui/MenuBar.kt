@@ -66,7 +66,7 @@ class MenuBar(
                         if (Ui.menuItem("Restore Factory Presets...")) {
                             popupManager.pendingOpenRestoreDefaultsPopup = true
                         }
-                        itemTooltip("Restore missing factory presets, FX chains, transition presets and playlists from the app bundle.\nNothing already in your library is overwritten.")
+                        itemTooltip("Restore missing factory presets, FX chains, transition presets, playlists and Styles from the app bundle.\nNothing already in your library is overwritten.")
                         ImGui.separator()
                         if (Ui.menuItem("Preferences...", "Ctrl+P", PreferencesPanel.isOpen)) {
                             onOpenPreferences()

@@ -65,6 +65,11 @@ object ShowStyles {
         TransitionQueueManager.isAutoAdvanceEnabled = dto.autoTransitions
         FXQueueManager.isAutoEnabled = dto.autoFxAb
         FXBgQueueManager.isAutoEnabled = dto.autoFxBg
+        settle(mixer)
+    }
+
+    /** After the triggers were replaced: no queue steps because one is high, and morphs carry on from what is on screen. */
+    private fun settle(mixer: Mixer) {
         mixer.syncQueueTriggerPrevValues()
 
         holdUntilNextWave(mixer.deckA.morphController, mixer.randDeckA)
@@ -74,12 +79,52 @@ object ShowStyles {
         holdUntilNextWave(mixer.morphControllerAll, mixer.randAll)
     }
 
-    /** The live MIDI side stays as it is: the learned control ([ModulatableParameter.mappedMidiId]) and its modulators. */
+    /**
+     * The live MIDI side stays as it is: the learned control ([ModulatableParameter.mappedMidiId]) and its modulators. An incoming
+     * modulator takes the id of the live one of the same source, so what is mapped to it (MIDI, OSC, a macro) stays mapped.
+     */
     internal fun applyTrigger(p: ModulatableParameter, dto: StyleTriggerDto, keepIdleBase: Boolean = false) {
-        val mods = domain(dto) + p.modulators.filter(::isMidi)
-        p.modulators.clear()
-        p.modulators.addAll(mods)
+        val free = p.modulators.filterNotTo(mutableListOf(), ::isMidi)
+        val incoming = domain(dto).map { mod ->
+            val at = free.indexOfFirst { it.sourceId == mod.sourceId }
+            if (at < 0) mod else mod.copy(id = free.removeAt(at).id)
+        }
+        replaceModulators(p, incoming)
         p.baseValue = if (keepIdleBase || dto.modulators.any { !it.bypassed }) dto.base.coerceIn(p.minClamp, p.maxClamp) else 0f
+    }
+
+    /** Puts [mods] in place of everything on [p] but the MIDI modulators, which stay as they are now. */
+    private fun replaceModulators(p: ModulatableParameter, mods: List<CvModulator>) {
+        val all = mods + p.modulators.filter(::isMidi)
+        p.modulators.clear()
+        p.modulators.addAll(all)
+    }
+
+    /**
+     * Everything a [recall] changes, to undo it: the live modulators themselves (their ids keep what is mapped to them), the
+     * crossfader's too since Auto mutes them, the bases and the Auto switches. Returns what puts it back.
+     */
+    fun snapshot(mixer: Mixer): () -> Unit {
+        val saved = (triggers(mixer).map { it.second } + mixer.xfadeSpeed).map { Triple(it, it.modulators.toList(), it.baseValue) }
+        val crossfade = mixer.crossfade.modulators.toList()
+        val autoAb = PlayQueueManager.isAutoVJEnabled
+        val autoBg = BgQueueManager.isAutoBGEnabled
+        val autoTransitions = TransitionQueueManager.isAutoAdvanceEnabled
+        val autoFxAb = FXQueueManager.isAutoEnabled
+        val autoFxBg = FXBgQueueManager.isAutoEnabled
+        return {
+            for ((p, mods, base) in saved) {
+                replaceModulators(p, mods.filterNot(::isMidi))
+                p.baseValue = if (p === mixer.xfadeSpeed || mods.any { !isMidi(it) && !it.bypassed }) base else 0f
+            }
+            replaceModulators(mixer.crossfade, crossfade.filterNot(::isMidi))
+            PlayQueueManager.isAutoVJEnabled = autoAb
+            BgQueueManager.isAutoBGEnabled = autoBg
+            TransitionQueueManager.isAutoAdvanceEnabled = autoTransitions
+            FXQueueManager.isAutoEnabled = autoFxAb
+            FXBgQueueManager.isAutoEnabled = autoFxBg
+            settle(mixer)
+        }
     }
 
     /**

@@ -17,7 +17,7 @@ data class SetQueueDto(val items: List<String> = emptyList(), val repeat: Boolea
 
 @Serializable
 data class SetDto(
-    val version: Int = 1,
+    val version: Int = VERSION,
     val ab: SetQueueDto = SetQueueDto(),
     val fxAb: SetQueueDto = SetQueueDto(),
     val bg: SetQueueDto = SetQueueDto(),
@@ -29,6 +29,11 @@ data class SetDto(
     fun mapItems(change: (List<String>) -> List<String>): SetDto {
         fun q(d: SetQueueDto) = d.copy(items = change(d.items))
         return copy(ab = q(ab), fxAb = q(fxAb), bg = q(bg), fxBg = q(fxBg), transitions = q(transitions))
+    }
+
+    companion object {
+        /** The newest Set file this build knows. */
+        const val VERSION = 1
     }
 }
 

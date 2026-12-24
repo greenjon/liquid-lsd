@@ -715,7 +715,7 @@ object FileSystemManager {
             
             val newFile = File(oldFile.parent, "$newName.${oldFile.extension}")
             managedPathViolation(newFile)?.let { return Result.failure(it) }
-            if (newFile.exists()) {
+            if (renameWouldReplace(oldFile, newFile)) {
                 return Result.failure(IllegalArgumentException("File already exists: ${newFile.name}"))
             }
             
@@ -732,6 +732,13 @@ object FileSystemManager {
         }
     }
     
+    /**
+     * Whether renaming [oldFile] to [newFile] would take another file's place. On a disk that ignores capitals, a change of
+     * capitals finds [oldFile] itself at the new name.
+     */
+    internal fun renameWouldReplace(oldFile: File, newFile: File): Boolean = newFile.exists() &&
+        !(newFile.name.equals(oldFile.name, ignoreCase = true) && java.nio.file.Files.isSameFile(oldFile.toPath(), newFile.toPath()))
+
     /**
      * Clones a file with a _copy suffix.
      */
@@ -1025,6 +1032,8 @@ object FileSystemManager {
         val transitionsExtracted: Int = 0,
         val transitionPlaylistsExtracted: Int = 0,
         val stylesExtracted: Int = 0,
+        /** Missing factory files that couldn't be written. */
+        val failed: Int = 0,
         val wasAlreadyInstalled: Boolean
     )
 
@@ -1057,6 +1066,7 @@ object FileSystemManager {
             transitionsExtracted = res.addedIn("transitions"),
             transitionPlaylistsExtracted = res.addedIn("transition_playlists"),
             stylesExtracted = res.addedIn("styles"),
+            failed = res.failed,
             wasAlreadyInstalled = installed && !forceRestore
         )
         if (result.wasAlreadyInstalled) {
@@ -1064,7 +1074,10 @@ object FileSystemManager {
         } else {
             try {
                 library.mkdirs()
-                markerFile.writeText("installed_at=${System.currentTimeMillis()}\n")
+                // With failures and no record of them, leave a new library unmarked so the next start fills it again.
+                if (res.failed == 0 || File(library, FactoryContent.STATE_FILE).isFile) {
+                    markerFile.writeText("installed_at=${System.currentTimeMillis()}\n")
+                }
             } catch (e: Exception) {
                 logger.warn(e) { "Failed to write defaults marker file" }
             }

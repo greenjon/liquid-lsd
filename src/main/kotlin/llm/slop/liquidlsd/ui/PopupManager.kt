@@ -195,7 +195,7 @@ class PopupManager(
         }
 
         if (ImGui.beginPopupModal("Restore Factory Presets?##restore_defaults", ImGuiWindowFlags.AlwaysAutoResize)) {
-            ImGui.textWrapped("This will restore any missing factory presets, FX chains, transition presets and playlists from the application bundle into your library.")
+            ImGui.textWrapped("This will restore any missing factory presets, FX chains, transition presets, playlists and Styles from the application bundle into your library.")
             ImGui.spacing()
             ImGui.textDisabled("Note: Your custom presets and modifications will not be overwritten.")
             ImGui.spacing()
@@ -222,6 +222,8 @@ internal fun restoreSummary(res: FileSystemManager.LibrarySeedResult): String {
         res.transitionsExtracted to "transition preset", res.transitionPlaylistsExtracted to "transition playlist",
         res.stylesExtracted to "Style",
     ).filter { it.first > 0 }.map { (n, what) -> "$n $what${if (n == 1) "" else "s"}" }
-    return if (parts.isEmpty()) "Nothing to restore: every factory item is in your library."
-    else "Restored ${parts.joinToString(", ")}."
+    val failed = if (res.failed == 0) null
+    else "Couldn't restore ${res.failed} factory file${if (res.failed == 1) "" else "s"}: check the library folder's disk space and permissions."
+    val restored = if (parts.isEmpty()) null else "Restored ${parts.joinToString(", ")}."
+    return listOfNotNull(restored, failed).joinToString(" ").ifEmpty { "Nothing to restore: every factory item is in your library." }
 }

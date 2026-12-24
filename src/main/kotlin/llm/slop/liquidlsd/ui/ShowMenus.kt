@@ -35,6 +35,7 @@ internal object ShowMenus {
         var shownDirty = false
         var shownW = -1f
         var label = ""
+        var tooltip = ""
     }
 
     private val menus = listOf(
@@ -64,7 +65,7 @@ internal object ShowMenus {
                 }
             }
             WidgetRegistry.note { "show_menu_" + m.key }
-            itemTooltip(tooltip(m))
+            itemTooltip(m.tooltip)
             drawMenu(session, mixer, m)
         }
     }
@@ -78,6 +79,7 @@ internal object ShowMenus {
             m.shownW = w
             val text = "${m.kind.label}: ${name ?: "none"}${if (dirty) " *" else ""}"
             m.label = TextFit.ellipsize(text, w - 34f) + " ${Icons.CHEVRON_DOWN}##show_${m.key}"
+            m.tooltip = tooltip(m)
         }
         return m.label
     }
@@ -100,7 +102,7 @@ internal object ShowMenus {
             for (name in names) if (Ui.menuItem(name, "", name == loaded)) ShowFiles.load(m.kind, name)
             ImGui.separator()
             if (Ui.menuItem("${Icons.SAVE} Save", null, false, loaded != null)) ShowFiles.save(m.kind, loaded!!, mixer)
-            itemTooltip(if (m.kind == ShowKind.SET) "Write the queues as they are now to this Set." else "Write the triggers as they are now to this Style.")
+            itemTooltip(if (m.kind == ShowKind.SET) "Write the queues as they are now to this Set." else "Write the triggers, Auto and crossfade time as they are now to this Style.")
             if (Ui.menuItem("Save As...")) openName(m.kind, null, loaded ?: "")
             if (Ui.menuItem("Rename...", null, false, loaded != null)) openName(m.kind, loaded, loaded!!)
             if (Ui.menuItem("${Icons.TRASH} Delete...", null, false, loaded != null)) {
@@ -140,6 +142,10 @@ internal object ShowMenus {
         ImGui.endMenu()
     }
 
+    /** Whether [name] is another item's. [old], the item being renamed, is not another: its capitals can change. */
+    internal fun nameTaken(names: List<String>, name: String, old: String?): Boolean =
+        name != old && names.any { it != old && it.equals(name, ignoreCase = true) }
+
     private fun openName(kind: ShowKind, from: String?, text: String) {
         dialogKind = kind
         renaming = from
@@ -158,7 +164,7 @@ internal object ShowMenus {
             ModalKeys.focusOnOpen()
             ImGui.inputText("Name", nameBuffer)
             val name = nameBuffer.get().trim()
-            val taken = name != old && ShowFiles.names(dialogKind).any { it.equals(name, ignoreCase = true) }
+            val taken = nameTaken(ShowFiles.names(dialogKind), name, old)
             var ok = NameCheck.ok(nameBuffer.get())
             if (taken) {
                 // A rename never replaces another item; saving over one is how it is updated.

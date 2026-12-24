@@ -70,8 +70,11 @@ class FactoryContent(
         }
     }
 
-    /** Paths (relative to the library) each run changed. */
-    data class Result(val added: List<String> = emptyList(), val updated: List<String> = emptyList(), val retired: List<String> = emptyList()) {
+    /** Paths (relative to the library) each run changed, and how many missing files couldn't be written. */
+    data class Result(
+        val added: List<String> = emptyList(), val updated: List<String> = emptyList(), val retired: List<String> = emptyList(),
+        val failed: Int = 0
+    ) {
         fun addedIn(folder: String) = added.count { it.startsWith("$folder/") && !it.endsWith(".png") }
 
         /** What to tell the user after a startup update, or null when nothing they would notice changed. */
@@ -82,7 +85,7 @@ class FactoryContent(
                 count(added).takeIf { it > 0 }?.let { "$it new" },
                 count(retired).takeIf { it > 0 }?.let { "$it old unused moved to library/$RETIRED_DIR" }
             )
-            return if (parts.isEmpty()) null else "Factory presets and effects: ${parts.joinToString(", ")}"
+            return if (parts.isEmpty()) null else "Factory files: ${parts.joinToString(", ")}"
         }
     }
 
@@ -94,10 +97,16 @@ class FactoryContent(
 
     /** Puts back every missing factory file and changes nothing else (File > Restore Factory Presets, and a first run). */
     fun restore(): Result {
-        val added = bundle.paths.filter { !File(library, it).exists() && attempt("add", it) { write(it, bundle.read(it)!!) } }
+        val added = mutableListOf<String>()
+        val failed = HashSet<String>()
+        for (path in bundle.paths) {
+            if (File(library, path).exists()) continue
+            if (attempt("add", path) { write(path, bundle.read(path)!!) }) added += path else failed += path
+        }
         val state = readState() ?: State()
-        writeState(state.copy(seen = state.seen + bundle.paths))
-        return Result(added = added)
+        // A file that couldn't be written is not one the user deleted: the next start tries it again.
+        writeState(state.copy(seen = state.seen + bundle.paths - failed))
+        return Result(added = added, failed = failed.size)
     }
 
     /**
@@ -128,7 +137,7 @@ class FactoryContent(
         for ((what, paths) in listOf("Added" to added, "Updated" to updated, "Retired" to retired)) {
             if (paths.isNotEmpty()) logger.info { "$what factory files: ${paths.joinToString()}" }
         }
-        return Result(added, updated, retired)
+        return Result(added, updated, retired, failed.size)
     }
 
     /** Replaces [file] with the current version if it is an older shipped one. True when it changed. */

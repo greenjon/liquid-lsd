@@ -136,7 +136,19 @@ class FactoryContentTest {
         content(mapOf(chain to json("1"))).restore()
         put("presets", "in the way") // a file where the folder should be
         val c = content(mapOf(chain to json("1"), b to json("5")))
-        assertEquals(emptyList(), c.update(later).added)
+        assertEquals(1, c.update(later).failed)
+        file("presets").delete()
+        assertEquals(listOf(b), c.update(later).added)
+    }
+
+    @Test
+    fun aRestoreThatCannotWriteSaysSoAndIsNotTakenForADeletion() {
+        val b = "presets/b.lsd"
+        put("presets", "in the way")
+        val c = content(mapOf(chain to json("1"), b to json("5")))
+        val res = c.restore()
+        assertEquals(listOf(chain), res.added)
+        assertEquals(1, res.failed)
         file("presets").delete()
         assertEquals(listOf(b), c.update(later).added)
     }
@@ -144,7 +156,7 @@ class FactoryContentTest {
     @Test
     fun theNoticeCountsWhatChanged() {
         assertNull(FactoryContent.Result().notice())
-        assertEquals("Factory presets and effects: 2 updated, 1 new", FactoryContent.Result(listOf("x.lsd", "x.png"), listOf("a.lsd", "b.lsd")).notice())
+        assertEquals("Factory files: 2 updated, 1 new", FactoryContent.Result(listOf("x.lsd", "x.png"), listOf("a.lsd", "b.lsd")).notice())
     }
 
     /** Also proves the script's hashes and the build's web-* renaming agree with this code. */
